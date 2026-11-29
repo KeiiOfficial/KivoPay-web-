@@ -1344,8 +1344,8 @@
 
 
   // LOGIN PAGE MEMBER, WELCOME MEMBER VIP & PANEL ADMIN PRO
-  const LOG_STORAGE_KEY = 'lovehub_v35_access_logs';
-  const MEMBER_STORAGE_KEY = 'lovehub_v35_member_session';
+  const LOG_STORAGE_KEY = 'lovehub_v36_access_logs';
+  const MEMBER_STORAGE_KEY = 'lovehub_v36_member_session';
   let currentAdminLogFilter = 'ALL';
 
   function getTimeGreeting() {
@@ -1448,7 +1448,7 @@
     if ($('welcomeAvatarOrb')) $('welcomeAvatarOrb').textContent = initial;
     if ($('welcomeLoginClock')) $('welcomeLoginClock').textContent = nowTime;
     if ($('welcomeGreetingSub')) {
-      $('welcomeGreetingSub').textContent = `${greeting}, @${cleanName}! Akses dashboard Love Hub v35 berhasil dibuka.`;
+      $('welcomeGreetingSub').textContent = `${greeting}, @${cleanName}! Akses dashboard Love Hub v36 berhasil dibuka.`;
     }
 
     spawnConfettiBurst();
