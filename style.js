@@ -1445,6 +1445,26 @@
       flex-shrink: 0;
     }
 
+
+    .tempmail-send-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card-solid);
+      border: 1px solid var(--border);
+    }
+
+    .tempmail-form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tempmail-form-stack input {
+      padding: 10px 12px;
+      font-size: 12.5px;
+    }
+
     /* Toast */
     .toast {
       position: fixed;

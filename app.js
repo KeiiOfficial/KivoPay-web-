@@ -11,7 +11,7 @@
   const HEADER_META = {
     downloader: { icon: '📥', title: 'Media Downloader', sub: 'Fast Load & HD No-Watermark' },
     stalker: { icon: '🕵️', title: 'Profile Stalker', sub: 'Cek Profil TikTok & Twitter' },
-    tempmail: { icon: '✉️', title: 'Temp Mail', sub: 'Buat Email Sementara Instan' },
+    quotes: { icon: '✨', title: 'Quotes & Vibe', sub: 'Quotes Cinta, Galau & Motivasi' },
     ai: { icon: '💬', title: 'AI Chat', sub: 'Jawaban Singkat & Lengkap' },
     gacha: { icon: '🎰', title: 'Love Gacha & Match', sub: 'Spin Kartu & Cek Kecocokan' },
     faq: { icon: '❓', title: 'FAQ & Developer', sub: 'Developer: Keii Official' }
@@ -1023,241 +1023,59 @@
     syncUI();
   }
 
-  // TEMP MAIL
-  function initTempMail() {
-    const genBtn = $('generateTempMailBtn');
-    const copyBtn = $('copyTempMailBtn');
-    const refreshBtn = $('refreshTempInboxBtn');
-    const autoBtn = $('autoRefreshInboxBtn');
-    const clearBtn = $('clearTempMailBtn');
-    const listEl = $('tempMailHistoryList');
-    const countEl = $('tempMailHistoryCount');
-    const msgListEl = $('tempMailMsgList');
-    const msgCountEl = $('tempMailMsgCount');
-    const statusEl = $('tempMailInboxStatus');
+  // QUOTES & VIBE (SIPUTZX AI)
+  function initQuotesVibe() {
+    const genBtn = $('generateQuoteBtn');
+    const regenBtn = $('regenerateQuoteBtn');
+    const copyBtn = $('copyQuoteBtn');
+    const clearBtn = $('clearQuotesBtn');
+    const topicInput = $('quoteTopicInput');
+    const resultBox = $('quoteResultBox');
+    const moodLabelEl = $('quoteResultMoodLabel');
+    const quoteTextEl = $('quoteResultText');
+    const listEl = $('quoteHistoryList');
+    const countEl = $('quoteHistoryCount');
     if (!genBtn) return;
 
-    const API_KEY = 'Plg6TBlY';
-    const CREATE_API = `https://api.botcahx.eu.org/api/tools/create-temp-mail?apikey=${API_KEY}`;
-    const CHECK_API_BASE = 'https://api.botcahx.eu.org/api/tools/cek-msg-tmp-mail';
-
-    let currentMail = '';
-    let mailHistory = [];
-    let autoTimer = null;
-    let autoEnabled = false;
+    let selectedMood = 'romantis';
+    let latestQuote = '';
+    let quoteHistory = [];
 
     try {
-      const saved = JSON.parse(localStorage.getItem('lovehub_tempmail_v25') || '[]');
-      if (Array.isArray(saved)) mailHistory = saved;
+      const saved = JSON.parse(localStorage.getItem('lovehub_quotes_v29') || '[]');
+      if (Array.isArray(saved)) quoteHistory = saved;
     } catch (_) {
-      mailHistory = [];
+      quoteHistory = [];
     }
 
-    const extractEmail = (json) => {
-      if (!json) return '';
-      if (typeof json.result === 'string' && json.result.includes('@')) return json.result.trim();
-      const candidates = [
-        json.result?.email,
-        json.result?.address,
-        json.result?.mail,
-        json.result?.temp_mail,
-        json.data?.email,
-        json.data?.address,
-        json.email
-      ];
-      for (const c of candidates) {
-        if (typeof c === 'string' && c.includes('@')) return c.trim();
-      }
-      return '';
-    };
-
-    const extractMessages = (json) => {
-      if (!json) return [];
-      const rawList = Array.isArray(json.result)
-        ? json.result
-        : (Array.isArray(json.result?.messages)
-          ? json.result.messages
-          : (Array.isArray(json.data) ? json.data : []));
-      return rawList;
-    };
-
-    const extractOtpCode = (text) => {
-      if (!text) return '';
-      const plain = String(text).replace(/<[^>]+>/g, ' ');
-      const tagged = plain.match(/(?:code|kode|otp|verification|verifikasi|pin)[^0-9]{0,12}(\d{4,8})/i);
-      if (tagged && tagged[1]) return tagged[1];
-      const standalone = plain.match(/(\d{4,8})/);
-      return standalone ? standalone[1] : '';
-    };
-
-    const stripHtml = (htmlStr) => {
-      if (!htmlStr) return '';
-      const div = document.createElement('div');
-      div.innerHTML = String(htmlStr);
-      return (div.textContent || div.innerText || '').trim();
-    };
-
-    const renderMessages = (msgs) => {
-      if (msgCountEl) msgCountEl.textContent = String(msgs.length);
-      if (!msgListEl) return;
-
-      if (!msgs.length) {
-        msgListEl.innerHTML = '<p class="muted small">Kotak masuk masih kosong. Jika baru kirim kode dari APK, tunggu beberapa detik lalu tekan Cek Inbox.</p>';
-        return;
-      }
-
-      msgListEl.innerHTML = msgs.map((m, idx) => {
-        const sender = m.from || m.sender || m.mail_from || 'Pengirim Tidak Dikenal';
-        const subject = m.subject || m.title || '(Tanpa Subjek)';
-        const rawBody = m.text || m.body || m.textBody || m.html || m.message || '';
-        const cleanBody = stripHtml(rawBody) || '(Isi pesan kosong)';
-        const otp = extractOtpCode(`${subject} ${cleanBody}`);
-
-        return `
-          <div class="tempmail-msg-card">
-            <div class="tempmail-msg-top">
-              <span class="tempmail-msg-from">${escapeHtml(String(sender))}</span>
-              ${otp ? `<button type="button" class="tempmail-otp-pill tm-copy-otp" data-otp="${escapeHtml(otp)}">🔑 OTP: ${escapeHtml(otp)}</button>` : ''}
-            </div>
-            <div class="tempmail-msg-subject">${escapeHtml(String(subject))}</div>
-            <div class="tempmail-msg-body">${escapeHtml(cleanBody.slice(0, 1200))}</div>
-          </div>
-        `;
-      }).join('');
-
-      msgListEl.querySelectorAll('.tm-copy-otp').forEach((btn) => {
-        btn.addEventListener('click', async () => {
-          const code = btn.dataset.otp;
-          if (!code) return;
-          try {
-            await navigator.clipboard.writeText(code);
-            showToast(`Kode OTP ${code} disalin!`);
-          } catch (_) {
-            showToast(`Kode OTP: ${code}`);
-          }
-        });
-      });
-    };
-
-    const checkInbox = async (emailAddr, silent = false) => {
-      const targetEmail = (emailAddr || currentMail || '').trim();
-      if (!targetEmail) {
-        if (!silent) showToast('Buat atau pilih temp mail terlebih dahulu.');
-        return;
-      }
-
-      if (refreshBtn) {
-        refreshBtn.disabled = true;
-        refreshBtn.textContent = '⏳ Mengecek...';
-      }
-      if (statusEl) statusEl.textContent = 'Mengambil pesan...';
-
-      try {
-        const url = `${CHECK_API_BASE}?email=${encodeURIComponent(targetEmail)}&apikey=${API_KEY}`;
-        const json = await fetchJsonSmart(url, 16000);
-        const msgs = extractMessages(json);
-        renderMessages(msgs);
-
-        const nowLabel = getNowTime();
-        if (statusEl) statusEl.textContent = `Update ${nowLabel}`;
-
-        if (!silent) {
-          if (msgs.length > 0) {
-            const firstOtp = extractOtpCode(`${msgs[0].subject || ''} ${stripHtml(msgs[0].text || msgs[0].body || msgs[0].html || '')}`);
-            showToast(firstOtp ? `Pesan masuk! Kode OTP: ${firstOtp}` : `${msgs.length} pesan ditemukan di inbox!`);
-          } else {
-            showToast('Belum ada pesan masuk di inbox.');
-          }
-        }
-      } catch (_) {
-        if (statusEl) statusEl.textContent = 'Gagal cek inbox';
-        if (!silent) showToast('Gagal mengecek inbox. Coba lagi sebentar.');
-      } finally {
-        if (refreshBtn) {
-          refreshBtn.disabled = false;
-          refreshBtn.textContent = '🔄 Cek Inbox';
-        }
-      }
-    };
-
-    const selectActiveEmail = (addr, createdLabel = '') => {
-      currentMail = addr;
-      $('tempMailAddressText').textContent = addr;
-      $('tempMailMetaText').textContent = createdLabel || `Aktif • ${getNowTime()}`;
-      $('tempMailResultBox').classList.remove('hidden');
-      renderMessages([]);
-      if (statusEl) statusEl.textContent = 'Siap dicek';
-    };
-
-    const stopAutoRefresh = () => {
-      autoEnabled = false;
-      if (autoTimer) {
-        clearInterval(autoTimer);
-        autoTimer = null;
-      }
-      if (autoBtn) autoBtn.textContent = '⏱️ Auto: OFF';
-    };
-
-    const toggleAutoRefresh = () => {
-      if (!currentMail) {
-        showToast('Buat temp mail dulu sebelum menyalakan Auto.');
-        return;
-      }
-      if (autoEnabled) {
-        stopAutoRefresh();
-        showToast('Auto-refresh inbox dimatikan.');
-      } else {
-        autoEnabled = true;
-        if (autoBtn) autoBtn.textContent = '⏱️ Auto: ON (6s)';
-        checkInbox(currentMail, true);
-        autoTimer = setInterval(() => {
-          if (currentMail) checkInbox(currentMail, true);
-        }, 6000);
-        showToast('Auto-refresh inbox aktif tiap 6 detik');
-      }
-    };
-
     const renderHistory = () => {
-      if (countEl) countEl.textContent = String(mailHistory.length);
+      if (countEl) countEl.textContent = String(quoteHistory.length);
       if (!listEl) return;
-      if (mailHistory.length === 0) {
-        listEl.innerHTML = '<p class="muted small">Belum ada email sementara yang dibuat.</p>';
+      if (!quoteHistory.length) {
+        listEl.innerHTML = '<p class="muted small">Belum ada quote yang dibuat.</p>';
         return;
       }
-      listEl.innerHTML = mailHistory.slice(0, 15).map((item, idx) => `
+      listEl.innerHTML = quoteHistory.slice(0, 12).map((item, idx) => `
         <div class="tempmail-history-item">
           <div>
-            <strong>${escapeHtml(item.email)}</strong>
-            <span class="muted small">${escapeHtml(item.time || '')}</span>
+            <strong>${escapeHtml(item.text)}</strong>
+            <span class="muted small">${escapeHtml(item.mood.toUpperCase())} • ${escapeHtml(item.time || '')}</span>
           </div>
           <div class="tempmail-history-actions">
-            <button type="button" class="btn-secondary tm-use-item" data-idx="${idx}">📥 Pakai</button>
-            <button type="button" class="btn-secondary tm-copy-item" data-idx="${idx}">📋</button>
+            <button type="button" class="btn-secondary q-copy-item" data-idx="${idx}">📋</button>
           </div>
         </div>
       `).join('');
 
-      listEl.querySelectorAll('.tm-use-item').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const idx = Number(btn.dataset.idx);
-          const item = mailHistory[idx];
-          if (!item?.email) return;
-          selectActiveEmail(item.email, `Dipilih dari riwayat (${item.time || 'tersimpan'})`);
-          checkInbox(item.email, false);
-          showToast(`Inbox aktif: ${item.email}`);
-        });
-      });
-
-      listEl.querySelectorAll('.tm-copy-item').forEach((btn) => {
+      listEl.querySelectorAll('.q-copy-item').forEach((btn) => {
         btn.addEventListener('click', async () => {
-          const idx = Number(btn.dataset.idx);
-          const addr = mailHistory[idx]?.email;
-          if (!addr) return;
+          const item = quoteHistory[Number(btn.dataset.idx)];
+          if (!item?.text) return;
           try {
-            await navigator.clipboard.writeText(addr);
-            showToast(`Disalin: ${addr}`);
+            await navigator.clipboard.writeText(item.text);
+            showToast('Quote disalin!');
           } catch (_) {
-            showToast('Gagal menyalin email.');
+            showToast('Gagal menyalin quote.');
           }
         });
       });
@@ -1265,63 +1083,259 @@
 
     renderHistory();
 
-    genBtn.addEventListener('click', async () => {
-      genBtn.disabled = true;
-      genBtn.textContent = '⏳ Membuat Temp Mail...';
-      try {
-        const json = await fetchJsonSmart(CREATE_API, 16000);
-        const addr = extractEmail(json);
-        if (!addr) throw new Error('Email tidak ditemukan pada respons API');
-
-        const createdAt = getNowTime();
-        selectActiveEmail(addr, `Dibuat pukul ${createdAt}`);
-
-        mailHistory.unshift({ email: addr, time: createdAt });
-        mailHistory = mailHistory.slice(0, 30);
-        localStorage.setItem('lovehub_tempmail_v25', JSON.stringify(mailHistory));
-        renderHistory();
-
-        try {
-          await navigator.clipboard.writeText(addr);
-          showToast('Temp mail dibuat & disalin otomatis!');
-        } catch (_) {
-          showToast('Temp mail berhasil dibuat!');
-        }
-      } catch (_) {
-        showToast('Gagal membuat temp mail. Coba lagi sebentar.');
-      } finally {
-        genBtn.disabled = false;
-        genBtn.textContent = '✉️ Buat Temp Mail Baru';
-      }
+    document.querySelectorAll('#quoteMoodGrid .plat-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedMood = btn.dataset.mood;
+        document.querySelectorAll('#quoteMoodGrid .plat-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
     });
+
+    const runGenerate = async () => {
+      const customTopic = (topicInput?.value || '').trim();
+      genBtn.disabled = true;
+      genBtn.textContent = '⏳ Meracik Quote...';
+
+      const prompt = customTopic
+        ? `Buatkan 1 quote bahasa Indonesia yang estetik, singkat (maksimal 2 kalimat), dengan nuansa ${selectedMood} tentang "${customTopic}". Langsung tulis quotenya saja tanpa tanda kutip pembuka/penutup berlebihan.`
+        : `Buatkan 1 quote bahasa Indonesia yang estetik, singkat (maksimal 2 kalimat), dengan nuansa ${selectedMood} untuk status media sosial. Langsung tulis quotenya saja.`;
+
+      let generated = '';
+      for (const ep of getOrderedEndpoints()) {
+        try {
+          const out = await callSingleEndpoint(ep, prompt, 20000);
+          if (out) {
+            generated = out.replace(/^["']|["']$/g, '').trim();
+            break;
+          }
+        } catch (_) {}
+      }
+
+      genBtn.disabled = false;
+      genBtn.textContent = '✨ Buat Quote';
+
+      if (!generated) {
+        showToast('Server AI Siputzx sedang sibuk, coba lagi ya.');
+        return;
+      }
+
+      latestQuote = generated;
+      if (moodLabelEl) moodLabelEl.textContent = `Mood: ${selectedMood.toUpperCase()}`;
+      if (quoteTextEl) quoteTextEl.textContent = latestQuote;
+      if (resultBox) resultBox.classList.remove('hidden');
+
+      quoteHistory.unshift({ mood: selectedMood, text: latestQuote, time: getNowTime() });
+      quoteHistory = quoteHistory.slice(0, 25);
+      localStorage.setItem('lovehub_quotes_v29', JSON.stringify(quoteHistory));
+      renderHistory();
+      showToast('Quote baru siap dipakai!');
+    };
+
+    genBtn.addEventListener('click', runGenerate);
+    if (regenBtn) regenBtn.addEventListener('click', runGenerate);
 
     if (copyBtn) {
       copyBtn.addEventListener('click', async () => {
-        if (!currentMail) return;
+        if (!latestQuote) return;
         try {
-          await navigator.clipboard.writeText(currentMail);
-          showToast('Alamat email disalin!');
+          await navigator.clipboard.writeText(latestQuote);
+          showToast('Quote berhasil disalin!');
         } catch (_) {
-          showToast('Gagal menyalin email.');
+          showToast('Gagal menyalin quote.');
         }
       });
     }
 
-    if (refreshBtn) {
-      refreshBtn.addEventListener('click', () => checkInbox(currentMail, false));
-    }
-
-    if (autoBtn) {
-      autoBtn.addEventListener('click', toggleAutoRefresh);
-    }
-
     if (clearBtn) {
       clearBtn.addEventListener('click', () => {
-        stopAutoRefresh();
-        mailHistory = [];
-        localStorage.removeItem('lovehub_tempmail_v25');
+        quoteHistory = [];
+        localStorage.removeItem('lovehub_quotes_v29');
         renderHistory();
-        showToast('Riwayat temp mail dihapus.');
+        showToast('Riwayat quote dihapus.');
+      });
+    }
+  }
+
+  // PRIMBON & TOOLS (SIPUTZX)
+  function formatApiStructuredOutput(payload) {
+    if (!payload) return 'Data kosong.';
+    if (typeof payload === 'string') return payload.trim();
+    if (Array.isArray(payload)) {
+      if (!payload.length) return 'Tidak ada hasil ditemukan.';
+      return payload.slice(0, 8).map((item, i) => {
+        if (typeof item === 'string') return `${i + 1}. ${item}`;
+        const lines = Object.entries(item)
+          .filter(([_, v]) => v !== null && v !== undefined && String(v).trim() !== '')
+          .map(([k, v]) => `  • ${k}: ${typeof v === 'object' ? JSON.stringify(v) : v}`);
+        return `${i + 1}.
+${lines.join('\n')}`;
+      }).join('\n\n');
+    }
+    if (typeof payload === 'object') {
+      const lines = [];
+      for (const [k, v] of Object.entries(payload)) {
+        if (v === null || v === undefined || String(v).trim() === '') continue;
+        if (typeof v === 'object') {
+          lines.push(`${k}: ${JSON.stringify(v, null, 2)}`);
+        } else {
+          lines.push(`• ${k}: ${v}`);
+        }
+      }
+      return lines.length ? lines.join('\n') : JSON.stringify(payload, null, 2);
+    }
+    return String(payload);
+  }
+
+  function initPrimbonAndTools() {
+    const nama1El = $('primbonNama1');
+    const nama2El = $('primbonNama2');
+    const cocokBtn = $('checkNamaCocokBtn');
+    const openJodohBtn = $('openJodohFormBtn');
+    const jodohForm = $('ramalanJodohForm');
+    const calcJodohBtn = $('cekRamalanJodohBtn');
+    const pairBox = $('primbonPairResultBox');
+    const pairTitle = $('primbonPairTitle');
+    const pairBody = $('primbonPairBody');
+    const closePairBtn = $('closePrimbonPairBtn');
+
+    const zodiakInput = $('zodiakInput');
+    const zodiakBtn = $('cekZodiakBtn');
+    const kodeposInput = $('kodeposInput');
+    const kodeposBtn = $('cekKodeposBtn');
+    const toolsBox = $('toolsResultBox');
+    const toolsTitle = $('toolsResultTitle');
+    const toolsBody = $('toolsResultBody');
+    const closeToolsBtn = $('closeToolsResultBtn');
+
+    if (openJodohBtn && jodohForm) {
+      openJodohBtn.addEventListener('click', () => {
+        jodohForm.classList.toggle('hidden');
+      });
+    }
+
+    if (closePairBtn && pairBox) {
+      closePairBtn.addEventListener('click', () => pairBox.classList.add('hidden'));
+    }
+
+    if (closeToolsBtn && toolsBox) {
+      closeToolsBtn.addEventListener('click', () => toolsBox.classList.add('hidden'));
+    }
+
+    if (cocokBtn) {
+      cocokBtn.addEventListener('click', async () => {
+        const n1 = (nama1El?.value || $('nameOneInput')?.value || '').trim();
+        const n2 = (nama2El?.value || $('nameTwoInput')?.value || '').trim();
+        if (!n1 || !n2) {
+          showToast('Isi nama 1 dan nama 2 terlebih dahulu!');
+          return;
+        }
+        if (nama1El && !nama1El.value.trim()) nama1El.value = n1;
+        if (nama2El && !nama2El.value.trim()) nama2El.value = n2;
+
+        cocokBtn.disabled = true;
+        cocokBtn.textContent = '⏳ Mengecek...';
+        try {
+          const url = `${API_BASE}/api/primbon/kecocokan_nama_pasangan?nama1=${encodeURIComponent(n1)}&nama2=${encodeURIComponent(n2)}`;
+          const json = await fetchJsonSmart(url, 16000);
+          const data = json?.data ?? json?.result ?? json;
+          if (pairTitle) pairTitle.textContent = `Kecocokan Nama: ${n1} & ${n2}`;
+          if (pairBody) pairBody.textContent = formatApiStructuredOutput(data);
+          if (pairBox) pairBox.classList.remove('hidden');
+          showToast('Kecocokan nama berhasil dimuat!');
+        } catch (_) {
+          showToast('Gagal mengambil data kecocokan nama.');
+        } finally {
+          cocokBtn.disabled = false;
+          cocokBtn.textContent = '✨ Kecocokan Nama';
+        }
+      });
+    }
+
+    if (calcJodohBtn) {
+      calcJodohBtn.addEventListener('click', async () => {
+        const n1 = (nama1El?.value || $('nameOneInput')?.value || '').trim();
+        const n2 = (nama2El?.value || $('nameTwoInput')?.value || '').trim();
+        const tgl1 = ($('tgl1Input')?.value || '').trim();
+        const bln1 = ($('bln1Input')?.value || '').trim();
+        const thn1 = ($('thn1Input')?.value || '').trim();
+        const tgl2 = ($('tgl2Input')?.value || '').trim();
+        const bln2 = ($('bln2Input')?.value || '').trim();
+        const thn2 = ($('thn2Input')?.value || '').trim();
+
+        if (!n1 || !n2 || !tgl1 || !bln1 || !thn1 || !tgl2 || !bln2 || !thn2) {
+          showToast('Lengkapi nama serta tanggal, bulan, dan tahun lahir keduanya!');
+          return;
+        }
+
+        calcJodohBtn.disabled = true;
+        calcJodohBtn.textContent = '⏳ Menghitung Ramalan...';
+        try {
+          const url = `${API_BASE}/api/primbon/ramalanjodoh?nama1=${encodeURIComponent(n1)}&tgl1=${encodeURIComponent(tgl1)}&bln1=${encodeURIComponent(bln1)}&thn1=${encodeURIComponent(thn1)}&nama2=${encodeURIComponent(n2)}&tgl2=${encodeURIComponent(tgl2)}&bln2=${encodeURIComponent(bln2)}&thn2=${encodeURIComponent(thn2)}`;
+          const json = await fetchJsonSmart(url, 18000);
+          const data = json?.data ?? json?.result ?? json;
+          if (pairTitle) pairTitle.textContent = `Ramalan Jodoh: ${n1} & ${n2}`;
+          if (pairBody) pairBody.textContent = formatApiStructuredOutput(data);
+          if (pairBox) pairBox.classList.remove('hidden');
+          spawnConfettiBurst();
+          showToast('Ramalan jodoh berhasil dimuat!');
+        } catch (_) {
+          showToast('Gagal mengambil data ramalan jodoh.');
+        } finally {
+          calcJodohBtn.disabled = false;
+          calcJodohBtn.textContent = '🔮 Hitung Ramalan Jodoh';
+        }
+      });
+    }
+
+    if (zodiakBtn) {
+      zodiakBtn.addEventListener('click', async () => {
+        const z = (zodiakInput?.value || '').trim().toLowerCase();
+        if (!z) {
+          showToast('Masukkan nama zodiak (contoh: gemini)!');
+          return;
+        }
+        zodiakBtn.disabled = true;
+        zodiakBtn.textContent = '⏳ Cek...';
+        try {
+          const url = `${API_BASE}/api/primbon/zodiak?zodiak=${encodeURIComponent(z)}`;
+          const json = await fetchJsonSmart(url, 16000);
+          const data = json?.data ?? json?.result ?? json;
+          if (toolsTitle) toolsTitle.textContent = `Zodiak: ${z.toUpperCase()}`;
+          if (toolsBody) toolsBody.textContent = formatApiStructuredOutput(data);
+          if (toolsBox) toolsBox.classList.remove('hidden');
+          showToast(`Ramalan zodiak ${z} dimuat!`);
+        } catch (_) {
+          showToast('Gagal mengambil data zodiak.');
+        } finally {
+          zodiakBtn.disabled = false;
+          zodiakBtn.textContent = '♈ Cek Zodiak';
+        }
+      });
+    }
+
+    if (kodeposBtn) {
+      kodeposBtn.addEventListener('click', async () => {
+        const q = (kodeposInput?.value || '').trim();
+        if (!q) {
+          showToast('Masukkan nama daerah/kelurahan (contoh: pasiran jaya)!');
+          return;
+        }
+        kodeposBtn.disabled = true;
+        kodeposBtn.textContent = '⏳ Cari...';
+        try {
+          const url = `${API_BASE}/api/tools/kodepos?form=${encodeURIComponent(q)}`;
+          const json = await fetchJsonSmart(url, 16000);
+          const data = json?.data ?? json?.result ?? json;
+          if (toolsTitle) toolsTitle.textContent = `Kode Pos: ${q}`;
+          if (toolsBody) toolsBody.textContent = formatApiStructuredOutput(data);
+          if (toolsBox) toolsBox.classList.remove('hidden');
+          showToast('Data kode pos berhasil dimuat!');
+        } catch (_) {
+          showToast('Gagal mengambil data kode pos.');
+        } finally {
+          kodeposBtn.disabled = false;
+          kodeposBtn.textContent = '📮 Cek Kode Pos';
+        }
       });
     }
   }
@@ -1334,7 +1348,8 @@
   initNavigation();
   initDownloader();
   initStalker();
-  initTempMail();
+  initQuotesVibe();
   initAiChat();
   initGacha();
+  initPrimbonAndTools();
 })();

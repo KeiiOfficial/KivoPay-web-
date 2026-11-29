@@ -1,6 +1,8 @@
-# Love Hub v26 — by Keii Official
+# Love Hub v30 — by Keii Official
 
-- **Top Video Banner (Single Audio Source)**: `https://files.catbox.moe/ngfcr9.mp4`
-- **Fullscreen Background Video (Always Muted)**: `https://files.catbox.moe/ngfcr9.mp4` (toggle `🎬`)
-- **Temp Mail Generator**: `https://api.botcahx.eu.org/api/tools/create-temp-mail?apikey=Plg6TBlY`
-- **Temp Mail Inbox Checker**: `https://api.botcahx.eu.org/api/tools/cek-msg-tmp-mail?email=<email>&apikey=Plg6TBlY`
+- **Kecocokan Nama Pasangan**: `https://api.siputzx.my.id/api/primbon/kecocokan_nama_pasangan?nama1=...&nama2=...`
+- **Zodiak**: `https://api.siputzx.my.id/api/primbon/zodiak?zodiak=...`
+- **Ramalan Jodoh**: `https://api.siputzx.my.id/api/primbon/ramalanjodoh?nama1=...&tgl1=...&bln1=...&thn1=...&nama2=...&tgl2=...&bln2=...&thn2=...`
+- **Kode Pos**: `https://api.siputzx.my.id/api/tools/kodepos?form=...`
+- **AI & Quotes Engine (Siputzx Multi-Fallback)**: `https://api.siputzx.my.id/api/ai/gptoss120b` → `/api/ai/glm47flash` → `/api/ai/metaai`
+- **Top Video & Background Video**: `https://files.catbox.moe/ngfcr9.mp4`

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Love Hub v26 — Media Downloader, Profile Stalker, AI Chat & Love Gacha</title>
+  <title>Love Hub v30 — Media Downloader, Profile Stalker, AI Chat & Love Gacha</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -30,7 +30,7 @@
       <div class="brand-wrap">
         <div class="brand-logo pulse-glow">💖</div>
         <div>
-          <div class="brand-title">Love Hub v26</div>
+          <div class="brand-title">Love Hub v30</div>
           <div class="brand-sub">by Keii Official</div>
         </div>
       </div>
@@ -53,11 +53,11 @@
           <small>Cek Profil TikTok &amp; Twitter</small>
         </div>
       </button>
-      <button class="nav-item" data-tab="tempmail">
-        <span class="nav-icon">✉️</span>
+      <button class="nav-item" data-tab="quotes">
+        <span class="nav-icon">✨</span>
         <div class="nav-text">
-          <strong>Temp Mail</strong>
-          <small>Buat Email Sementara Instan</small>
+          <strong>Quotes &amp; Vibe</strong>
+          <small>Quotes Cinta, Galau &amp; Motivasi</small>
         </div>
       </button>
       <button class="nav-item" data-tab="ai">
@@ -142,7 +142,7 @@
     <div class="tab-strip" role="tablist">
       <button class="tab-pill active" data-tab="downloader" role="tab">📥 DL</button>
       <button class="tab-pill" data-tab="stalker" role="tab">🕵️ Stalk</button>
-      <button class="tab-pill" data-tab="tempmail" role="tab">✉️ Mail</button>
+      <button class="tab-pill" data-tab="quotes" role="tab">✨ Vibe</button>
       <button class="tab-pill" data-tab="ai" role="tab">💬 AI</button>
       <button class="tab-pill" data-tab="gacha" role="tab">🎰 Gacha</button>
       <button class="tab-pill" data-tab="faq" role="tab">❓ FAQ</button>
@@ -290,52 +290,45 @@
         </div>
       </section>
 
-      <!-- TEMP MAIL -->
-      <section class="panel" id="panel-tempmail">
+      <!-- QUOTES & VIBE (SIPUTZX AI) -->
+      <section class="panel" id="panel-quotes">
         <div class="card hero-card glass-panel">
           <div class="badge-row">
-            <span class="pill-badge pink">✉️ TEMP MAIL &amp; INBOX</span>
-            <span class="pill-badge cyan">Botcahx API</span>
+            <span class="pill-badge pink">✨ QUOTES &amp; VIBE</span>
+            <span class="pill-badge cyan">Siputzx Multi-AI</span>
           </div>
-          <h2>Buat Email Sementara &amp; Cek Kode OTP</h2>
-          <p class="muted">Buat alamat email sementara, pakai buat daftar APK/web, lalu cek kotak masuk untuk mengambil kode verifikasi/OTP.</p>
+          <h2>Generator Quotes Cinta, Galau &amp; Motivasi</h2>
+          <p class="muted">Pilih suasana hati atau tulis topik singkat, lalu hasilkan quote siap salin untuk status WA, IG Story, atau caption TikTok.</p>
 
-          <button class="btn-primary shimmer-btn full-width" id="generateTempMailBtn" type="button">
-            ✉️ Buat Temp Mail Baru
-          </button>
+          <div class="platform-grid" id="quoteMoodGrid">
+            <button class="plat-btn active" data-mood="romantis">💘 Romantis</button>
+            <button class="plat-btn" data-mood="galau">🌧️ Galau Halus</button>
+            <button class="plat-btn" data-mood="motivasi">🔥 Semangat</button>
+            <button class="plat-btn" data-mood="lucu">😂 Lucu / receh</button>
+          </div>
 
-          <div class="tempmail-output-box pop-in hidden" id="tempMailResultBox">
-            <span class="muted small">Alamat Email Aktif</span>
-            <div class="tempmail-addr-row">
-              <strong id="tempMailAddressText" class="tempmail-addr-text">-</strong>
-              <button class="btn-secondary" id="copyTempMailBtn" type="button">📋 Salin</button>
-            </div>
-            <div class="muted small" id="tempMailMetaText">Dibuat baru saja</div>
+          <div class="input-action-row">
+            <input type="text" id="quoteTopicInput" placeholder="Topik opsional (contoh: hujan malam, pejuang LDR)" autocomplete="off" />
+            <button class="btn-primary shimmer-btn" id="generateQuoteBtn" type="button">✨ Buat Quote</button>
+          </div>
 
-            <div class="tempmail-inbox-toolbar">
-              <button class="btn-primary" id="refreshTempInboxBtn" type="button">🔄 Cek Inbox</button>
-              <button class="btn-secondary" id="autoRefreshInboxBtn" type="button">⏱️ Auto: OFF</button>
-            </div>
-
-            <div class="tempmail-inbox-box" id="tempMailInboxBox">
-              <div class="tempmail-inbox-header">
-                <strong>📥 Kotak Masuk (<span id="tempMailMsgCount">0</span>)</strong>
-                <span class="muted small" id="tempMailInboxStatus">Siap dicek</span>
-              </div>
-              <div class="tempmail-msg-list" id="tempMailMsgList">
-                <p class="muted small">Belum ada pesan masuk. Tekan "Cek Inbox" setelah mengirim kode dari APK.</p>
-              </div>
+          <div class="tempmail-output-box pop-in hidden" id="quoteResultBox">
+            <span class="muted small" id="quoteResultMoodLabel">Mood: ROMANTIS</span>
+            <p class="profile-bio" id="quoteResultText" style="margin: 8px 0 12px; font-size: 14.5px; font-weight: 600;"></p>
+            <div class="result-actions">
+              <button class="btn-primary" id="copyQuoteBtn" type="button">📋 Salin Quote</button>
+              <button class="btn-secondary" id="regenerateQuoteBtn" type="button">🔄 Acak Lagi</button>
             </div>
           </div>
         </div>
 
         <div class="card glass-panel">
           <div class="result-header">
-            <h3>🗂️ Riwayat Temp Mail (<span id="tempMailHistoryCount">0</span>)</h3>
-            <button class="text-danger-btn" id="clearTempMailBtn" type="button">Hapus</button>
+            <h3>📌 Quote Tersimpan (<span id="quoteHistoryCount">0</span>)</h3>
+            <button class="text-danger-btn" id="clearQuotesBtn" type="button">Hapus</button>
           </div>
-          <div class="tempmail-history-list" id="tempMailHistoryList">
-            <p class="muted small">Belum ada email sementara yang dibuat.</p>
+          <div class="tempmail-history-list" id="quoteHistoryList">
+            <p class="muted small">Belum ada quote yang dibuat.</p>
           </div>
         </div>
       </section>
@@ -430,6 +423,72 @@
             </div>
             <h4 id="matchVerdictTitle">Hasil Kecocokan</h4>
             <p class="muted small" id="matchVerdictDesc"></p>
+          </div>
+
+          <div class="tempmail-send-box" id="primbonPairBox">
+            <div class="tempmail-inbox-header">
+              <strong>🔮 Primbon Nama &amp; Ramalan Jodoh</strong>
+              <span class="muted small">Siputzx API</span>
+            </div>
+            <div class="tempmail-form-stack">
+              <div class="match-inputs" style="margin: 0;">
+                <input type="text" id="primbonNama1" placeholder="Nama 1 (cth: putu)" autocomplete="off" />
+                <span class="heart-divider">💞</span>
+                <input type="text" id="primbonNama2" placeholder="Nama 2 (cth: keyla)" autocomplete="off" />
+              </div>
+              <div class="gacha-btn-row">
+                <button class="btn-secondary" id="checkNamaCocokBtn" type="button">✨ Kecocokan Nama</button>
+                <button class="btn-primary" id="openJodohFormBtn" type="button">💍 Ramalan Jodoh</button>
+              </div>
+
+              <div id="ramalanJodohForm" class="hidden" style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px;">
+                <span class="muted small">Tanggal Lahir Pasangan 1 (Tgl / Bln / Thn):</span>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;">
+                  <input type="text" id="tgl1Input" placeholder="Tgl (16)" autocomplete="off" />
+                  <input type="text" id="bln1Input" placeholder="Bln (11)" autocomplete="off" />
+                  <input type="text" id="thn1Input" placeholder="Thn (2007)" autocomplete="off" />
+                </div>
+                <span class="muted small">Tanggal Lahir Pasangan 2 (Tgl / Bln / Thn):</span>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;">
+                  <input type="text" id="tgl2Input" placeholder="Tgl (1)" autocomplete="off" />
+                  <input type="text" id="bln2Input" placeholder="Bln (1)" autocomplete="off" />
+                  <input type="text" id="thn2Input" placeholder="Thn (2008)" autocomplete="off" />
+                </div>
+                <button class="btn-primary shimmer-btn full-width" id="cekRamalanJodohBtn" type="button">🔮 Hitung Ramalan Jodoh</button>
+              </div>
+
+              <div class="tempmail-inbox-box hidden" id="primbonPairResultBox">
+                <div class="tempmail-inbox-header">
+                  <strong id="primbonPairTitle">Hasil Primbon</strong>
+                  <button class="text-danger-btn" id="closePrimbonPairBtn" type="button">Tutup</button>
+                </div>
+                <div id="primbonPairBody" class="tempmail-msg-body" style="max-height: 240px;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tempmail-send-box" id="zodiakToolsBox">
+            <div class="tempmail-inbox-header">
+              <strong>♈ Cek Zodiak &amp; 📮 Kode Pos</strong>
+              <span class="muted small">Siputzx Tools</span>
+            </div>
+            <div class="tempmail-form-stack">
+              <div class="input-action-row" style="margin-bottom: 0;">
+                <input type="text" id="zodiakInput" placeholder="Zodiak (cth: gemini, leo, scorpio)" autocomplete="off" />
+                <button class="btn-secondary" id="cekZodiakBtn" type="button">♈ Cek Zodiak</button>
+              </div>
+              <div class="input-action-row" style="margin-bottom: 0;">
+                <input type="text" id="kodeposInput" placeholder="Kelurahan/Desa (cth: pasiran jaya)" autocomplete="off" />
+                <button class="btn-secondary" id="cekKodeposBtn" type="button">📮 Cek Kode Pos</button>
+              </div>
+              <div class="tempmail-inbox-box hidden" id="toolsResultBox">
+                <div class="tempmail-inbox-header">
+                  <strong id="toolsResultTitle">Hasil Cek</strong>
+                  <button class="text-danger-btn" id="closeToolsResultBtn" type="button">Tutup</button>
+                </div>
+                <div id="toolsResultBody" class="tempmail-msg-body" style="max-height: 240px;"></div>
+              </div>
+            </div>
           </div>
         </div>
 
