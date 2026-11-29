@@ -1475,6 +1475,62 @@
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   `;
 
+
+    /* Pre-Entry Member Login Gate */
+    .login-gate-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(9, 8, 16, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .login-gate-overlay.hidden {
+      display: none !important;
+    }
+
+    .login-gate-card {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .app-shell.locked-shell {
+      filter: blur(10px);
+      pointer-events: none;
+      user-select: none;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .hidden-admin-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px dashed rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      cursor: pointer;
+      opacity: 0.72;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+
+    .hidden-admin-trigger:hover,
+    .hidden-admin-trigger:active {
+      opacity: 1;
+      border-color: var(--primary-1);
+      color: var(--text);
+    }
+
   const styleEl = document.createElement('style');
   styleEl.id = 'lovehub-dynamic-styles';
   styleEl.textContent = cssRules;

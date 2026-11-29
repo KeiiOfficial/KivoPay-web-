@@ -1343,9 +1343,9 @@
   }
 
 
-  // LOGIN MEMBER & PANEL ADMIN (TANPA DATABASE, LOCALSTORAGE + EMAIL TEMPLATE)
-  const LOG_STORAGE_KEY = 'lovehub_v32_access_logs';
-  const MEMBER_STORAGE_KEY = 'lovehub_v32_member_session';
+  // LOGIN GATE MEMBER & PANEL ADMIN (TANPA DATABASE, LOCALSTORAGE + EMAIL TEMPLATE)
+  const LOG_STORAGE_KEY = 'lovehub_v33_access_logs';
+  const MEMBER_STORAGE_KEY = 'lovehub_v33_member_session';
 
   function pushAccessLog(type, actor, detail) {
     let logs = [];
@@ -1387,7 +1387,7 @@
       return;
     }
 
-    listEl.innerHTML = logs.slice(0, 30).map((item) => `
+    listEl.innerHTML = logs.slice(0, 35).map((item) => `
       <div class="tempmail-history-item">
         <div>
           <strong>[${escapeHtml(item.type)}] ${escapeHtml(item.actor)}</strong>
@@ -1398,16 +1398,15 @@
   }
 
   function initLoginAndAdmin() {
-    const loggedOutBox = $('memberLoggedOutView');
-    const loggedInBox = $('memberLoggedInView');
-    const userInput = $('memberUsernameInput');
-    const passInput = $('memberPasswordInput');
-    const loginBtn = $('memberLoginBtn');
-    const logoutBtn = $('memberLogoutBtn');
-    const activeNameEl = $('activeMemberName');
-    const activeInfoEl = $('activeMemberInfo');
+    const gateOverlay = $('memberLoginGate');
+    const mainShell = $('mainAppShell');
+    const gateForm = $('gateLoginForm');
+    const gateUserInput = $('gateUsernameInput');
+    const gatePassInput = $('gatePasswordInput');
+    const drawerMemberLabel = $('drawerMemberLabel');
+    const drawerLogoutBtn = $('drawerLogoutBtn');
 
-    const syncMemberUI = () => {
+    const syncGateState = () => {
       let session = null;
       try {
         session = JSON.parse(localStorage.getItem(MEMBER_STORAGE_KEY) || 'null');
@@ -1416,48 +1415,50 @@
       }
 
       if (session && session.username) {
-        if (loggedOutBox) loggedOutBox.classList.add('hidden');
-        if (loggedInBox) loggedInBox.classList.remove('hidden');
-        if (activeNameEl) activeNameEl.textContent = `@${session.username}`;
-        if (activeInfoEl) activeInfoEl.textContent = `Login berhasil pada ${session.time} (username & sandi saja).`;
+        if (gateOverlay) gateOverlay.classList.add('hidden');
+        if (mainShell) mainShell.classList.remove('locked-shell');
+        if (drawerMemberLabel) drawerMemberLabel.textContent = `@${session.username}`;
       } else {
-        if (loggedOutBox) loggedOutBox.classList.remove('hidden');
-        if (loggedInBox) loggedInBox.classList.add('hidden');
+        if (gateOverlay) gateOverlay.classList.remove('hidden');
+        if (mainShell) mainShell.classList.add('locked-shell');
       }
     };
 
-    if (loginBtn) {
-      loginBtn.addEventListener('click', () => {
-        const u = (userInput?.value || '').trim();
-        const p = (passInput?.value || '').trim();
+    if (gateForm) {
+      gateForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const u = (gateUserInput?.value || '').trim();
+        const p = (gatePassInput?.value || '').trim();
         if (!u || !p) {
-          showToast('Isi username dan sandi terlebih dahulu!');
+          showToast('Masukkan username dan password terlebih dahulu!');
           return;
         }
         const nowTime = getNowTime();
         localStorage.setItem(MEMBER_STORAGE_KEY, JSON.stringify({ username: u, time: nowTime }));
-        if (passInput) passInput.value = '';
-        syncMemberUI();
-        pushAccessLog('LOGIN MEMBER', `@${u}`, 'Login menggunakan username & sandi (tanpa email/no HP)');
+        if (gatePassInput) gatePassInput.value = '';
+        syncGateState();
+        pushAccessLog('LOGIN MEMBER', `@${u}`, 'Berhasil login masuk dashboard (username & password saja)');
         showToast(`Selamat datang, @${u}!`);
       });
     }
 
-    if (logoutBtn) {
-      logoutBtn.addEventListener('click', () => {
+    if (drawerLogoutBtn) {
+      drawerLogoutBtn.addEventListener('click', () => {
         let prevUser = 'member';
         try {
           const s = JSON.parse(localStorage.getItem(MEMBER_STORAGE_KEY) || 'null');
           if (s?.username) prevUser = s.username;
         } catch (_) {}
         localStorage.removeItem(MEMBER_STORAGE_KEY);
-        syncMemberUI();
-        pushAccessLog('LOGOUT', `@${prevUser}`, 'Keluar dari sesi member');
+        setDrawerOpen(false);
+        switchTab('downloader');
+        syncGateState();
+        pushAccessLog('LOGOUT', `@${prevUser}`, 'Keluar dari dashboard member');
         showToast('Berhasil logout.');
       });
     }
 
-    // Admin unlock & logs
+    // Admin unlock & logs (accessed from ☰ drawer)
     const adminLockBox = $('adminLockBox');
     const adminDashBox = $('adminDashboardBox');
     const adminUserEl = $('adminUserInput');
@@ -1475,11 +1476,11 @@
           if (adminDashBox) adminDashBox.classList.remove('hidden');
           if (adminPassEl) adminPassEl.value = '';
           renderAdminLogs();
-          pushAccessLog('ADMIN OPEN', 'admin', 'Membuka dashboard panel admin');
+          pushAccessLog('ADMIN OPEN', 'admin', 'Membuka panel admin dari menu ☰');
           showToast('Panel Admin terbuka!');
         } else {
           pushAccessLog('ADMIN GAGAL', au || 'unknown', 'Percobaan masuk panel admin gagal');
-          showToast('Username/sandi admin salah (gunakan admin / admin123).');
+          showToast('Username/sandi admin salah (admin / admin123).');
         }
       });
     }
@@ -1518,48 +1519,43 @@
         let body = '';
 
         if (category === 'welcome') {
-          subject = `Selamat Datang di Love Hub v32, @${targetUser}!`;
+          subject = `Selamat Datang di Love Hub v33, @${targetUser}!`;
           body = [
             `Halo @${targetUser},`,
             ``,
-            `Akun member kamu sudah aktif di Love Hub v32 (by Keii Official).`,
+            `Akun member kamu sudah aktif di Love Hub v33 (by Keii Official).`,
             `Catatan: Login cukup menggunakan username dan sandi saja, tanpa email maupun nomor telepon.`,
             ``,
             `Silakan jelajahi fitur Downloader, Stalker, Vibe, AI Chat, Gacha, dan Tools.`,
             ``,
             `Salam hangat,`,
-            `Tim Admin Love Hub v32`
-          ].join('
-');
+            `Tim Admin Love Hub v33`
+          ].join('\n');
         } else if (category === 'reminder') {
-          subject = `Pengingat Sesi Member @${targetUser} — Love Hub v32`;
+          subject = `Pengingat Sesi Member @${targetUser} — Love Hub v33`;
           body = [
             `Halo @${targetUser},`,
             ``,
-            `Ini adalah email template pengingat aktivitas akun kamu di Love Hub v32.`,
+            `Ini adalah email template pengingat aktivitas akun kamu di Love Hub v33.`,
             `Cukup masukkan username dan sandi saat masuk kembali ke halaman Login Member.`,
             ``,
             `Terima kasih sudah mampir,`,
-            `Panel Admin Love Hub v32`
-          ].join('
-');
+            `Panel Admin Love Hub v33`
+          ].join('\n');
         } else {
           subject = `Info Fitur & Update Terbaru untuk @${targetUser}`;
           body = [
             `Halo @${targetUser},`,
             ``,
-            `Ada pembaruan tampilan dan fitur di Love Hub v32 oleh Keii Official.`,
-            `Tab Tools sudah dipisah dari Gacha, serta tersedia fitur Login Member & Panel Admin.`,
+            `Ada pembaruan tampilan dan fitur di Love Hub v33 oleh Keii Official.`,
+            `Login member kini tampil langsung di gerbang awal sebelum masuk dashboard.`,
             ``,
             `Selamat mencoba!`,
-            `Tim Love Hub v32`
-          ].join('
-');
+            `Tim Love Hub v33`
+          ].join('\n');
         }
 
-        latestTemplateText = `Subject: ${subject}
-
-${body}`;
+        latestTemplateText = `Subject: ${subject}\n\n${body}`;
         if (tplSubjectEl) tplSubjectEl.textContent = subject;
         if (tplBodyEl) tplBodyEl.textContent = body;
         if (tplResultBox) tplResultBox.classList.remove('hidden');
@@ -1579,9 +1575,9 @@ ${body}`;
       });
     }
 
-    syncMemberUI();
+    syncGateState();
     renderAdminLogs();
-    pushAccessLog('MASUK WEB', 'Pengunjung Browser', `Membuka web pada ${window.location.pathname || '/'}`);
+    pushAccessLog('BUKA WEB', 'Pengunjung Browser', `Mengakses halaman (${window.location.pathname || '/'})`);
   }
 
   // Boot
