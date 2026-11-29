@@ -14,6 +14,7 @@
     quotes: { icon: '✨', title: 'Quotes & Vibe', sub: 'Quotes Cinta, Galau & Motivasi' },
     ai: { icon: '💬', title: 'AI Chat', sub: 'Jawaban Singkat & Lengkap' },
     gacha: { icon: '🎰', title: 'Love Gacha & Match', sub: 'Spin Kartu & Cek Kecocokan' },
+    tools: { icon: '🧰', title: 'Primbon & Tools', sub: 'Nama, Jodoh, Zodiak & Kode Pos' },
     faq: { icon: '❓', title: 'FAQ & Developer', sub: 'Developer: Keii Official' }
   };
 
@@ -1167,8 +1168,7 @@
         const lines = Object.entries(item)
           .filter(([_, v]) => v !== null && v !== undefined && String(v).trim() !== '')
           .map(([k, v]) => `  • ${k}: ${typeof v === 'object' ? JSON.stringify(v) : v}`);
-        return `${i + 1}.
-${lines.join('\n')}`;
+        return `${i + 1}.\n${lines.join('\n')}`;
       }).join('\n\n');
     }
     if (typeof payload === 'object') {

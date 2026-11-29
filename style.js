@@ -207,7 +207,6 @@
       padding: 12px 12px 36px;
     }
 
-
     .top-video-strip {
       position: relative;
       z-index: 3;
@@ -232,6 +231,8 @@
       height: 100%;
       object-fit: cover;
       object-position: center;
+      position: relative;
+      z-index: 1;
     }
 
     .top-video-art {
@@ -251,11 +252,6 @@
 
     .top-video-frame.has-video .top-video-art {
       opacity: 0;
-    }
-
-    .top-video-el {
-      position: relative;
-      z-index: 1;
     }
 
     .top-art-emoji {
@@ -334,6 +330,19 @@
       border-color: rgba(255, 255, 255, 0.35);
     }
 
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+    }
+
     .topbar-left {
       display: flex;
       align-items: center;
@@ -409,6 +418,16 @@
       grid-template-columns: repeat(6, 1fr);
       gap: 5px;
       margin-bottom: 12px;
+    }
+
+    .tab-strip.tab-strip-7 {
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .tab-strip.tab-strip-7 .tab-pill {
+      padding: 8px 2px;
+      font-size: 10.2px;
     }
 
     .tab-pill {
@@ -1308,29 +1327,13 @@
     }
     .dot-online { width: 8px; height: 8px; border-radius: 50%; background: var(--success); }
 
-
-    /* Temp Mail */
+    /* Quotes & Tools Boxes */
     .tempmail-output-box {
       margin-top: 14px;
       padding: 14px;
       border-radius: var(--radius-md);
       background: var(--bg-input);
       border: 1px solid rgba(34, 211, 238, 0.32);
-    }
-
-    .tempmail-addr-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin: 6px 0 6px;
-    }
-
-    .tempmail-addr-text {
-      font-size: 14.5px;
-      font-weight: 800;
-      color: var(--cyan);
-      word-break: break-all;
     }
 
     .tempmail-history-list {
@@ -1353,15 +1356,7 @@
     .tempmail-history-item strong {
       display: block;
       font-size: 13px;
-      word-break: break-all;
-    }
-
-
-    .tempmail-inbox-toolbar {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-      margin-top: 12px;
+      word-break: break-word;
     }
 
     .tempmail-inbox-box {
@@ -1381,61 +1376,12 @@
       font-size: 13px;
     }
 
-    .tempmail-msg-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .tempmail-msg-card {
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-    }
-
-    .tempmail-msg-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-
-    .tempmail-msg-from {
-      font-size: 12.5px;
-      font-weight: 700;
-      word-break: break-all;
-    }
-
-    .tempmail-otp-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(34, 211, 238, 0.16);
-      border: 1px solid rgba(34, 211, 238, 0.35);
-      color: var(--cyan);
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .tempmail-msg-subject {
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
     .tempmail-msg-body {
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--text-muted);
       white-space: pre-wrap;
       word-break: break-word;
-      max-height: 150px;
+      max-height: 240px;
       overflow-y: auto;
     }
 
@@ -1445,13 +1391,16 @@
       flex-shrink: 0;
     }
 
-
     .tempmail-send-box {
       margin-top: 12px;
       padding: 12px;
       border-radius: var(--radius-md);
       background: var(--bg-card-solid);
       border: 1px solid var(--border);
+    }
+
+    .tempmail-send-box:first-child {
+      margin-top: 0;
     }
 
     .tempmail-form-stack {
