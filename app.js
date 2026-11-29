@@ -435,8 +435,52 @@
     });
   }
 
-  // 2. PROFILE STALKER
+  // 2. PROFILE STALKER PRO
   function initStalker() {
+    const STALK_HISTORY_KEY = 'lovehub_stalk_history_v38';
+    let stalkHistory = [];
+    let latestStalkSummary = '';
+    let latestStalkHandle = '';
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STALK_HISTORY_KEY) || '[]');
+      if (Array.isArray(saved)) stalkHistory = saved;
+    } catch (_) {
+      stalkHistory = [];
+    }
+
+    const renderStalkHistory = () => {
+      const wrap = $('stalkRecentWrap');
+      const box = $('stalkRecentChips');
+      if (!wrap || !box) return;
+      if (!stalkHistory.length) {
+        wrap.classList.add('hidden');
+        return;
+      }
+      wrap.classList.remove('hidden');
+      box.innerHTML = stalkHistory.slice(0, 8).map((h) => `
+        <button type="button" class="stalk-chip" data-huser="${escapeHtml(h.username)}" data-hplat="${escapeHtml(h.platform)}">
+          <span>${h.platform === 'tiktok' ? '🎵' : '🐦'}</span>
+          <span>@${escapeHtml(h.username)}</span>
+        </button>
+      `).join('');
+
+      box.querySelectorAll('.stalk-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const plat = chip.dataset.hplat || 'tiktok';
+          const usr = chip.dataset.huser || '';
+          selectedStalkPlatform = plat;
+          document.querySelectorAll('#stalkPlatformGrid .plat-btn').forEach((b) => {
+            b.classList.toggle('active', b.dataset.stalk === plat);
+          });
+          $('stalkUserInput').value = usr;
+          $('checkProfileBtn').click();
+        });
+      });
+    };
+
+    renderStalkHistory();
+
     document.querySelectorAll('#stalkPlatformGrid .plat-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         selectedStalkPlatform = btn.dataset.stalk;
@@ -448,8 +492,61 @@
       });
     });
 
+    if ($('pasteStalkBtn')) {
+      $('pasteStalkBtn').addEventListener('click', async () => {
+        try {
+          const txt = await navigator.clipboard.readText();
+          if (txt) {
+            const cleaned = txt.trim().replace(/^@+/, '').split('/').pop().split('?')[0].replace(/^@+/, '');
+            $('stalkUserInput').value = cleaned;
+            showToast('Username ditempel!');
+          }
+        } catch (_) {
+          showToast('Tempel manual di kolom username ya.');
+        }
+      });
+    }
+
+    if ($('clearStalkHistoryBtn')) {
+      $('clearStalkHistoryBtn').addEventListener('click', () => {
+        stalkHistory = [];
+        localStorage.removeItem(STALK_HISTORY_KEY);
+        renderStalkHistory();
+        showToast('Riwayat cek profil dihapus.');
+      });
+    }
+
     $('closeStalkResultBtn').addEventListener('click', () => {
       $('stalkResultCard').classList.add('hidden');
+    });
+
+    if ($('copyStalkHandleBtn')) {
+      $('copyStalkHandleBtn').addEventListener('click', async () => {
+        if (!latestStalkHandle) return;
+        try {
+          await navigator.clipboard.writeText(latestStalkHandle);
+          showToast(`Username ${latestStalkHandle} disalin!`);
+        } catch (_) {}
+      });
+    }
+
+    if ($('copyStalkSummaryBtn')) {
+      $('copyStalkSummaryBtn').addEventListener('click', async () => {
+        if (!latestStalkSummary) return;
+        try {
+          await navigator.clipboard.writeText(latestStalkSummary);
+          showToast('Ringkasan profil lengkap disalin!');
+        } catch (_) {
+          showToast('Gagal menyalin ringkasan.');
+        }
+      });
+    }
+
+    $('stalkUserInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        $('checkProfileBtn').click();
+      }
     });
 
     $('checkProfileBtn').addEventListener('click', async () => {
@@ -461,27 +558,41 @@
 
       const btn = $('checkProfileBtn');
       btn.disabled = true;
-      btn.textContent = '⏳ Mengecek...';
+      btn.textContent = '⏳ Memindai...';
 
       const routes = selectedStalkPlatform === 'tiktok'
         ? [
+            `https://www.tikwm.com/api/user/info?unique_id=${encodeURIComponent(rawUser)}`,
             `${API_BASE}/api/stalk/tiktok?username=${encodeURIComponent(rawUser)}`,
-            `${API_BASE}/api/stalk/tiktok?user=${encodeURIComponent(rawUser)}`,
-            `https://www.tikwm.com/api/user/info?unique_id=${encodeURIComponent(rawUser)}`
+            `${API_BASE}/api/stalk/tiktok?user=${encodeURIComponent(rawUser)}`
           ]
         : [
             `${API_BASE}/api/stalk/twitter?user=${encodeURIComponent(rawUser)}`,
             `${API_BASE}/api/stalk/twitter?username=${encodeURIComponent(rawUser)}`
           ];
 
-      let profile = null;
+      let mergedUser = {};
+      let mergedStats = {};
+      let foundAny = false;
+
       for (const fullUrl of routes) {
         try {
           const json = await fetchJsonSmart(fullUrl, 16000);
           const d = json?.data || json?.result || json;
           if (d && (d.user || d.username || d.uniqueId || d.nickname || d.name || d.stats)) {
-            profile = d;
-            break;
+            foundAny = true;
+            const uPart = d.user || d;
+            const sPart = d.stats || d;
+            mergedUser = { ...uPart, ...mergedUser };
+            mergedStats = { ...sPart, ...mergedStats };
+            // If we already have core user + stats including videoCount/heartCount, stop early
+            if (
+              (mergedUser.uniqueId || mergedUser.username) &&
+              (mergedStats.followerCount !== undefined || mergedStats.followers !== undefined) &&
+              (selectedStalkPlatform !== 'tiktok' || mergedStats.videoCount !== undefined)
+            ) {
+              break;
+            }
           }
         } catch (err) {
           console.warn('Stalker route failed:', fullUrl);
@@ -491,28 +602,44 @@
       btn.disabled = false;
       btn.textContent = '🔍 Cek Profil';
 
-      if (!profile) {
+      if (!foundAny) {
         showToast('Profil tidak ditemukan atau server sedang sibuk.');
         return;
       }
 
-      const u = profile.user || profile;
-      const stats = profile.stats || profile;
+      const u = mergedUser;
+      const stats = mergedStats;
 
       const displayName = u.nickname || u.name || u.fullName || rawUser;
       const username = u.uniqueId || u.username || u.screen_name || rawUser;
-      const bio = u.signature || u.bio || u.description || 'Tidak ada bio.';
+      const bio = (u.signature || u.bio || u.description || '').trim() || 'Tidak ada bio.';
       const avatar = u.avatarLarger || u.avatarMedium || u.avatarThumb || u.avatar || u.profile_image_url || `https://api.dicebear.com/9.x/thumbs/svg?seed=${encodeURIComponent(username)}`;
+      const bannerUrl = u.profile_banner_url || u.cover || '';
       const verified = Boolean(u.verified || u.isVerified);
+      const isPrivate = Boolean(u.privateAccount || u.protected);
 
-      const followers = stats.followerCount ?? stats.followers ?? stats.followers_count ?? 0;
-      const following = stats.followingCount ?? stats.following ?? stats.friends_count ?? 0;
-      const thirdMetric = selectedStalkPlatform === 'tiktok'
-        ? (stats.heartCount ?? stats.heart ?? stats.likes ?? 0)
-        : (stats.statuses_count ?? stats.tweets ?? stats.posts ?? 0);
+      const followers = Number(stats.followerCount ?? stats.followers ?? stats.followers_count ?? 0);
+      const following = Number(stats.followingCount ?? stats.following ?? stats.friends_count ?? 0);
+      const likesOrFavs = selectedStalkPlatform === 'tiktok'
+        ? Number(stats.heartCount ?? stats.heart ?? stats.likes ?? 0)
+        : Number(stats.favourites_count ?? stats.likes ?? stats.like_count ?? 0);
+      const videosOrPosts = selectedStalkPlatform === 'tiktok'
+        ? Number(stats.videoCount ?? stats.videos ?? stats.aweme_count ?? 0)
+        : Number(stats.statuses_count ?? stats.tweets ?? stats.posts ?? 0);
 
-      $('stalkHeaderName').textContent = displayName;
-      $('stalkHeaderHandle').textContent = `@${username} • ${selectedStalkPlatform.toUpperCase()}`;
+      // Banner & Badges
+      const bannerEl = $('stalkBannerCover');
+      if (bannerEl) {
+        bannerEl.style.backgroundImage = bannerUrl ? `url("${bannerUrl}")` : '';
+      }
+      if ($('stalkPlatformBadge')) {
+        $('stalkPlatformBadge').textContent = selectedStalkPlatform === 'tiktok' ? '🎵 TIKTOK PRO' : '🐦 TWITTER / X';
+      }
+      if ($('stalkPrivacyBadge')) {
+        $('stalkPrivacyBadge').textContent = isPrivate ? '🔒 Privat' : '🌐 Publik';
+        $('stalkPrivacyBadge').classList.toggle('is-private', isPrivate);
+      }
+
       $('stalkDisplayName').textContent = displayName;
       $('stalkUsernameText').textContent = `@${username}`;
       $('stalkBio').textContent = bio;
@@ -521,24 +648,98 @@
 
       $('stalkFollowers').textContent = formatNumber(followers);
       $('stalkFollowing').textContent = formatNumber(following);
-      $('stalkLikes').textContent = formatNumber(thirdMetric);
-      $('stalkThirdLabel').textContent = selectedStalkPlatform === 'tiktok' ? 'Total Likes' : 'Total Posts';
+      $('stalkLikes').textContent = formatNumber(likesOrFavs);
+      $('stalkThirdLabel').textContent = 'Total Likes';
 
+      if ($('stalkVideos')) $('stalkVideos').textContent = formatNumber(videosOrPosts);
+      if ($('stalkFourthLabel')) {
+        $('stalkFourthLabel').textContent = selectedStalkPlatform === 'tiktok' ? 'Total Video' : 'Total Posts';
+      }
+
+      // Compute engagement insights
+      const avgLikes = videosOrPosts > 0 ? Math.round(likesOrFavs / videosOrPosts) : 0;
+      const ratioVal = following > 0 ? (followers / following).toFixed(2) + 'x' : (followers > 0 ? '∞' : '0x');
+      if ($('stalkAvgLikes')) {
+        $('stalkAvgLikes').textContent = videosOrPosts > 0 ? `${formatNumber(avgLikes)} / post` : 'N/A';
+      }
+      if ($('stalkFollowRatio')) {
+        $('stalkFollowRatio').textContent = ratioVal;
+      }
+
+      // Build comprehensive metadata grid (balanced even layout)
       const extraItems = [];
-      if (u.id || u.userId) extraItems.push({ label: 'User ID', val: u.id || u.userId });
-      if (u.region || u.location) extraItems.push({ label: 'Lokasi / Region', val: u.region || u.location });
-      if (stats.videoCount !== undefined) extraItems.push({ label: 'Total Video', val: formatNumber(stats.videoCount) });
-      extraItems.push({ label: 'Status Akun', val: u.privateAccount ? 'Privat 🔒' : 'Publik 🌐' });
+      const userIdVal = u.id || u.userId || u.rest_id;
+      if (userIdVal) extraItems.push({ label: '🆔 User ID', val: String(userIdVal) });
 
-      $('stalkExtraMeta').innerHTML = extraItems.map((item) => `
-        <div class="meta-item">
-          <span>${item.label}</span>
-          <strong>${item.val}</strong>
-        </div>
-      `).join('');
+      const regionVal = u.region || u.location || u.country;
+      extraItems.push({ label: '📍 Region / Lokasi', val: regionVal ? String(regionVal).toUpperCase() : 'Global / Tidak diatur' });
+
+      if (u.createTime) {
+        const dt = new Date(Number(u.createTime) * 1000);
+        if (!Number.isNaN(dt.getTime())) {
+          extraItems.push({ label: '📅 Akun Dibuat', val: dt.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) });
+        }
+      } else if (u.created_at) {
+        const dt = new Date(u.created_at);
+        if (!Number.isNaN(dt.getTime())) {
+          extraItems.push({ label: '📅 Akun Dibuat', val: dt.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) });
+        }
+      }
+
+      const bioLink = u.bioLink?.link || u.url || u.website;
+      if (bioLink) {
+        extraItems.push({ label: '🔗 Link Bio', val: String(bioLink).replace(/^https?:\/\//, '').slice(0, 32) });
+      }
+
+      if (u.secUid) {
+        extraItems.push({ label: '🔑 SecUID', val: `${String(u.secUid).slice(0, 14)}…` });
+      }
+
+      extraItems.push({
+        label: '🛡️ Tipe & Status',
+        val: `${verified ? 'Verified ✓' : 'Reguler'} • ${isPrivate ? 'Privat 🔒' : 'Publik 🌐'}`
+      });
+
+      $('stalkExtraMeta').innerHTML = extraItems.map((item, idx) => {
+        const isLastOdd = (extraItems.length % 2 === 1) && (idx === extraItems.length - 1);
+        return `
+          <div class="meta-item ${isLastOdd ? 'span-2' : ''}">
+            <span>${escapeHtml(item.label)}</span>
+            <strong>${escapeHtml(item.val)}</strong>
+          </div>
+        `;
+      }).join('');
+
+      // External links & copy buffers
+      const profileUrl = selectedStalkPlatform === 'tiktok'
+        ? `https://www.tiktok.com/@${encodeURIComponent(username)}`
+        : `https://x.com/${encodeURIComponent(username)}`;
+
+      if ($('openProfileExternalBtn')) $('openProfileExternalBtn').href = profileUrl;
+      if ($('downloadAvatarHdBtn')) $('downloadAvatarHdBtn').href = avatar;
+
+      latestStalkHandle = `@${username}`;
+      latestStalkSummary = [
+        `[${selectedStalkPlatform.toUpperCase()} PROFILE]`,
+        `Nama: ${displayName} (@${username})`,
+        `Followers: ${formatNumber(followers)} | Following: ${formatNumber(following)}`,
+        `Likes: ${formatNumber(likesOrFavs)} | ${selectedStalkPlatform === 'tiktok' ? 'Video' : 'Posts'}: ${formatNumber(videosOrPosts)}`,
+        `User ID: ${userIdVal || '-'} | Region: ${regionVal || '-'}`,
+        `Bio: ${bio}`,
+        `Link: ${profileUrl}`
+      ].join('
+');
+
+      // Save to quick history
+      stalkHistory = [
+        { username, platform: selectedStalkPlatform },
+        ...stalkHistory.filter((h) => !(h.username.toLowerCase() === username.toLowerCase() && h.platform === selectedStalkPlatform))
+      ].slice(0, 8);
+      localStorage.setItem(STALK_HISTORY_KEY, JSON.stringify(stalkHistory));
+      renderStalkHistory();
 
       $('stalkResultCard').classList.remove('hidden');
-      showToast('Data profil berhasil dimuat!');
+      showToast('Data profil lengkap berhasil dimuat!');
     });
   }
 
@@ -1344,8 +1545,8 @@
 
 
   // LOGIN PAGE MEMBER, WELCOME MEMBER VIP & PANEL ADMIN PRO
-  const LOG_STORAGE_KEY = 'lovehub_v37_access_logs';
-  const MEMBER_STORAGE_KEY = 'lovehub_v37_member_session';
+  const LOG_STORAGE_KEY = 'lovehub_v38_access_logs';
+  const MEMBER_STORAGE_KEY = 'lovehub_v38_member_session';
   let currentAdminLogFilter = 'ALL';
 
   function getTimeGreeting() {
@@ -1448,7 +1649,7 @@
     if ($('welcomeAvatarOrb')) $('welcomeAvatarOrb').textContent = initial;
     if ($('welcomeLoginClock')) $('welcomeLoginClock').textContent = nowTime;
     if ($('welcomeGreetingSub')) {
-      $('welcomeGreetingSub').textContent = `${greeting}, @${cleanName}! Akses dashboard Love Hub v37 berhasil dibuka.`;
+      $('welcomeGreetingSub').textContent = `${greeting}, @${cleanName}! Akses dashboard Love Hub v38 berhasil dibuka.`;
     }
 
     spawnConfettiBurst();

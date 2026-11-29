@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Love Hub v37 — Media Downloader, Profile Stalker, AI Chat & Love Gacha</title>
+  <title>Love Hub v38 — Media Downloader, Profile Stalker, AI Chat & Love Gacha</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -30,7 +30,7 @@
       <div class="welcome-crown-badge">✨ MEMBER VIP ACCESS ✨</div>
       <div class="welcome-avatar-orb pulse-glow" id="welcomeAvatarOrb">💖</div>
       <h2 class="welcome-gradient-title">Selamat Datang, <span id="welcomeSplashUser">@member</span>!</h2>
-      <p class="welcome-subtext" id="welcomeGreetingSub">Senang melihatmu kembali di Love Hub v37 by Keii Official.</p>
+      <p class="welcome-subtext" id="welcomeGreetingSub">Senang melihatmu kembali di Love Hub v38 by Keii Official.</p>
       <div class="welcome-stats-strip">
         <div class="w-pill"><span>⚡ Status</span><strong>Online</strong></div>
         <div class="w-pill"><span>🕒 Waktu</span><strong id="welcomeLoginClock">--:--</strong></div>
@@ -49,7 +49,7 @@
       <div class="brand-wrap">
         <div class="brand-logo pulse-glow">💖</div>
         <div>
-          <div class="brand-title">Love Hub v37</div>
+          <div class="brand-title">Love Hub v38</div>
           <div class="brand-sub">by Keii Official</div>
         </div>
       </div>
@@ -325,46 +325,68 @@
       <section class="panel" id="panel-stalker">
         <div class="card hero-card glass-panel">
           <div class="badge-row">
-            <span class="pill-badge pink">🕵️ PROFILE STALKER</span>
-            <span class="pill-badge cyan">Multi-Source Fallback</span>
+            <span class="pill-badge pink">🕵️ PROFILE STALKER PRO</span>
+            <span class="pill-badge cyan">Multi-Source Deep Scan</span>
           </div>
-          <h2>Cek Profil TikTok &amp; Twitter</h2>
-          <p class="muted">Masukkan username target tanpa tanda @ untuk melihat foto profil, bio, ID, dan statistik pengikut.</p>
+          <h2>Cek Profil TikTok &amp; Twitter Lengkap</h2>
+          <p class="muted">Masukkan username target tanpa tanda @ untuk melihat avatar HD, bio, statistik lengkap, rasio engagement, dan metadata akun.</p>
 
           <div class="platform-grid" id="stalkPlatformGrid">
             <button class="plat-btn active" data-stalk="tiktok">🎵 TikTok Stalk</button>
-            <button class="plat-btn" data-stalk="twitter">🐦 Twitter Stalk</button>
+            <button class="plat-btn" data-stalk="twitter">🐦 Twitter / X Stalk</button>
           </div>
 
           <div class="input-action-row">
             <input type="text" id="stalkUserInput" placeholder="Contoh: manzz_xy1" autocomplete="off" />
+            <button class="btn-secondary" id="pasteStalkBtn" type="button" title="Tempel Username">📋</button>
             <button class="btn-primary shimmer-btn" id="checkProfileBtn" type="button">🔍 Cek Profil</button>
+          </div>
+
+          <!-- Riwayat Cek Terakhir -->
+          <div class="stalk-recent-wrap hidden" id="stalkRecentWrap">
+            <div class="stalk-recent-header">
+              <span class="muted small">🕒 Riwayat Cek Cepat:</span>
+              <button type="button" class="text-danger-btn" id="clearStalkHistoryBtn" style="font-size: 11px;">Hapus</button>
+            </div>
+            <div class="stalk-recent-chips" id="stalkRecentChips"></div>
           </div>
         </div>
 
-        <div class="card result-card glass-panel pop-in hidden" id="stalkResultCard">
-          <div class="result-header">
-            <div>
-              <h3 id="stalkHeaderName">Profil Ditemukan</h3>
-              <p class="muted small" id="stalkHeaderHandle">@username • TIKTOK</p>
+        <div class="card stalk-pro-card glass-panel pop-in hidden" id="stalkResultCard">
+          <!-- Banner & Top Controls -->
+          <div class="stalk-banner-cover" id="stalkBannerCover">
+            <div class="stalk-banner-overlay"></div>
+            <div class="stalk-banner-top">
+              <span class="stalk-platform-pill" id="stalkPlatformBadge">🎵 TIKTOK</span>
+              <button class="stalk-close-pill" id="closeStalkResultBtn" type="button">✕ Tutup</button>
             </div>
-            <button class="text-danger-btn" id="closeStalkResultBtn" type="button">Tutup</button>
           </div>
 
-          <div class="profile-summary">
-            <img id="stalkAvatar" src="" alt="Foto Profil" class="profile-avatar" referrerpolicy="no-referrer" />
-            <div class="profile-info">
+          <!-- Avatar & Identity -->
+          <div class="stalk-identity-block">
+            <div class="stalk-avatar-ring">
+              <img id="stalkAvatar" src="" alt="Foto Profil" class="stalk-avatar-pro" referrerpolicy="no-referrer" />
+            </div>
+            <div class="stalk-identity-text">
               <div class="profile-name-row">
-                <strong id="stalkDisplayName">Nama Pengguna</strong>
+                <h3 id="stalkDisplayName">Nama Pengguna</h3>
                 <span class="verified-tag hidden" id="stalkVerified">✓ Verified</span>
+                <span class="stalk-privacy-pill" id="stalkPrivacyBadge">🌐 Publik</span>
               </div>
-              <div class="muted small" id="stalkUsernameText">@username</div>
-              <p class="profile-bio" id="stalkBio">Tidak ada bio.</p>
+              <div class="stalk-handle-row">
+                <span class="muted small" id="stalkUsernameText">@username</span>
+                <button type="button" class="stalk-mini-copy" id="copyStalkHandleBtn" title="Salin Username">📋 Salin @</button>
+              </div>
             </div>
           </div>
 
-          <div class="stats-grid">
-            <div class="stat-box">
+          <div class="stalk-bio-box">
+            <p class="profile-bio" id="stalkBio">Tidak ada bio.</p>
+          </div>
+
+          <!-- 4 Primary Metrics Grid -->
+          <div class="stalk-stats-4grid">
+            <div class="stat-box stalk-stat-highlight">
               <strong id="stalkFollowers">0</strong>
               <span>Followers</span>
             </div>
@@ -376,9 +398,33 @@
               <strong id="stalkLikes">0</strong>
               <span id="stalkThirdLabel">Total Likes</span>
             </div>
+            <div class="stat-box">
+              <strong id="stalkVideos">0</strong>
+              <span id="stalkFourthLabel">Total Video</span>
+            </div>
           </div>
 
+          <!-- Insight & Engagement Strip -->
+          <div class="stalk-insight-strip" id="stalkInsightStrip">
+            <div class="insight-item">
+              <span>⚡ Avg Likes / Post</span>
+              <strong id="stalkAvgLikes">-</strong>
+            </div>
+            <div class="insight-item">
+              <span>📊 Follower Ratio</span>
+              <strong id="stalkFollowRatio">-</strong>
+            </div>
+          </div>
+
+          <!-- Metadata Details (Always Even Grid) -->
           <div class="extra-meta-grid" id="stalkExtraMeta"></div>
+
+          <!-- Quick Action Buttons -->
+          <div class="stalk-action-bar">
+            <a class="btn-primary shimmer-btn" id="openProfileExternalBtn" href="#" target="_blank" rel="noopener noreferrer">🌐 Buka Profil Asli</a>
+            <a class="btn-secondary" id="downloadAvatarHdBtn" href="#" target="_blank" rel="noopener noreferrer">🖼️ Foto HD</a>
+            <button class="btn-secondary" id="copyStalkSummaryBtn" type="button">📋 Salin Info</button>
+          </div>
         </div>
       </section>
 

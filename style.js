@@ -2030,10 +2030,263 @@
       border-radius: 8px;
       padding: 10px 12px;
     }
+
+    /* Profile Stalker Pro Upgrade */
+    .stalk-recent-wrap {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stalk-recent-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .stalk-recent-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .stalk-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .stalk-chip:active { transform: scale(0.95); }
+    .stalk-chip:hover { border-color: var(--primary-1); }
+
+    .stalk-pro-card {
+      padding: 0 0 18px;
+      overflow: hidden;
+    }
+
+    .stalk-banner-cover {
+      position: relative;
+      height: 92px;
+      background: linear-gradient(135deg, rgba(255, 77, 148, 0.45), rgba(139, 92, 246, 0.5), rgba(34, 211, 238, 0.35));
+      background-size: cover;
+      background-position: center;
+    }
+
+    .stalk-banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(9, 8, 16, 0.25) 0%, rgba(9, 8, 16, 0.72) 100%);
+    }
+
+    .stalk-banner-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+    }
+
+    .stalk-platform-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(12, 10, 22, 0.75);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .stalk-close-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(251, 113, 133, 0.22);
+      border: 1px solid rgba(251, 113, 133, 0.42);
+      color: #ffe4e8;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .stalk-identity-block {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      padding: 0 16px;
+      margin-top: -34px;
+      margin-bottom: 12px;
+    }
+
+    .stalk-avatar-ring {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--primary-1), var(--cyan));
+      flex-shrink: 0;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+    }
+
+    .stalk-avatar-pro {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--bg-card-solid);
+      display: block;
+    }
+
+    .stalk-identity-text {
+      min-width: 0;
+      flex: 1;
+      padding-bottom: 2px;
+    }
+
+    .stalk-identity-text h3 {
+      font-size: 16.5px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .stalk-privacy-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(37, 211, 102, 0.16);
+      color: #4ade80;
+      border: 1px solid rgba(37, 211, 102, 0.3);
+    }
+
+    .stalk-privacy-pill.is-private {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .stalk-handle-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 3px;
+      flex-wrap: wrap;
+    }
+
+    .stalk-mini-copy {
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .stalk-bio-box {
+      margin: 0 16px 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+    }
+
+    .stalk-bio-box .profile-bio {
+      margin-top: 0;
+      font-size: 12.8px;
+    }
+
+    .stalk-stats-4grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 0 16px;
+    }
+
+    .stalk-stats-4grid .stat-box {
+      padding: 10px 4px;
+    }
+
+    .stalk-stats-4grid .stat-box strong {
+      font-size: 14.5px;
+    }
+
+    .stalk-stats-4grid .stat-box span {
+      font-size: 10px;
+    }
+
+    .stalk-stat-highlight {
+      border-color: rgba(255, 77, 148, 0.38);
+      background: linear-gradient(145deg, rgba(255, 77, 148, 0.14), rgba(139, 92, 246, 0.14));
+    }
+
+    .stalk-insight-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      padding: 0 16px;
+      margin-top: 8px;
+    }
+
+    .insight-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid rgba(34, 211, 238, 0.24);
+      font-size: 11px;
+    }
+
+    .insight-item span {
+      color: var(--text-muted);
+    }
+
+    .insight-item strong {
+      color: var(--cyan);
+      font-weight: 800;
+    }
+
+    .stalk-pro-card .extra-meta-grid {
+      padding: 0 16px;
+      margin-top: 8px;
+    }
+
+    .stalk-pro-card .meta-item.span-2 {
+      grid-column: span 2;
+    }
+
+    .stalk-action-bar {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 7px;
+      padding: 0 16px;
+      margin-top: 12px;
+    }
+
+    .stalk-action-bar a,
+    .stalk-action-bar button {
+      padding: 10px 8px;
+      font-size: 12px;
+    }
   `;
-
-
-
 
   const styleEl = document.createElement('style');
   styleEl.id = 'lovehub-dynamic-styles';
