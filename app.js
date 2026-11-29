@@ -92,30 +92,44 @@
     return n.toLocaleString('id-ID');
   }
 
-  async function fetchJsonSmart(url, timeoutMs = 18000) {
-    const attempts = [
-      url,
-      `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`
-    ];
+  const jsonCache = new Map();
 
-    for (const targetUrl of attempts) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
-      try {
-        const res = await fetch(targetUrl, {
-          method: 'GET',
-          headers: { 'Accept': 'application/json' },
-          signal: controller.signal
-        });
-        clearTimeout(timer);
-        if (!res.ok) continue;
-        const text = await res.text();
-        return JSON.parse(text);
-      } catch (err) {
-        clearTimeout(timer);
-      }
+  async function fetchSingleJson(targetUrl, timeoutMs = 8000) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const res = await fetch(targetUrl, {
+        method: 'GET',
+        headers: { 'Accept': 'application/json' },
+        signal: controller.signal
+      });
+      clearTimeout(timer);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const text = await res.text();
+      return JSON.parse(text);
+    } catch (err) {
+      clearTimeout(timer);
+      throw err;
     }
-    throw new Error('Semua jalur koneksi gagal');
+  }
+
+  async function fetchJsonSmart(url, timeoutMs = 8000) {
+    if (jsonCache.has(url)) {
+      const cached = jsonCache.get(url);
+      if (Date.now() - cached.ts < 120000) return cached.data;
+    }
+
+    const directTimeout = Math.min(timeoutMs, 8500);
+    try {
+      const directData = await fetchSingleJson(url, directTimeout);
+      jsonCache.set(url, { ts: Date.now(), data: directData });
+      return directData;
+    } catch (_) {
+      const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`;
+      const proxyData = await fetchSingleJson(proxyUrl, Math.min(timeoutMs, 9000));
+      jsonCache.set(url, { ts: Date.now(), data: proxyData });
+      return proxyData;
+    }
   }
 
   function applyTheme(theme) {
@@ -587,19 +601,19 @@
 
       const postRoutes = [];
       if (username) {
-        postRoutes.push(`https://www.tikwm.com/api/user/posts?unique_id=${encodeURIComponent(username)}&count=9`);
+        postRoutes.push(`https://www.tikwm.com/api/user/posts?unique_id=${encodeURIComponent(username)}&count=6`);
       }
       if (secUid) {
-        postRoutes.push(`https://www.tikwm.com/api/user/posts?sec_uid=${encodeURIComponent(secUid)}&count=9`);
+        postRoutes.push(`https://www.tikwm.com/api/user/posts?sec_uid=${encodeURIComponent(secUid)}&count=6`);
       }
       if (userId) {
-        postRoutes.push(`https://www.tikwm.com/api/user/posts?user_id=${encodeURIComponent(userId)}&count=9`);
+        postRoutes.push(`https://www.tikwm.com/api/user/posts?user_id=${encodeURIComponent(userId)}&count=6`);
       }
 
       let rawVideos = [];
       for (const route of postRoutes) {
         try {
-          const res = await fetchJsonSmart(route, 16000);
+          const res = await fetchJsonSmart(route, 7500);
           const list = res?.data?.videos || res?.data?.aweme_list || (Array.isArray(res?.data) ? res.data : []);
           if (Array.isArray(list) && list.length > 0) {
             rawVideos = list;
@@ -615,7 +629,7 @@
         return;
       }
 
-      latestStalkVideos = rawVideos.slice(0, 9).map((v) => ({
+      latestStalkVideos = rawVideos.slice(0, 6).map((v) => ({
         id: v.video_id || v.aweme_id || v.id || '',
         title: (v.title || v.desc || 'Video TikTok').trim(),
         cover: v.cover || v.origin_cover || v.ai_dynamic_cover || '',
@@ -748,7 +762,7 @@
 
       for (const fullUrl of routes) {
         try {
-          const json = await fetchJsonSmart(fullUrl, 16000);
+          const json = await fetchJsonSmart(fullUrl, 8000);
           const d = json?.data || json?.result || json;
           if (d && (d.user || d.username || d.uniqueId || d.nickname || d.name || d.stats)) {
             foundAny = true;
@@ -1288,8 +1302,13 @@
     };
 
     const saved = localStorage.getItem('lovehub_bg_video');
-    ensureSource();
-    applyBgState(saved !== 'off');
+    const bgEnabled = saved !== 'off';
+    wrap.classList.toggle('hidden-bg', !bgEnabled);
+    if (icon) icon.textContent = bgEnabled ? '🎬' : '🚫';
+    btn.title = bgEnabled ? 'Matikan Background Video' : 'Nyalakan Background Video';
+    if (bgEnabled) {
+      setTimeout(() => ensureSource(), 600);
+    }
 
     btn.addEventListener('click', () => {
       const isCurrentlyOn = !wrap.classList.contains('hidden-bg');
@@ -1882,7 +1901,7 @@
     if ($('welcomeAvatarOrb')) $('welcomeAvatarOrb').textContent = initial;
     if ($('welcomeLoginClock')) $('welcomeLoginClock').textContent = nowTime;
     if ($('welcomeGreetingSub')) {
-      $('welcomeGreetingSub').textContent = `${greeting}, @${cleanName}! Akses dashboard Love Hub v39 berhasil dibuka.`;
+      $('welcomeGreetingSub').textContent = `${greeting}, @${cleanName}! Akses dashboard Love Hub v40 berhasil dibuka.`;
     }
 
     spawnConfettiBurst();
