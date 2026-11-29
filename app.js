@@ -727,8 +727,7 @@
         `User ID: ${userIdVal || '-'} | Region: ${regionVal || '-'}`,
         `Bio: ${bio}`,
         `Link: ${profileUrl}`
-      ].join('
-');
+      ].join('\n');
 
       // Save to quick history
       stalkHistory = [
@@ -1548,6 +1547,74 @@
   const LOG_STORAGE_KEY = 'lovehub_v38_access_logs';
   const MEMBER_STORAGE_KEY = 'lovehub_v38_member_session';
   let currentAdminLogFilter = 'ALL';
+  let inMemoryMemberSession = null;
+  let inMemoryAccessLogs = [];
+
+  function readMemberSession() {
+    try {
+      const raw = window.localStorage ? window.localStorage.getItem(MEMBER_STORAGE_KEY) : null;
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.username) {
+          inMemoryMemberSession = parsed;
+          return parsed;
+        }
+      }
+    } catch (_) {}
+    try {
+      const sRaw = window.sessionStorage ? window.sessionStorage.getItem(MEMBER_STORAGE_KEY) : null;
+      if (sRaw) {
+        const parsed = JSON.parse(sRaw);
+        if (parsed && parsed.username) {
+          inMemoryMemberSession = parsed;
+          return parsed;
+        }
+      }
+    } catch (_) {}
+    return inMemoryMemberSession;
+  }
+
+  function writeMemberSession(sessionObj) {
+    inMemoryMemberSession = sessionObj;
+    const str = JSON.stringify(sessionObj);
+    try {
+      if (window.localStorage) window.localStorage.setItem(MEMBER_STORAGE_KEY, str);
+    } catch (_) {}
+    try {
+      if (window.sessionStorage) window.sessionStorage.setItem(MEMBER_STORAGE_KEY, str);
+    } catch (_) {}
+  }
+
+  function clearMemberSession() {
+    inMemoryMemberSession = null;
+    try {
+      if (window.localStorage) window.localStorage.removeItem(MEMBER_STORAGE_KEY);
+    } catch (_) {}
+    try {
+      if (window.sessionStorage) window.sessionStorage.removeItem(MEMBER_STORAGE_KEY);
+    } catch (_) {}
+  }
+
+  function readAccessLogs() {
+    try {
+      const raw = window.localStorage ? window.localStorage.getItem(LOG_STORAGE_KEY) : null;
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          inMemoryAccessLogs = parsed;
+          return parsed;
+        }
+      }
+    } catch (_) {}
+    return inMemoryAccessLogs;
+  }
+
+  function writeAccessLogs(logs) {
+    inMemoryAccessLogs = logs.slice(0, 100);
+    try {
+      if (window.localStorage) window.localStorage.setItem(LOG_STORAGE_KEY, JSON.stringify(inMemoryAccessLogs));
+    } catch (_) {}
+  }
 
   function getTimeGreeting() {
     const h = new Date().getHours();
@@ -1558,13 +1625,7 @@
   }
 
   function pushAccessLog(type, actor, detail) {
-    let logs = [];
-    try {
-      const raw = JSON.parse(localStorage.getItem(LOG_STORAGE_KEY) || '[]');
-      if (Array.isArray(raw)) logs = raw;
-    } catch (_) {
-      logs = [];
-    }
+    let logs = [...readAccessLogs()];
     const now = new Date();
     const stamp = `${now.toLocaleDateString('id-ID')} ${now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
     logs.unshift({
@@ -1574,7 +1635,7 @@
       time: stamp
     });
     logs = logs.slice(0, 100);
-    localStorage.setItem(LOG_STORAGE_KEY, JSON.stringify(logs));
+    writeAccessLogs(logs);
     renderAdminLogs();
   }
 
@@ -1586,13 +1647,7 @@
     const kpiAdmins = $('kpiAdminOpens');
     if (!listEl) return;
 
-    let logs = [];
-    try {
-      const raw = JSON.parse(localStorage.getItem(LOG_STORAGE_KEY) || '[]');
-      if (Array.isArray(raw)) logs = raw;
-    } catch (_) {
-      logs = [];
-    }
+    let logs = [...readAccessLogs()];
 
     const visitsCount = logs.filter((l) => l.type === 'BUKA WEB').length;
     const memberCount = logs.filter((l) => l.type === 'LOGIN MEMBER').length;
@@ -1684,11 +1739,8 @@
 
     if (replayWelcomeBtn) {
       replayWelcomeBtn.addEventListener('click', () => {
-        let currentUser = 'member';
-        try {
-          const s = JSON.parse(localStorage.getItem(MEMBER_STORAGE_KEY) || 'null');
-          if (s?.username) currentUser = s.username;
-        } catch (_) {}
+        const s = readMemberSession();
+        const currentUser = s?.username || 'member';
         triggerWelcomeEffects(currentUser, true);
       });
     }
@@ -1702,35 +1754,41 @@
     }
 
     const syncGateState = () => {
-      let session = null;
-      try {
-        session = JSON.parse(localStorage.getItem(MEMBER_STORAGE_KEY) || 'null');
-      } catch (_) {
-        session = null;
-      }
-
+      const session = readMemberSession();
       if (session && session.username) {
-        if (gateScreen) gateScreen.classList.add('hidden');
-        if (mainShell) mainShell.classList.remove('hidden');
+        if (gateScreen) {
+          gateScreen.classList.add('hidden');
+          gateScreen.style.setProperty('display', 'none', 'important');
+        }
+        if (mainShell) {
+          mainShell.classList.remove('hidden');
+          mainShell.style.removeProperty('display');
+        }
         if (drawerMemberLabel) drawerMemberLabel.textContent = `@${session.username}`;
         triggerWelcomeEffects(session.username, false);
       } else {
-        if (gateScreen) gateScreen.classList.remove('hidden');
-        if (mainShell) mainShell.classList.add('hidden');
+        if (gateScreen) {
+          gateScreen.classList.remove('hidden');
+          gateScreen.style.removeProperty('display');
+        }
+        if (mainShell) {
+          mainShell.classList.add('hidden');
+          mainShell.style.setProperty('display', 'none', 'important');
+        }
       }
     };
 
     if (gateForm) {
       gateForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        const u = (gateUserInput?.value || '').trim();
+        const u = (gateUserInput?.value || '').trim() || 'member';
         const p = (gatePassInput?.value || '').trim();
-        if (!u || !p) {
-          showToast('Silakan isi username dan password!');
+        if (!p) {
+          showToast('Silakan isi password terlebih dahulu!');
           return;
         }
         const nowTime = getNowTime();
-        localStorage.setItem(MEMBER_STORAGE_KEY, JSON.stringify({ username: u, time: nowTime }));
+        writeMemberSession({ username: u, time: nowTime });
         if (gatePassInput) {
           gatePassInput.value = '';
           gatePassInput.type = 'password';
@@ -1744,12 +1802,9 @@
 
     if (drawerLogoutBtn) {
       drawerLogoutBtn.addEventListener('click', () => {
-        let prevUser = 'member';
-        try {
-          const s = JSON.parse(localStorage.getItem(MEMBER_STORAGE_KEY) || 'null');
-          if (s?.username) prevUser = s.username;
-        } catch (_) {}
-        localStorage.removeItem(MEMBER_STORAGE_KEY);
+        const s = readMemberSession();
+        const prevUser = s?.username || 'member';
+        clearMemberSession();
         if (welcomeSplash) welcomeSplash.classList.add('hidden');
         setDrawerOpen(false);
         switchTab('downloader');
@@ -1768,7 +1823,7 @@
 
     if (gateAdminShortcutBtn) {
       gateAdminShortcutBtn.addEventListener('click', () => {
-        localStorage.setItem(MEMBER_STORAGE_KEY, JSON.stringify({ username: 'admin', time: getNowTime() }));
+        writeMemberSession({ username: 'admin', time: getNowTime() });
         syncGateState();
         switchTab('admin');
       });
@@ -1831,7 +1886,7 @@
 
     if (clearLogsBtn) {
       clearLogsBtn.addEventListener('click', () => {
-        localStorage.removeItem(LOG_STORAGE_KEY);
+        writeAccessLogs([]);
         renderAdminLogs();
         showToast('Semua log masuk dihapus.');
       });
@@ -1930,17 +1985,21 @@
     pushAccessLog('BUKA WEB', 'Pengunjung Browser', `Membuka halaman (${window.location.pathname || '/'})`);
   }
 
-  // Boot
-  initAmbientParticles();
-  initBgVideo();
-  initAboveHeaderVideo();
-  initTheme();
-  initNavigation();
-  initDownloader();
-  initStalker();
-  initQuotesVibe();
-  initAiChat();
-  initGacha();
-  initPrimbonAndTools();
-  initLoginAndAdmin();
+  // Boot (Login & Navigation first so UI never stalls)
+  const safeInit = (fn) => {
+    try { fn(); } catch (err) { console.warn('Init warning:', err); }
+  };
+
+  safeInit(initTheme);
+  safeInit(initNavigation);
+  safeInit(initLoginAndAdmin);
+  safeInit(initAmbientParticles);
+  safeInit(initBgVideo);
+  safeInit(initAboveHeaderVideo);
+  safeInit(initDownloader);
+  safeInit(initStalker);
+  safeInit(initQuotesVibe);
+  safeInit(initAiChat);
+  safeInit(initGacha);
+  safeInit(initPrimbonAndTools);
 })();
