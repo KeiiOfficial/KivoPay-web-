@@ -430,6 +430,45 @@
       font-size: 10.2px;
     }
 
+    .tab-strip.tab-strip-9 {
+      grid-template-columns: repeat(9, 1fr);
+      gap: 3px;
+    }
+
+    .tab-strip.tab-strip-9 .tab-pill {
+      padding: 7px 1px;
+      font-size: 9.2px;
+    }
+
+    .auth-note-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      color: var(--text);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    input[type="password"],
+    select.admin-select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    input[type="password"]:focus,
+    select.admin-select:focus {
+      border-color: var(--primary-1);
+    }
+
     .tab-pill {
       padding: 9px 3px;
       border-radius: 12px;

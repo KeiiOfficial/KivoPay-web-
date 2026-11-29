@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Love Hub v31 — Media Downloader, Profile Stalker, AI Chat & Love Gacha</title>
+  <title>Love Hub v32 — Media Downloader, Profile Stalker, AI Chat & Love Gacha</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -30,7 +30,7 @@
       <div class="brand-wrap">
         <div class="brand-logo pulse-glow">💖</div>
         <div>
-          <div class="brand-title">Love Hub v31</div>
+          <div class="brand-title">Love Hub v32</div>
           <div class="brand-sub">by Keii Official</div>
         </div>
       </div>
@@ -79,6 +79,20 @@
         <div class="nav-text">
           <strong>Primbon &amp; Tools</strong>
           <small>Kecocokan Nama, Jodoh, Zodiak &amp; Kode Pos</small>
+        </div>
+      </button>
+      <button class="nav-item" data-tab="login">
+        <span class="nav-icon">🔐</span>
+        <div class="nav-text">
+          <strong>Login Member</strong>
+          <small>Username &amp; Sandi (Tanpa Email/HP)</small>
+        </div>
+      </button>
+      <button class="nav-item" data-tab="admin">
+        <span class="nav-icon">🛡️</span>
+        <div class="nav-text">
+          <strong>Panel Admin</strong>
+          <small>Log Masuk/Login &amp; Email Template</small>
         </div>
       </button>
       <button class="nav-item" data-tab="faq">
@@ -146,13 +160,15 @@
       </div>
     </header>
 
-    <div class="tab-strip tab-strip-7" role="tablist">
+    <div class="tab-strip tab-strip-9" role="tablist">
       <button class="tab-pill active" data-tab="downloader" role="tab">📥 DL</button>
       <button class="tab-pill" data-tab="stalker" role="tab">🕵️ Stalk</button>
       <button class="tab-pill" data-tab="quotes" role="tab">✨ Vibe</button>
       <button class="tab-pill" data-tab="ai" role="tab">💬 AI</button>
       <button class="tab-pill" data-tab="gacha" role="tab">🎰 Gacha</button>
       <button class="tab-pill" data-tab="tools" role="tab">🧰 Tools</button>
+      <button class="tab-pill" data-tab="login" role="tab">🔐 Login</button>
+      <button class="tab-pill" data-tab="admin" role="tab">🛡️ Admin</button>
       <button class="tab-pill" data-tab="faq" role="tab">❓ FAQ</button>
     </div>
 
@@ -524,6 +540,100 @@
             </div>
           </div>
 
+        </div>
+      </section>
+
+      <!-- LOGIN MEMBER (TANPA DATABASE) -->
+      <section class="panel" id="panel-login">
+        <div class="card hero-card glass-panel">
+          <div class="badge-row">
+            <span class="pill-badge pink">🔐 LOGIN MEMBER</span>
+            <span class="pill-badge cyan">Tanpa Database</span>
+          </div>
+          <h2>Masuk Akun Member</h2>
+          <p class="muted">Masuk cepat cukup memakai username dan sandi di browser ini.</p>
+
+          <div class="auth-note-box">
+            <strong>note :</strong> login cuman membutuhkan username dan password, tanpa email tanpa nomor telepon
+          </div>
+
+          <div id="memberLoggedOutView" class="tempmail-form-stack" style="margin-top: 12px;">
+            <input type="text" id="memberUsernameInput" placeholder="Masukkan Username" autocomplete="username" />
+            <input type="password" id="memberPasswordInput" placeholder="Masukkan Sandi" autocomplete="current-password" />
+            <button class="btn-primary shimmer-btn full-width" id="memberLoginBtn" type="button">🚀 Login Sekarang</button>
+          </div>
+
+          <div id="memberLoggedInView" class="tempmail-output-box hidden">
+            <span class="muted small">STATUS SESI AKTIF</span>
+            <div class="tempmail-addr-row">
+              <span class="tempmail-addr-text" id="activeMemberName">@member</span>
+              <button class="btn-secondary" id="memberLogoutBtn" type="button">🚪 Logout</button>
+            </div>
+            <p class="muted small" id="activeMemberInfo">Login menggunakan username &amp; sandi saja.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL ADMIN (LOG & EMAIL TEMPLATE) -->
+      <section class="panel" id="panel-admin">
+        <div class="card hero-card glass-panel">
+          <div class="badge-row">
+            <span class="pill-badge pink">🛡️ PANEL ADMIN</span>
+            <span class="pill-badge cyan">Log &amp; Email Template</span>
+          </div>
+          <h2>Monitor Log Masuk &amp; Generator Email Template</h2>
+          <p class="muted">Pantau aktivitas siapa saja yang membuka web atau login, dan buat email template instan tanpa database.</p>
+
+          <div class="auth-note-box">
+            <strong>note :</strong> login cuman membutuhkan username dan password, tanpa email tanpa nomor telepon
+          </div>
+
+          <div id="adminLockBox" class="tempmail-form-stack" style="margin-top: 12px;">
+            <input type="text" id="adminUserInput" placeholder="Username Admin (default: admin)" autocomplete="off" />
+            <input type="password" id="adminPassInput" placeholder="Sandi Admin (default: admin123)" autocomplete="off" />
+            <button class="btn-primary shimmer-btn full-width" id="adminUnlockBtn" type="button">🔓 Buka Panel Admin</button>
+          </div>
+
+          <div id="adminDashboardBox" class="hidden" style="margin-top: 14px;">
+            <div class="result-header">
+              <div>
+                <h3>📋 Log Masuk Web &amp; Login User (<span id="adminLogCount">0</span>)</h3>
+                <p class="muted small">Mencatat kunjungan masuk web, login member, dan percobaan admin.</p>
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <button class="text-danger-btn" id="clearAdminLogsBtn" type="button">Hapus Log</button>
+                <button class="text-danger-btn" id="lockAdminBtn" type="button">Kunci</button>
+              </div>
+            </div>
+
+            <div class="tempmail-history-list" id="adminLogsList">
+              <p class="muted small">Belum ada log aktivitas.</p>
+            </div>
+
+            <div class="tempmail-send-box" style="margin-top: 16px;">
+              <div class="tempmail-inbox-header">
+                <strong>✉️ Buat Email Template (Tanpa Database)</strong>
+                <span class="muted small">Siap Salin</span>
+              </div>
+              <div class="tempmail-form-stack">
+                <input type="text" id="tplTargetUsername" placeholder="Username Target (cth: keii_member)" autocomplete="off" />
+                <select id="tplCategorySelect" class="admin-select">
+                  <option value="welcome">🎉 Sambutan Member Baru</option>
+                  <option value="reminder">🔔 Pengingat Sesi &amp; Aktivitas</option>
+                  <option value="promo">✨ Info Fitur &amp; Update Web</option>
+                </select>
+                <button class="btn-primary full-width" id="generateEmailTemplateBtn" type="button">📝 Generate Email Template</button>
+              </div>
+
+              <div class="tempmail-inbox-box hidden" id="emailTemplateResultBox">
+                <div class="tempmail-inbox-header">
+                  <strong id="emailTemplateSubject">Subject Email</strong>
+                  <button class="btn-secondary" id="copyEmailTemplateBtn" type="button">📋 Salin</button>
+                </div>
+                <pre id="emailTemplateBody" class="tempmail-msg-body" style="max-height: 220px;"></pre>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

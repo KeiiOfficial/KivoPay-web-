@@ -15,6 +15,8 @@
     ai: { icon: '💬', title: 'AI Chat', sub: 'Jawaban Singkat & Lengkap' },
     gacha: { icon: '🎰', title: 'Love Gacha & Match', sub: 'Spin Kartu & Cek Kecocokan' },
     tools: { icon: '🧰', title: 'Primbon & Tools', sub: 'Nama, Jodoh, Zodiak & Kode Pos' },
+    login: { icon: '🔐', title: 'Login Member', sub: 'Username & Sandi Saja' },
+    admin: { icon: '🛡️', title: 'Panel Admin', sub: 'Log Masuk & Email Template' },
     faq: { icon: '❓', title: 'FAQ & Developer', sub: 'Developer: Keii Official' }
   };
 
@@ -1340,6 +1342,248 @@
     }
   }
 
+
+  // LOGIN MEMBER & PANEL ADMIN (TANPA DATABASE, LOCALSTORAGE + EMAIL TEMPLATE)
+  const LOG_STORAGE_KEY = 'lovehub_v32_access_logs';
+  const MEMBER_STORAGE_KEY = 'lovehub_v32_member_session';
+
+  function pushAccessLog(type, actor, detail) {
+    let logs = [];
+    try {
+      const raw = JSON.parse(localStorage.getItem(LOG_STORAGE_KEY) || '[]');
+      if (Array.isArray(raw)) logs = raw;
+    } catch (_) {
+      logs = [];
+    }
+    const now = new Date();
+    const stamp = `${now.toLocaleDateString('id-ID')} ${now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
+    logs.unshift({
+      type,
+      actor: actor || 'Pengunjung',
+      detail: detail || '',
+      time: stamp
+    });
+    logs = logs.slice(0, 80);
+    localStorage.setItem(LOG_STORAGE_KEY, JSON.stringify(logs));
+    renderAdminLogs();
+  }
+
+  function renderAdminLogs() {
+    const listEl = $('adminLogsList');
+    const countEl = $('adminLogCount');
+    if (!listEl) return;
+
+    let logs = [];
+    try {
+      const raw = JSON.parse(localStorage.getItem(LOG_STORAGE_KEY) || '[]');
+      if (Array.isArray(raw)) logs = raw;
+    } catch (_) {
+      logs = [];
+    }
+
+    if (countEl) countEl.textContent = String(logs.length);
+    if (!logs.length) {
+      listEl.innerHTML = '<p class="muted small">Belum ada log aktivitas masuk atau login.</p>';
+      return;
+    }
+
+    listEl.innerHTML = logs.slice(0, 30).map((item) => `
+      <div class="tempmail-history-item">
+        <div>
+          <strong>[${escapeHtml(item.type)}] ${escapeHtml(item.actor)}</strong>
+          <span class="muted small">${escapeHtml(item.detail)} • ${escapeHtml(item.time)}</span>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function initLoginAndAdmin() {
+    const loggedOutBox = $('memberLoggedOutView');
+    const loggedInBox = $('memberLoggedInView');
+    const userInput = $('memberUsernameInput');
+    const passInput = $('memberPasswordInput');
+    const loginBtn = $('memberLoginBtn');
+    const logoutBtn = $('memberLogoutBtn');
+    const activeNameEl = $('activeMemberName');
+    const activeInfoEl = $('activeMemberInfo');
+
+    const syncMemberUI = () => {
+      let session = null;
+      try {
+        session = JSON.parse(localStorage.getItem(MEMBER_STORAGE_KEY) || 'null');
+      } catch (_) {
+        session = null;
+      }
+
+      if (session && session.username) {
+        if (loggedOutBox) loggedOutBox.classList.add('hidden');
+        if (loggedInBox) loggedInBox.classList.remove('hidden');
+        if (activeNameEl) activeNameEl.textContent = `@${session.username}`;
+        if (activeInfoEl) activeInfoEl.textContent = `Login berhasil pada ${session.time} (username & sandi saja).`;
+      } else {
+        if (loggedOutBox) loggedOutBox.classList.remove('hidden');
+        if (loggedInBox) loggedInBox.classList.add('hidden');
+      }
+    };
+
+    if (loginBtn) {
+      loginBtn.addEventListener('click', () => {
+        const u = (userInput?.value || '').trim();
+        const p = (passInput?.value || '').trim();
+        if (!u || !p) {
+          showToast('Isi username dan sandi terlebih dahulu!');
+          return;
+        }
+        const nowTime = getNowTime();
+        localStorage.setItem(MEMBER_STORAGE_KEY, JSON.stringify({ username: u, time: nowTime }));
+        if (passInput) passInput.value = '';
+        syncMemberUI();
+        pushAccessLog('LOGIN MEMBER', `@${u}`, 'Login menggunakan username & sandi (tanpa email/no HP)');
+        showToast(`Selamat datang, @${u}!`);
+      });
+    }
+
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', () => {
+        let prevUser = 'member';
+        try {
+          const s = JSON.parse(localStorage.getItem(MEMBER_STORAGE_KEY) || 'null');
+          if (s?.username) prevUser = s.username;
+        } catch (_) {}
+        localStorage.removeItem(MEMBER_STORAGE_KEY);
+        syncMemberUI();
+        pushAccessLog('LOGOUT', `@${prevUser}`, 'Keluar dari sesi member');
+        showToast('Berhasil logout.');
+      });
+    }
+
+    // Admin unlock & logs
+    const adminLockBox = $('adminLockBox');
+    const adminDashBox = $('adminDashboardBox');
+    const adminUserEl = $('adminUserInput');
+    const adminPassEl = $('adminPassInput');
+    const adminUnlockBtn = $('adminUnlockBtn');
+    const lockAdminBtn = $('lockAdminBtn');
+    const clearLogsBtn = $('clearAdminLogsBtn');
+
+    if (adminUnlockBtn) {
+      adminUnlockBtn.addEventListener('click', () => {
+        const au = (adminUserEl?.value || '').trim();
+        const ap = (adminPassEl?.value || '').trim();
+        if (au === 'admin' && ap === 'admin123') {
+          if (adminLockBox) adminLockBox.classList.add('hidden');
+          if (adminDashBox) adminDashBox.classList.remove('hidden');
+          if (adminPassEl) adminPassEl.value = '';
+          renderAdminLogs();
+          pushAccessLog('ADMIN OPEN', 'admin', 'Membuka dashboard panel admin');
+          showToast('Panel Admin terbuka!');
+        } else {
+          pushAccessLog('ADMIN GAGAL', au || 'unknown', 'Percobaan masuk panel admin gagal');
+          showToast('Username/sandi admin salah (gunakan admin / admin123).');
+        }
+      });
+    }
+
+    if (lockAdminBtn) {
+      lockAdminBtn.addEventListener('click', () => {
+        if (adminDashBox) adminDashBox.classList.add('hidden');
+        if (adminLockBox) adminLockBox.classList.remove('hidden');
+        showToast('Panel Admin dikunci.');
+      });
+    }
+
+    if (clearLogsBtn) {
+      clearLogsBtn.addEventListener('click', () => {
+        localStorage.removeItem(LOG_STORAGE_KEY);
+        renderAdminLogs();
+        showToast('Semua log masuk dihapus.');
+      });
+    }
+
+    // Email Template Generator (tanpa database)
+    const genTplBtn = $('generateEmailTemplateBtn');
+    const copyTplBtn = $('copyEmailTemplateBtn');
+    const tplResultBox = $('emailTemplateResultBox');
+    const tplSubjectEl = $('emailTemplateSubject');
+    const tplBodyEl = $('emailTemplateBody');
+
+    let latestTemplateText = '';
+
+    if (genTplBtn) {
+      genTplBtn.addEventListener('click', () => {
+        const targetUser = (($('tplTargetUsername')?.value || '').trim() || 'Member').replace(/^@+/, '');
+        const category = $('tplCategorySelect')?.value || 'welcome';
+
+        let subject = '';
+        let body = '';
+
+        if (category === 'welcome') {
+          subject = `Selamat Datang di Love Hub v32, @${targetUser}!`;
+          body = [
+            `Halo @${targetUser},`,
+            ``,
+            `Akun member kamu sudah aktif di Love Hub v32 (by Keii Official).`,
+            `Catatan: Login cukup menggunakan username dan sandi saja, tanpa email maupun nomor telepon.`,
+            ``,
+            `Silakan jelajahi fitur Downloader, Stalker, Vibe, AI Chat, Gacha, dan Tools.`,
+            ``,
+            `Salam hangat,`,
+            `Tim Admin Love Hub v32`
+          ].join('
+');
+        } else if (category === 'reminder') {
+          subject = `Pengingat Sesi Member @${targetUser} — Love Hub v32`;
+          body = [
+            `Halo @${targetUser},`,
+            ``,
+            `Ini adalah email template pengingat aktivitas akun kamu di Love Hub v32.`,
+            `Cukup masukkan username dan sandi saat masuk kembali ke halaman Login Member.`,
+            ``,
+            `Terima kasih sudah mampir,`,
+            `Panel Admin Love Hub v32`
+          ].join('
+');
+        } else {
+          subject = `Info Fitur & Update Terbaru untuk @${targetUser}`;
+          body = [
+            `Halo @${targetUser},`,
+            ``,
+            `Ada pembaruan tampilan dan fitur di Love Hub v32 oleh Keii Official.`,
+            `Tab Tools sudah dipisah dari Gacha, serta tersedia fitur Login Member & Panel Admin.`,
+            ``,
+            `Selamat mencoba!`,
+            `Tim Love Hub v32`
+          ].join('
+');
+        }
+
+        latestTemplateText = `Subject: ${subject}
+
+${body}`;
+        if (tplSubjectEl) tplSubjectEl.textContent = subject;
+        if (tplBodyEl) tplBodyEl.textContent = body;
+        if (tplResultBox) tplResultBox.classList.remove('hidden');
+        showToast('Email template berhasil dibuat!');
+      });
+    }
+
+    if (copyTplBtn) {
+      copyTplBtn.addEventListener('click', async () => {
+        if (!latestTemplateText) return;
+        try {
+          await navigator.clipboard.writeText(latestTemplateText);
+          showToast('Email template disalin!');
+        } catch (_) {
+          showToast('Gagal menyalin email template.');
+        }
+      });
+    }
+
+    syncMemberUI();
+    renderAdminLogs();
+    pushAccessLog('MASUK WEB', 'Pengunjung Browser', `Membuka web pada ${window.location.pathname || '/'}`);
+  }
+
   // Boot
   initAmbientParticles();
   initBgVideo();
@@ -1352,4 +1596,5 @@
   initAiChat();
   initGacha();
   initPrimbonAndTools();
+  initLoginAndAdmin();
 })();
