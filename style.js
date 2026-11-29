@@ -406,7 +406,7 @@
 
     .tab-strip {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 5px;
       margin-bottom: 12px;
     }
@@ -1307,6 +1307,143 @@
       color: var(--text-muted);
     }
     .dot-online { width: 8px; height: 8px; border-radius: 50%; background: var(--success); }
+
+
+    /* Temp Mail */
+    .tempmail-output-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid rgba(34, 211, 238, 0.32);
+    }
+
+    .tempmail-addr-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 6px 0 6px;
+    }
+
+    .tempmail-addr-text {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--cyan);
+      word-break: break-all;
+    }
+
+    .tempmail-history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tempmail-history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+    }
+
+    .tempmail-history-item strong {
+      display: block;
+      font-size: 13px;
+      word-break: break-all;
+    }
+
+
+    .tempmail-inbox-toolbar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .tempmail-inbox-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card-solid);
+      border: 1px solid var(--border);
+    }
+
+    .tempmail-inbox-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .tempmail-msg-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tempmail-msg-card {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+    }
+
+    .tempmail-msg-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .tempmail-msg-from {
+      font-size: 12.5px;
+      font-weight: 700;
+      word-break: break-all;
+    }
+
+    .tempmail-otp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.16);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      color: var(--cyan);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tempmail-msg-subject {
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .tempmail-msg-body {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+
+    .tempmail-history-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
 
     /* Toast */
     .toast {

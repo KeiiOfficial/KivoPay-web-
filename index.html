@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Love Hub v24 — Media Downloader, Profile Stalker, AI Chat & Love Gacha</title>
+  <title>Love Hub v26 — Media Downloader, Profile Stalker, AI Chat & Love Gacha</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -30,7 +30,7 @@
       <div class="brand-wrap">
         <div class="brand-logo pulse-glow">💖</div>
         <div>
-          <div class="brand-title">Love Hub v24</div>
+          <div class="brand-title">Love Hub v26</div>
           <div class="brand-sub">by Keii Official</div>
         </div>
       </div>
@@ -51,6 +51,13 @@
         <div class="nav-text">
           <strong>Profile Stalker</strong>
           <small>Cek Profil TikTok &amp; Twitter</small>
+        </div>
+      </button>
+      <button class="nav-item" data-tab="tempmail">
+        <span class="nav-icon">✉️</span>
+        <div class="nav-text">
+          <strong>Temp Mail</strong>
+          <small>Buat Email Sementara Instan</small>
         </div>
       </button>
       <button class="nav-item" data-tab="ai">
@@ -133,9 +140,10 @@
     </header>
 
     <div class="tab-strip" role="tablist">
-      <button class="tab-pill active" data-tab="downloader" role="tab">📥 Downloader</button>
-      <button class="tab-pill" data-tab="stalker" role="tab">🕵️ Stalker</button>
-      <button class="tab-pill" data-tab="ai" role="tab">💬 AI Chat</button>
+      <button class="tab-pill active" data-tab="downloader" role="tab">📥 DL</button>
+      <button class="tab-pill" data-tab="stalker" role="tab">🕵️ Stalk</button>
+      <button class="tab-pill" data-tab="tempmail" role="tab">✉️ Mail</button>
+      <button class="tab-pill" data-tab="ai" role="tab">💬 AI</button>
       <button class="tab-pill" data-tab="gacha" role="tab">🎰 Gacha</button>
       <button class="tab-pill" data-tab="faq" role="tab">❓ FAQ</button>
     </div>
@@ -279,6 +287,56 @@
           </div>
 
           <div class="extra-meta-grid" id="stalkExtraMeta"></div>
+        </div>
+      </section>
+
+      <!-- TEMP MAIL -->
+      <section class="panel" id="panel-tempmail">
+        <div class="card hero-card glass-panel">
+          <div class="badge-row">
+            <span class="pill-badge pink">✉️ TEMP MAIL &amp; INBOX</span>
+            <span class="pill-badge cyan">Botcahx API</span>
+          </div>
+          <h2>Buat Email Sementara &amp; Cek Kode OTP</h2>
+          <p class="muted">Buat alamat email sementara, pakai buat daftar APK/web, lalu cek kotak masuk untuk mengambil kode verifikasi/OTP.</p>
+
+          <button class="btn-primary shimmer-btn full-width" id="generateTempMailBtn" type="button">
+            ✉️ Buat Temp Mail Baru
+          </button>
+
+          <div class="tempmail-output-box pop-in hidden" id="tempMailResultBox">
+            <span class="muted small">Alamat Email Aktif</span>
+            <div class="tempmail-addr-row">
+              <strong id="tempMailAddressText" class="tempmail-addr-text">-</strong>
+              <button class="btn-secondary" id="copyTempMailBtn" type="button">📋 Salin</button>
+            </div>
+            <div class="muted small" id="tempMailMetaText">Dibuat baru saja</div>
+
+            <div class="tempmail-inbox-toolbar">
+              <button class="btn-primary" id="refreshTempInboxBtn" type="button">🔄 Cek Inbox</button>
+              <button class="btn-secondary" id="autoRefreshInboxBtn" type="button">⏱️ Auto: OFF</button>
+            </div>
+
+            <div class="tempmail-inbox-box" id="tempMailInboxBox">
+              <div class="tempmail-inbox-header">
+                <strong>📥 Kotak Masuk (<span id="tempMailMsgCount">0</span>)</strong>
+                <span class="muted small" id="tempMailInboxStatus">Siap dicek</span>
+              </div>
+              <div class="tempmail-msg-list" id="tempMailMsgList">
+                <p class="muted small">Belum ada pesan masuk. Tekan "Cek Inbox" setelah mengirim kode dari APK.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card glass-panel">
+          <div class="result-header">
+            <h3>🗂️ Riwayat Temp Mail (<span id="tempMailHistoryCount">0</span>)</h3>
+            <button class="text-danger-btn" id="clearTempMailBtn" type="button">Hapus</button>
+          </div>
+          <div class="tempmail-history-list" id="tempMailHistoryList">
+            <p class="muted small">Belum ada email sementara yang dibuat.</p>
+          </div>
         </div>
       </section>
 

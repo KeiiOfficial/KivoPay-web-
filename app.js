@@ -11,6 +11,7 @@
   const HEADER_META = {
     downloader: { icon: '📥', title: 'Media Downloader', sub: 'Fast Load & HD No-Watermark' },
     stalker: { icon: '🕵️', title: 'Profile Stalker', sub: 'Cek Profil TikTok & Twitter' },
+    tempmail: { icon: '✉️', title: 'Temp Mail', sub: 'Buat Email Sementara Instan' },
     ai: { icon: '💬', title: 'AI Chat', sub: 'Jawaban Singkat & Lengkap' },
     gacha: { icon: '🎰', title: 'Love Gacha & Match', sub: 'Spin Kartu & Cek Kecocokan' },
     faq: { icon: '❓', title: 'FAQ & Developer', sub: 'Developer: Keii Official' }
@@ -1022,6 +1023,309 @@
     syncUI();
   }
 
+  // TEMP MAIL
+  function initTempMail() {
+    const genBtn = $('generateTempMailBtn');
+    const copyBtn = $('copyTempMailBtn');
+    const refreshBtn = $('refreshTempInboxBtn');
+    const autoBtn = $('autoRefreshInboxBtn');
+    const clearBtn = $('clearTempMailBtn');
+    const listEl = $('tempMailHistoryList');
+    const countEl = $('tempMailHistoryCount');
+    const msgListEl = $('tempMailMsgList');
+    const msgCountEl = $('tempMailMsgCount');
+    const statusEl = $('tempMailInboxStatus');
+    if (!genBtn) return;
+
+    const API_KEY = 'Plg6TBlY';
+    const CREATE_API = `https://api.botcahx.eu.org/api/tools/create-temp-mail?apikey=${API_KEY}`;
+    const CHECK_API_BASE = 'https://api.botcahx.eu.org/api/tools/cek-msg-tmp-mail';
+
+    let currentMail = '';
+    let mailHistory = [];
+    let autoTimer = null;
+    let autoEnabled = false;
+
+    try {
+      const saved = JSON.parse(localStorage.getItem('lovehub_tempmail_v25') || '[]');
+      if (Array.isArray(saved)) mailHistory = saved;
+    } catch (_) {
+      mailHistory = [];
+    }
+
+    const extractEmail = (json) => {
+      if (!json) return '';
+      if (typeof json.result === 'string' && json.result.includes('@')) return json.result.trim();
+      const candidates = [
+        json.result?.email,
+        json.result?.address,
+        json.result?.mail,
+        json.result?.temp_mail,
+        json.data?.email,
+        json.data?.address,
+        json.email
+      ];
+      for (const c of candidates) {
+        if (typeof c === 'string' && c.includes('@')) return c.trim();
+      }
+      return '';
+    };
+
+    const extractMessages = (json) => {
+      if (!json) return [];
+      const rawList = Array.isArray(json.result)
+        ? json.result
+        : (Array.isArray(json.result?.messages)
+          ? json.result.messages
+          : (Array.isArray(json.data) ? json.data : []));
+      return rawList;
+    };
+
+    const extractOtpCode = (text) => {
+      if (!text) return '';
+      const plain = String(text).replace(/<[^>]+>/g, ' ');
+      const tagged = plain.match(/(?:code|kode|otp|verification|verifikasi|pin)[^0-9]{0,12}(\d{4,8})/i);
+      if (tagged && tagged[1]) return tagged[1];
+      const standalone = plain.match(/(\d{4,8})/);
+      return standalone ? standalone[1] : '';
+    };
+
+    const stripHtml = (htmlStr) => {
+      if (!htmlStr) return '';
+      const div = document.createElement('div');
+      div.innerHTML = String(htmlStr);
+      return (div.textContent || div.innerText || '').trim();
+    };
+
+    const renderMessages = (msgs) => {
+      if (msgCountEl) msgCountEl.textContent = String(msgs.length);
+      if (!msgListEl) return;
+
+      if (!msgs.length) {
+        msgListEl.innerHTML = '<p class="muted small">Kotak masuk masih kosong. Jika baru kirim kode dari APK, tunggu beberapa detik lalu tekan Cek Inbox.</p>';
+        return;
+      }
+
+      msgListEl.innerHTML = msgs.map((m, idx) => {
+        const sender = m.from || m.sender || m.mail_from || 'Pengirim Tidak Dikenal';
+        const subject = m.subject || m.title || '(Tanpa Subjek)';
+        const rawBody = m.text || m.body || m.textBody || m.html || m.message || '';
+        const cleanBody = stripHtml(rawBody) || '(Isi pesan kosong)';
+        const otp = extractOtpCode(`${subject} ${cleanBody}`);
+
+        return `
+          <div class="tempmail-msg-card">
+            <div class="tempmail-msg-top">
+              <span class="tempmail-msg-from">${escapeHtml(String(sender))}</span>
+              ${otp ? `<button type="button" class="tempmail-otp-pill tm-copy-otp" data-otp="${escapeHtml(otp)}">🔑 OTP: ${escapeHtml(otp)}</button>` : ''}
+            </div>
+            <div class="tempmail-msg-subject">${escapeHtml(String(subject))}</div>
+            <div class="tempmail-msg-body">${escapeHtml(cleanBody.slice(0, 1200))}</div>
+          </div>
+        `;
+      }).join('');
+
+      msgListEl.querySelectorAll('.tm-copy-otp').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const code = btn.dataset.otp;
+          if (!code) return;
+          try {
+            await navigator.clipboard.writeText(code);
+            showToast(`Kode OTP ${code} disalin!`);
+          } catch (_) {
+            showToast(`Kode OTP: ${code}`);
+          }
+        });
+      });
+    };
+
+    const checkInbox = async (emailAddr, silent = false) => {
+      const targetEmail = (emailAddr || currentMail || '').trim();
+      if (!targetEmail) {
+        if (!silent) showToast('Buat atau pilih temp mail terlebih dahulu.');
+        return;
+      }
+
+      if (refreshBtn) {
+        refreshBtn.disabled = true;
+        refreshBtn.textContent = '⏳ Mengecek...';
+      }
+      if (statusEl) statusEl.textContent = 'Mengambil pesan...';
+
+      try {
+        const url = `${CHECK_API_BASE}?email=${encodeURIComponent(targetEmail)}&apikey=${API_KEY}`;
+        const json = await fetchJsonSmart(url, 16000);
+        const msgs = extractMessages(json);
+        renderMessages(msgs);
+
+        const nowLabel = getNowTime();
+        if (statusEl) statusEl.textContent = `Update ${nowLabel}`;
+
+        if (!silent) {
+          if (msgs.length > 0) {
+            const firstOtp = extractOtpCode(`${msgs[0].subject || ''} ${stripHtml(msgs[0].text || msgs[0].body || msgs[0].html || '')}`);
+            showToast(firstOtp ? `Pesan masuk! Kode OTP: ${firstOtp}` : `${msgs.length} pesan ditemukan di inbox!`);
+          } else {
+            showToast('Belum ada pesan masuk di inbox.');
+          }
+        }
+      } catch (_) {
+        if (statusEl) statusEl.textContent = 'Gagal cek inbox';
+        if (!silent) showToast('Gagal mengecek inbox. Coba lagi sebentar.');
+      } finally {
+        if (refreshBtn) {
+          refreshBtn.disabled = false;
+          refreshBtn.textContent = '🔄 Cek Inbox';
+        }
+      }
+    };
+
+    const selectActiveEmail = (addr, createdLabel = '') => {
+      currentMail = addr;
+      $('tempMailAddressText').textContent = addr;
+      $('tempMailMetaText').textContent = createdLabel || `Aktif • ${getNowTime()}`;
+      $('tempMailResultBox').classList.remove('hidden');
+      renderMessages([]);
+      if (statusEl) statusEl.textContent = 'Siap dicek';
+    };
+
+    const stopAutoRefresh = () => {
+      autoEnabled = false;
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+      if (autoBtn) autoBtn.textContent = '⏱️ Auto: OFF';
+    };
+
+    const toggleAutoRefresh = () => {
+      if (!currentMail) {
+        showToast('Buat temp mail dulu sebelum menyalakan Auto.');
+        return;
+      }
+      if (autoEnabled) {
+        stopAutoRefresh();
+        showToast('Auto-refresh inbox dimatikan.');
+      } else {
+        autoEnabled = true;
+        if (autoBtn) autoBtn.textContent = '⏱️ Auto: ON (6s)';
+        checkInbox(currentMail, true);
+        autoTimer = setInterval(() => {
+          if (currentMail) checkInbox(currentMail, true);
+        }, 6000);
+        showToast('Auto-refresh inbox aktif tiap 6 detik');
+      }
+    };
+
+    const renderHistory = () => {
+      if (countEl) countEl.textContent = String(mailHistory.length);
+      if (!listEl) return;
+      if (mailHistory.length === 0) {
+        listEl.innerHTML = '<p class="muted small">Belum ada email sementara yang dibuat.</p>';
+        return;
+      }
+      listEl.innerHTML = mailHistory.slice(0, 15).map((item, idx) => `
+        <div class="tempmail-history-item">
+          <div>
+            <strong>${escapeHtml(item.email)}</strong>
+            <span class="muted small">${escapeHtml(item.time || '')}</span>
+          </div>
+          <div class="tempmail-history-actions">
+            <button type="button" class="btn-secondary tm-use-item" data-idx="${idx}">📥 Pakai</button>
+            <button type="button" class="btn-secondary tm-copy-item" data-idx="${idx}">📋</button>
+          </div>
+        </div>
+      `).join('');
+
+      listEl.querySelectorAll('.tm-use-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.idx);
+          const item = mailHistory[idx];
+          if (!item?.email) return;
+          selectActiveEmail(item.email, `Dipilih dari riwayat (${item.time || 'tersimpan'})`);
+          checkInbox(item.email, false);
+          showToast(`Inbox aktif: ${item.email}`);
+        });
+      });
+
+      listEl.querySelectorAll('.tm-copy-item').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const idx = Number(btn.dataset.idx);
+          const addr = mailHistory[idx]?.email;
+          if (!addr) return;
+          try {
+            await navigator.clipboard.writeText(addr);
+            showToast(`Disalin: ${addr}`);
+          } catch (_) {
+            showToast('Gagal menyalin email.');
+          }
+        });
+      });
+    };
+
+    renderHistory();
+
+    genBtn.addEventListener('click', async () => {
+      genBtn.disabled = true;
+      genBtn.textContent = '⏳ Membuat Temp Mail...';
+      try {
+        const json = await fetchJsonSmart(CREATE_API, 16000);
+        const addr = extractEmail(json);
+        if (!addr) throw new Error('Email tidak ditemukan pada respons API');
+
+        const createdAt = getNowTime();
+        selectActiveEmail(addr, `Dibuat pukul ${createdAt}`);
+
+        mailHistory.unshift({ email: addr, time: createdAt });
+        mailHistory = mailHistory.slice(0, 30);
+        localStorage.setItem('lovehub_tempmail_v25', JSON.stringify(mailHistory));
+        renderHistory();
+
+        try {
+          await navigator.clipboard.writeText(addr);
+          showToast('Temp mail dibuat & disalin otomatis!');
+        } catch (_) {
+          showToast('Temp mail berhasil dibuat!');
+        }
+      } catch (_) {
+        showToast('Gagal membuat temp mail. Coba lagi sebentar.');
+      } finally {
+        genBtn.disabled = false;
+        genBtn.textContent = '✉️ Buat Temp Mail Baru';
+      }
+    });
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        if (!currentMail) return;
+        try {
+          await navigator.clipboard.writeText(currentMail);
+          showToast('Alamat email disalin!');
+        } catch (_) {
+          showToast('Gagal menyalin email.');
+        }
+      });
+    }
+
+    if (refreshBtn) {
+      refreshBtn.addEventListener('click', () => checkInbox(currentMail, false));
+    }
+
+    if (autoBtn) {
+      autoBtn.addEventListener('click', toggleAutoRefresh);
+    }
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        stopAutoRefresh();
+        mailHistory = [];
+        localStorage.removeItem('lovehub_tempmail_v25');
+        renderHistory();
+        showToast('Riwayat temp mail dihapus.');
+      });
+    }
+  }
+
   // Boot
   initAmbientParticles();
   initBgVideo();
@@ -1030,6 +1334,7 @@
   initNavigation();
   initDownloader();
   initStalker();
+  initTempMail();
   initAiChat();
   initGacha();
 })();
