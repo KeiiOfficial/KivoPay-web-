@@ -2286,6 +2286,138 @@
       padding: 10px 8px;
       font-size: 12px;
     }
+
+    /* Stalker Video Gallery & Inline Player */
+    .stalk-videos-section {
+      margin-top: 14px;
+      padding: 14px 16px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .stalk-videos-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .stalk-videos-header h4 {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .stalk-inline-player {
+      background: var(--bg-input);
+      border: 1px solid rgba(255, 77, 148, 0.36);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stalk-player-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .stalk-inline-player video {
+      width: 100%;
+      max-height: 340px;
+      border-radius: 10px;
+      background: #000;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .stalk-player-actions {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 8px;
+    }
+
+    .stalk-videos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .stalk-vid-card {
+      position: relative;
+      border-radius: 11px;
+      overflow: hidden;
+      background: #12101f;
+      border: 1px solid var(--border);
+      aspect-ratio: 9 / 14;
+      cursor: pointer;
+      padding: 0;
+      text-align: left;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .stalk-vid-card:active {
+      transform: scale(0.96);
+    }
+
+    .stalk-vid-card.playing {
+      border: 2px solid var(--primary-1);
+      box-shadow: 0 0 14px rgba(255, 77, 148, 0.45);
+    }
+
+    .stalk-vid-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .stalk-vid-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 35%, rgba(0, 0, 0, 0.85) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 6px;
+    }
+
+    .stalk-vid-play-badge {
+      align-self: flex-end;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(15, 13, 28, 0.72);
+      color: #fff;
+      font-size: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .stalk-vid-meta {
+      color: #fff;
+    }
+
+    .stalk-vid-views {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    }
+
+    .stalk-vid-caption {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      font-size: 9.5px;
+      line-height: 1.25;
+      color: rgba(255, 255, 255, 0.86);
+      margin-top: 2px;
+    }
   `;
 
   const styleEl = document.createElement('style');

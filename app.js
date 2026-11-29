@@ -516,7 +516,178 @@
       });
     }
 
+    let latestStalkVideos = [];
+    let activeStalkVideoUrl = '';
+    let lastStalkQuery = { username: '', secUid: '', userId: '' };
+
+    const stopStalkInlinePlayer = () => {
+      const pBox = $('stalkInlinePlayerBox');
+      const vidEl = $('stalkVideoPlayer');
+      if (vidEl) {
+        vidEl.pause();
+        vidEl.removeAttribute('src');
+        vidEl.load();
+      }
+      if (pBox) pBox.classList.add('hidden');
+      activeStalkVideoUrl = '';
+      document.querySelectorAll('.stalk-vid-card').forEach((c) => c.classList.remove('playing'));
+    };
+
+    const playStalkVideoItem = (item, cardEl) => {
+      if (!item || !item.videoUrl) {
+        showToast('Link video tidak tersedia.');
+        return;
+      }
+      activeStalkVideoUrl = item.videoUrl;
+      document.querySelectorAll('.stalk-vid-card').forEach((c) => c.classList.remove('playing'));
+      if (cardEl) cardEl.classList.add('playing');
+
+      const pBox = $('stalkInlinePlayerBox');
+      const vidEl = $('stalkVideoPlayer');
+      const titleEl = $('stalkActiveVideoTitle');
+      const openLinkEl = $('stalkOpenActiveLinkBtn');
+
+      if (titleEl) titleEl.textContent = (item.title || 'Video TikTok').slice(0, 48);
+      if (openLinkEl) openLinkEl.href = item.videoUrl;
+      if (pBox) pBox.classList.remove('hidden');
+
+      if (vidEl) {
+        if (item.cover) vidEl.poster = item.cover;
+        else vidEl.removeAttribute('poster');
+        vidEl.src = item.videoUrl;
+        vidEl.load();
+        const playPromise = vidEl.play();
+        if (playPromise && typeof playPromise.catch === 'function') playPromise.catch(() => {});
+      }
+      if (pBox) pBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    };
+
+    const loadStalkUserVideos = async (username, secUid = '', userId = '', isPrivate = false) => {
+      const sec = $('stalkVideosSection');
+      const grid = $('stalkVideosGrid');
+      const statusEl = $('stalkVideosStatus');
+      if (!sec || !grid || !statusEl) return;
+
+      stopStalkInlinePlayer();
+      latestStalkVideos = [];
+      grid.innerHTML = '';
+
+      if (selectedStalkPlatform !== 'tiktok') {
+        sec.classList.add('hidden');
+        return;
+      }
+
+      sec.classList.remove('hidden');
+      if (isPrivate) {
+        statusEl.textContent = '🔒 Akun privat — video tidak dapat ditampilkan.';
+        return;
+      }
+
+      statusEl.textContent = '⏳ Mengambil daftar video terbaru...';
+
+      const postRoutes = [];
+      if (username) {
+        postRoutes.push(`https://www.tikwm.com/api/user/posts?unique_id=${encodeURIComponent(username)}&count=9`);
+      }
+      if (secUid) {
+        postRoutes.push(`https://www.tikwm.com/api/user/posts?sec_uid=${encodeURIComponent(secUid)}&count=9`);
+      }
+      if (userId) {
+        postRoutes.push(`https://www.tikwm.com/api/user/posts?user_id=${encodeURIComponent(userId)}&count=9`);
+      }
+
+      let rawVideos = [];
+      for (const route of postRoutes) {
+        try {
+          const res = await fetchJsonSmart(route, 16000);
+          const list = res?.data?.videos || res?.data?.aweme_list || (Array.isArray(res?.data) ? res.data : []);
+          if (Array.isArray(list) && list.length > 0) {
+            rawVideos = list;
+            break;
+          }
+        } catch (e) {
+          console.warn('Stalk videos route failed:', route);
+        }
+      }
+
+      if (!rawVideos.length) {
+        statusEl.textContent = 'Belum ada video publik yang terbaca atau server sibuk.';
+        return;
+      }
+
+      latestStalkVideos = rawVideos.slice(0, 9).map((v) => ({
+        id: v.video_id || v.aweme_id || v.id || '',
+        title: (v.title || v.desc || 'Video TikTok').trim(),
+        cover: v.cover || v.origin_cover || v.ai_dynamic_cover || '',
+        videoUrl: v.hdplay || v.play || v.wmplay || '',
+        views: v.play_count ?? v.views ?? v.stats?.playCount ?? 0,
+        likes: v.digg_count ?? v.likes ?? v.stats?.diggCount ?? 0
+      })).filter((v) => v.videoUrl || v.cover);
+
+      statusEl.textContent = `Menampilkan ${latestStalkVideos.length} video terbaru • Klik untuk putar`;
+      grid.innerHTML = latestStalkVideos.map((v, idx) => `
+        <button type="button" class="stalk-vid-card" data-vidx="${idx}">
+          <img src="${escapeHtml(v.cover)}" alt="Cover Video" loading="lazy" referrerpolicy="no-referrer" />
+          <div class="stalk-vid-overlay">
+            <span class="stalk-vid-play-badge">▶</span>
+            <div class="stalk-vid-meta">
+              <span class="stalk-vid-views">👁️ ${formatNumber(v.views)}</span>
+              <span class="stalk-vid-caption">${escapeHtml(v.title || 'Tanpa judul')}</span>
+            </div>
+          </div>
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('.stalk-vid-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const item = latestStalkVideos[Number(card.dataset.vidx)];
+          playStalkVideoItem(item, card);
+        });
+      });
+    };
+
+    if ($('closeStalkPlayerBtn')) {
+      $('closeStalkPlayerBtn').addEventListener('click', stopStalkInlinePlayer);
+    }
+
+    if ($('refreshStalkVideosBtn')) {
+      $('refreshStalkVideosBtn').addEventListener('click', () => {
+        if (!lastStalkQuery.username) return;
+        loadStalkUserVideos(lastStalkQuery.username, lastStalkQuery.secUid, lastStalkQuery.userId, false);
+      });
+    }
+
+    if ($('stalkDownloadActiveBtn')) {
+      $('stalkDownloadActiveBtn').addEventListener('click', async () => {
+        if (!activeStalkVideoUrl) return;
+        const btn = $('stalkDownloadActiveBtn');
+        btn.disabled = true;
+        btn.textContent = '⏳ Mengunduh...';
+        try {
+          const res = await fetch(activeStalkVideoUrl, { referrerPolicy: 'no-referrer' });
+          if (!res.ok) throw new Error('CORS');
+          const blob = await res.blob();
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `LoveHub_TikTok_${lastStalkQuery.username || 'video'}_${Date.now()}.mp4`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 10000);
+          showToast('Download video dimulai!');
+        } catch (_) {
+          window.open(activeStalkVideoUrl, '_blank', 'noopener,noreferrer');
+          showToast('Membuka video untuk disimpan...');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '⬇️ Download No-WM';
+        }
+      });
+    }
+
     $('closeStalkResultBtn').addEventListener('click', () => {
+      stopStalkInlinePlayer();
       $('stalkResultCard').classList.add('hidden');
     });
 
@@ -739,6 +910,13 @@
 
       $('stalkResultCard').classList.remove('hidden');
       showToast('Data profil lengkap berhasil dimuat!');
+
+      lastStalkQuery = {
+        username,
+        secUid: u.secUid || '',
+        userId: userIdVal ? String(userIdVal) : ''
+      };
+      loadStalkUserVideos(username, u.secUid || '', userIdVal ? String(userIdVal) : '', isPrivate);
     });
   }
 
@@ -1704,7 +1882,7 @@
     if ($('welcomeAvatarOrb')) $('welcomeAvatarOrb').textContent = initial;
     if ($('welcomeLoginClock')) $('welcomeLoginClock').textContent = nowTime;
     if ($('welcomeGreetingSub')) {
-      $('welcomeGreetingSub').textContent = `${greeting}, @${cleanName}! Akses dashboard Love Hub v38 berhasil dibuka.`;
+      $('welcomeGreetingSub').textContent = `${greeting}, @${cleanName}! Akses dashboard Love Hub v39 berhasil dibuka.`;
     }
 
     spawnConfettiBurst();

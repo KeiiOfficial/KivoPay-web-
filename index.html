@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Love Hub v38 — Media Downloader, Profile Stalker, AI Chat & Love Gacha</title>
+  <title>Love Hub v39 — Media Downloader, Profile Stalker, AI Chat & Love Gacha</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -30,7 +30,7 @@
       <div class="welcome-crown-badge">✨ MEMBER VIP ACCESS ✨</div>
       <div class="welcome-avatar-orb pulse-glow" id="welcomeAvatarOrb">💖</div>
       <h2 class="welcome-gradient-title">Selamat Datang, <span id="welcomeSplashUser">@member</span>!</h2>
-      <p class="welcome-subtext" id="welcomeGreetingSub">Senang melihatmu kembali di Love Hub v38 by Keii Official.</p>
+      <p class="welcome-subtext" id="welcomeGreetingSub">Senang melihatmu kembali di Love Hub v39 by Keii Official.</p>
       <div class="welcome-stats-strip">
         <div class="w-pill"><span>⚡ Status</span><strong>Online</strong></div>
         <div class="w-pill"><span>🕒 Waktu</span><strong id="welcomeLoginClock">--:--</strong></div>
@@ -49,7 +49,7 @@
       <div class="brand-wrap">
         <div class="brand-logo pulse-glow">💖</div>
         <div>
-          <div class="brand-title">Love Hub v38</div>
+          <div class="brand-title">Love Hub v39</div>
           <div class="brand-sub">by Keii Official</div>
         </div>
       </div>
@@ -424,6 +424,32 @@
             <a class="btn-primary shimmer-btn" id="openProfileExternalBtn" href="#" target="_blank" rel="noopener noreferrer">🌐 Buka Profil Asli</a>
             <a class="btn-secondary" id="downloadAvatarHdBtn" href="#" target="_blank" rel="noopener noreferrer">🖼️ Foto HD</a>
             <button class="btn-secondary" id="copyStalkSummaryBtn" type="button">📋 Salin Info</button>
+          </div>
+
+          <!-- Galeri Video TikTok Langsung -->
+          <div class="stalk-videos-section hidden" id="stalkVideosSection">
+            <div class="stalk-videos-header">
+              <div>
+                <h4>🎬 Postingan Video Terbaru</h4>
+                <span class="muted small" id="stalkVideosStatus">Memuat daftar video publik...</span>
+              </div>
+              <button type="button" class="stalk-mini-copy" id="refreshStalkVideosBtn">🔄 Muat Ulang</button>
+            </div>
+
+            <!-- Inline Video Player saat kartu diklik -->
+            <div class="stalk-inline-player hidden pop-in" id="stalkInlinePlayerBox">
+              <div class="stalk-player-topbar">
+                <strong id="stalkActiveVideoTitle" style="font-size: 12.5px;">Memutar Video</strong>
+                <button type="button" class="text-danger-btn" id="closeStalkPlayerBtn" style="font-size: 11.5px;">✕ Tutup Video</button>
+              </div>
+              <video id="stalkVideoPlayer" controls playsinline preload="metadata" referrerpolicy="no-referrer"></video>
+              <div class="stalk-player-actions">
+                <button type="button" class="btn-primary shimmer-btn" id="stalkDownloadActiveBtn">⬇️ Download No-WM</button>
+                <a class="btn-secondary" id="stalkOpenActiveLinkBtn" href="#" target="_blank" rel="noopener noreferrer">🔗 Buka Video</a>
+              </div>
+            </div>
+
+            <div class="stalk-videos-grid" id="stalkVideosGrid"></div>
           </div>
         </div>
       </section>
