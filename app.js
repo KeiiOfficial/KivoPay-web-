@@ -113,22 +113,29 @@
     }
   }
 
-  async function fetchJsonSmart(url, timeoutMs = 8000) {
+  async function fetchJsonSmart(url, timeoutMs = 9500) {
     if (jsonCache.has(url)) {
       const cached = jsonCache.get(url);
       if (Date.now() - cached.ts < 120000) return cached.data;
     }
 
-    const directTimeout = Math.min(timeoutMs, 8500);
     try {
-      const directData = await fetchSingleJson(url, directTimeout);
+      const directData = await fetchSingleJson(url, timeoutMs);
       jsonCache.set(url, { ts: Date.now(), data: directData });
       return directData;
     } catch (_) {
-      const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`;
-      const proxyData = await fetchSingleJson(proxyUrl, Math.min(timeoutMs, 9000));
-      jsonCache.set(url, { ts: Date.now(), data: proxyData });
-      return proxyData;
+      const proxies = [
+        `https://corsproxy.io/?url=${encodeURIComponent(url)}`,
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`
+      ];
+      for (const proxyUrl of proxies) {
+        try {
+          const proxyData = await fetchSingleJson(proxyUrl, timeoutMs);
+          jsonCache.set(url, { ts: Date.now(), data: proxyData });
+          return proxyData;
+        } catch (__) {}
+      }
+      throw new Error('All fetch routes failed');
     }
   }
 
@@ -576,6 +583,25 @@
       if (pBox) pBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     };
 
+    const extractVideosFromResponse = (res) => {
+      if (!res) return [];
+      const candidates = [
+        res?.data?.videos,
+        res?.data?.aweme_list,
+        res?.data?.itemList,
+        res?.data?.items,
+        res?.data?.posts,
+        res?.result?.videos,
+        res?.result?.aweme_list,
+        Array.isArray(res?.data) ? res.data : null,
+        Array.isArray(res?.result) ? res.result : null
+      ];
+      for (const c of candidates) {
+        if (Array.isArray(c) && c.length > 0) return c;
+      }
+      return [];
+    };
+
     const loadStalkUserVideos = async (username, secUid = '', userId = '', isPrivate = false) => {
       const sec = $('stalkVideosSection');
       const grid = $('stalkVideosGrid');
@@ -597,58 +623,59 @@
         return;
       }
 
-      statusEl.textContent = '⏳ Mengambil daftar video terbaru...';
+      statusEl.textContent = '⏳ Mengambil daftar video terbaru (multi-server)...';
 
       const postRoutes = [];
       if (username) {
-        postRoutes.push(`https://www.tikwm.com/api/user/posts?unique_id=${encodeURIComponent(username)}&count=6`);
+        postRoutes.push(`https://www.tikwm.com/api/user/posts?unique_id=${encodeURIComponent(username)}&count=9`);
       }
       if (secUid) {
-        postRoutes.push(`https://www.tikwm.com/api/user/posts?sec_uid=${encodeURIComponent(secUid)}&count=6`);
+        postRoutes.push(`https://www.tikwm.com/api/user/posts?sec_uid=${encodeURIComponent(secUid)}&count=9`);
       }
       if (userId) {
-        postRoutes.push(`https://www.tikwm.com/api/user/posts?user_id=${encodeURIComponent(userId)}&count=6`);
+        postRoutes.push(`https://www.tikwm.com/api/user/posts?user_id=${encodeURIComponent(userId)}&count=9`);
+      }
+      if (username) {
+        postRoutes.push(`${API_BASE}/api/stalk/tiktok/posts?username=${encodeURIComponent(username)}`);
+        postRoutes.push(`${API_BASE}/api/stalk/tiktok?username=${encodeURIComponent(username)}`);
+        postRoutes.push(`https://www.tikwm.com/api/feed/search?keywords=${encodeURIComponent('@' + username)}&count=9`);
       }
 
       let rawVideos = [];
-      const primaryRoute = postRoutes[0];
-      if (primaryRoute) {
+      for (const route of postRoutes) {
         try {
-          const res = await fetchJsonSmart(primaryRoute, 6000);
-          const list = res?.data?.videos || res?.data?.aweme_list || (Array.isArray(res?.data) ? res.data : []);
-          if (Array.isArray(list) && list.length > 0) rawVideos = list;
+          const res = await fetchJsonSmart(route, 10000);
+          const list = extractVideosFromResponse(res);
+          if (list.length > 0) {
+            rawVideos = list;
+            break;
+          }
         } catch (e) {
-          console.warn('Primary stalk videos route failed:', primaryRoute);
-        }
-      }
-      if (!rawVideos.length && postRoutes.length > 1) {
-        for (const route of postRoutes.slice(1)) {
-          try {
-            const res = await fetchJsonSmart(route, 5500);
-            const list = res?.data?.videos || res?.data?.aweme_list || (Array.isArray(res?.data) ? res.data : []);
-            if (Array.isArray(list) && list.length > 0) {
-              rawVideos = list;
-              break;
-            }
-          } catch (_) {}
+          console.warn('Stalk videos route failed:', route);
         }
       }
 
       if (!rawVideos.length) {
-        statusEl.textContent = 'Belum ada video publik yang terbaca atau server sibuk.';
+        statusEl.textContent = 'Server feed TikTok membatasi daftar otomatis. Klik "Buka Profil Asli" atau putar lewat link video di bawah.';
         return;
       }
 
-      latestStalkVideos = rawVideos.slice(0, 6).map((v) => ({
-        id: v.video_id || v.aweme_id || v.id || '',
-        title: (v.title || v.desc || 'Video TikTok').trim(),
-        cover: v.cover || v.origin_cover || v.ai_dynamic_cover || '',
-        videoUrl: v.hdplay || v.play || v.wmplay || '',
-        views: v.play_count ?? v.views ?? v.stats?.playCount ?? 0,
-        likes: v.digg_count ?? v.likes ?? v.stats?.diggCount ?? 0
-      })).filter((v) => v.videoUrl || v.cover);
+      latestStalkVideos = rawVideos.slice(0, 9).map((v) => {
+        const vidId = v.video_id || v.aweme_id || v.id || '';
+        const fallbackWebUrl = vidId && username
+          ? `https://www.tiktok.com/@${encodeURIComponent(username)}/video/${encodeURIComponent(vidId)}`
+          : '';
+        return {
+          id: vidId,
+          title: (v.title || v.desc || 'Video TikTok').trim(),
+          cover: v.cover || v.origin_cover || v.ai_dynamic_cover || v.video?.cover || '',
+          videoUrl: v.hdplay || v.play || v.wmplay || v.video?.playAddr || fallbackWebUrl,
+          views: v.play_count ?? v.views ?? v.stats?.playCount ?? 0,
+          likes: v.digg_count ?? v.likes ?? v.stats?.diggCount ?? 0
+        };
+      }).filter((v) => v.videoUrl || v.cover);
 
-      statusEl.textContent = `Menampilkan ${latestStalkVideos.length} video terbaru • Klik untuk putar`;
+      statusEl.textContent = `Menampilkan ${latestStalkVideos.length} video terbaru • Klik kartu untuk putar`;
       grid.innerHTML = latestStalkVideos.map((v, idx) => `
         <button type="button" class="stalk-vid-card" data-vidx="${idx}">
           <img src="${escapeHtml(v.cover)}" alt="Cover Video" loading="lazy" referrerpolicy="no-referrer" />
@@ -1965,7 +1992,7 @@
     if ($('welcomeAvatarOrb')) $('welcomeAvatarOrb').textContent = initial;
     if ($('welcomeLoginClock')) $('welcomeLoginClock').textContent = nowTime;
     if ($('welcomeGreetingSub')) {
-      $('welcomeGreetingSub').textContent = `${greeting}, @${cleanName}! Akses dashboard Love Hub v41 berhasil dibuka.`;
+      $('welcomeGreetingSub').textContent = `${greeting}, @${cleanName}! Akses dashboard Love Hub v42 berhasil dibuka.`;
     }
 
     spawnConfettiBurst();
