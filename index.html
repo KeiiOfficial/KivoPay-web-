@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Love Hub v33 — Media Downloader, Profile Stalker, AI Chat & Love Gacha</title>
+  <title>Love Hub v34 — Media Downloader, Profile Stalker, AI Chat & Love Gacha</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -30,7 +30,7 @@
       <div class="brand-wrap">
         <div class="brand-logo pulse-glow">💖</div>
         <div>
-          <div class="brand-title">Love Hub v33</div>
+          <div class="brand-title">Love Hub v34</div>
           <div class="brand-sub">by Keii Official</div>
         </div>
       </div>
@@ -99,37 +99,54 @@
         </span>
         <button type="button" class="text-danger-btn" id="drawerLogoutBtn">🚪 Logout</button>
       </div>
-      <button type="button" class="hidden-admin-trigger" data-tab="admin">
+      <button type="button" class="hidden-admin-trigger" id="drawerAdminBtn" data-tab="admin">
         <span>🛡️ Panel Admin</span>
         <small>Log &amp; Template</small>
       </button>
     </div>
   </aside>
 
-  <!-- GERBANG LOGIN MEMBER (WAJIB SEBELUM MASUK DASHBOARD) -->
-  <div class="login-gate-overlay" id="memberLoginGate">
-    <div class="card hero-card glass-panel login-gate-card pop-in">
-      <div class="badge-row">
-        <span class="pill-badge pink">🔐 LOGIN MEMBER</span>
-        <span class="pill-badge cyan">Love Hub v33</span>
-      </div>
-      <h2>Selamat Datang di Love Hub</h2>
-      <p class="muted">Silakan login terlebih dahulu menggunakan username dan password untuk membuka dashboard.</p>
-
-      <div class="auth-note-box">
-        <strong>note :</strong> login cuman membutuhkan username dan password, tanpa email tanpa nomor telepon
+  <!-- HALAMAN LOGIN MEMBER (TAMPIL PENUH SEBELUM MASUK WEBSITE) -->
+  <section class="auth-screen" id="memberLoginGate" aria-label="Halaman Login Member">
+    <div class="auth-card glass-panel pop-in">
+      <div class="auth-brand-header">
+        <div class="auth-logo-circle pulse-glow">💖</div>
+        <h1>Love Hub</h1>
+        <p class="muted">Masuk ke akun member untuk mengakses dashboard</p>
       </div>
 
-      <form id="gateLoginForm" class="tempmail-form-stack" style="margin-top: 14px;">
-        <input type="text" id="gateUsernameInput" placeholder="Masukkan Username" autocomplete="username" required />
-        <input type="password" id="gatePasswordInput" placeholder="Masukkan Password" autocomplete="current-password" required />
-        <button class="btn-primary shimmer-btn full-width" id="gateLoginBtn" type="submit">🚀 Masuk ke Dashboard</button>
+      <form id="gateLoginForm" class="auth-form" novalidate>
+        <div class="auth-field">
+          <label for="gateUsernameInput">Username</label>
+          <input type="text" id="gateUsernameInput" placeholder="Masukkan username kamu" autocomplete="username" required />
+        </div>
+
+        <div class="auth-field">
+          <label for="gatePasswordInput">Password</label>
+          <div class="auth-pass-wrap">
+            <input type="password" id="gatePasswordInput" placeholder="Masukkan password kamu" autocomplete="current-password" required />
+            <button type="button" class="auth-eye-btn" id="toggleGatePassBtn" aria-label="Lihat Password">👁️</button>
+          </div>
+        </div>
+
+        <div class="auth-note-box">
+          <strong>note :</strong> login cuman membutuhkan username dan password, tanpa email tanpa nomor telepon
+        </div>
+
+        <button class="btn-primary shimmer-btn full-width auth-submit-btn" id="gateLoginBtn" type="submit">
+          Masuk
+        </button>
       </form>
+
+      <div class="auth-card-footer">
+        <span class="muted small">by Keii Official</span>
+        <button type="button" class="auth-subtle-admin-link" id="gateAdminShortcutBtn">Admin</button>
+      </div>
     </div>
-  </div>
+  </section>
 
   <!-- Main App Shell -->
-  <div class="app-shell locked-shell" id="mainAppShell">
+  <div class="app-shell hidden" id="mainAppShell">
     <!-- Video Banner di atas Header (Menyatu & Rapi) -->
     <section class="top-video-strip" id="aboveHeaderVideoCard" aria-label="Video Header">
       <div class="top-video-frame" id="headerVideoStage">

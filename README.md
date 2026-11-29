@@ -1,4 +1,4 @@
-# Love Hub v33 — by Keii Official
+# Love Hub v34 — by Keii Official
 
 - **Tab Terpisah `🧰 Tools`**: Kecocokan Nama Pasangan, Ramalan Jodoh, Zodiak, dan Kode Pos (Siputzx API)
 - **Tab `🎰 Gacha`**: Fokus Spin Kartu Gacha & Kalkulator Kecocokan Nama cepat
