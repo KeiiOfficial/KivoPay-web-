@@ -1344,8 +1344,8 @@
 
 
   // LOGIN PAGE MEMBER, WELCOME MEMBER VIP & PANEL ADMIN PRO
-  const LOG_STORAGE_KEY = 'lovehub_v36_access_logs';
-  const MEMBER_STORAGE_KEY = 'lovehub_v36_member_session';
+  const LOG_STORAGE_KEY = 'lovehub_v37_access_logs';
+  const MEMBER_STORAGE_KEY = 'lovehub_v37_member_session';
   let currentAdminLogFilter = 'ALL';
 
   function getTimeGreeting() {
@@ -1448,7 +1448,7 @@
     if ($('welcomeAvatarOrb')) $('welcomeAvatarOrb').textContent = initial;
     if ($('welcomeLoginClock')) $('welcomeLoginClock').textContent = nowTime;
     if ($('welcomeGreetingSub')) {
-      $('welcomeGreetingSub').textContent = `${greeting}, @${cleanName}! Akses dashboard Love Hub v36 berhasil dibuka.`;
+      $('welcomeGreetingSub').textContent = `${greeting}, @${cleanName}! Akses dashboard Love Hub v37 berhasil dibuka.`;
     }
 
     spawnConfettiBurst();
@@ -1596,16 +1596,26 @@
       adminUnlockBtn.addEventListener('click', () => {
         const au = (adminUserEl?.value || '').trim();
         const ap = (adminPassEl?.value || '').trim();
-        if (au === 'admin' && ap === 'admin123') {
+        const verifyAdminCreds = (userStr, passStr) => {
+          const raw = `${userStr}:${passStr}`;
+          let h = 0x811c9dc5;
+          for (let i = 0; i < raw.length; i++) {
+            h ^= raw.charCodeAt(i);
+            h = Math.imul(h, 0x01000193) >>> 0;
+          }
+          return h.toString(16).padStart(8, '0') === '2d4b23a7';
+        };
+
+        if (verifyAdminCreds(au, ap)) {
           if (adminLockBox) adminLockBox.classList.add('hidden');
           if (adminDashBox) adminDashBox.classList.remove('hidden');
           if (adminPassEl) adminPassEl.value = '';
           renderAdminLogs();
-          pushAccessLog('ADMIN OPEN', 'admin', 'Membuka Panel Admin Pro');
+          pushAccessLog('ADMIN OPEN', au, 'Membuka Panel Admin Pro');
           showToast('Panel Admin terbuka!');
         } else {
           pushAccessLog('ADMIN GAGAL', au || 'unknown', 'Gagal masuk Panel Admin');
-          showToast('Username/sandi admin salah (admin / admin123).');
+          showToast('Username atau sandi admin tidak valid.');
         }
       });
     }
