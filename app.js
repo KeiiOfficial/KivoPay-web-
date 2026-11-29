@@ -611,16 +611,26 @@
       }
 
       let rawVideos = [];
-      for (const route of postRoutes) {
+      const primaryRoute = postRoutes[0];
+      if (primaryRoute) {
         try {
-          const res = await fetchJsonSmart(route, 7500);
+          const res = await fetchJsonSmart(primaryRoute, 6000);
           const list = res?.data?.videos || res?.data?.aweme_list || (Array.isArray(res?.data) ? res.data : []);
-          if (Array.isArray(list) && list.length > 0) {
-            rawVideos = list;
-            break;
-          }
+          if (Array.isArray(list) && list.length > 0) rawVideos = list;
         } catch (e) {
-          console.warn('Stalk videos route failed:', route);
+          console.warn('Primary stalk videos route failed:', primaryRoute);
+        }
+      }
+      if (!rawVideos.length && postRoutes.length > 1) {
+        for (const route of postRoutes.slice(1)) {
+          try {
+            const res = await fetchJsonSmart(route, 5500);
+            const list = res?.data?.videos || res?.data?.aweme_list || (Array.isArray(res?.data) ? res.data : []);
+            if (Array.isArray(list) && list.length > 0) {
+              rawVideos = list;
+              break;
+            }
+          } catch (_) {}
         }
       }
 
@@ -1255,14 +1265,41 @@
     });
   }
 
+  const SHARED_ANIME_VIDEO_URL = 'https://files.catbox.moe/ngfcr9.mp4';
+  let sharedVideoBlobUrl = '';
+  let sharedVideoFetchPromise = null;
+
+  function getCachedAnimeVideoSrc() {
+    if (sharedVideoBlobUrl) return Promise.resolve(sharedVideoBlobUrl);
+    if (sharedVideoFetchPromise) return sharedVideoFetchPromise;
+
+    sharedVideoFetchPromise = (async () => {
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 14000);
+        const res = await fetch(SHARED_ANIME_VIDEO_URL, {
+          referrerPolicy: 'no-referrer',
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+        if (!res.ok) throw new Error('Stream HTTP ' + res.status);
+        const blob = await res.blob();
+        sharedVideoBlobUrl = URL.createObjectURL(blob);
+        return sharedVideoBlobUrl;
+      } catch (_) {
+        return SHARED_ANIME_VIDEO_URL;
+      }
+    })();
+
+    return sharedVideoFetchPromise;
+  }
+
   function initBgVideo() {
     const wrap = $('bgVideoWrap');
     const video = $('bgAnimeVideo');
     const btn = $('bgVideoToggleBtn');
     const icon = $('bgVideoIcon');
     if (!wrap || !video || !btn) return;
-
-    const remoteVideoUrl = 'https://files.catbox.moe/ngfcr9.mp4';
 
     video.defaultMuted = true;
     video.muted = true;
@@ -1281,9 +1318,10 @@
       if (p && typeof p.catch === 'function') p.catch(() => {});
     };
 
-    const ensureSource = () => {
+    const ensureSource = async () => {
       if (!video.getAttribute('src')) {
-        video.src = remoteVideoUrl;
+        const resolvedSrc = await getCachedAnimeVideoSrc();
+        video.src = resolvedSrc;
         video.load();
       }
       tryPlay();
@@ -1297,27 +1335,30 @@
         ensureSource();
       } else {
         video.pause();
+        video.removeAttribute('src');
+        video.load();
       }
       localStorage.setItem('lovehub_bg_video', enabled ? 'on' : 'off');
     };
 
+    // Default OFF on fresh load so only 1 lightweight header video runs smoothly on mobile
     const saved = localStorage.getItem('lovehub_bg_video');
-    const bgEnabled = saved !== 'off';
+    const bgEnabled = saved === 'on';
     wrap.classList.toggle('hidden-bg', !bgEnabled);
     if (icon) icon.textContent = bgEnabled ? '🎬' : '🚫';
     btn.title = bgEnabled ? 'Matikan Background Video' : 'Nyalakan Background Video';
     if (bgEnabled) {
-      setTimeout(() => ensureSource(), 600);
+      setTimeout(() => ensureSource(), 1200);
     }
 
     btn.addEventListener('click', () => {
       const isCurrentlyOn = !wrap.classList.contains('hidden-bg');
       applyBgState(!isCurrentlyOn);
-      showToast(!isCurrentlyOn ? 'Background anime dinyalakan 🎬' : 'Background anime dimatikan');
+      showToast(!isCurrentlyOn ? 'Background anime dinyalakan 🎬' : 'Background anime dimatikan (mode ringan)');
     });
 
     const resumeOnFirstTouch = () => {
-      if (!wrap.classList.contains('hidden-bg') && video.paused) {
+      if (!wrap.classList.contains('hidden-bg') && video.paused && video.getAttribute('src')) {
         tryPlay();
       }
       document.removeEventListener('pointerdown', resumeOnFirstTouch);
@@ -1335,9 +1376,9 @@
     const fallbackMsg = $('headerFallbackMsg');
     if (!vid) return;
 
-    const videoUrl = 'https://files.catbox.moe/ngfcr9.mp4';
     let streamError = false;
     let audioUnlocked = false;
+    let isBuffering = false;
 
     const hasRealVideoFrames = () => vid.readyState >= 2 && vid.videoWidth > 0 && !streamError;
 
@@ -1350,7 +1391,7 @@
         } else if (streamError) {
           fallbackMsg.textContent = 'Stream video tidak aktif di browser ini';
         } else {
-          fallbackMsg.textContent = 'Memuat video header…';
+          fallbackMsg.textContent = 'Menyiapkan video header…';
         }
       }
 
@@ -1359,25 +1400,36 @@
       if (soundBtn) soundBtn.classList.toggle('unmuted', audioUnlocked);
 
       if (statusBadge) {
-        if (audioUnlocked) {
+        if (isBuffering && !realFrames) {
+          statusBadge.textContent = '⏳ Memuat Video…';
+        } else if (audioUnlocked) {
           statusBadge.textContent = '🔊 Video Header • Audio Aktif';
         } else {
           statusBadge.textContent = realFrames
             ? '🎬 Video Header • Muted'
-            : '🎬 Video Header • Memuat';
+            : '🎬 Video Header • Siap';
         }
       }
     };
 
-    vid.src = videoUrl;
-    vid.muted = true;
-    vid.load();
-    const initialPlay = vid.play();
-    if (initialPlay && typeof initialPlay.catch === 'function') initialPlay.catch(() => {});
+    const bootHeaderStream = async () => {
+      isBuffering = true;
+      syncUI();
+      const resolvedSrc = await getCachedAnimeVideoSrc();
+      vid.src = resolvedSrc;
+      vid.muted = true;
+      vid.load();
+      const initialPlay = vid.play();
+      if (initialPlay && typeof initialPlay.catch === 'function') initialPlay.catch(() => {});
+    };
+
+    // Start after main UI paints so initial render feels instant
+    setTimeout(bootHeaderStream, 250);
     syncUI();
 
     vid.addEventListener('loadeddata', () => {
       streamError = false;
+      isBuffering = false;
       vid.muted = !audioUnlocked;
       const p = vid.play();
       if (p && typeof p.catch === 'function') p.catch(() => {});
@@ -1386,11 +1438,23 @@
 
     vid.addEventListener('canplay', () => {
       streamError = false;
+      isBuffering = false;
+      syncUI();
+    });
+
+    vid.addEventListener('waiting', () => {
+      isBuffering = true;
+      syncUI();
+    });
+
+    vid.addEventListener('playing', () => {
+      isBuffering = false;
       syncUI();
     });
 
     vid.addEventListener('error', () => {
       streamError = true;
+      isBuffering = false;
       syncUI();
     });
 
@@ -1901,7 +1965,7 @@
     if ($('welcomeAvatarOrb')) $('welcomeAvatarOrb').textContent = initial;
     if ($('welcomeLoginClock')) $('welcomeLoginClock').textContent = nowTime;
     if ($('welcomeGreetingSub')) {
-      $('welcomeGreetingSub').textContent = `${greeting}, @${cleanName}! Akses dashboard Love Hub v40 berhasil dibuka.`;
+      $('welcomeGreetingSub').textContent = `${greeting}, @${cleanName}! Akses dashboard Love Hub v41 berhasil dibuka.`;
     }
 
     spawnConfettiBurst();

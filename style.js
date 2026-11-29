@@ -87,7 +87,8 @@
       height: 100%;
       object-fit: cover;
       object-position: center;
-      filter: contrast(1.06) saturate(1.05);
+      transform: translateZ(0);
+      will-change: transform;
     }
 
     .bg-video-overlay {
@@ -233,6 +234,8 @@
       object-position: center;
       position: relative;
       z-index: 1;
+      transform: translateZ(0);
+      will-change: transform;
     }
 
     .top-video-art {
