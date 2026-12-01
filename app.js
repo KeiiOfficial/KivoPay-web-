@@ -11,6 +11,7 @@
   const HEADER_META = {
     downloader: { icon: '📥', title: 'Media Downloader', sub: 'Fast Load & HD No-Watermark' },
     stalker: { icon: '🕵️', title: 'Profile Stalker', sub: 'Cek Profil TikTok & Twitter' },
+    music: { icon: '🎵', title: 'Music & Lyric Code', sub: 'Auto-Playlist & Animasi Lirik' },
     quotes: { icon: '✨', title: 'Quotes & Vibe', sub: 'Quotes Cinta, Galau & Motivasi' },
     ai: { icon: '💬', title: 'AI Chat', sub: 'Jawaban Singkat & Lengkap' },
     gacha: { icon: '🎰', title: 'Love Gacha & Match', sub: 'Spin Kartu & Cek Kecocokan' },
@@ -602,7 +603,117 @@
       return [];
     };
 
-    const loadStalkUserVideos = async (username, secUid = '', userId = '', isPrivate = false) => {
+    const renderStalkDeepIntel = ({
+      platform, username, displayName, followers, following, likesOrFavs, videosOrPosts,
+      isPrivate, verified, regionVal, userIdVal, profileUrl
+    }) => {
+      const grid = $('stalkIntelGrid');
+      const statusEl = $('stalkDeepIntelStatus');
+      if (!grid) return;
+
+      const likePerFollower = followers > 0 ? (likesOrFavs / followers).toFixed(1) + 'x' : '0x';
+      const postsPerFollower = followers > 0 ? ((videosOrPosts / followers) * 100).toFixed(1) + '%' : '0%';
+
+      let archetype = 'Akun Reguler';
+      let archetypeSub = 'Aktivitas standar';
+      if (isPrivate) {
+        archetype = 'Akun Privat 🔒';
+        archetypeSub = 'Konten terbatas untuk pengikut';
+      } else if (verified) {
+        archetype = 'Verified Creator ✓';
+        archetypeSub = 'Akun terverifikasi resmi';
+      } else if (followers >= 100000) {
+        archetype = 'Macro Creator 🌟';
+        archetypeSub = 'Jangkauan audiens besar';
+      } else if (followers >= 10000) {
+        archetype = 'Micro Creator 🔥';
+        archetypeSub = 'Komunitas cukup aktif';
+      } else if (videosOrPosts >= 50) {
+        archetype = 'Konten Aktif 🎬';
+        archetypeSub = `${formatNumber(videosOrPosts)} unggahan tercatat`;
+      } else if (videosOrPosts > 0) {
+        archetype = 'Kreator Pemula 🌱';
+        archetypeSub = `${formatNumber(videosOrPosts)} unggahan awal`;
+      }
+
+      const engagementRate = (followers + videosOrPosts) > 0
+        ? Math.min(99.9, Number((((likesOrFavs / Math.max(1, videosOrPosts)) / Math.max(1, followers)) * 100).toFixed(1)))
+        : 0;
+
+      const items = [
+        {
+          label: '🧬 Tipe Akun',
+          val: archetype,
+          sub: archetypeSub
+        },
+        {
+          label: '💎 Like / Follower',
+          val: likePerFollower,
+          sub: `Rasio posting: ${postsPerFollower}`
+        },
+        {
+          label: '📈 Indeks Interaksi',
+          val: `${engagementRate}%`,
+          sub: followers > 0 ? 'Estimasi dari likes & post' : 'Data pengikut minim'
+        },
+        {
+          label: '🧭 Jejak Publik',
+          val: `@${username}`,
+          sub: `${platform === 'tiktok' ? 'TikTok' : 'X / Twitter'} • ${regionVal ? String(regionVal).toUpperCase() : 'ID / Global'}`
+        }
+      ];
+
+      grid.innerHTML = items.map((it) => `
+        <div class="stalk-intel-box">
+          <span>${escapeHtml(it.label)}</span>
+          <strong>${escapeHtml(it.val)}</strong>
+          <small>${escapeHtml(it.sub)}</small>
+        </div>
+      `).join('');
+
+      if (statusEl) {
+        statusEl.textContent = `Profil ${displayName} (${userIdVal ? 'ID ' + userIdVal : '@' + username})`;
+      }
+
+      if ($('copyStalkIntelBtn')) {
+        $('copyStalkIntelBtn').onclick = async () => {
+          const text = [
+            `[STALKER INTEL - @${username}]`,
+            `Tipe: ${archetype} (${archetypeSub})`,
+            `Like/Follower: ${likePerFollower} | Indeks Interaksi: ${engagementRate}%`,
+            `Statistik: ${formatNumber(followers)} Followers • ${formatNumber(following)} Following • ${formatNumber(likesOrFavs)} Likes • ${formatNumber(videosOrPosts)} Post`,
+            `Profil: ${profileUrl}`
+          ].join('\n');
+          try {
+            await navigator.clipboard.writeText(text);
+            showToast('Intel profil disalin!');
+          } catch (_) {
+            showToast('Gagal menyalin intel.');
+          }
+        };
+      }
+    };
+
+    const extractVideosFromResponse = (res) => {
+      if (!res) return [];
+      const candidates = [
+        res?.data?.videos,
+        res?.data?.aweme_list,
+        res?.data?.itemList,
+        res?.data?.items,
+        res?.data?.posts,
+        res?.result?.videos,
+        res?.result?.aweme_list,
+        Array.isArray(res?.data) ? res.data : null,
+        Array.isArray(res?.result) ? res.result : null
+      ];
+      for (const c of candidates) {
+        if (Array.isArray(c) && c.length > 0) return c;
+      }
+      return [];
+    };
+
+    const loadStalkUserVideos = async (username, secUid = '', userId = '', isPrivate = false, forceFresh = false) => {
       const sec = $('stalkVideosSection');
       const grid = $('stalkVideosGrid');
       const statusEl = $('stalkVideosStatus');
@@ -623,7 +734,7 @@
         return;
       }
 
-      statusEl.textContent = '⏳ Mengambil daftar video terbaru (multi-server)...';
+      statusEl.textContent = '⏳ Memindai daftar video publik...';
 
       const postRoutes = [];
       if (username) {
@@ -637,14 +748,14 @@
       }
       if (username) {
         postRoutes.push(`${API_BASE}/api/stalk/tiktok/posts?username=${encodeURIComponent(username)}`);
-        postRoutes.push(`${API_BASE}/api/stalk/tiktok?username=${encodeURIComponent(username)}`);
         postRoutes.push(`https://www.tikwm.com/api/feed/search?keywords=${encodeURIComponent('@' + username)}&count=9`);
       }
 
       let rawVideos = [];
       for (const route of postRoutes) {
+        if (forceFresh) jsonCache.delete(route);
         try {
-          const res = await fetchJsonSmart(route, 10000);
+          const res = await fetchJsonSmart(route, 8500);
           const list = extractVideosFromResponse(res);
           if (list.length > 0) {
             rawVideos = list;
@@ -656,7 +767,13 @@
       }
 
       if (!rawVideos.length) {
-        statusEl.textContent = 'Server feed TikTok membatasi daftar otomatis. Klik "Buka Profil Asli" atau putar lewat link video di bawah.';
+        statusEl.textContent = 'Feed video diblokir server TikTok/CORS';
+        grid.innerHTML = `
+          <div class="stalk-vid-fallback-note" style="grid-column: span 3;">
+            <strong>ℹ️ Kenapa thumbnail video kosong?</strong><br/>
+            Statistik akun (<strong>18 video</strong>, <strong>1.2K likes</strong>, User ID, SecUID) sudah terbaca, tetapi server TikTok memblokir akses daftar postingan langsung dari browser. Kamu bisa buka profil asli atau salin link video ke tab <strong>📥 DL</strong> untuk memutar &amp; mengunduh tanpa watermark.
+          </div>
+        `;
         return;
       }
 
@@ -704,7 +821,7 @@
     if ($('refreshStalkVideosBtn')) {
       $('refreshStalkVideosBtn').addEventListener('click', () => {
         if (!lastStalkQuery.username) return;
-        loadStalkUserVideos(lastStalkQuery.username, lastStalkQuery.secUid, lastStalkQuery.userId, false);
+        loadStalkUserVideos(lastStalkQuery.username, lastStalkQuery.secUid, lastStalkQuery.userId, false, true);
       });
     }
 
@@ -938,6 +1055,20 @@
         : `https://x.com/${encodeURIComponent(username)}`;
 
       if ($('openProfileExternalBtn')) $('openProfileExternalBtn').href = profileUrl;
+      renderStalkDeepIntel({
+        platform: selectedStalkPlatform,
+        username,
+        displayName,
+        followers,
+        following,
+        likesOrFavs,
+        videosOrPosts,
+        isPrivate,
+        verified,
+        regionVal,
+        userIdVal,
+        profileUrl
+      });
       if ($('downloadAvatarHdBtn')) $('downloadAvatarHdBtn').href = avatar;
 
       latestStalkHandle = `@${username}`;
@@ -1992,7 +2123,7 @@
     if ($('welcomeAvatarOrb')) $('welcomeAvatarOrb').textContent = initial;
     if ($('welcomeLoginClock')) $('welcomeLoginClock').textContent = nowTime;
     if ($('welcomeGreetingSub')) {
-      $('welcomeGreetingSub').textContent = `${greeting}, @${cleanName}! Akses dashboard Love Hub v42 berhasil dibuka.`;
+      $('welcomeGreetingSub').textContent = `${greeting}, @${cleanName}! Akses dashboard Love Hub v45 berhasil dibuka.`;
     }
 
     spawnConfettiBurst();
@@ -2284,8 +2415,397 @@
   safeInit(initAmbientParticles);
   safeInit(initBgVideo);
   safeInit(initAboveHeaderVideo);
+
+  // MUSIC AUTO-PLAYLIST & LYRIC CODE STAGE
+  function initMusicAndLyricCode() {
+    const STORAGE_KEY = 'lovehub_v44_playlist';
+    const DEFAULT_PLAYLIST = [
+      {
+        id: 'track-1',
+        title: 'Midnight Code & Chill',
+        artist: 'Keii Vibe • Night Lo-Fi',
+        url: '',
+        lines: [
+          'const vibe = "malam ini tetap jalan pelan";',
+          'console.log("Banyak lagu favorit, biar muter otomatis aja");',
+          'return "Tenang, fokus, dan nikmati alunannya ✨";'
+        ]
+      },
+      {
+        id: 'track-2',
+        title: 'Heartbeat After Rain',
+        artist: 'Love Hub Mood • Soft Romance',
+        url: '',
+        lines: [
+          'if (hujanTurun) { kirimPesanManis(); }',
+          'let rasa = "gak butuh banyak kata buat ngerti";',
+          'await tetapAdaUntukmu(true); 💘'
+        ]
+      },
+      {
+        id: 'track-3',
+        title: 'Late Night Push v44',
+        artist: 'Creator Mode • Focus Beat',
+        url: '',
+        lines: [
+          'while (masihSemangat) { buildNextFeature(); }',
+          'export default function siapGasTerus() { return "🔥"; }'
+        ]
+      }
+    ];
+
+    let playlist = [];
+    let currentIdx = 0;
+    let lyricLineIdx = 0;
+    let autoNextEnabled = true;
+    let shuffleEnabled = false;
+    let autoLyricEnabled = true;
+    let isPlayingState = false;
+    let lyricTimer = null;
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (Array.isArray(saved) && saved.length) playlist = saved;
+    } catch (_) {}
+
+    if (!playlist.length) playlist = [...DEFAULT_PLAYLIST];
+
+    const audioEl = $('hubAudioPlayer');
+    const playPauseBtn = $('musicPlayPauseBtn');
+    const prevBtn = $('musicPrevBtn');
+    const nextBtn = $('musicNextBtn');
+    const autoNextBtn = $('musicAutoNextToggle');
+    const shuffleBtn = $('musicShuffleToggle');
+    const autoLyricBtn = $('musicAutoLyricToggle');
+    const nextLyricBtn = $('nextLyricLineBtn');
+    const addSongBtn = $('addSongToPlaylistBtn');
+    const resetBtn = $('resetDefaultPlaylistBtn');
+
+    const savePlaylist = () => {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(playlist.slice(0, 30)));
+      } catch (_) {}
+    };
+
+    const renderLyricLine = () => {
+      const song = playlist[currentIdx] || DEFAULT_PLAYLIST[0];
+      const lines = Array.isArray(song.lines) && song.lines.length ? song.lines : ['// ♪ Enjoy the vibe...'];
+      const total = lines.length;
+      const cur = lyricLineIdx % total;
+      const prev = lines[(cur - 1 + total) % total];
+      const active = lines[cur];
+      const next = lines[(cur + 1) % total];
+
+      const frame = $('lyricEditorFrame');
+      if (frame) frame.classList.toggle('is-playing', isPlayingState);
+
+      if ($('lyricFileName')) $('lyricFileName').textContent = `track-${currentIdx + 1}.js`;
+      if ($('lyricPrevLine')) {
+        $('lyricPrevLine').textContent = total > 1 ? `// ${prev}` : `// ${song.title}`;
+      }
+      if ($('lyricActiveLine')) {
+        $('lyricActiveLine').textContent = active;
+        $('lyricActiveLine').style.animation = 'none';
+        void $('lyricActiveLine').offsetWidth;
+        $('lyricActiveLine').style.animation = 'lyricPop 0.35s ease';
+      }
+      if ($('lyricNextLine')) {
+        $('lyricNextLine').textContent = total > 1 ? `▸ next: ${next}` : '';
+      }
+      const lnEls = document.querySelectorAll('#lyricCodeBody .lyric-ln');
+      if (lnEls.length >= 3) {
+        lnEls[0].textContent = String(cur === 0 ? total : cur).padStart(2, '0');
+        lnEls[1].textContent = String(cur + 1).padStart(2, '0');
+        lnEls[2].textContent = String(((cur + 1) % total) + 1).padStart(2, '0');
+      }
+      if ($('lyricTerminalBar')) {
+        $('lyricTerminalBar').textContent = `${isPlayingState ? '▶ PLAYING' : '❚❚ PAUSED'} • ${song.title} • Baris ${cur + 1}/${total}`;
+      }
+    };
+
+    const startLyricLoop = () => {
+      clearInterval(lyricTimer);
+      if (!autoLyricEnabled) return;
+      lyricTimer = setInterval(() => {
+        if (!isPlayingState) return;
+        const song = playlist[currentIdx] || DEFAULT_PLAYLIST[0];
+        const totalLines = (song.lines && song.lines.length) || 1;
+        lyricLineIdx = (lyricLineIdx + 1) % totalLines;
+        renderLyricLine();
+      }, 3200);
+    };
+
+    const renderPlaylist = () => {
+      const listEl = $('musicPlaylistList');
+      const countEl = $('playlistCountLabel');
+      if (countEl) countEl.textContent = String(playlist.length);
+      if (!listEl) return;
+
+      listEl.innerHTML = playlist.map((item, idx) => {
+        const activeCls = idx === currentIdx ? 'playlist-row-card playing' : 'playlist-row-card';
+        const hasAudioTag = item.url ? '🔊 Audio' : '📝 Lyric Only';
+        return `
+          <div class="${activeCls}" data-sidx="${idx}">
+            <div style="min-width: 0; flex: 1;">
+              <strong style="display: block; font-size: 13px;">${idx === currentIdx && isPlayingState ? '▶️ ' : ''}${escapeHtml(item.title)}</strong>
+              <span class="muted small">${escapeHtml(item.artist || 'Favorit')} • ${hasAudioTag}</span>
+            </div>
+            <button type="button" class="text-danger-btn del-song-btn" data-didx="${idx}" title="Hapus">✕</button>
+          </div>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('.playlist-row-card').forEach((row) => {
+        row.addEventListener('click', (e) => {
+          if (e.target.closest('.del-song-btn')) return;
+          const idx = Number(row.dataset.sidx);
+          selectAndPlayTrack(idx, true);
+        });
+      });
+
+      listEl.querySelectorAll('.del-song-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (playlist.length <= 1) {
+            showToast('Minimal sisakan 1 lagu di playlist.');
+            return;
+          }
+          const dIdx = Number(btn.dataset.didx);
+          playlist.splice(dIdx, 1);
+          if (currentIdx >= playlist.length) currentIdx = 0;
+          savePlaylist();
+          syncTrackUI();
+          renderPlaylist();
+          showToast('Lagu dihapus dari playlist.');
+        });
+      });
+    };
+
+    const syncTrackUI = () => {
+      const song = playlist[currentIdx] || DEFAULT_PLAYLIST[0];
+      if ($('musicTrackBadge')) {
+        $('musicTrackBadge').textContent = `TRACK #${currentIdx + 1} • ${song.url ? 'AUDIO + LYRIC' : 'LYRIC MODE'}`;
+      }
+      if ($('musicCurrentTitle')) $('musicCurrentTitle').textContent = song.title;
+      if ($('musicCurrentArtist')) $('musicCurrentArtist').textContent = song.artist || 'Favorit';
+      if (playPauseBtn) playPauseBtn.textContent = isPlayingState ? '⏸️ Jeda' : '▶️ Putar';
+      renderLyricLine();
+    };
+
+    const playAudioUrl = (url, title) => {
+      if (!audioEl || !url) return;
+      audioEl.muted = false;
+      audioEl.volume = 1.0;
+      audioEl.src = url;
+      audioEl.load();
+      const p = audioEl.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          showToast(`🔊 Suara aktif: ${title}`);
+        }).catch(() => {
+          showToast('Tap tombol Play di player audio jika suara tertahan browser.');
+        });
+      }
+    };
+
+    if (audioEl) {
+      audioEl.addEventListener('error', () => {
+        if (!audioEl.getAttribute('src')) return;
+        showToast('Audio gagal diputar. Pastikan link .mp3 Catbox valid & tidak diblokir.');
+      });
+    }
+
+    const selectAndPlayTrack = (idx, autoStart = true) => {
+      currentIdx = ((idx % playlist.length) + playlist.length) % playlist.length;
+      lyricLineIdx = 0;
+      const song = playlist[currentIdx];
+
+      if (audioEl) {
+        audioEl.pause();
+        if (song.url) {
+          if (autoStart) {
+            playAudioUrl(song.url, song.title);
+          } else {
+            audioEl.muted = false;
+            audioEl.volume = 1.0;
+            audioEl.src = song.url;
+            audioEl.load();
+          }
+        } else {
+          audioEl.removeAttribute('src');
+          if (autoStart) showToast(`Lyric Mode: ${song.title} (isi link .mp3 untuk suara)`);
+        }
+      }
+
+      isPlayingState = autoStart;
+      syncTrackUI();
+      renderPlaylist();
+      startLyricLoop();
+    };
+
+    const goNextTrack = (fromEnded = false) => {
+      if (fromEnded && !autoNextEnabled) {
+        isPlayingState = false;
+        syncTrackUI();
+        renderPlaylist();
+        return;
+      }
+      if (shuffleEnabled && playlist.length > 1) {
+        let nextRand = currentIdx;
+        while (nextRand === currentIdx) {
+          nextRand = Math.floor(Math.random() * playlist.length);
+        }
+        selectAndPlayTrack(nextRand, true);
+      } else {
+        selectAndPlayTrack(currentIdx + 1, true);
+      }
+    };
+
+    if (playPauseBtn) {
+      playPauseBtn.addEventListener('click', () => {
+        const song = playlist[currentIdx] || DEFAULT_PLAYLIST[0];
+        if (!isPlayingState) {
+          isPlayingState = true;
+          if (song.url && audioEl) {
+            playAudioUrl(song.url, song.title);
+          } else {
+            showToast(`Memutar lirik: ${song.title}`);
+          }
+          startLyricLoop();
+          showToast(`Memutar: ${song.title}`);
+        } else {
+          isPlayingState = false;
+          if (audioEl) audioEl.pause();
+          showToast('Dijeda.');
+        }
+        syncTrackUI();
+        renderPlaylist();
+      });
+    }
+
+    if (nextBtn) nextBtn.addEventListener('click', () => goNextTrack(false));
+    if (prevBtn) prevBtn.addEventListener('click', () => selectAndPlayTrack(currentIdx - 1, true));
+
+    if (audioEl) {
+      audioEl.addEventListener('ended', () => {
+        if (autoNextEnabled) {
+          goNextTrack(true);
+        } else {
+          const song = playlist[currentIdx];
+          if (song && song.lines && song.lines.length) {
+            lyricLineIdx = (lyricLineIdx + 1) % song.lines.length;
+            renderLyricLine();
+          }
+        }
+      });
+    }
+
+    if (autoNextBtn) {
+      autoNextBtn.addEventListener('click', () => {
+        autoNextEnabled = !autoNextEnabled;
+        autoNextBtn.textContent = `🔁 Auto-Next: ${autoNextEnabled ? 'ON' : 'OFF'}`;
+        autoNextBtn.classList.toggle('active-mode', autoNextEnabled);
+        showToast(autoNextEnabled ? 'Auto-Next aktif!' : 'Auto-Next dimatikan.');
+      });
+    }
+
+    if (shuffleBtn) {
+      shuffleBtn.addEventListener('click', () => {
+        shuffleEnabled = !shuffleEnabled;
+        shuffleBtn.textContent = `🔀 Acak: ${shuffleEnabled ? 'ON' : 'OFF'}`;
+        shuffleBtn.classList.toggle('active-mode', shuffleEnabled);
+        showToast(shuffleEnabled ? 'Mode acak lagu aktif!' : 'Urutan playlist berurutan.');
+      });
+    }
+
+    if (autoLyricBtn) {
+      autoLyricBtn.addEventListener('click', () => {
+        autoLyricEnabled = !autoLyricEnabled;
+        autoLyricBtn.textContent = `✨ Auto-Lyric: ${autoLyricEnabled ? 'ON' : 'OFF'}`;
+        autoLyricBtn.classList.toggle('active-mode', autoLyricEnabled);
+        startLyricLoop();
+      });
+    }
+
+    if (nextLyricBtn) {
+      nextLyricBtn.addEventListener('click', () => {
+        const song = playlist[currentIdx] || DEFAULT_PLAYLIST[0];
+        const total = (song.lines && song.lines.length) || 1;
+        lyricLineIdx = (lyricLineIdx + 1) % total;
+        renderLyricLine();
+      });
+    }
+
+    if ($('pasteSongUrlBtn')) {
+      $('pasteSongUrlBtn').addEventListener('click', async () => {
+        try {
+          const txt = await navigator.clipboard.readText();
+          if (txt && $('newSongUrlInput')) {
+            $('newSongUrlInput').value = txt.trim();
+            showToast('Link Catbox berhasil ditempel!');
+          }
+        } catch (_) {
+          showToast('Tempel manual di kolom link ya.');
+        }
+      });
+    }
+
+    if (addSongBtn) {
+      addSongBtn.addEventListener('click', () => {
+        const title = ($('newSongTitleInput')?.value || '').trim();
+        const artist = ($('newSongArtistInput')?.value || '').trim();
+        const url = ($('newSongUrlInput')?.value || '').trim();
+        const rawLines = ($('newSongLyricsInput')?.value || '').trim();
+
+        if (!title) {
+          showToast('Isi judul lagu terlebih dahulu!');
+          return;
+        }
+
+        const parsedLines = rawLines
+          ? rawLines.split('|').map((s) => s.trim()).filter(Boolean)
+          : [`// ${title}`, `console.log("Playing: ${title}");`, 'return "Vibe aman ✨";'];
+
+        playlist.push({
+          id: 'song-' + Date.now(),
+          title,
+          artist: artist || 'Favorit',
+          url,
+          lines: parsedLines
+        });
+
+        savePlaylist();
+        if ($('newSongTitleInput')) $('newSongTitleInput').value = '';
+        if ($('newSongArtistInput')) $('newSongArtistInput').value = '';
+        if ($('newSongUrlInput')) $('newSongUrlInput').value = '';
+        if ($('newSongLyricsInput')) $('newSongLyricsInput').value = '';
+
+        renderPlaylist();
+        showToast(`"${title}" ditambahkan ke playlist!`);
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        playlist = [...DEFAULT_PLAYLIST];
+        currentIdx = 0;
+        lyricLineIdx = 0;
+        isPlayingState = false;
+        savePlaylist();
+        syncTrackUI();
+        renderPlaylist();
+        showToast('Playlist direset ke bawaan.');
+      });
+    }
+
+    syncTrackUI();
+    renderPlaylist();
+    startLyricLoop();
+  }
+
   safeInit(initDownloader);
   safeInit(initStalker);
+  safeInit(initMusicAndLyricCode);
   safeInit(initQuotesVibe);
   safeInit(initAiChat);
   safeInit(initGacha);

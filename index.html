@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Love Hub v42 — Media Downloader, Profile Stalker, AI Chat & Love Gacha</title>
+  <title>Love Hub v45 — Media Downloader, Profile Stalker, AI Chat & Love Gacha</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -28,7 +28,7 @@
       <div class="welcome-crown-badge">✨ MEMBER VIP ACCESS ✨</div>
       <div class="welcome-avatar-orb pulse-glow" id="welcomeAvatarOrb">💖</div>
       <h2 class="welcome-gradient-title">Selamat Datang, <span id="welcomeSplashUser">@member</span>!</h2>
-      <p class="welcome-subtext" id="welcomeGreetingSub">Senang melihatmu kembali di Love Hub v42 by Keii Official.</p>
+      <p class="welcome-subtext" id="welcomeGreetingSub">Senang melihatmu kembali di Love Hub v45 by Keii Official.</p>
       <div class="welcome-stats-strip">
         <div class="w-pill"><span>⚡ Status</span><strong>Online</strong></div>
         <div class="w-pill"><span>🕒 Waktu</span><strong id="welcomeLoginClock">--:--</strong></div>
@@ -47,7 +47,7 @@
       <div class="brand-wrap">
         <div class="brand-logo pulse-glow">💖</div>
         <div>
-          <div class="brand-title">Love Hub v42</div>
+          <div class="brand-title">Love Hub v45</div>
           <div class="brand-sub">by Keii Official</div>
         </div>
       </div>
@@ -68,6 +68,13 @@
         <div class="nav-text">
           <strong>Profile Stalker</strong>
           <small>Cek Profil TikTok &amp; Twitter</small>
+        </div>
+      </button>
+      <button class="nav-item" data-tab="music">
+        <span class="nav-icon">🎵</span>
+        <div class="nav-text">
+          <strong>Music &amp; Lyric Code</strong>
+          <small>Auto-Playlist &amp; Animasi Lirik</small>
         </div>
       </button>
       <button class="nav-item" data-tab="quotes">
@@ -226,9 +233,10 @@
       </div>
     </header>
 
-    <div class="tab-strip tab-strip-7" role="tablist">
+    <div class="tab-strip tab-strip-8" role="tablist">
       <button class="tab-pill active" data-tab="downloader" role="tab">📥 DL</button>
       <button class="tab-pill" data-tab="stalker" role="tab">🕵️ Stalk</button>
+      <button class="tab-pill" data-tab="music" role="tab">🎵 Music</button>
       <button class="tab-pill" data-tab="quotes" role="tab">✨ Vibe</button>
       <button class="tab-pill" data-tab="ai" role="tab">💬 AI</button>
       <button class="tab-pill" data-tab="gacha" role="tab">🎰 Gacha</button>
@@ -422,6 +430,18 @@
             <button class="btn-secondary" id="copyStalkSummaryBtn" type="button">📋 Salin Info</button>
           </div>
 
+          <!-- Intel & Analisis Profil Mendalam -->
+          <div class="stalk-videos-section" id="stalkDeepIntelSection">
+            <div class="stalk-videos-header">
+              <div>
+                <h4>🧬 Intel &amp; Analisis Profil</h4>
+                <span class="muted small" id="stalkDeepIntelStatus">Ringkasan aktivitas, tipe akun, &amp; estimasi performa</span>
+              </div>
+              <button type="button" class="stalk-mini-copy" id="copyStalkIntelBtn">📋 Salin Intel</button>
+            </div>
+            <div class="stalk-intel-grid" id="stalkIntelGrid"></div>
+          </div>
+
           <!-- Galeri Video TikTok Langsung -->
           <div class="stalk-videos-section hidden" id="stalkVideosSection">
             <div class="stalk-videos-header">
@@ -450,7 +470,107 @@
         </div>
       </section>
 
-      <!-- QUOTES & VIBE (SIPUTZX AI) -->
+      <!-- MUSIC & AUTO LYRIC CODE -->
+      <section class="panel" id="panel-music">
+        <div class="card hero-card glass-panel music-hero-glow">
+          <div class="badge-row">
+            <span class="pill-badge pink">🎵 AUTO MUSIC &amp; LYRIC CODE</span>
+            <span class="pill-badge cyan">v45 Neon Code Stage</span>
+          </div>
+          <h2>Auto-Playlist &amp; Lyric Code Visualizer</h2>
+          <p class="muted">Input link audio Catbox manual, aktifkan <em>Auto-Next</em> &amp; <em>Acak</em>, dan nikmati lirik bergaya editor kode dengan efek neon &amp; visualizer.</p>
+
+          <div class="music-now-card" id="musicNowCard">
+            <div class="music-now-top">
+              <div style="min-width: 0; flex: 1;">
+                <span class="pill-badge cyan" id="musicTrackBadge">TRACK #1 • AUTO</span>
+                <h3 id="musicCurrentTitle" style="margin-top: 6px; font-size: 16.5px;">Belum ada lagu dipilih</h3>
+                <p class="muted small" id="musicCurrentArtist">Tambah lagu di bawah atau klik track di playlist</p>
+              </div>
+              <div class="music-controls-row">
+                <button type="button" class="btn-secondary" id="musicPrevBtn" title="Lagu Sebelumnya">⏮️</button>
+                <button type="button" class="btn-primary shimmer-btn" id="musicPlayPauseBtn">▶️ Putar</button>
+                <button type="button" class="btn-secondary" id="musicNextBtn" title="Lagu Berikutnya">⏭️</button>
+              </div>
+            </div>
+
+            <div class="music-mode-bar">
+              <button type="button" class="stalk-mini-copy active-mode" id="musicAutoNextToggle">🔁 Auto-Next: ON</button>
+              <button type="button" class="stalk-mini-copy" id="musicShuffleToggle">🔀 Acak: OFF</button>
+              <button type="button" class="stalk-mini-copy active-mode" id="musicAutoLyricToggle">✨ Auto-Lyric: ON</button>
+            </div>
+
+            <audio id="hubAudioPlayer" controls preload="metadata" style="width: 100%; margin-top: 10px; border-radius: 10px;"></audio>
+          </div>
+        </div>
+
+        <!-- Lyric / Code Editor Animation Box (Upgraded Neon Editor + Equalizer) -->
+        <div class="card glass-panel">
+          <div class="result-header">
+            <div>
+              <h3>💻 Lyric &amp; Vibe Code Stage</h3>
+              <p class="muted small" id="lyricStageSub">Sinkron otomatis dengan pemutar musik &amp; playlist</p>
+            </div>
+            <button type="button" class="stalk-mini-copy" id="nextLyricLineBtn">⏭️ Baris Berikutnya</button>
+          </div>
+
+          <div class="lyric-editor-frame" id="lyricEditorFrame">
+            <div class="lyric-editor-topbar">
+              <div style="display: flex; align-items: center; gap: 6px;">
+                <span class="email-dot red"></span>
+                <span class="email-dot yellow"></span>
+                <span class="email-dot green"></span>
+                <span class="lyric-file-label" id="lyricFileName">vibe-player.js</span>
+              </div>
+              <div class="music-eq-bars" id="musicEqBars" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="lyric-code-body" id="lyricCodeBody">
+              <div class="lyric-code-row dim">
+                <span class="lyric-ln">01</span>
+                <span class="lyric-line-dim" id="lyricPrevLine">// Menunggu lagu dimulai...</span>
+              </div>
+              <div class="lyric-code-row active">
+                <span class="lyric-ln">02</span>
+                <span class="lyric-line-active" id="lyricActiveLine">Tekan Putar untuk memulai alunan &amp; lirik otomatis ✨</span>
+              </div>
+              <div class="lyric-code-row next">
+                <span class="lyric-ln">03</span>
+                <span class="lyric-line-next" id="lyricNextLine">// Siap memutar playlist favoritmu</span>
+              </div>
+            </div>
+            <div class="lyric-terminal-bar" id="lyricTerminalBar">● READY • AUTO PLAYLIST</div>
+          </div>
+        </div>
+
+        <!-- Form Tambah Lagu ke Playlist -->
+        <div class="card glass-panel">
+          <h3>➕ Tambah Lagu Favorit (Link Catbox Manual)</h3>
+          <p class="muted small" style="margin-bottom: 10px;">Tempel link langsung <code>.mp3</code> dari Catbox + tulis lirik/pesan per baris (pisahkan dengan tanda <code>|</code>).</p>
+          <div class="tempmail-form-stack">
+            <input type="text" id="newSongTitleInput" placeholder="Judul lagu (contoh: Night Changes)" autocomplete="off" />
+            <input type="text" id="newSongArtistInput" placeholder="Penyanyi / Mood (contoh: One Direction • Chill)" autocomplete="off" />
+            <div class="input-action-row" style="margin-bottom: 0;">
+              <input type="url" id="newSongUrlInput" placeholder="https://files.catbox.moe/xxxx.mp3" autocomplete="off" />
+              <button type="button" class="btn-secondary" id="pasteSongUrlBtn" title="Tempel Link">📋 Paste</button>
+            </div>
+            <input type="text" id="newSongLyricsInput" placeholder="Lirik / pesan (pisah pakai |) cth: Kita jalan pelan | Di bawah lampu malam | Tetap di sini ya" autocomplete="off" />
+            <button type="button" class="btn-primary shimmer-btn full-width" id="addSongToPlaylistBtn">💾 Simpan ke Playlist Otomatis</button>
+          </div>
+        </div>
+
+        <!-- Daftar Playlist -->
+        <div class="card glass-panel">
+          <div class="result-header">
+            <h3>🎶 Daftar Lagu Favorit (<span id="playlistCountLabel">0</span>)</h3>
+            <button type="button" class="text-danger-btn" id="resetDefaultPlaylistBtn">Reset Default</button>
+          </div>
+          <div class="tempmail-history-list" id="musicPlaylistList"></div>
+        </div>
+      </section>
+
+                  <!-- QUOTES & VIBE (SIPUTZX AI) -->
       <section class="panel" id="panel-quotes">
         <div class="card hero-card glass-panel">
           <div class="badge-row">
