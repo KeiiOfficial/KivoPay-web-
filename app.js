@@ -694,25 +694,6 @@
       }
     };
 
-    const extractVideosFromResponse = (res) => {
-      if (!res) return [];
-      const candidates = [
-        res?.data?.videos,
-        res?.data?.aweme_list,
-        res?.data?.itemList,
-        res?.data?.items,
-        res?.data?.posts,
-        res?.result?.videos,
-        res?.result?.aweme_list,
-        Array.isArray(res?.data) ? res.data : null,
-        Array.isArray(res?.result) ? res.result : null
-      ];
-      for (const c of candidates) {
-        if (Array.isArray(c) && c.length > 0) return c;
-      }
-      return [];
-    };
-
     const loadStalkUserVideos = async (username, secUid = '', userId = '', isPrivate = false, forceFresh = false) => {
       const sec = $('stalkVideosSection');
       const grid = $('stalkVideosGrid');

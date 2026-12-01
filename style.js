@@ -2421,7 +2421,7 @@
       color: rgba(255, 255, 255, 0.86);
       margin-top: 2px;
     }
-  `;
+  
 
 
     .stalk-intel-grid {
