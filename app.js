@@ -2397,41 +2397,30 @@
   safeInit(initBgVideo);
   safeInit(initAboveHeaderVideo);
 
-  // MUSIC AUTO-PLAYLIST & LYRIC CODE STAGE
+  // MUSIC AUTO-PLAYLIST & AUTO-LYRIC STAGE
   function initMusicAndLyricCode() {
-    const STORAGE_KEY = 'lovehub_v44_playlist';
+    const STORAGE_KEY = 'lovehub_v45_autolyric_playlist';
     const DEFAULT_PLAYLIST = [
       {
         id: 'track-1',
-        title: 'Midnight Code & Chill',
-        artist: 'Keii Vibe • Night Lo-Fi',
+        title: 'Hingga Tua Bersama',
+        artist: 'Rizky Febian',
         url: '',
-        lines: [
-          'const vibe = "malam ini tetap jalan pelan";',
-          'console.log("Banyak lagu favorit, biar muter otomatis aja");',
-          'return "Tenang, fokus, dan nikmati alunannya ✨";'
-        ]
+        lines: []
       },
       {
         id: 'track-2',
-        title: 'Heartbeat After Rain',
-        artist: 'Love Hub Mood • Soft Romance',
+        title: 'Night Changes',
+        artist: 'One Direction',
         url: '',
-        lines: [
-          'if (hujanTurun) { kirimPesanManis(); }',
-          'let rasa = "gak butuh banyak kata buat ngerti";',
-          'await tetapAdaUntukmu(true); 💘'
-        ]
+        lines: []
       },
       {
         id: 'track-3',
-        title: 'Late Night Push v44',
-        artist: 'Creator Mode • Focus Beat',
+        title: 'Gala Bunga Matahari',
+        artist: 'Sal Priadi',
         url: '',
-        lines: [
-          'while (masihSemangat) { buildNextFeature(); }',
-          'export default function siapGasTerus() { return "🔥"; }'
-        ]
+        lines: []
       }
     ];
 
@@ -2449,15 +2438,18 @@
       if (Array.isArray(saved) && saved.length) playlist = saved;
     } catch (_) {}
 
-    if (!playlist.length) playlist = [...DEFAULT_PLAYLIST];
+    if (!playlist.length) playlist = DEFAULT_PLAYLIST.map((x) => ({ ...x }));
 
     const audioEl = $('hubAudioPlayer');
+    const videoEl = $('hubVideoPlayer');
+    const videoStageBox = $('musicVideoStageBox');
     const playPauseBtn = $('musicPlayPauseBtn');
     const prevBtn = $('musicPrevBtn');
     const nextBtn = $('musicNextBtn');
     const autoNextBtn = $('musicAutoNextToggle');
     const shuffleBtn = $('musicShuffleToggle');
     const autoLyricBtn = $('musicAutoLyricToggle');
+    const fetchLyricBtn = $('musicFetchLyricNowBtn');
     const nextLyricBtn = $('nextLyricLineBtn');
     const addSongBtn = $('addSongToPlaylistBtn');
     const resetBtn = $('resetDefaultPlaylistBtn');
@@ -2468,9 +2460,82 @@
       } catch (_) {}
     };
 
+    const isVideoUrl = (url = '') => {
+      const clean = String(url).split('?')[0].toLowerCase();
+      return clean.endsWith('.mp4') || clean.endsWith('.webm') || clean.endsWith('.mov');
+    };
+
+    const parseLyricsToLines = (rawLyrics = '') => {
+      if (!rawLyrics || typeof rawLyrics !== 'string') return [];
+      return rawLyrics
+        .split(/\r?\n/)
+        .map((line) => line.replace(/^\[\d{2}:\d{2}(?:\.\d{1,3})?\]\s*/g, '').trim())
+        .filter((line) => line.length > 0 && !/^\s*\[.*\]\s*$/.test(line));
+    };
+
+    const fetchAutoLyrics = async (song, forceNotify = false) => {
+      if (!song || !song.title) return [];
+      const cleanTitle = song.title.replace(/\(.*?\)|\[.*?\]/g, '').trim();
+      const cleanArtist = (song.artist || '').replace(/•.*$/, '').trim();
+
+      if ($('lyricStageSub')) {
+        $('lyricStageSub').textContent = `🔍 Mencari lirik otomatis untuk "${cleanTitle}"...`;
+      }
+
+      const urls = [
+        `https://lrclib.net/api/get?track_name=${encodeURIComponent(cleanTitle)}${cleanArtist ? `&artist_name=${encodeURIComponent(cleanArtist)}` : ''}`,
+        `https://lrclib.net/api/search?q=${encodeURIComponent(`${cleanTitle} ${cleanArtist}`.trim())}`
+      ];
+
+      for (const u of urls) {
+        try {
+          const controller = new AbortController();
+          const t = setTimeout(() => controller.abort(), 9000);
+          const res = await fetch(u, { signal: controller.signal });
+          clearTimeout(t);
+          if (!res.ok) continue;
+          const data = await res.json();
+
+          let rawText = '';
+          if (Array.isArray(data) && data.length) {
+            const best = data.find((d) => d.plainLyrics || d.syncedLyrics) || data[0];
+            rawText = best?.plainLyrics || best?.syncedLyrics || '';
+          } else if (data && typeof data === 'object') {
+            rawText = data.plainLyrics || data.syncedLyrics || '';
+          }
+
+          const lines = parseLyricsToLines(rawText);
+          if (lines.length >= 2) {
+            song.lines = lines;
+            savePlaylist();
+            if ($('lyricStageSub')) {
+              $('lyricStageSub').textContent = `✅ Lirik otomatis ditemukan (${lines.length} baris)`;
+            }
+            if (forceNotify) showToast(`Lirik "${cleanTitle}" ditemukan otomatis!`);
+            return lines;
+          }
+        } catch (_) {}
+      }
+
+      if ($('lyricStageSub')) {
+        $('lyricStageSub').textContent = isVideoUrl(song.url)
+          ? '🎬 Mode Video Catbox — lirik mengikuti video'
+          : '⚠️ Lirik teks tidak ditemukan di database publik';
+      }
+      if (forceNotify) showToast('Lirik teks tidak ditemukan, coba periksa ejaan judul/penyanyi.');
+      return [];
+    };
+
     const renderLyricLine = () => {
       const song = playlist[currentIdx] || DEFAULT_PLAYLIST[0];
-      const lines = Array.isArray(song.lines) && song.lines.length ? song.lines : ['// ♪ Enjoy the vibe...'];
+      const hasLines = Array.isArray(song.lines) && song.lines.length > 0;
+      const lines = hasLines
+        ? song.lines
+        : [
+            `♪ ${song.title} — ${song.artist || 'Artist'}`,
+            isVideoUrl(song.url) ? 'Lirik tampil langsung pada video yang diputar' : 'Klik "Cari Lirik Otomatis" untuk memuat lirik lagu'
+          ];
+
       const total = lines.length;
       const cur = lyricLineIdx % total;
       const prev = lines[(cur - 1 + total) % total];
@@ -2480,19 +2545,16 @@
       const frame = $('lyricEditorFrame');
       if (frame) frame.classList.toggle('is-playing', isPlayingState);
 
-      if ($('lyricFileName')) $('lyricFileName').textContent = `track-${currentIdx + 1}.js`;
-      if ($('lyricPrevLine')) {
-        $('lyricPrevLine').textContent = total > 1 ? `// ${prev}` : `// ${song.title}`;
-      }
+      if ($('lyricFileName')) $('lyricFileName').textContent = `track-${currentIdx + 1}-auto.lrc`;
+      if ($('lyricPrevLine')) $('lyricPrevLine').textContent = total > 1 ? prev : song.title;
       if ($('lyricActiveLine')) {
         $('lyricActiveLine').textContent = active;
         $('lyricActiveLine').style.animation = 'none';
         void $('lyricActiveLine').offsetWidth;
         $('lyricActiveLine').style.animation = 'lyricPop 0.35s ease';
       }
-      if ($('lyricNextLine')) {
-        $('lyricNextLine').textContent = total > 1 ? `▸ next: ${next}` : '';
-      }
+      if ($('lyricNextLine')) $('lyricNextLine').textContent = total > 1 ? `▸ ${next}` : '';
+
       const lnEls = document.querySelectorAll('#lyricCodeBody .lyric-ln');
       if (lnEls.length >= 3) {
         lnEls[0].textContent = String(cur === 0 ? total : cur).padStart(2, '0');
@@ -2510,10 +2572,69 @@
       lyricTimer = setInterval(() => {
         if (!isPlayingState) return;
         const song = playlist[currentIdx] || DEFAULT_PLAYLIST[0];
-        const totalLines = (song.lines && song.lines.length) || 1;
-        lyricLineIdx = (lyricLineIdx + 1) % totalLines;
-        renderLyricLine();
-      }, 3200);
+        const totalLines = (song.lines && song.lines.length) || 0;
+        if (totalLines > 1) {
+          lyricLineIdx = (lyricLineIdx + 1) % totalLines;
+          renderLyricLine();
+        }
+      }, 3400);
+    };
+
+    const stopAllMedia = () => {
+      if (audioEl) {
+        try { audioEl.pause(); } catch (_) {}
+      }
+      if (videoEl) {
+        try { videoEl.pause(); } catch (_) {}
+      }
+    };
+
+    const playSongMedia = (song, shouldPlay = true) => {
+      if (!song) return;
+      const url = (song.url || '').trim();
+      stopAllMedia();
+
+      if (!url) {
+        if (videoStageBox) videoStageBox.classList.add('hidden');
+        if (videoEl) videoEl.removeAttribute('src');
+        if (audioEl) {
+          audioEl.classList.remove('hidden');
+          audioEl.removeAttribute('src');
+        }
+        return;
+      }
+
+      if (isVideoUrl(url)) {
+        if (audioEl) {
+          audioEl.classList.add('hidden');
+          audioEl.removeAttribute('src');
+        }
+        if (videoStageBox) videoStageBox.classList.remove('hidden');
+        if (videoEl) {
+          videoEl.muted = false;
+          videoEl.volume = 1.0;
+          videoEl.src = url;
+          videoEl.load();
+          if (shouldPlay) {
+            const p = videoEl.play();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          }
+        }
+      } else {
+        if (videoStageBox) videoStageBox.classList.add('hidden');
+        if (videoEl) videoEl.removeAttribute('src');
+        if (audioEl) {
+          audioEl.classList.remove('hidden');
+          audioEl.muted = false;
+          audioEl.volume = 1.0;
+          audioEl.src = url;
+          audioEl.load();
+          if (shouldPlay) {
+            const p = audioEl.play();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          }
+        }
+      }
     };
 
     const renderPlaylist = () => {
@@ -2524,12 +2645,13 @@
 
       listEl.innerHTML = playlist.map((item, idx) => {
         const activeCls = idx === currentIdx ? 'playlist-row-card playing' : 'playlist-row-card';
-        const hasAudioTag = item.url ? (isVideoUrl(item.url) ? '🎬 Video Lirik' : '🔊 Audio') : '📝 Lyric Only';
+        const mediaTag = item.url ? (isVideoUrl(item.url) ? '🎬 Video Catbox' : '🔊 Audio Catbox') : '🎤 Auto-Lirik';
+        const lyricTag = item.lines && item.lines.length ? ` • ${item.lines.length} baris lirik` : '';
         return `
           <div class="${activeCls}" data-sidx="${idx}">
             <div style="min-width: 0; flex: 1;">
               <strong style="display: block; font-size: 13px;">${idx === currentIdx && isPlayingState ? '▶️ ' : ''}${escapeHtml(item.title)}</strong>
-              <span class="muted small">${escapeHtml(item.artist || 'Favorit')} • ${hasAudioTag}</span>
+              <span class="muted small">${escapeHtml(item.artist || 'Favorit')} • ${mediaTag}${lyricTag}</span>
             </div>
             <button type="button" class="text-danger-btn del-song-btn" data-didx="${idx}" title="Hapus">✕</button>
           </div>
@@ -2539,8 +2661,7 @@
       listEl.querySelectorAll('.playlist-row-card').forEach((row) => {
         row.addEventListener('click', (e) => {
           if (e.target.closest('.del-song-btn')) return;
-          const idx = Number(row.dataset.sidx);
-          selectAndPlayTrack(idx, true);
+          selectAndPlayTrack(Number(row.dataset.sidx), true);
         });
       });
 
@@ -2565,7 +2686,10 @@
     const syncTrackUI = () => {
       const song = playlist[currentIdx] || DEFAULT_PLAYLIST[0];
       if ($('musicTrackBadge')) {
-        $('musicTrackBadge').textContent = `TRACK #${currentIdx + 1} • ${song.url ? (isVideoUrl(song.url) ? 'VIDEO LIRIK' : 'AUDIO + LYRIC') : 'LYRIC MODE'}`;
+        const modeText = song.url
+          ? (isVideoUrl(song.url) ? 'VIDEO LIRIK' : 'AUDIO + AUTO LYRIC')
+          : 'AUTO LYRIC';
+        $('musicTrackBadge').textContent = `TRACK #${currentIdx + 1} • ${modeText}`;
       }
       if ($('musicCurrentTitle')) $('musicCurrentTitle').textContent = song.title;
       if ($('musicCurrentArtist')) $('musicCurrentArtist').textContent = song.artist || 'Favorit';
@@ -2573,136 +2697,22 @@
       renderLyricLine();
     };
 
-    const videoEl = $('hubVideoPlayer');
-
-    const isVideoUrl = (url = '') => {
-      const clean = String(url).split('?')[0].toLowerCase();
-      return clean.endsWith('.mp4') || clean.endsWith('.webm') || clean.endsWith('.mov');
-    };
-
-    const stopAllMediaPlayers = () => {
-      if (audioEl) {
-        stopAllMediaPlayers();
-      }
-      if (videoEl) {
-        try { videoEl.pause(); } catch (_) {}
-      }
-    };
-
-    const playMediaUrl = (url, title) => {
-      if (!url) {
-        if (videoEl) {
-          videoEl.classList.add('hidden');
-          videoEl.removeAttribute('src');
-        }
-        return;
-      }
-
-      if (isVideoUrl(url)) {
-        if (audioEl) {
-          stopAllMediaPlayers();
-          audioEl.classList.add('hidden');
-          audioEl.removeAttribute('src');
-        }
-        if (videoEl) {
-          videoEl.classList.remove('hidden');
-          videoEl.muted = false;
-          videoEl.volume = 1.0;
-          videoEl.src = url;
-          videoEl.load();
-          const p = videoEl.play();
-          if (p && typeof p.then === 'function') {
-            p.then(() => {
-              showToast(`🎬 Video lirik diputar: ${title}`);
-            }).catch(() => {
-              showToast('Tap tombol Play di video jika pemutaran otomatis tertahan browser.');
-            });
-          }
-        }
-      } else {
-        if (videoEl) {
-          try { videoEl.pause(); } catch (_) {}
-          videoEl.classList.add('hidden');
-          videoEl.removeAttribute('src');
-        }
-        if (audioEl) {
-          audioEl.classList.remove('hidden');
-          audioEl.muted = false;
-          audioEl.volume = 1.0;
-          audioEl.src = url;
-          audioEl.load();
-          const p = audioEl.play();
-          if (p && typeof p.then === 'function') {
-            p.then(() => {
-              showToast(`🔊 Suara aktif: ${title}`);
-            }).catch(() => {
-              showToast('Tap tombol Play di player audio jika suara tertahan browser.');
-            });
-          }
-        }
-      }
-    };
-
-    if (audioEl) {
-      audioEl.addEventListener('error', () => {
-        if (!audioEl.getAttribute('src')) return;
-        showToast('Audio gagal diputar. Pastikan link .mp3 Catbox valid & tidak diblokir.');
-      });
-      audioEl.addEventListener('play', () => {
-        isPlayingState = true;
-        if (playPauseBtn) playPauseBtn.textContent = '⏸️ Jeda';
-        renderLyricLine();
-      });
-      audioEl.addEventListener('pause', () => {
-        isPlayingState = false;
-        if (playPauseBtn) playPauseBtn.textContent = '▶️ Putar';
-        renderLyricLine();
-      });
-    }
-
-    if (videoEl) {
-      videoEl.addEventListener('error', () => {
-        if (!videoEl.getAttribute('src')) return;
-        showToast('Video lirik gagal diputar. Pastikan link .mp4 Catbox valid.');
-      });
-      videoEl.addEventListener('play', () => {
-        isPlayingState = true;
-        if (playPauseBtn) playPauseBtn.textContent = '⏸️ Jeda';
-        renderLyricLine();
-      });
-      videoEl.addEventListener('pause', () => {
-        isPlayingState = false;
-        if (playPauseBtn) playPauseBtn.textContent = '▶️ Putar';
-        renderLyricLine();
-      });
-    }
-
-    const selectAndPlayTrack = (idx, autoStart = true) => {
+    const selectAndPlayTrack = async (idx, autoStart = true) => {
       currentIdx = ((idx % playlist.length) + playlist.length) % playlist.length;
       lyricLineIdx = 0;
       const song = playlist[currentIdx];
-
-      if (audioEl) {
-        audioEl.pause();
-        if (song.url) {
-          if (autoStart) {
-            playMediaUrl(song.url, song.title);
-          } else {
-            audioEl.muted = false;
-            audioEl.volume = 1.0;
-            audioEl.src = song.url;
-            audioEl.load();
-          }
-        } else {
-          audioEl.removeAttribute('src');
-          if (autoStart) showToast(`Lyric Mode: ${song.title} (isi link .mp3 untuk suara)`);
-        }
-      }
-
       isPlayingState = autoStart;
+
+      playSongMedia(song, autoStart);
       syncTrackUI();
       renderPlaylist();
       startLyricLoop();
+
+      if (!song.lines || !song.lines.length) {
+        await fetchAutoLyrics(song, false);
+        renderLyricLine();
+        renderPlaylist();
+      }
     };
 
     const goNextTrack = (fromEnded = false) => {
@@ -2724,21 +2734,18 @@
     };
 
     if (playPauseBtn) {
-      playPauseBtn.addEventListener('click', () => {
+      playPauseBtn.addEventListener('click', async () => {
         const song = playlist[currentIdx] || DEFAULT_PLAYLIST[0];
         if (!isPlayingState) {
           isPlayingState = true;
-          if (song.url && audioEl) {
-            playMediaUrl(song.url, song.title);
-          } else {
-            showToast(`Memutar lirik: ${song.title}`);
-          }
+          playSongMedia(song, true);
           startLyricLoop();
-          showToast(`Memutar: ${song.title}`);
+          if (!song.lines || !song.lines.length) {
+            await fetchAutoLyrics(song, false);
+          }
         } else {
           isPlayingState = false;
-          if (audioEl) audioEl.pause();
-          showToast('Dijeda.');
+          stopAllMedia();
         }
         syncTrackUI();
         renderPlaylist();
@@ -2748,17 +2755,37 @@
     if (nextBtn) nextBtn.addEventListener('click', () => goNextTrack(false));
     if (prevBtn) prevBtn.addEventListener('click', () => selectAndPlayTrack(currentIdx - 1, true));
 
+    if (fetchLyricBtn) {
+      fetchLyricBtn.addEventListener('click', async () => {
+        const song = playlist[currentIdx] || DEFAULT_PLAYLIST[0];
+        lyricLineIdx = 0;
+        await fetchAutoLyrics(song, true);
+        renderLyricLine();
+        renderPlaylist();
+      });
+    }
+
     if (audioEl) {
-      audioEl.addEventListener('ended', () => {
-        if (autoNextEnabled) {
-          goNextTrack(true);
-        } else {
-          const song = playlist[currentIdx];
-          if (song && song.lines && song.lines.length) {
-            lyricLineIdx = (lyricLineIdx + 1) % song.lines.length;
-            renderLyricLine();
-          }
-        }
+      audioEl.addEventListener('ended', () => goNextTrack(true));
+      audioEl.addEventListener('play', () => {
+        isPlayingState = true;
+        syncTrackUI();
+      });
+      audioEl.addEventListener('pause', () => {
+        isPlayingState = false;
+        syncTrackUI();
+      });
+    }
+
+    if (videoEl) {
+      videoEl.addEventListener('ended', () => goNextTrack(true));
+      videoEl.addEventListener('play', () => {
+        isPlayingState = true;
+        syncTrackUI();
+      });
+      videoEl.addEventListener('pause', () => {
+        isPlayingState = false;
+        syncTrackUI();
       });
     }
 
@@ -2767,7 +2794,6 @@
         autoNextEnabled = !autoNextEnabled;
         autoNextBtn.textContent = `🔁 Auto-Next: ${autoNextEnabled ? 'ON' : 'OFF'}`;
         autoNextBtn.classList.toggle('active-mode', autoNextEnabled);
-        showToast(autoNextEnabled ? 'Auto-Next aktif!' : 'Auto-Next dimatikan.');
       });
     }
 
@@ -2776,14 +2802,13 @@
         shuffleEnabled = !shuffleEnabled;
         shuffleBtn.textContent = `🔀 Acak: ${shuffleEnabled ? 'ON' : 'OFF'}`;
         shuffleBtn.classList.toggle('active-mode', shuffleEnabled);
-        showToast(shuffleEnabled ? 'Mode acak lagu aktif!' : 'Urutan playlist berurutan.');
       });
     }
 
     if (autoLyricBtn) {
       autoLyricBtn.addEventListener('click', () => {
         autoLyricEnabled = !autoLyricEnabled;
-        autoLyricBtn.textContent = `✨ Auto-Lyric: ${autoLyricEnabled ? 'ON' : 'OFF'}`;
+        autoLyricBtn.textContent = `✨ Auto-Scroll: ${autoLyricEnabled ? 'ON' : 'OFF'}`;
         autoLyricBtn.classList.toggle('active-mode', autoLyricEnabled);
         startLyricLoop();
       });
@@ -2813,46 +2838,45 @@
     }
 
     if (addSongBtn) {
-      addSongBtn.addEventListener('click', () => {
+      addSongBtn.addEventListener('click', async () => {
         const title = ($('newSongTitleInput')?.value || '').trim();
         const artist = ($('newSongArtistInput')?.value || '').trim();
         const url = ($('newSongUrlInput')?.value || '').trim();
-        const rawLines = ($('newSongLyricsInput')?.value || '').trim();
 
         if (!title) {
           showToast('Isi judul lagu terlebih dahulu!');
           return;
         }
 
-        const parsedLines = rawLines
-          ? rawLines.split('|').map((s) => s.trim()).filter(Boolean)
-          : [`// ${title}`, `console.log("Playing: ${title}");`, 'return "Vibe aman ✨";'];
-
-        playlist.push({
+        const newItem = {
           id: 'song-' + Date.now(),
           title,
-          artist: artist || 'Favorit',
+          artist: artist || '',
           url,
-          lines: parsedLines
-        });
+          lines: []
+        };
 
+        playlist.push(newItem);
         savePlaylist();
+
         if ($('newSongTitleInput')) $('newSongTitleInput').value = '';
         if ($('newSongArtistInput')) $('newSongArtistInput').value = '';
         if ($('newSongUrlInput')) $('newSongUrlInput').value = '';
-        if ($('newSongLyricsInput')) $('newSongLyricsInput').value = '';
 
         renderPlaylist();
-        showToast(`"${title}" ditambahkan ke playlist!`);
+        showToast(`"${title}" disimpan, mencari lirik otomatis...`);
+        await fetchAutoLyrics(newItem, false);
+        renderPlaylist();
       });
     }
 
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
-        playlist = [...DEFAULT_PLAYLIST];
+        playlist = DEFAULT_PLAYLIST.map((x) => ({ ...x }));
         currentIdx = 0;
         lyricLineIdx = 0;
         isPlayingState = false;
+        stopAllMedia();
         savePlaylist();
         syncTrackUI();
         renderPlaylist();

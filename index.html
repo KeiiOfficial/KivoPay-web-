@@ -3133,18 +3133,18 @@
       <section class="panel" id="panel-music">
         <div class="card hero-card glass-panel music-hero-glow">
           <div class="badge-row">
-            <span class="pill-badge pink">🎵 AUTO MUSIC &amp; LYRIC CODE</span>
-            <span class="pill-badge cyan">v45 Neon Code Stage</span>
+            <span class="pill-badge pink">🎵 AUTO MUSIC &amp; AUTO LYRIC</span>
+            <span class="pill-badge cyan">Auto-Fetch + Video Catbox</span>
           </div>
-          <h2>Auto-Playlist &amp; Lyric Code Visualizer</h2>
-          <p class="muted">Input link audio Catbox manual, aktifkan <em>Auto-Next</em> &amp; <em>Acak</em>, dan nikmati lirik bergaya editor kode dengan efek neon &amp; visualizer.</p>
+          <h2>Auto-Playlist &amp; Lirik Otomatis</h2>
+          <p class="muted">Cukup masukkan judul lagu, penyanyi, dan link <code>.mp4</code> / <code>.mp3</code> Catbox—lirik diambil otomatis tanpa ketik manual.</p>
 
           <div class="music-now-card" id="musicNowCard">
             <div class="music-now-top">
               <div style="min-width: 0; flex: 1;">
-                <span class="pill-badge cyan" id="musicTrackBadge">TRACK #1 • AUTO</span>
+                <span class="pill-badge cyan" id="musicTrackBadge">TRACK #1 • AUTO LYRIC</span>
                 <h3 id="musicCurrentTitle" style="margin-top: 6px; font-size: 16.5px;">Belum ada lagu dipilih</h3>
-                <p class="muted small" id="musicCurrentArtist">Tambah lagu di bawah atau klik track di playlist</p>
+                <p class="muted small" id="musicCurrentArtist">Pilih lagu di playlist atau tambah lagu baru di bawah</p>
               </div>
               <div class="music-controls-row">
                 <button type="button" class="btn-secondary" id="musicPrevBtn" title="Lagu Sebelumnya">⏮️</button>
@@ -3156,22 +3156,26 @@
             <div class="music-mode-bar">
               <button type="button" class="stalk-mini-copy active-mode" id="musicAutoNextToggle">🔁 Auto-Next: ON</button>
               <button type="button" class="stalk-mini-copy" id="musicShuffleToggle">🔀 Acak: OFF</button>
-              <button type="button" class="stalk-mini-copy active-mode" id="musicAutoLyricToggle">✨ Auto-Lyric: ON</button>
+              <button type="button" class="stalk-mini-copy active-mode" id="musicAutoLyricToggle">✨ Auto-Scroll: ON</button>
+              <button type="button" class="stalk-mini-copy" id="musicFetchLyricNowBtn">🔍 Cari Lirik Otomatis</button>
             </div>
 
             <audio id="hubAudioPlayer" controls preload="metadata" style="width: 100%; margin-top: 10px; border-radius: 10px;"></audio>
-            <video id="hubVideoPlayer" class="hidden" controls playsinline preload="metadata" referrerpolicy="no-referrer" style="width: 100%; max-height: 300px; margin-top: 10px; border-radius: 12px; background: #000;"></video>
           </div>
         </div>
 
-        <!-- Lyric / Code Editor Animation Box (Upgraded Neon Editor + Equalizer) -->
+        <!-- Lyric / Video Stage (Full Lyric Box + Auto Video Stage) -->
         <div class="card glass-panel">
           <div class="result-header">
             <div>
-              <h3>💻 Lyric &amp; Vibe Code Stage</h3>
-              <p class="muted small" id="lyricStageSub">Sinkron otomatis dengan pemutar musik &amp; playlist</p>
+              <h3>🎤 Lyric &amp; Video Stage</h3>
+              <p class="muted small" id="lyricStageSub">Membaca lirik otomatis dari judul &amp; penyanyi atau video Catbox</p>
             </div>
             <button type="button" class="stalk-mini-copy" id="nextLyricLineBtn">⏭️ Baris Berikutnya</button>
+          </div>
+
+          <div id="musicVideoStageBox" class="hidden" style="margin-bottom: 12px; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: #000;">
+            <video id="hubVideoPlayer" controls playsinline preload="metadata" referrerpolicy="no-referrer" style="width: 100%; max-height: 420px; display: block; background: #000;"></video>
           </div>
 
           <div class="lyric-editor-frame" id="lyricEditorFrame">
@@ -3180,43 +3184,42 @@
                 <span class="email-dot red"></span>
                 <span class="email-dot yellow"></span>
                 <span class="email-dot green"></span>
-                <span class="lyric-file-label" id="lyricFileName">vibe-player.js</span>
+                <span class="lyric-file-label" id="lyricFileName">auto-lyric.lrc</span>
               </div>
               <div class="music-eq-bars" id="musicEqBars" aria-hidden="true">
                 <span></span><span></span><span></span><span></span><span></span>
               </div>
             </div>
-            <div class="lyric-code-body" id="lyricCodeBody">
+            <div class="lyric-code-body" id="lyricCodeBody" style="min-height: 170px; max-height: 260px; overflow-y: auto; gap: 8px;">
               <div class="lyric-code-row dim">
                 <span class="lyric-ln">01</span>
-                <span class="lyric-line-dim" id="lyricPrevLine">// Menunggu lagu dimulai...</span>
+                <span class="lyric-line-dim" id="lyricPrevLine">Menunggu pemutaran lagu...</span>
               </div>
               <div class="lyric-code-row active">
                 <span class="lyric-ln">02</span>
-                <span class="lyric-line-active" id="lyricActiveLine">Tekan Putar untuk memulai alunan &amp; lirik otomatis ✨</span>
+                <span class="lyric-line-active" id="lyricActiveLine" style="font-size: 16.5px;">Lirik akan muncul otomatis saat lagu diputar ✨</span>
               </div>
               <div class="lyric-code-row next">
                 <span class="lyric-ln">03</span>
-                <span class="lyric-line-next" id="lyricNextLine">// Siap memutar playlist favoritmu</span>
+                <span class="lyric-line-next" id="lyricNextLine">Tanpa perlu ngetik lirik manual</span>
               </div>
             </div>
-            <div class="lyric-terminal-bar" id="lyricTerminalBar">● READY • AUTO PLAYLIST</div>
+            <div class="lyric-terminal-bar" id="lyricTerminalBar">● AUTO LYRIC READY</div>
           </div>
         </div>
 
-        <!-- Form Tambah Lagu ke Playlist -->
+        <!-- Form Tambah Lagu (Tanpa Input Lirik Manual) -->
         <div class="card glass-panel">
-          <h3>➕ Tambah Lagu Favorit (Link Catbox Manual)</h3>
-          <p class="muted small" style="margin-bottom: 10px;">Tempel link langsung <code>.mp4</code> (video lirik) atau <code>.mp3</code> dari Catbox. Lirik per baris (pisahkan pakai <code>|</code>) boleh dikosongkan!</p>
+          <h3>➕ Tambah Lagu ke Playlist (Auto-Lirik)</h3>
+          <p class="muted small" style="margin-bottom: 10px;">Cukup isi judul lagu, nama penyanyi, dan link <code>.mp4</code> atau <code>.mp3</code> dari Catbox. Lirik akan dicari otomatis.</p>
           <div class="tempmail-form-stack">
-            <input type="text" id="newSongTitleInput" placeholder="Judul lagu (contoh: Night Changes)" autocomplete="off" />
-            <input type="text" id="newSongArtistInput" placeholder="Penyanyi / Mood (contoh: One Direction • Chill)" autocomplete="off" />
+            <input type="text" id="newSongTitleInput" placeholder="Judul lagu (contoh: Hingga Tua Bersama)" autocomplete="off" />
+            <input type="text" id="newSongArtistInput" placeholder="Penyanyi (contoh: Rizky Febian)" autocomplete="off" />
             <div class="input-action-row" style="margin-bottom: 0;">
-              <input type="url" id="newSongUrlInput" placeholder="https://files.catbox.moe/xxxx.mp3" autocomplete="off" />
+              <input type="url" id="newSongUrlInput" placeholder="https://files.catbox.moe/xxxx.mp4 atau .mp3" autocomplete="off" />
               <button type="button" class="btn-secondary" id="pasteSongUrlBtn" title="Tempel Link">📋 Paste</button>
             </div>
-            <input type="text" id="newSongLyricsInput" placeholder="Lirik / pesan (pisah pakai |) cth: Kita jalan pelan | Di bawah lampu malam | Tetap di sini ya" autocomplete="off" />
-            <button type="button" class="btn-primary shimmer-btn full-width" id="addSongToPlaylistBtn">💾 Simpan ke Playlist Otomatis</button>
+            <button type="button" class="btn-primary shimmer-btn full-width" id="addSongToPlaylistBtn">💾 Simpan &amp; Ambil Lirik Otomatis</button>
           </div>
         </div>
 
@@ -3230,7 +3233,7 @@
         </div>
       </section>
 
-                  <!-- QUOTES & VIBE (SIPUTZX AI) -->
+      <!-- QUOTES & VIBE (SIPUTZX AI) -->
       <section class="panel" id="panel-quotes">
         <div class="card hero-card glass-panel">
           <div class="badge-row">
