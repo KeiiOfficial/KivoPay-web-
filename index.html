@@ -3,32 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Keii Official • Custom Music & Lyric Stage</title>
+  <title>Love Hub • Keii Official</title>
   <style>
     :root {
-      --bg-main: #0c0a16;
-      --bg-card: rgba(24, 20, 42, 0.86);
+      --bg-main: #0b0914;
+      --bg-card: rgba(23, 19, 39, 0.88);
       --bg-soft: rgba(255, 255, 255, 0.06);
       --text-main: #f5f3ff;
-      --text-muted: #a69ec7;
+      --text-muted: #a49bc4;
       --accent: #a855f7;
       --accent-2: #ec4899;
       --border: rgba(255, 255, 255, 0.12);
-      --lyric-active: #ffffff;
-      --lyric-glow: rgba(168, 85, 247, 0.35);
+      --glow: rgba(168, 85, 247, 0.32);
+      --ok: #22c55e;
     }
 
     [data-theme="light"] {
-      --bg-main: #f4f1fb;
-      --bg-card: rgba(255, 255, 255, 0.92);
-      --bg-soft: rgba(15, 10, 35, 0.05);
+      --bg-main: #f3effb;
+      --bg-card: rgba(255, 255, 255, 0.94);
+      --bg-soft: rgba(18, 12, 38, 0.05);
       --text-main: #18122b;
-      --text-muted: #5c5378;
+      --text-muted: #5a5178;
       --accent: #7e22ce;
       --accent-2: #db2777;
       --border: rgba(24, 18, 43, 0.12);
-      --lyric-active: #6b21a8;
-      --lyric-glow: rgba(126, 34, 206, 0.18);
+      --glow: rgba(126, 34, 206, 0.18);
+      --ok: #16a34a;
     }
 
     * {
@@ -41,102 +41,237 @@
     body {
       min-height: 100vh;
       background:
-        radial-gradient(circle at 15% 10%, rgba(168, 85, 247, 0.22), transparent 40%),
-        radial-gradient(circle at 85% 20%, rgba(236, 72, 153, 0.18), transparent 40%),
+        radial-gradient(circle at 12% 8%, rgba(168, 85, 247, 0.22), transparent 38%),
+        radial-gradient(circle at 88% 18%, rgba(236, 72, 153, 0.18), transparent 40%),
         var(--bg-main);
       color: var(--text-main);
-      padding: 16px;
+      padding: 14px;
       transition: background 0.25s ease, color 0.25s ease;
     }
 
-    .container {
-      max-width: 540px;
+    .app-wrap {
+      max-width: 560px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-    }
-
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 12px 16px;
-      backdrop-filter: blur(14px);
-    }
-
-    .brand {
-      font-weight: 700;
-      font-size: 0.95rem;
-      letter-spacing: 0.2px;
-    }
-
-    .brand span {
-      color: var(--accent-2);
-    }
-
-    .btn-theme {
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      color: var(--text-main);
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
+      gap: 12px;
     }
 
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 18px;
+      border-radius: 20px;
+      padding: 16px;
       backdrop-filter: blur(16px);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
     }
 
-    video.hidden-media {
+    /* Login Gate */
+    #loginGate {
+      max-width: 420px;
+      margin: 40px auto;
+    }
+
+    .gate-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .gate-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .input, .select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-main);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border: none;
+      box-shadow: 0 6px 18px var(--glow);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* Header Video Banner */
+    .hero-box {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      height: 175px;
+      background: #120e24;
+    }
+
+    .hero-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(11, 9, 20, 0.88), rgba(11, 9, 20, 0.15));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px 14px;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 12, 30, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .hero-bottom h1 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      color: #fff;
+    }
+
+    .hero-bottom p {
+      font-size: 0.78rem;
+      color: #d8d2f0;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 14px;
+    }
+
+    .brand-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .status-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.16);
+      color: var(--ok);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
       display: none;
     }
 
-    .track-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      color: #fff;
-      margin-bottom: 6px;
-    }
-
-    .track-title {
-      font-size: 1.25rem;
-      font-weight: 800;
-      line-height: 1.25;
-    }
-
-    .track-artist {
-      font-size: 0.9rem;
+    .tab-btn {
+      white-space: nowrap;
+      padding: 8px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
       color: var(--text-muted);
-      margin-top: 2px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    .progress-wrap {
-      margin: 14px 0 6px;
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    .sec-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .sec-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    /* Custom Music Player */
+    video.hidden-media {
+      display: none;
     }
 
     .progress-bar {
@@ -146,7 +281,7 @@
       border-radius: 999px;
       overflow: hidden;
       cursor: pointer;
-      position: relative;
+      margin-top: 10px;
     }
 
     .progress-fill {
@@ -160,183 +295,215 @@
     .time-row {
       display: flex;
       justify-content: space-between;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
-      margin-top: 6px;
+      margin-top: 5px;
       font-variant-numeric: tabular-nums;
     }
 
-    .controls {
+    .player-controls {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       margin-top: 12px;
     }
 
-    .ctrl-btn {
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      color: var(--text-main);
-      border-radius: 14px;
-      padding: 10px 14px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease;
-    }
-
-    .ctrl-btn:active {
-      transform: scale(0.96);
-    }
-
-    .play-btn {
-      flex: 1;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
-      border: none;
-      padding: 12px 18px;
-      font-size: 0.95rem;
-      box-shadow: 0 8px 20px var(--lyric-glow);
-    }
-
-    .offset-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .offset-btns {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .mini-btn {
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      color: var(--text-main);
-      border-radius: 8px;
-      padding: 4px 9px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .stage-title {
-      font-size: 0.95rem;
-      font-weight: 800;
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
     .lyric-box {
-      max-height: 230px;
+      max-height: 210px;
       overflow-y: auto;
-      padding: 8px 4px;
-      scroll-behavior: smooth;
+      padding: 6px;
+      border-radius: 14px;
+      background: var(--bg-soft);
     }
 
     .lyric-line {
       padding: 7px 10px;
-      border-radius: 10px;
-      font-size: 0.92rem;
+      border-radius: 9px;
+      font-size: 0.88rem;
       color: var(--text-muted);
-      transition: all 0.22s ease;
       cursor: pointer;
-      margin-bottom: 4px;
+      transition: all 0.2s ease;
+      margin-bottom: 3px;
     }
 
     .lyric-line.active {
-      color: var(--lyric-active);
+      color: #fff;
       font-weight: 700;
-      font-size: 1.02rem;
-      background: var(--lyric-glow);
-      transform: translateX(4px);
+      background: linear-gradient(90deg, rgba(168, 85, 247, 0.45), rgba(236, 72, 153, 0.35));
+      transform: translateX(3px);
     }
 
-    .quote-card {
+    .quote-box {
       border-left: 4px solid var(--accent-2);
-    }
-
-    .quote-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
-
-    .quote-text {
-      font-size: 0.98rem;
-      line-height: 1.55;
-      font-weight: 600;
-      min-height: 52px;
-      transition: opacity 0.25s ease;
-    }
-
-    .playlist {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--bg-soft);
     }
 
     .track-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 11px 13px;
-      border-radius: 14px;
+      padding: 10px 12px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--bg-soft);
       cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease;
+      margin-bottom: 6px;
     }
 
     .track-item.active {
       border-color: var(--accent-2);
-      background: var(--lyric-glow);
+      background: rgba(168, 85, 247, 0.18);
     }
 
-    .track-item-title {
-      font-size: 0.88rem;
+    /* Gacha Grid */
+    .gacha-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .prize-chip {
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      font-size: 0.82rem;
       font-weight: 700;
+      text-align: center;
     }
 
-    .track-item-sub {
-      font-size: 0.75rem;
-      color: var(--text-muted);
+    /* WhatsApp Style Chat */
+    .chat-box {
+      height: 260px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 14px;
+      background: var(--bg-soft);
+      margin-bottom: 10px;
+    }
+
+    .bubble {
+      max-width: 82%;
+      padding: 9px 12px;
+      border-radius: 14px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      white-space: pre-wrap;
+    }
+
+    .bubble.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .bubble.bot {
+      align-self: flex-start;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+
+    .result-box {
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      margin-top: 8px;
+    }
+
+    .row-flex {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .hidden {
+      display: none !important;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="topbar">
-      <div class="brand">keii official <span>• Lyric & Vibe</span></div>
-      <button class="btn-theme" id="themeToggle">☀ Light / 🌙 Dark</button>
+
+  <!-- LOGIN GATE -->
+  <div id="loginGate" class="card">
+    <div class="gate-title">💜 Love Hub • Member Gate</div>
+    <div class="gate-sub">Masuk dulu buat buka portal keii official (Music, Gacha, AI, DL & Tools).</div>
+    <input type="text" id="loginUser" class="input" placeholder="Username / Nama panggilan..." />
+    <input type="password" id="loginPass" class="input" placeholder="Password portal..." />
+    <button class="btn btn-primary btn-full" id="loginBtn">Masuk ke Love Hub</button>
+    <div id="loginHint" style="font-size:0.76rem;color:var(--text-muted);margin-top:10px;text-align:center;">
+      Default member: <strong>keii</strong> / <strong>lovehub</strong> (atau bebas isi untuk mode tamu)
+    </div>
+  </div>
+
+  <!-- MAIN PORTAL -->
+  <div id="mainApp" class="app-wrap hidden">
+
+    <!-- Anime Header Video Banner -->
+    <div class="hero-box">
+      <video id="heroVideo" src="https://files.catbox.moe/s78akh.mp4" autoplay loop muted playsinline></video>
+      <div class="hero-overlay">
+        <div class="hero-top">
+          <span class="pill" id="heroMuteStatus">🎬 Header Video • Muted</span>
+          <button class="pill" id="heroAudioBtn">🔊 Aktifkan Suara</button>
+        </div>
+        <div class="hero-bottom">
+          <h1>LOVE HUB • KEII OFFICIAL</h1>
+          <p id="welcomeUserText">Selamat datang kembali ✨</p>
+        </div>
+      </div>
     </div>
 
-    <div class="card">
-      <video id="mediaPlayer" class="hidden-media" preload="metadata" playsinline></video>
-
-      <div class="track-header">
+    <!-- Top Navigation Bar -->
+    <div class="card topbar">
+      <div class="brand-info">
+        <div class="avatar" id="adminTrigger" title="Tap 5x untuk Admin Log">K</div>
         <div>
-          <div class="badge" id="trackBadge">Track 1 • Auto-Sync</div>
-          <div class="track-title" id="trackTitle">-</div>
-          <div class="track-artist" id="trackArtist">-</div>
+          <div style="font-weight:800;font-size:0.92rem;">Love Hub Portal</div>
+          <div style="font-size:0.74rem;color:var(--text-muted);">keii official • Static Web</div>
         </div>
-        <button class="mini-btn" id="muteBtn">🔊 Suara</button>
       </div>
+      <div class="row-flex">
+        <span class="status-badge">AI OK</span>
+        <button class="btn" id="themeBtn" style="padding:7px 10px;">☀/🌙</button>
+        <button class="btn" id="logoutBtn" style="padding:7px 10px;">Keluar</button>
+      </div>
+    </div>
 
-      <div class="progress-wrap">
+    <!-- Feature Tabs -->
+    <div class="nav-tabs" id="navTabs">
+      <button class="tab-btn active" data-tab="music">🎵 Music</button>
+      <button class="tab-btn" data-tab="gacha">🎁 Gacha</button>
+      <button class="tab-btn" data-tab="ai">💬 AI Chat</button>
+      <button class="tab-btn" data-tab="dl">📥 DL</button>
+      <button class="tab-btn" data-tab="stalk">🔍 Stalk</button>
+      <button class="tab-btn" data-tab="tools">✨ Tools</button>
+      <button class="tab-btn" data-tab="faq">❓ FAQ</button>
+    </div>
+
+    <!-- TAB 1: CUSTOM MUSIC & LYRIC STAGE -->
+    <div class="tab-panel active" id="tab-music">
+      <div class="card">
+        <video id="mediaPlayer" class="hidden-media" preload="metadata" playsinline></video>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+          <div>
+            <span style="font-size:0.7rem;font-weight:800;padding:3px 9px;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;" id="trackBadge">TRACK 1 / 5</span>
+            <div style="font-size:1.2rem;font-weight:800;margin-top:6px;" id="trackTitle">Hingga Tua Bersama</div>
+            <div style="font-size:0.84rem;color:var(--text-muted);" id="trackArtist">Rizky Febian</div>
+          </div>
+          <button class="btn" id="muteBtn" style="padding:6px 10px;font-size:0.78rem;">🔊 Suara</button>
+        </div>
+
         <div class="progress-bar" id="progressBar">
           <div class="progress-fill" id="progressFill"></div>
         </div>
@@ -344,53 +511,258 @@
           <span id="currentTime">0:00</span>
           <span id="durationTime">0:00</span>
         </div>
+
+        <div class="player-controls">
+          <button class="btn" id="prevBtn">⏮ Prev</button>
+          <button class="btn btn-primary" id="playBtn" style="flex:1;">▶ Putar</button>
+          <button class="btn" id="nextBtn">Next ⏭</button>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:0.78rem;color:var(--text-muted);">
+          <span>Sinkron Vokal: <strong id="offsetLabel">0.0s</strong></span>
+          <div class="row-flex">
+            <button class="btn" id="offsetMinus" style="padding:4px 8px;font-size:0.74rem;">-0.5s</button>
+            <button class="btn" id="offsetReset" style="padding:4px 8px;font-size:0.74rem;">0.0s</button>
+            <button class="btn" id="offsetPlus" style="padding:4px 8px;font-size:0.74rem;">+0.5s</button>
+          </div>
+        </div>
       </div>
 
-      <div class="controls">
-        <button class="ctrl-btn" id="prevBtn">⏮ Prev</button>
-        <button class="ctrl-btn play-btn" id="playBtn">▶ Putar</button>
-        <button class="ctrl-btn" id="nextBtn">Next ⏭</button>
+      <div class="card">
+        <div class="sec-title">🎤 Lirik Sinkron</div>
+        <div class="sec-sub">Mengikuti durasi lagu sampai habis (tap baris untuk lompat detik)</div>
+        <div class="lyric-box" id="lyricBox"></div>
       </div>
 
-      <div class="offset-row">
-        <span>Sinkron Tempo Vokal: <strong id="offsetLabel">0.0s</strong></span>
-        <div class="offset-btns">
-          <button class="mini-btn" id="offsetMinus">-0.5s</button>
-          <button class="mini-btn" id="offsetReset">0.0s</button>
-          <button class="mini-btn" id="offsetPlus">+0.5s</button>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span style="font-size:0.78rem;font-weight:700;color:var(--text-muted);">💌 Kata Cinta & Motivasi</span>
+          <span style="font-size:0.74rem;color:var(--text-muted);" id="quoteTimerInfo">Jeda 15d</span>
+        </div>
+        <div class="quote-box">
+          <div id="quoteText" style="font-size:0.92rem;font-weight:600;line-height:1.5;">Memuat pesan...</div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+          <button class="btn" id="nextQuoteBtn" style="padding:6px 10px;font-size:0.76rem;">✨ Ganti Pesan</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">🎶 Daftar 5 Lagu Catbox</div>
+        <div id="playlist"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: COUPLE GACHA -->
+    <div class="tab-panel" id="tab-gacha">
+      <div class="card">
+        <div class="sec-title">🎁 Couple Prize Gacha</div>
+        <div class="sec-sub">Putar gacha spesial buat pasanganmu!</div>
+        <div class="gacha-grid">
+          <div class="prize-chip">💸 Transfer Uang Jajan</div>
+          <div class="prize-chip">💎 Top-Up 400 Robux</div>
+          <div class="prize-chip">🍦 Es Krim Favorit</div>
+          <div class="prize-chip">🧸 Boneka Plushie Lucu</div>
+          <div class="prize-chip">🍜 Traktir Makan Enak</div>
+          <div class="prize-chip">💌 Surat Cinta & Peluk</div>
+        </div>
+        <button class="btn btn-primary btn-full" id="spinGachaBtn">🎲 Putar Gacha Sekarang</button>
+        <div class="result-box" id="gachaResult">Klik tombol di atas untuk mengundi hadiah!</div>
+      </div>
+    </div>
+
+    <!-- TAB 3: WHATSAPP-STYLE AI CHAT (MULTI-FALLBACK) -->
+    <div class="tab-panel" id="tab-ai">
+      <div class="card">
+        <div class="sec-title">💬 Keii AI Assistant</div>
+        <div class="sec-sub">Auto-fallback: gptoss120b → glm47flash → deepseekr1 → metaai</div>
+        <div class="chat-box" id="aiChatBox">
+          <div class="bubble bot">Halo! Ada yang mau ditanyain atau diceritain hari ini? ✨</div>
+        </div>
+        <div class="row-flex">
+          <input type="text" id="aiInput" class="input" style="margin-bottom:0;" placeholder="Ketik pesan ke AI..." />
+          <button class="btn btn-primary" id="aiSendBtn">Kirim</button>
         </div>
       </div>
     </div>
 
-    <div class="card">
-      <div class="stage-title">
-        <span>🎤 Lirik Sinkron</span>
-        <span style="font-size:0.75rem;color:var(--text-muted)">Tap baris untuk lompat waktu</span>
-      </div>
-      <div class="lyric-box" id="lyricBox"></div>
-    </div>
-
-    <div class="card quote-card">
-      <div class="quote-meta">
-        <span>💌 Kata Cinta & Motivasi</span>
-        <span id="quoteTimerInfo">Jeda 15d</span>
-      </div>
-      <div class="quote-text" id="quoteText">Memuat pesan untukmu...</div>
-      <div style="margin-top:10px;display:flex;justify-content:flex-end;">
-        <button class="mini-btn" id="nextQuoteBtn">✨ Pesan Berikutnya</button>
+    <!-- TAB 4: SOCIAL MEDIA DOWNLOADER -->
+    <div class="tab-panel" id="tab-dl">
+      <div class="card">
+        <div class="sec-title">📥 Social Media Downloader</div>
+        <div class="sec-sub">Download video tanpa watermark via api.siputzx.my.id</div>
+        <select id="dlPlatform" class="select">
+          <option value="tiktok">TikTok</option>
+          <option value="capcut">CapCut</option>
+          <option value="douyin">Douyin</option>
+          <option value="facebook">Facebook</option>
+        </select>
+        <input type="url" id="dlUrl" class="input" placeholder="Tempel link video di sini..." />
+        <button class="btn btn-primary btn-full" id="dlBtn">Ambil Link Download</button>
+        <div class="result-box" id="dlResult">Hasil download akan muncul di sini.</div>
       </div>
     </div>
 
-    <div class="card">
-      <div class="stage-title">
-        <span>🎵 Daftar Lagu (5 Track)</span>
-        <span style="font-size:0.75rem;color:var(--text-muted)">Catbox MP4</span>
+    <!-- TAB 5: PROFILE STALKER -->
+    <div class="tab-panel" id="tab-stalk">
+      <div class="card">
+        <div class="sec-title">🔍 Profile Lookup (Stalk)</div>
+        <div class="sec-sub">Cek info profil publik TikTok atau Twitter/X</div>
+        <select id="stalkPlatform" class="select">
+          <option value="tiktok">TikTok Username</option>
+          <option value="twitter">Twitter / X Username</option>
+        </select>
+        <input type="text" id="stalkUser" class="input" placeholder="Masukkan username (tanpa @)..." />
+        <button class="btn btn-primary btn-full" id="stalkBtn">Cari Profil</button>
+        <div class="result-box" id="stalkResult">Data profil akan tampil di sini.</div>
       </div>
-      <div class="playlist" id="playlist"></div>
     </div>
+
+    <!-- TAB 6: LOVE & UTILITY TOOLS -->
+    <div class="tab-panel" id="tab-tools">
+      <div class="card">
+        <div class="sec-title">💞 Cek Kecocokan Nama</div>
+        <div class="row-flex">
+          <input type="text" id="name1" class="input" placeholder="Nama kamu..." />
+          <input type="text" id="name2" class="input" placeholder="Nama pasangan..." />
+        </div>
+        <button class="btn btn-primary btn-full" id="loveCalcBtn">Hitung Kecocokan</button>
+        <div class="result-box" id="loveCalcResult">Masukkan dua nama untuk melihat kecocokan.</div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">🔮 Ramalan Zodiak & Cek Kode Pos</div>
+        <select id="zodiacSelect" class="select">
+          <option value="aries">Aries</option>
+          <option value="taurus">Taurus</option>
+          <option value="gemini">Gemini</option>
+          <option value="cancer">Cancer</option>
+          <option value="leo">Leo</option>
+          <option value="virgo">Virgo</option>
+          <option value="libra">Libra</option>
+          <option value="scorpio">Scorpio</option>
+          <option value="sagittarius">Sagittarius</option>
+          <option value="capricorn">Capricorn</option>
+          <option value="aquarius">Aquarius</option>
+          <option value="pisces">Pisces</option>
+        </select>
+        <button class="btn btn-full" id="zodiacBtn" style="margin-bottom:10px;">Lihat Zodiak Hari Ini</button>
+
+        <input type="text" id="postalQuery" class="input" placeholder="Cari nama daerah / kelurahan (misal: Pangkalan Bun)..." />
+        <button class="btn btn-primary btn-full" id="postalBtn">Cari Kode Pos</button>
+        <div class="result-box" id="toolsResult">Hasil zodiak atau kode pos akan muncul di sini.</div>
+      </div>
+    </div>
+
+    <!-- TAB 7: FAQ & HIDDEN ADMIN LOG -->
+    <div class="tab-panel" id="tab-faq">
+      <div class="card">
+        <div class="sec-title">❓ Tentang Love Hub</div>
+        <div class="sec-sub">Portal statis ringan buatan keii official yang berjalan langsung di GitHub Pages tanpa database eksternal.</div>
+        <div class="result-box">• Music Player: 5 lagu Catbox terintegrasi + lirik sinkron + kata motivasi tiap 10–20 detik.
+• Couple Gacha: Hadiah acak spesial untuk pasangan.
+• AI Chat: Dilengkapi fallback otomatis 4 model AI agar tetap aktif.
+• Tips: Tap logo "K" di kiri atas sebanyak 5x untuk membuka Admin Activity Log.</div>
+      </div>
+
+      <div class="card hidden" id="adminPanel">
+        <div class="sec-title">🛡️ Admin Activity Log</div>
+        <div class="sec-sub">Catatan aktivitas sesi lokal di browser ini</div>
+        <div class="result-box" id="adminLogBox">Belum ada log aktivitas.</div>
+        <button class="btn btn-full" id="clearLogBtn" style="margin-top:8px;">Bersihkan Log</button>
+      </div>
+    </div>
+
   </div>
 
   <script>
+    // ====== LOGGING & LOGIN GATE ======
+    const logs = JSON.parse(localStorage.getItem("lovehub_logs") || "[]");
+    function addLog(msg) {
+      const time = new Date().toLocaleTimeString("id-ID");
+      logs.unshift(`[${time}] ${msg}`);
+      if (logs.length > 30) logs.pop();
+      localStorage.setItem("lovehub_logs", JSON.stringify(logs));
+      const box = document.getElementById("adminLogBox");
+      if (box) box.textContent = logs.join("\n") || "Belum ada log.";
+    }
+
+    const loginGate = document.getElementById("loginGate");
+    const mainApp = document.getElementById("mainApp");
+    const welcomeUserText = document.getElementById("welcomeUserText");
+
+    function enterPortal(username) {
+      localStorage.setItem("lovehub_user", username);
+      welcomeUserText.textContent = `Hai, ${username} • Selamat menikmati Love Hub ✨`;
+      loginGate.classList.add("hidden");
+      mainApp.classList.remove("hidden");
+      addLog(`Login masuk sebagai "${username}"`);
+    }
+
+    const savedUser = localStorage.getItem("lovehub_user");
+    if (savedUser) {
+      enterPortal(savedUser);
+    }
+
+    document.getElementById("loginBtn").addEventListener("click", () => {
+      const u = document.getElementById("loginUser").value.trim() || "Keii Member";
+      enterPortal(u);
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem("lovehub_user");
+      mainApp.classList.add("hidden");
+      loginGate.classList.remove("hidden");
+    });
+
+    // Hidden Admin Panel (tap avatar 5x)
+    let avatarTaps = 0;
+    document.getElementById("adminTrigger").addEventListener("click", () => {
+      avatarTaps++;
+      if (avatarTaps >= 5) {
+        avatarTaps = 0;
+        document.querySelector('[data-tab="faq"]').click();
+        const panel = document.getElementById("adminPanel");
+        panel.classList.remove("hidden");
+        document.getElementById("adminLogBox").textContent = logs.join("\n") || "Belum ada log.";
+        addLog("Admin Panel dibuka");
+      }
+    });
+
+    document.getElementById("clearLogBtn").addEventListener("click", () => {
+      logs.length = 0;
+      localStorage.setItem("lovehub_logs", "[]");
+      document.getElementById("adminLogBox").textContent = "Log dibersihkan.";
+    });
+
+    // ====== THEME & HERO VIDEO ======
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const root = document.documentElement;
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+    });
+
+    const heroVideo = document.getElementById("heroVideo");
+    const heroAudioBtn = document.getElementById("heroAudioBtn");
+    const heroMuteStatus = document.getElementById("heroMuteStatus");
+    heroAudioBtn.addEventListener("click", () => {
+      heroVideo.muted = !heroVideo.muted;
+      heroVideo.play().catch(() => {});
+      heroMuteStatus.textContent = heroVideo.muted ? "🎬 Header Video • Muted" : "🎬 Header Video • Audio ON";
+      heroAudioBtn.textContent = heroVideo.muted ? "🔊 Aktifkan Suara" : "🔇 Bisukan";
+    });
+
+    // ====== TAB NAVIGATION ======
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+      });
+    });
+
+    // ====== CUSTOM MUSIC PLAYER + LYRIC SYNC + QUOTES ======
     const TRACKS = [
       {
         title: "Hingga Tua Bersama",
@@ -420,14 +792,12 @@
           "Rindu itu jujur—ia selalu tahu ke mana harus kembali.",
           "Tarik napas dalam-dalam, kamu sudah bertahan sejauh ini dan itu luar biasa.",
           "Menjaga perasaan orang yang disayang adalah seni, dan kamu sedang belajar melakukannya.",
-          "Mimpi indah butuh waktu; terus rawat semangatmu meski jalannya pelan.",
-          "Hal sederhana yang dilakukan konsisten sering lebih kuat daripada janji besar yang lewat begitu saja.",
-          "Semoga hari ini memberi kamu satu alasan kecil untuk tersenyum lebih lama."
+          "Mimpi indah butuh waktu; terus rawat semangatmu meski jalannya pelan."
         ]
       },
       {
         title: "Impossible",
-        artist: "Unknown / Custom Track",
+        artist: "Custom Track",
         url: "https://files.catbox.moe/kta8az.mp4",
         lyrics: [
           [0, "Intro — tarik napas, biarkan melodi masuk pelan-pelan..."],
@@ -447,9 +817,7 @@
           "Satu langkah kecil hari ini lebih baik daripada diam menyesali kemarin.",
           "Kamu lebih kuat dari pikiran buruk yang sering mampir malam-malam.",
           "Keajaiban kecil sering datang tepat saat kita memilih untuk tetap bertahan.",
-          "Fokus pada hal yang bisa kamu kendalikan, lepaskan sisanya dengan ikhlas.",
-          "Hati yang tenang bikin keputusan jadi jauh lebih jernih.",
-          "Terus tumbuh, terus belajar, dan jangan lupa sayangi diri sendiri."
+          "Fokus pada hal yang bisa kamu kendalikan, lepaskan sisanya dengan ikhlas."
         ]
       },
       {
@@ -470,9 +838,7 @@
           "Kalau hari ini terasa datar, anggap saja sedang mengisi ulang energi.",
           "Orang yang benar-benar peduli akan tetap tinggal meski keadaan sedang tidak ideal.",
           "Keberanian terbesar adalah jujur pada perasaan sendiri.",
-          "Pelan-pelan sembuh, pelan-pelan bangkit, pelan-pelan bahagia.",
-          "Jangan lupa minum air dan istirahat cukup di sela kesibukanmu.",
-          "Ketulusan tidak pernah salah alamat bagi hati yang tepat."
+          "Pelan-pelan sembuh, pelan-pelan bangkit, pelan-pelan bahagia."
         ]
       },
       {
@@ -493,9 +859,7 @@
           "Tidak apa-apa kalau belum tahu semua jawabannya sekarang.",
           "Kebaikan yang kamu tanam hari ini sedang menyiapkan panen di masa depan.",
           "Tetap rendah hati saat berhasil, tetap tegar saat jatuh.",
-          "Satu pesan manis kadang cukup mengubah mood seharian.",
-          "Percaya saja, waktu selalu punya cara merapikan yang berantakan.",
-          "Kamu berharga, titik—tanpa syarat yang aneh-aneh."
+          "Satu pesan manis kadang cukup mengubah mood seharian."
         ]
       },
       {
@@ -515,35 +879,21 @@
           "Saling mengerti adalah bahasa cinta yang paling menenangkan.",
           "Teruslah jadi cahaya kecil, minimal buat dirimu sendiri.",
           "Setiap hari adalah lembaran baru buat memperbaiki yang belum pas.",
-          "Tetap hangat, tetap jujur, dan tetap melangkah ke depan.",
-          "Doa yang konsisten tidak pernah benar-benar sia-sia.",
-          "Sampai ketemu di lagu dan cerita berikutnya."
+          "Tetap hangat, tetap jujur, dan tetap melangkah ke depan."
         ]
       }
     ];
 
     const player = document.getElementById("mediaPlayer");
     const playBtn = document.getElementById("playBtn");
-    const prevBtn = document.getElementById("prevBtn");
-    const nextBtn = document.getElementById("nextBtn");
-    const muteBtn = document.getElementById("muteBtn");
     const progressBar = document.getElementById("progressBar");
     const progressFill = document.getElementById("progressFill");
     const currentTimeEl = document.getElementById("currentTime");
     const durationTimeEl = document.getElementById("durationTime");
-    const trackBadge = document.getElementById("trackBadge");
-    const trackTitle = document.getElementById("trackTitle");
-    const trackArtist = document.getElementById("trackArtist");
     const lyricBox = document.getElementById("lyricBox");
     const playlistEl = document.getElementById("playlist");
     const quoteText = document.getElementById("quoteText");
     const quoteTimerInfo = document.getElementById("quoteTimerInfo");
-    const nextQuoteBtn = document.getElementById("nextQuoteBtn");
-    const offsetLabel = document.getElementById("offsetLabel");
-    const offsetMinus = document.getElementById("offsetMinus");
-    const offsetReset = document.getElementById("offsetReset");
-    const offsetPlus = document.getElementById("offsetPlus");
-    const themeToggle = document.getElementById("themeToggle");
 
     let currentIndex = 0;
     let lyricOffset = 0;
@@ -561,32 +911,29 @@
     function renderPlaylist() {
       playlistEl.innerHTML = "";
       TRACKS.forEach((t, idx) => {
-        const item = document.createElement("div");
-        item.className = `track-item ${idx === currentIndex ? "active" : ""}`;
-        item.innerHTML = `
+        const div = document.createElement("div");
+        div.className = `track-item ${idx === currentIndex ? "active" : ""}`;
+        div.innerHTML = `
           <div>
-            <div class="track-item-title">${idx + 1}. ${t.title}</div>
-            <div class="track-item-sub">${t.artist}</div>
+            <div style="font-size:0.86rem;font-weight:700;">${idx + 1}. ${t.title}</div>
+            <div style="font-size:0.74rem;color:var(--text-muted);">${t.artist}</div>
           </div>
-          <span style="font-size:0.8rem;font-weight:700;">${idx === currentIndex ? "▶ Aktif" : "Pilih"}</span>
+          <span style="font-size:0.76rem;font-weight:700;">${idx === currentIndex ? "▶ Aktif" : "Putar"}</span>
         `;
-        item.addEventListener("click", () => loadTrack(idx, true));
-        playlistEl.appendChild(item);
+        div.addEventListener("click", () => loadTrack(idx, true));
+        playlistEl.appendChild(div);
       });
     }
 
     function renderLyrics() {
-      const track = TRACKS[currentIndex];
       lyricBox.innerHTML = "";
       activeLyricIdx = -1;
-
-      track.lyrics.forEach(([timeSec, text], idx) => {
+      TRACKS[currentIndex].lyrics.forEach(([sec, text], i) => {
         const line = document.createElement("div");
         line.className = "lyric-line";
-        line.dataset.index = idx;
-        line.innerHTML = `<span style="opacity:0.55;font-size:0.75rem;margin-right:6px;">[${formatTime(timeSec)}]</span>${text}`;
+        line.innerHTML = `<span style="opacity:0.55;font-size:0.72rem;margin-right:6px;">[${formatTime(sec)}]</span>${text}`;
         line.addEventListener("click", () => {
-          player.currentTime = Math.max(0, timeSec - lyricOffset);
+          player.currentTime = Math.max(0, sec - lyricOffset);
           player.play().catch(() => {});
         });
         lyricBox.appendChild(line);
@@ -594,24 +941,17 @@
     }
 
     function updateLyricSync() {
-      const track = TRACKS[currentIndex];
-      const adjustedTime = player.currentTime + lyricOffset;
-      let idxFound = -1;
-
-      for (let i = 0; i < track.lyrics.length; i++) {
-        if (adjustedTime >= track.lyrics[i][0]) {
-          idxFound = i;
-        } else {
-          break;
-        }
+      const lyrics = TRACKS[currentIndex].lyrics;
+      const t = player.currentTime + lyricOffset;
+      let found = -1;
+      for (let i = 0; i < lyrics.length; i++) {
+        if (t >= lyrics[i][0]) found = i;
+        else break;
       }
-
-      if (idxFound !== activeLyricIdx) {
-        activeLyricIdx = idxFound;
+      if (found !== activeLyricIdx) {
+        activeLyricIdx = found;
         const lines = lyricBox.querySelectorAll(".lyric-line");
-        lines.forEach((el, i) => {
-          el.classList.toggle("active", i === activeLyricIdx);
-        });
+        lines.forEach((el, idx) => el.classList.toggle("active", idx === activeLyricIdx));
         if (activeLyricIdx >= 0 && lines[activeLyricIdx]) {
           lines[activeLyricIdx].scrollIntoView({ behavior: "smooth", block: "center" });
         }
@@ -620,138 +960,224 @@
 
     function scheduleNextQuote() {
       clearTimeout(quoteTimeout);
-      const delaySec = Math.floor(Math.random() * 11) + 10;
+      const delaySec = Math.floor(Math.random() * 11) + 10; // 10 - 20 detik
       quoteTimerInfo.textContent = `Jeda ${delaySec}d`;
-      quoteTimeout = setTimeout(() => {
-        showNextQuote();
-      }, delaySec * 1000);
+      quoteTimeout = setTimeout(() => showNextQuote(), delaySec * 1000);
     }
 
-    function showNextQuote(specificIdx = null) {
-      const quotes = TRACKS[currentIndex].quotes;
-      if (!quotes || !quotes.length) return;
-
-      if (specificIdx !== null) {
-        quoteIdx = specificIdx % quotes.length;
-      } else {
-        let nextIdx = Math.floor(Math.random() * quotes.length);
-        if (quotes.length > 1 && nextIdx === quoteIdx) {
-          nextIdx = (quoteIdx + 1) % quotes.length;
-        }
-        quoteIdx = nextIdx;
+    function showNextQuote(forceIdx = null) {
+      const list = TRACKS[currentIndex].quotes;
+      if (!list || !list.length) return;
+      if (forceIdx !== null) quoteIdx = forceIdx % list.length;
+      else {
+        let next = Math.floor(Math.random() * list.length);
+        if (list.length > 1 && next === quoteIdx) next = (quoteIdx + 1) % list.length;
+        quoteIdx = next;
       }
-
-      quoteText.style.opacity = "0";
-      setTimeout(() => {
-        quoteText.textContent = quotes[quoteIdx];
-        quoteText.style.opacity = "1";
-      }, 150);
-
+      quoteText.textContent = list[quoteIdx];
       scheduleNextQuote();
     }
 
-    function loadTrack(index, autoPlay = false) {
-      currentIndex = (index + TRACKS.length) % TRACKS.length;
-      const track = TRACKS[currentIndex];
-
-      trackBadge.textContent = `Track ${currentIndex + 1} / ${TRACKS.length} • Custom Player`;
-      trackTitle.textContent = track.title;
-      trackArtist.textContent = track.artist;
-      player.src = track.url;
+    function loadTrack(idx, autoPlay = false) {
+      currentIndex = (idx + TRACKS.length) % TRACKS.length;
+      const tr = TRACKS[currentIndex];
+      document.getElementById("trackBadge").textContent = `TRACK ${currentIndex + 1} / ${TRACKS.length}`;
+      document.getElementById("trackTitle").textContent = tr.title;
+      document.getElementById("trackArtist").textContent = tr.artist;
+      player.src = tr.url;
       player.load();
-
       progressFill.style.width = "0%";
       currentTimeEl.textContent = "0:00";
       durationTimeEl.textContent = "0:00";
       playBtn.textContent = "▶ Putar";
-
       renderPlaylist();
       renderLyrics();
       showNextQuote(0);
-
       if (autoPlay) {
+        heroVideo.muted = true;
         player.play().catch(() => {});
       }
     }
 
     playBtn.addEventListener("click", () => {
       if (player.paused) {
+        heroVideo.muted = true;
         player.play().catch(() => {});
       } else {
         player.pause();
       }
     });
 
-    player.addEventListener("play", () => {
-      playBtn.textContent = "⏸ Jeda";
-    });
-
-    player.addEventListener("pause", () => {
-      playBtn.textContent = "▶ Putar";
-    });
-
-    player.addEventListener("loadedmetadata", () => {
-      durationTimeEl.textContent = formatTime(player.duration);
-    });
-
+    player.addEventListener("play", () => { playBtn.textContent = "⏸ Jeda"; });
+    player.addEventListener("pause", () => { playBtn.textContent = "▶ Putar"; });
+    player.addEventListener("loadedmetadata", () => { durationTimeEl.textContent = formatTime(player.duration); });
     player.addEventListener("timeupdate", () => {
       if (!isFinite(player.duration) || player.duration <= 0) return;
-      const pct = (player.currentTime / player.duration) * 100;
-      progressFill.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+      progressFill.style.width = `${(player.currentTime / player.duration) * 100}%`;
       currentTimeEl.textContent = formatTime(player.currentTime);
       durationTimeEl.textContent = formatTime(player.duration);
       updateLyricSync();
     });
-
-    player.addEventListener("ended", () => {
-      loadTrack(currentIndex + 1, true);
-    });
+    player.addEventListener("ended", () => loadTrack(currentIndex + 1, true));
 
     progressBar.addEventListener("click", (e) => {
       if (!isFinite(player.duration) || player.duration <= 0) return;
-      const rect = progressBar.getBoundingClientRect();
-      const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
-      player.currentTime = ratio * player.duration;
+      const r = progressBar.getBoundingClientRect();
+      player.currentTime = ((e.clientX - r.left) / r.width) * player.duration;
     });
 
-    prevBtn.addEventListener("click", () => loadTrack(currentIndex - 1, !player.paused));
-    nextBtn.addEventListener("click", () => loadTrack(currentIndex + 1, !player.paused));
-
-    muteBtn.addEventListener("click", () => {
+    document.getElementById("prevBtn").addEventListener("click", () => loadTrack(currentIndex - 1, !player.paused));
+    document.getElementById("nextBtn").addEventListener("click", () => loadTrack(currentIndex + 1, !player.paused));
+    document.getElementById("muteBtn").addEventListener("click", (e) => {
       player.muted = !player.muted;
-      muteBtn.textContent = player.muted ? "🔇 Mute" : "🔊 Suara";
+      e.target.textContent = player.muted ? "🔇 Mute" : "🔊 Suara";
     });
 
-    function updateOffsetDisplay() {
-      const sign = lyricOffset > 0 ? "+" : "";
-      offsetLabel.textContent = `${sign}${lyricOffset.toFixed(1)}s`;
+    function setOffset(val) {
+      lyricOffset = +val.toFixed(1);
+      document.getElementById("offsetLabel").textContent = `${lyricOffset > 0 ? "+" : ""}${lyricOffset.toFixed(1)}s`;
       updateLyricSync();
     }
-
-    offsetMinus.addEventListener("click", () => {
-      lyricOffset = +(lyricOffset - 0.5).toFixed(1);
-      updateOffsetDisplay();
-    });
-
-    offsetPlus.addEventListener("click", () => {
-      lyricOffset = +(lyricOffset + 0.5).toFixed(1);
-      updateOffsetDisplay();
-    });
-
-    offsetReset.addEventListener("click", () => {
-      lyricOffset = 0;
-      updateOffsetDisplay();
-    });
-
-    nextQuoteBtn.addEventListener("click", () => showNextQuote());
-
-    themeToggle.addEventListener("click", () => {
-      const root = document.documentElement;
-      const nextTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", nextTheme);
-    });
+    document.getElementById("offsetMinus").addEventListener("click", () => setOffset(lyricOffset - 0.5));
+    document.getElementById("offsetPlus").addEventListener("click", () => setOffset(lyricOffset + 0.5));
+    document.getElementById("offsetReset").addEventListener("click", () => setOffset(0));
+    document.getElementById("nextQuoteBtn").addEventListener("click", () => showNextQuote());
 
     loadTrack(0, false);
+
+    // ====== COUPLE GACHA ======
+    const PRIZES = [
+      "💸 Transfer Uang Jajan (klaim ke keii!)",
+      "💎 Top-Up 400 Robux",
+      "🍦 Traktir Es Krim Bebas Pilih",
+      "🧸 Boneka Plushie Gemes",
+      "🍜 Makan Enak Berdua",
+      "💌 Peluk Hangat + Request 1 Permintaan"
+    ];
+    document.getElementById("spinGachaBtn").addEventListener("click", () => {
+      const res = document.getElementById("gachaResult");
+      res.textContent = "🎲 Mengocok hadiah...";
+      setTimeout(() => {
+        const win = PRIZES[Math.floor(Math.random() * PRIZES.length)];
+        res.textContent = `🎉 Selamat! Kamu dapat:\n${win}`;
+        addLog(`Gacha dimainkan -> ${win}`);
+      }, 650);
+    });
+
+    // ====== AI CHAT WITH SIPUTZX MULTI-MODEL FALLBACK ======
+    const AI_ENDPOINTS = [
+      (q) => `https://api.siputzx.my.id/api/ai/gptoss120b?prompt=${encodeURIComponent(q)}`,
+      (q) => `https://api.siputzx.my.id/api/ai/glm47flash?prompt=${encodeURIComponent(q)}`,
+      (q) => `https://api.siputzx.my.id/api/ai/deepseekr1?prompt=${encodeURIComponent(q)}`,
+      (q) => `https://api.siputzx.my.id/api/ai/metaai?prompt=${encodeURIComponent(q)}`
+    ];
+
+    async function askSiputzAI(prompt) {
+      for (const buildUrl of AI_ENDPOINTS) {
+        try {
+          const r = await fetch(buildUrl(prompt));
+          if (!r.ok) continue;
+          const j = await r.json();
+          const reply = j.data || j.result || j.response || j.message;
+          if (reply && typeof reply === "string") return reply;
+        } catch (e) {}
+      }
+      return "Maaf, semua endpoint AI sedang sibuk. Coba kirim ulang sebentar lagi ya!";
+    }
+
+    const aiChatBox = document.getElementById("aiChatBox");
+    const aiInput = document.getElementById("aiInput");
+    document.getElementById("aiSendBtn").addEventListener("click", async () => {
+      const text = aiInput.value.trim();
+      if (!text) return;
+      aiInput.value = "";
+      const uBub = document.createElement("div");
+      uBub.className = "bubble user";
+      uBub.textContent = text;
+      aiChatBox.appendChild(uBub);
+
+      const bBub = document.createElement("div");
+      bBub.className = "bubble bot";
+      bBub.textContent = "Mengetik...";
+      aiChatBox.appendChild(bBub);
+      aiChatBox.scrollTop = aiChatBox.scrollHeight;
+
+      const ans = await askSiputzAI(text);
+      bBub.textContent = ans;
+      aiChatBox.scrollTop = aiChatBox.scrollHeight;
+      addLog(`AI Chat: "${text.slice(0, 28)}"`);
+    });
+
+    // ====== DOWNLOADER & STALKER & TOOLS (SIPUTZX API) ======
+    document.getElementById("dlBtn").addEventListener("click", async () => {
+      const plat = document.getElementById("dlPlatform").value;
+      const url = document.getElementById("dlUrl").value.trim();
+      const box = document.getElementById("dlResult");
+      if (!url) return (box.textContent = "Masukkan URL terlebih dahulu.");
+      box.textContent = "⏳ Mengambil data dari Siputzx API...";
+      try {
+        const res = await fetch(`https://api.siputzx.my.id/api/d/${plat}?url=${encodeURIComponent(url)}`);
+        const data = await res.json();
+        box.textContent = JSON.stringify(data.data || data, null, 2);
+        addLog(`Downloader (${plat}) dijalankan`);
+      } catch (e) {
+        box.textContent = "Gagal mengambil data. Pastikan link valid atau coba lagi.";
+      }
+    });
+
+    document.getElementById("stalkBtn").addEventListener("click", async () => {
+      const plat = document.getElementById("stalkPlatform").value;
+      const user = document.getElementById("stalkUser").value.trim().replace(/^@/, "");
+      const box = document.getElementById("stalkResult");
+      if (!user) return (box.textContent = "Masukkan username terlebih dahulu.");
+      box.textContent = "⏳ Mencari profil...";
+      try {
+        const res = await fetch(`https://api.siputzx.my.id/api/stalk/${plat}?username=${encodeURIComponent(user)}`);
+        const data = await res.json();
+        box.textContent = JSON.stringify(data.data || data, null, 2);
+        addLog(`Stalk (${plat}): @${user}`);
+      } catch (e) {
+        box.textContent = "Gagal memuat profil.";
+      }
+    });
+
+    document.getElementById("loveCalcBtn").addEventListener("click", () => {
+      const n1 = document.getElementById("name1").value.trim();
+      const n2 = document.getElementById("name2").value.trim();
+      const out = document.getElementById("loveCalcResult");
+      if (!n1 || !n2) return (out.textContent = "Isi kedua nama dulu ya!");
+      const seed = (n1 + n2).toLowerCase().split("").reduce((a, c) => a + c.charCodeAt(0), 0);
+      const pct = 65 + (seed % 35);
+      out.textContent = `💖 ${n1} & ${n2}: ${pct}% Cocok!\nSaling jaga komunikasi dan terus tumbuh bareng ✨`;
+      addLog(`Love Calc: ${n1} + ${n2} (${pct}%)`);
+    });
+
+    document.getElementById("zodiacBtn").addEventListener("click", async () => {
+      const z = document.getElementById("zodiacSelect").value;
+      const box = document.getElementById("toolsResult");
+      box.textContent = "⏳ Memuat zodiak...";
+      try {
+        const res = await fetch(`https://api.siputzx.my.id/api/primbon/zodiak?zodiak=${encodeURIComponent(z)}`);
+        const data = await res.json();
+        box.textContent = JSON.stringify(data.data || data, null, 2);
+      } catch (e) {
+        box.textContent = "Gagal mengambil data zodiak.";
+      }
+    });
+
+    document.getElementById("postalBtn").addEventListener("click", async () => {
+      const q = document.getElementById("postalQuery").value.trim();
+      const box = document.getElementById("toolsResult");
+      if (!q) return (box.textContent = "Masukkan nama daerah terlebih dahulu.");
+      box.textContent = "⏳ Mencari kode pos...";
+      try {
+        const res = await fetch(`https://api.siputzx.my.id/api/tools/kodepos?form=${encodeURIComponent(q)}`);
+        const data = await res.json();
+        box.textContent = JSON.stringify(data.data || data, null, 2);
+      } catch (e) {
+        box.textContent = "Gagal mencari kode pos.";
+      }
+    });
   </script>
 </body>
 </html>
