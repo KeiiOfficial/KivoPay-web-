@@ -2524,7 +2524,7 @@
 
       listEl.innerHTML = playlist.map((item, idx) => {
         const activeCls = idx === currentIdx ? 'playlist-row-card playing' : 'playlist-row-card';
-        const hasAudioTag = item.url ? '🔊 Audio' : '📝 Lyric Only';
+        const hasAudioTag = item.url ? (isVideoUrl(item.url) ? '🎬 Video Lirik' : '🔊 Audio') : '📝 Lyric Only';
         return `
           <div class="${activeCls}" data-sidx="${idx}">
             <div style="min-width: 0; flex: 1;">
@@ -2565,7 +2565,7 @@
     const syncTrackUI = () => {
       const song = playlist[currentIdx] || DEFAULT_PLAYLIST[0];
       if ($('musicTrackBadge')) {
-        $('musicTrackBadge').textContent = `TRACK #${currentIdx + 1} • ${song.url ? 'AUDIO + LYRIC' : 'LYRIC MODE'}`;
+        $('musicTrackBadge').textContent = `TRACK #${currentIdx + 1} • ${song.url ? (isVideoUrl(song.url) ? 'VIDEO LIRIK' : 'AUDIO + LYRIC') : 'LYRIC MODE'}`;
       }
       if ($('musicCurrentTitle')) $('musicCurrentTitle').textContent = song.title;
       if ($('musicCurrentArtist')) $('musicCurrentArtist').textContent = song.artist || 'Favorit';
@@ -2573,19 +2573,73 @@
       renderLyricLine();
     };
 
-    const playAudioUrl = (url, title) => {
-      if (!audioEl || !url) return;
-      audioEl.muted = false;
-      audioEl.volume = 1.0;
-      audioEl.src = url;
-      audioEl.load();
-      const p = audioEl.play();
-      if (p && typeof p.then === 'function') {
-        p.then(() => {
-          showToast(`🔊 Suara aktif: ${title}`);
-        }).catch(() => {
-          showToast('Tap tombol Play di player audio jika suara tertahan browser.');
-        });
+    const videoEl = $('hubVideoPlayer');
+
+    const isVideoUrl = (url = '') => {
+      const clean = String(url).split('?')[0].toLowerCase();
+      return clean.endsWith('.mp4') || clean.endsWith('.webm') || clean.endsWith('.mov');
+    };
+
+    const stopAllMediaPlayers = () => {
+      if (audioEl) {
+        stopAllMediaPlayers();
+      }
+      if (videoEl) {
+        try { videoEl.pause(); } catch (_) {}
+      }
+    };
+
+    const playMediaUrl = (url, title) => {
+      if (!url) {
+        if (videoEl) {
+          videoEl.classList.add('hidden');
+          videoEl.removeAttribute('src');
+        }
+        return;
+      }
+
+      if (isVideoUrl(url)) {
+        if (audioEl) {
+          stopAllMediaPlayers();
+          audioEl.classList.add('hidden');
+          audioEl.removeAttribute('src');
+        }
+        if (videoEl) {
+          videoEl.classList.remove('hidden');
+          videoEl.muted = false;
+          videoEl.volume = 1.0;
+          videoEl.src = url;
+          videoEl.load();
+          const p = videoEl.play();
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              showToast(`🎬 Video lirik diputar: ${title}`);
+            }).catch(() => {
+              showToast('Tap tombol Play di video jika pemutaran otomatis tertahan browser.');
+            });
+          }
+        }
+      } else {
+        if (videoEl) {
+          try { videoEl.pause(); } catch (_) {}
+          videoEl.classList.add('hidden');
+          videoEl.removeAttribute('src');
+        }
+        if (audioEl) {
+          audioEl.classList.remove('hidden');
+          audioEl.muted = false;
+          audioEl.volume = 1.0;
+          audioEl.src = url;
+          audioEl.load();
+          const p = audioEl.play();
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              showToast(`🔊 Suara aktif: ${title}`);
+            }).catch(() => {
+              showToast('Tap tombol Play di player audio jika suara tertahan browser.');
+            });
+          }
+        }
       }
     };
 
@@ -2593,6 +2647,33 @@
       audioEl.addEventListener('error', () => {
         if (!audioEl.getAttribute('src')) return;
         showToast('Audio gagal diputar. Pastikan link .mp3 Catbox valid & tidak diblokir.');
+      });
+      audioEl.addEventListener('play', () => {
+        isPlayingState = true;
+        if (playPauseBtn) playPauseBtn.textContent = '⏸️ Jeda';
+        renderLyricLine();
+      });
+      audioEl.addEventListener('pause', () => {
+        isPlayingState = false;
+        if (playPauseBtn) playPauseBtn.textContent = '▶️ Putar';
+        renderLyricLine();
+      });
+    }
+
+    if (videoEl) {
+      videoEl.addEventListener('error', () => {
+        if (!videoEl.getAttribute('src')) return;
+        showToast('Video lirik gagal diputar. Pastikan link .mp4 Catbox valid.');
+      });
+      videoEl.addEventListener('play', () => {
+        isPlayingState = true;
+        if (playPauseBtn) playPauseBtn.textContent = '⏸️ Jeda';
+        renderLyricLine();
+      });
+      videoEl.addEventListener('pause', () => {
+        isPlayingState = false;
+        if (playPauseBtn) playPauseBtn.textContent = '▶️ Putar';
+        renderLyricLine();
       });
     }
 
@@ -2605,7 +2686,7 @@
         audioEl.pause();
         if (song.url) {
           if (autoStart) {
-            playAudioUrl(song.url, song.title);
+            playMediaUrl(song.url, song.title);
           } else {
             audioEl.muted = false;
             audioEl.volume = 1.0;
@@ -2648,7 +2729,7 @@
         if (!isPlayingState) {
           isPlayingState = true;
           if (song.url && audioEl) {
-            playAudioUrl(song.url, song.title);
+            playMediaUrl(song.url, song.title);
           } else {
             showToast(`Memutar lirik: ${song.title}`);
           }

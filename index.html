@@ -3160,6 +3160,7 @@
             </div>
 
             <audio id="hubAudioPlayer" controls preload="metadata" style="width: 100%; margin-top: 10px; border-radius: 10px;"></audio>
+            <video id="hubVideoPlayer" class="hidden" controls playsinline preload="metadata" referrerpolicy="no-referrer" style="width: 100%; max-height: 300px; margin-top: 10px; border-radius: 12px; background: #000;"></video>
           </div>
         </div>
 
@@ -3206,7 +3207,7 @@
         <!-- Form Tambah Lagu ke Playlist -->
         <div class="card glass-panel">
           <h3>➕ Tambah Lagu Favorit (Link Catbox Manual)</h3>
-          <p class="muted small" style="margin-bottom: 10px;">Tempel link langsung <code>.mp3</code> dari Catbox + tulis lirik/pesan per baris (pisahkan dengan tanda <code>|</code>).</p>
+          <p class="muted small" style="margin-bottom: 10px;">Tempel link langsung <code>.mp4</code> (video lirik) atau <code>.mp3</code> dari Catbox. Lirik per baris (pisahkan pakai <code>|</code>) boleh dikosongkan!</p>
           <div class="tempmail-form-stack">
             <input type="text" id="newSongTitleInput" placeholder="Judul lagu (contoh: Night Changes)" autocomplete="off" />
             <input type="text" id="newSongArtistInput" placeholder="Penyanyi / Mood (contoh: One Direction • Chill)" autocomplete="off" />
