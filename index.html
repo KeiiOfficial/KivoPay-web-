@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Keii Novel Hub v4 • Visual Cover & Studio Upload Foto</title>
+  <title>Keii Novel Hub v5 • Visual Art & Developer Credits</title>
   <style>
     :root {
       --bg-main: #090712;
@@ -64,7 +64,7 @@
         radial-gradient(circle at 88% 18%, rgba(236, 72, 153, 0.16), transparent 40%),
         var(--bg-main);
       color: var(--text-main);
-      padding: 14px;
+      padding: 14px 14px 24px;
       transition: background 0.25s ease, color 0.25s ease;
     }
 
@@ -268,7 +268,7 @@
 
     .cat-card {
       position: relative;
-      height: 156px;
+      height: 162px;
       border-radius: 18px;
       overflow: hidden;
       border: 1px solid var(--border);
@@ -284,7 +284,7 @@
 
     .cat-card.wide {
       grid-column: span 2;
-      height: 132px;
+      height: 138px;
     }
 
     .cat-bg-img {
@@ -303,7 +303,7 @@
     .cat-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(9, 7, 18, 0.92) 8%, rgba(9, 7, 18, 0.38) 60%, rgba(9, 7, 18, 0.22) 100%);
+      background: linear-gradient(to top, rgba(9, 7, 18, 0.92) 8%, rgba(9, 7, 18, 0.28) 58%, rgba(9, 7, 18, 0.14) 100%);
       padding: 12px;
       display: flex;
       flex-direction: column;
@@ -319,7 +319,7 @@
       padding: 3px 8px;
       border-radius: 999px;
       background: rgba(15, 11, 30, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       color: #f5f3ff;
       backdrop-filter: blur(6px);
     }
@@ -329,11 +329,12 @@
       font-weight: 800;
       color: #ffffff;
       margin-bottom: 2px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
     }
 
     .cat-desc {
       font-size: 0.72rem;
-      color: #d8d2f0;
+      color: #e4def8;
       line-height: 1.35;
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -343,7 +344,7 @@
 
     .room-hero {
       position: relative;
-      height: 135px;
+      height: 145px;
       border-radius: 16px;
       overflow: hidden;
       margin-bottom: 12px;
@@ -359,7 +360,7 @@
     .room-hero-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(9, 7, 18, 0.92) 10%, rgba(9, 7, 18, 0.35) 100%);
+      background: linear-gradient(to top, rgba(9, 7, 18, 0.92) 10%, rgba(9, 7, 18, 0.25) 100%);
       padding: 12px;
       display: flex;
       flex-direction: column;
@@ -601,6 +602,130 @@
       border: 1px solid var(--border);
     }
 
+    /* Developer Credit Footer */
+    .dev-credit-card {
+      position: relative;
+      overflow: hidden;
+      padding: 16px;
+      border-radius: 22px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .dev-credit-glow {
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--glow), transparent 70%);
+      pointer-events: none;
+    }
+
+    .dev-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .dev-profile {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .dev-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-weight: 900;
+      font-size: 1.05rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px var(--glow);
+      flex-shrink: 0;
+    }
+
+    .dev-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .dev-name {
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+
+    .dev-verified {
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #fff;
+      letter-spacing: 0.3px;
+    }
+
+    .dev-role {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .dev-version-pill {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--accent-2);
+    }
+
+    .dev-bio {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .dev-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .dev-tag {
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 9px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .dev-bottom {
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.71rem;
+      color: var(--text-muted);
+    }
+
     .hidden {
       display: none !important;
     }
@@ -650,7 +775,7 @@
         </div>
 
         <div style="font-size:1.04rem;font-weight:800;margin-bottom:4px;">Pilih Kategori Novel</div>
-        <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:14px;">Setiap kategori dilengkapi sampul foto dan ruang rak terpisah—pilih kategori untuk masuk.</div>
+        <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:14px;">Setiap kategori dilengkapi sampul ilustrasi khusus dan ruang rak terpisah—pilih kategori untuk masuk.</div>
         <div class="cat-grid" id="categoryGrid"></div>
       </div>
     </div>
@@ -776,10 +901,210 @@
         <div id="customNovelsManageList"></div>
       </div>
     </div>
+
+    <!-- Kredit & Profil Pengembang -->
+    <footer class="dev-credit-card">
+      <div class="dev-credit-glow"></div>
+      <div class="dev-header">
+        <div class="dev-profile">
+          <div class="dev-avatar">KO</div>
+          <div>
+            <div class="dev-name-row">
+              <span class="dev-name">keii official</span>
+              <span class="dev-verified">CREATOR & DEV</span>
+            </div>
+            <div class="dev-role">Lead Developer • Keii Novel Hub</div>
+          </div>
+        </div>
+        <span class="dev-version-pill">v5.0 Stable</span>
+      </div>
+
+      <p class="dev-bio">
+        Platform baca & studio menulis novel digital dengan sistem ruang kategori, mode baca nyaman (Dark, Light, Sepia), penyimpanan otomatis, serta upload sampul cerita langsung dari perangkat.
+      </p>
+
+      <div class="dev-tags">
+        <span class="dev-tag">Mobile-First Web</span>
+        <span class="dev-tag">Auto-Save LocalStorage</span>
+        <span class="dev-tag">Custom Cover Studio</span>
+      </div>
+
+      <div class="dev-bottom">
+        <span>© 2026 <strong>keii official</strong> • All Rights Reserved</span>
+        <span>Hosted on GitHub Pages</span>
+      </div>
+    </footer>
   </div>
 
   <script>
     (function () {
+      function svgToDataUri(svgString) {
+        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svgString);
+      }
+
+      /* Ilustrasi sampul kategori bertema khusus (Tajam, Instan, Anti-Blank) */
+      const CATEGORY_ARTWORKS = {
+        "Fantasi": svgToDataUri(
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380">' +
+            '<defs>' +
+              '<linearGradient id="skyF" x1="0" y1="0" x2="1" y2="1">' +
+                '<stop offset="0%" stop-color="#170b3b"/>' +
+                '<stop offset="50%" stop-color="#4c1d95"/>' +
+                '<stop offset="100%" stop-color="#1e3a8a"/>' +
+              '</linearGradient>' +
+              '<radialGradient id="moonF" cx="76%" cy="28%" r="34%">' +
+                '<stop offset="0%" stop-color="#fef08a" stop-opacity="0.95"/>' +
+                '<stop offset="45%" stop-color="#c084fc" stop-opacity="0.45"/>' +
+                '<stop offset="100%" stop-color="#4c1d95" stop-opacity="0"/>' +
+              '</radialGradient>' +
+            '</defs>' +
+            '<rect width="640" height="380" fill="url(#skyF)"/>' +
+            '<circle cx="485" cy="105" r="130" fill="url(#moonF)"/>' +
+            '<circle cx="485" cy="105" r="42" fill="#fef9c3" opacity="0.9"/>' +
+            '<circle cx="468" cy="95" r="36" fill="#3b1678"/>' +
+            '<circle cx="110" cy="60" r="2.2" fill="#fff" opacity="0.8"/>' +
+            '<circle cx="210" cy="45" r="1.8" fill="#fff" opacity="0.7"/>' +
+            '<circle cx="310" cy="80" r="2.5" fill="#e9d5ff" opacity="0.9"/>' +
+            '<circle cx="570" cy="55" r="2" fill="#fff" opacity="0.8"/>' +
+            '<path d="M0 265 L120 175 L235 250 L360 155 L490 245 L640 165 L640 380 L0 380 Z" fill="#130a2e" opacity="0.7"/>' +
+            '<!-- Siluet Kastil & Menara Sihir -->' +
+            '<path d="M350 280 L350 185 L368 150 L386 185 L386 280 Z" fill="#0c0620"/>' +
+            '<path d="M405 280 L405 140 L430 95 L455 140 L455 280 Z" fill="#090418"/>' +
+            '<path d="M472 280 L472 175 L492 138 L512 175 L512 280 Z" fill="#0c0620"/>' +
+            '<rect x="335" y="215" width="190" height="75" fill="#090418"/>' +
+            '<circle cx="430" cy="155" r="6" fill="#fde047"/>' +
+            '<circle cx="368" cy="198" r="4" fill="#c084fc"/>' +
+            '<circle cx="492" cy="192" r="4" fill="#38bdf8"/>' +
+            '<!-- Pedang Cahaya di Kiri -->' +
+            '<g transform="translate(150,155) rotate(-28)">' +
+              '<polygon points="0,-75 8,35 -8,35" fill="#e0f2fe"/>' +
+              '<rect x="-24" y="35" width="48" height="7" rx="3" fill="#facc15"/>' +
+              '<rect x="-4" y="42" width="8" height="26" rx="2" fill="#7c3aed"/>' +
+            '</g>' +
+            '<path d="M0 300 Q180 255 360 305 T640 280 L640 380 L0 380 Z" fill="#070412"/>' +
+          '</svg>'
+        ),
+        "Romantis": svgToDataUri(
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380">' +
+            '<defs>' +
+              '<linearGradient id="skyR" x1="0" y1="0" x2="1" y2="1">' +
+                '<stop offset="0%" stop-color="#3b0764"/>' +
+                '<stop offset="48%" stop-color="#be185d"/>' +
+                '<stop offset="100%" stop-color="#f97316"/>' +
+              '</linearGradient>' +
+              '<radialGradient id="sunR" cx="52%" cy="48%" r="48%">' +
+                '<stop offset="0%" stop-color="#fde68a" stop-opacity="0.95"/>' +
+                '<stop offset="55%" stop-color="#fb7185" stop-opacity="0.4"/>' +
+                '<stop offset="100%" stop-color="#831843" stop-opacity="0"/>' +
+              '</radialGradient>' +
+            '</defs>' +
+            '<rect width="640" height="380" fill="url(#skyR)"/>' +
+            '<circle cx="335" cy="180" r="165" fill="url(#sunR)"/>' +
+            '<circle cx="335" cy="175" r="54" fill="#fef3c7" opacity="0.88"/>' +
+            '<!-- Kelopak Sakura & Cahaya Hangat -->' +
+            '<ellipse cx="140" cy="85" rx="9" ry="5" transform="rotate(25 140 85)" fill="#fbcfe8" opacity="0.85"/>' +
+            '<ellipse cx="220" cy="115" rx="7" ry="4" transform="rotate(-20 220 115)" fill="#fce7f3" opacity="0.75"/>' +
+            '<ellipse cx="470" cy="75" rx="10" ry="5" transform="rotate(35 470 75)" fill="#fbcfe8" opacity="0.85"/>' +
+            '<ellipse cx="530" cy="135" rx="8" ry="4" transform="rotate(-15 530 135)" fill="#fed7aa" opacity="0.8"/>' +
+            '<path d="M0 245 Q170 215 320 242 T640 225 L640 380 L0 380 Z" fill="#4c0519" opacity="0.65"/>' +
+            '<!-- Siluet Bukit & Pohon Sakura -->' +
+            '<path d="M0 285 Q220 240 440 285 T640 265 L640 380 L0 380 Z" fill="#1f0718"/>' +
+            '<path d="M485 275 Q492 215 470 175 M488 220 Q518 195 540 180 M482 205 Q455 185 435 175" stroke="#1f0718" stroke-width="8" fill="none" stroke-linecap="round"/>' +
+            '<circle cx="470" cy="160" r="46" fill="#f472b6" opacity="0.55"/>' +
+            '<circle cx="520" cy="168" r="38" fill="#fb7185" opacity="0.5"/>' +
+            '<circle cx="435" cy="168" r="34" fill="#f9a8d4" opacity="0.5"/>' +
+          '</svg>'
+        ),
+        "Misteri": svgToDataUri(
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380">' +
+            '<defs>' +
+              '<linearGradient id="skyM" x1="0" y1="0" x2="0" y2="1">' +
+                '<stop offset="0%" stop-color="#050816"/>' +
+                '<stop offset="55%" stop-color="#1e1b4b"/>' +
+                '<stop offset="100%" stop-color="#0f172a"/>' +
+              '</linearGradient>' +
+              '<radialGradient id="beamM" cx="50%" cy="32%" r="48%">' +
+                '<stop offset="0%" stop-color="#818cf8" stop-opacity="0.55"/>' +
+                '<stop offset="60%" stop-color="#312e81" stop-opacity="0.2"/>' +
+                '<stop offset="100%" stop-color="#050816" stop-opacity="0"/>' +
+              '</radialGradient>' +
+            '</defs>' +
+            '<rect width="640" height="380" fill="url(#skyM)"/>' +
+            '<circle cx="320" cy="130" r="185" fill="url(#beamM)"/>' +
+            '<!-- Jam Astral & Kunci Misteri -->' +
+            '<circle cx="320" cy="132" r="68" fill="none" stroke="#a5b4fc" stroke-width="2.5" opacity="0.65"/>' +
+            '<circle cx="320" cy="132" r="54" fill="none" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.8"/>' +
+            '<line x1="320" y1="132" x2="320" y2="86" stroke="#e0e7ff" stroke-width="3" stroke-linecap="round"/>' +
+            '<line x1="320" y1="132" x2="352" y2="146" stroke="#c7d2fe" stroke-width="2.5" stroke-linecap="round"/>' +
+            '<circle cx="320" cy="132" r="5" fill="#fde047"/>' +
+            '<!-- Hutan Pinus Kabut Malam -->' +
+            '<polygon points="70,295 95,180 120,295" fill="#090d1f"/>' +
+            '<polygon points="115,295 148,155 180,295" fill="#060917"/>' +
+            '<polygon points="465,295 498,160 530,295" fill="#060917"/>' +
+            '<polygon points="518,295 548,185 578,295" fill="#090d1f"/>' +
+            '<rect x="0" y="275" width="640" height="105" fill="#040610"/>' +
+            '<ellipse cx="320" cy="275" rx="280" ry="24" fill="#6366f1" opacity="0.16"/>' +
+          '</svg>'
+        ),
+        "Sci-Fi": svgToDataUri(
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380">' +
+            '<defs>' +
+              '<linearGradient id="skyS" x1="0" y1="0" x2="1" y2="1">' +
+                '<stop offset="0%" stop-color="#030712"/>' +
+                '<stop offset="55%" stop-color="#0c4a6e"/>' +
+                '<stop offset="100%" stop-color="#4c1d95"/>' +
+              '</linearGradient>' +
+              '<linearGradient id="planetS" x1="0" y1="0" x2="1" y2="1">' +
+                '<stop offset="0%" stop-color="#38bdf8"/>' +
+                '<stop offset="60%" stop-color="#1d4ed8"/>' +
+                '<stop offset="100%" stop-color="#090d16"/>' +
+              '</linearGradient>' +
+            '</defs>' +
+            '<rect width="640" height="380" fill="url(#skyS)"/>' +
+            '<!-- Planet Bercincin & Bintang -->' +
+            '<circle cx="475" cy="108" r="56" fill="url(#planetS)"/>' +
+            '<ellipse cx="475" cy="112" rx="96" ry="18" transform="rotate(-18 475 112)" fill="none" stroke="#7dd3fc" stroke-width="4" opacity="0.75"/>' +
+            '<circle cx="95" cy="55" r="2" fill="#fff"/>' +
+            '<circle cx="185" cy="85" r="2.2" fill="#38bdf8"/>' +
+            '<circle cx="295" cy="45" r="1.8" fill="#fff"/>' +
+            '<circle cx="370" cy="70" r="2" fill="#e879f9"/>' +
+            '<!-- Skyline Kota Neon Cyberpunk -->' +
+            '<rect x="45" y="175" width="48" height="165" fill="#081226"/>' +
+            '<rect x="105" y="135" width="58" height="205" fill="#0b1936"/>' +
+            '<rect x="175" y="160" width="46" height="180" fill="#081226"/>' +
+            '<rect x="235" y="110" width="64" height="230" fill="#0f2147"/>' +
+            '<rect x="315" y="150" width="52" height="190" fill="#081226"/>' +
+            '<rect x="380" y="170" width="60" height="170" fill="#0b1936"/>' +
+            '<line x1="115" y1="155" x2="152" y2="155" stroke="#22d3ee" stroke-width="3"/>' +
+            '<line x1="248" y1="135" x2="286" y2="135" stroke="#f472b6" stroke-width="3"/>' +
+            '<line x1="248" y1="152" x2="286" y2="152" stroke="#38bdf8" stroke-width="3"/>' +
+            '<line x1="0" y1="305" x2="640" y2="305" stroke="#22d3ee" stroke-width="2" opacity="0.7"/>' +
+            '<rect x="0" y="305" width="640" height="75" fill="#040814"/>' +
+          '</svg>'
+        ),
+        "Karya Sendiri": svgToDataUri(
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380">' +
+            '<defs>' +
+              '<linearGradient id="skyK" x1="0" y1="0" x2="1" y2="1">' +
+                '<stop offset="0%" stop-color="#2e1065"/>' +
+                '<stop offset="50%" stop-color="#7e22ce"/>' +
+                '<stop offset="100%" stop-color="#db2777"/>' +
+              '</linearGradient>' +
+            '</defs>' +
+            '<rect width="640" height="380" fill="url(#skyK)"/>' +
+            '<circle cx="515" cy="95" r="110" fill="#f472b6" opacity="0.22"/>' +
+            '<circle cx="130" cy="290" r="120" fill="#38bdf8" opacity="0.16"/>' +
+            '<!-- Buku Terbuka & Pena Cahaya -->' +
+            '<path d="M220 245 Q270 225 320 248 Q370 225 420 245 L420 165 Q370 145 320 168 Q270 145 220 165 Z" fill="#fdf4ff" opacity="0.92"/>' +
+            '<line x1="320" y1="168" x2="320" y2="248" stroke="#a855f7" stroke-width="2.5"/>' +
+            '<path d="M350 145 L418 78 L432 92 L364 159 L344 165 Z" fill="#fde047"/>' +
+            '<circle cx="445" cy="70" r="3" fill="#fff"/>' +
+            '<circle cx="195" cy="115" r="2.5" fill="#fde047"/>' +
+            '<circle cx="465" cy="150" r="2.5" fill="#fbcfe8"/>' +
+          '</svg>'
+        )
+      };
+
       function makeArtCover(title, sub, c1, c2, c3) {
         const svg =
           '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">' +
@@ -802,27 +1127,11 @@
           '<circle cx="190" cy="55" r="2" fill="#fff" opacity="0.6"/>' +
           '<circle cx="290" cy="95" r="3" fill="#fff" opacity="0.8"/>' +
           '<circle cx="520" cy="65" r="2.5" fill="#fff" opacity="0.75"/>' +
-          '<text x="34" y="345" fill="rgba(255,255,255,0.85)" font-family="sans-serif" font-size="22" font-weight="800" letter-spacing="2">' + title.toUpperCase() + '</text>' +
-          '<text x="34" y="372" fill="rgba(255,255,255,0.65)" font-family="sans-serif" font-size="14" font-weight="600">' + sub + '</text>' +
+          '<text x="34" y="345" fill="rgba(255,255,255,0.9)" font-family="sans-serif" font-size="22" font-weight="800" letter-spacing="2">' + title.toUpperCase() + '</text>' +
+          '<text x="34" y="372" fill="rgba(255,255,255,0.7)" font-family="sans-serif" font-size="14" font-weight="600">' + sub + '</text>' +
           '</svg>';
-        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+        return svgToDataUri(svg);
       }
-
-      const DEFAULT_CAT_PHOTOS = {
-        "Fantasi": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=75",
-        "Romantis": "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=800&q=75",
-        "Misteri": "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=75",
-        "Sci-Fi": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=75",
-        "Karya Sendiri": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=75"
-      };
-
-      const FALLBACK_CAT_ART = {
-        "Fantasi": makeArtCover("Fantasi & Guild", "Realm of Magic & Swords", "#311068", "#5b21b6", "#1d4ed8"),
-        "Romantis": makeArtCover("Romantis", "Midnight Trains & Warm Rain", "#831843", "#db2777", "#7e22ce"),
-        "Misteri": makeArtCover("Misteri", "Starlight Tower & Hidden Codes", "#0f172a", "#1e1b4b", "#4338ca"),
-        "Sci-Fi": makeArtCover("Sci-Fi 2089", "Neon Skylines & Orbit Zero", "#0c4a6e", "#0284c7", "#6d28d9"),
-        "Karya Sendiri": makeArtCover("Karya Sendiri", "Keii Original Studio", "#4c1d95", "#be185d", "#1e1b4b")
-      };
 
       function getSavedCatPhotos() {
         try {
@@ -834,7 +1143,7 @@
 
       function getCategoryPhoto(catId) {
         const saved = getSavedCatPhotos();
-        return saved[catId] || DEFAULT_CAT_PHOTOS[catId] || FALLBACK_CAT_ART[catId];
+        return saved[catId] || CATEGORY_ARTWORKS[catId];
       }
 
       const CATEGORIES = [
@@ -1346,7 +1655,7 @@
           img.alt = cat.label;
           img.onerror = function () {
             this.onerror = null;
-            this.src = FALLBACK_CAT_ART[cat.id];
+            this.src = CATEGORY_ARTWORKS[cat.id];
           };
 
           const overlay = document.createElement("div");
@@ -1371,7 +1680,7 @@
         heroImg.src = getCategoryPhoto(catObj.id);
         heroImg.onerror = function () {
           this.onerror = null;
-          this.src = FALLBACK_CAT_ART[catObj.id];
+          this.src = CATEGORY_ARTWORKS[catObj.id];
         };
         document.getElementById("roomTitle").textContent = "Kategori " + catObj.label;
         document.getElementById("roomSubtitle").textContent = catObj.desc;
@@ -1419,7 +1728,7 @@
           const card = document.createElement("div");
           card.className = "novel-card";
 
-          const coverSrc = novel.coverImg || FALLBACK_CAT_ART[novel.genre] || FALLBACK_CAT_ART["Fantasi"];
+          const coverSrc = novel.coverImg || CATEGORY_ARTWORKS[novel.genre] || CATEGORY_ARTWORKS["Fantasi"];
 
           card.innerHTML =
             '<div class="novel-cover-wrap">' +
@@ -1462,7 +1771,7 @@
         const isTamat = (currentNovel.status || "Tamat").toLowerCase() === "tamat";
 
         document.getElementById("readerCoverThumb").src =
-          currentNovel.coverImg || FALLBACK_CAT_ART[currentNovel.genre] || FALLBACK_CAT_ART["Fantasi"];
+          currentNovel.coverImg || CATEGORY_ARTWORKS[currentNovel.genre] || CATEGORY_ARTWORKS["Fantasi"];
         document.getElementById("readerGenreBadge").textContent = currentNovel.genre;
         document.getElementById("readerStatusBadge").textContent = isTamat ? "TAMAT" : "ONGOING";
         document.getElementById("readerNovelTitle").textContent = currentNovel.title;
@@ -1642,7 +1951,7 @@
           const row = document.createElement("div");
           row.className = "novel-card";
           row.style.cursor = "default";
-          const thumbSrc = novel.coverImg || FALLBACK_CAT_ART[novel.genre] || FALLBACK_CAT_ART["Karya Sendiri"];
+          const thumbSrc = novel.coverImg || CATEGORY_ARTWORKS[novel.genre] || CATEGORY_ARTWORKS["Karya Sendiri"];
 
           row.innerHTML =
             '<div class="novel-cover-wrap">' +
@@ -1711,7 +2020,7 @@
           const status = document.getElementById("studioStatus").value;
           const author = document.getElementById("studioAuthor").value.trim() || "keii official";
           const synopsis = document.getElementById("studioSynopsis").value.trim() || "Novel original karya " + author + ".";
-          const finalCover = uploadedCoverBase64 || coverUrlInput.value.trim() || FALLBACK_CAT_ART[genre];
+          const finalCover = uploadedCoverBase64 || coverUrlInput.value.trim() || CATEGORY_ARTWORKS[genre];
 
           customs.unshift({
             id: "custom-" + Date.now(),
@@ -1768,7 +2077,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = "keii-novel-backup-v4.json";
+        a.download = "keii-novel-backup-v5.json";
         a.click();
         URL.revokeObjectURL(url);
       });
