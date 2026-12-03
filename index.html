@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Keii Novel Hub • Koleksi Novel Lengkap</title>
+  <title>Keii Novel Hub v2 • Rak Kategori, Novel Tamat & Studio Tulis</title>
   <style>
     :root {
       --bg-main: #0c0a16;
@@ -16,6 +16,7 @@
       --border: rgba(255, 255, 255, 0.12);
       --reader-bg: rgba(16, 13, 29, 0.96);
       --reader-text: #ede9fe;
+      --ok: #22c55e;
     }
 
     [data-theme="light"] {
@@ -29,6 +30,7 @@
       --border: rgba(24, 18, 43, 0.12);
       --reader-bg: #ffffff;
       --reader-text: #1f1933;
+      --ok: #16a34a;
     }
 
     [data-theme="sepia"] {
@@ -42,6 +44,7 @@
       --border: rgba(92, 68, 38, 0.18);
       --reader-bg: #fbf5e8;
       --reader-text: #2e2010;
+      --ok: #15803d;
     }
 
     * {
@@ -130,7 +133,17 @@
       border: none;
     }
 
-    .input {
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #f87171;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .input, .select, .textarea {
       width: 100%;
       padding: 10px 13px;
       border-radius: 12px;
@@ -138,42 +151,101 @@
       background: var(--bg-soft);
       color: var(--text-main);
       font-size: 0.88rem;
+      margin-bottom: 10px;
       outline: none;
     }
 
-    .genre-pills {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      margin-top: 10px;
-      padding-bottom: 2px;
-      scrollbar-width: none;
+    .textarea {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.6;
     }
 
-    .genre-pills::-webkit-scrollbar {
-      display: none;
+    /* Main Mode Switcher (Beranda vs Studio Tulis Novel) */
+    .main-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
     }
 
-    .pill {
-      white-space: nowrap;
-      padding: 6px 12px;
-      border-radius: 999px;
+    .nav-pill {
+      padding: 11px;
+      border-radius: 14px;
       border: 1px solid var(--border);
-      background: var(--bg-soft);
+      background: var(--bg-card);
       color: var(--text-muted);
-      font-size: 0.76rem;
-      font-weight: 700;
+      font-size: 0.85rem;
+      font-weight: 800;
       cursor: pointer;
+      text-align: center;
     }
 
-    .pill.active {
+    .nav-pill.active {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff;
       border-color: transparent;
     }
 
-    /* Novel Grid */
-    .novel-grid {
+    /* Category Portal Grid (Beranda Kategori Terpisah) */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .cat-card {
+      padding: 16px 14px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cat-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .cat-icon {
+      font-size: 1.6rem;
+    }
+
+    .cat-name {
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+
+    .cat-desc {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .cat-count {
+      margin-top: 4px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--accent-2);
+    }
+
+    /* Category Room Header */
+    .room-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    /* Novel Cards inside Category Room */
+    .novel-list {
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -185,15 +257,11 @@
       border: 1px solid var(--border);
       background: var(--bg-soft);
       cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.2s ease;
+      transition: border-color 0.2s ease;
     }
 
     .novel-card:hover {
       border-color: var(--accent);
-    }
-
-    .novel-card:active {
-      transform: scale(0.99);
     }
 
     .novel-top {
@@ -213,10 +281,14 @@
       color: #fff;
     }
 
-    .chap-count {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      font-weight: 700;
+    .badge-tamat {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.16);
+      color: var(--ok);
+      border: 1px solid rgba(34, 197, 94, 0.35);
     }
 
     .novel-title {
@@ -242,10 +314,6 @@
     }
 
     /* Reader View */
-    .hidden {
-      display: none !important;
-    }
-
     .reader-header {
       display: flex;
       justify-content: space-between;
@@ -308,11 +376,28 @@
       color: var(--accent-2);
     }
 
+    .tamat-banner {
+      margin-top: 18px;
+      padding: 12px;
+      border-radius: 12px;
+      text-align: center;
+      font-family: "Inter", sans-serif;
+      font-size: 0.84rem;
+      font-weight: 800;
+      background: rgba(34, 197, 94, 0.14);
+      color: var(--ok);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+
     .reader-nav {
       display: flex;
       justify-content: space-between;
       gap: 8px;
       margin-top: 14px;
+    }
+
+    .hidden {
+      display: none !important;
     }
   </style>
 </head>
@@ -328,29 +413,41 @@
       </div>
     </div>
 
-    <!-- LIBRARY VIEW -->
-    <div id="libraryView">
-      <div class="card" style="margin-bottom:12px;">
-        <div style="font-size:1.05rem;font-weight:800;margin-bottom:4px;">✨ Rak Novel Siap Baca (Tanpa Limit)</div>
-        <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:10px;">Semua cerita & bab sudah tertanam lengkap di website—tinggal pilih judul dan langsung baca!</div>
-        <input type="text" id="searchInput" class="input" placeholder="Cari judul novel, tokoh, atau kata kunci..." />
-        <div class="genre-pills" id="genrePills">
-          <button type="button" class="pill active" data-genre="Semua">Semua Genre</button>
-          <button type="button" class="pill" data-genre="Fantasi">⚔️ Fantasi & Guild</button>
-          <button type="button" class="pill" data-genre="Romantis">💖 Romantis</button>
-          <button type="button" class="pill" data-genre="Misteri">🕵️ Misteri</button>
-          <button type="button" class="pill" data-genre="Sci-Fi">🚀 Sci-Fi</button>
-        </div>
-      </div>
-
-      <div class="novel-grid" id="novelGrid"></div>
+    <!-- Top Switcher: Beranda Kategori vs Studio Tulis Novel -->
+    <div class="main-nav" id="mainNavBar">
+      <button type="button" class="nav-pill active" id="navHomeBtn">🏛️ Beranda Kategori</button>
+      <button type="button" class="nav-pill" id="navStudioBtn">✍️ Tulis Novel Sendiri</button>
     </div>
 
-    <!-- READER VIEW -->
+    <!-- VIEW 1: BERANDA KATEGORI (PILIH GENRE TERPISAH) -->
+    <div id="homeCategoriesView">
+      <div class="card">
+        <div style="font-size:1.06rem;font-weight:800;margin-bottom:4px;">Pilih Kategori Novel</div>
+        <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:14px;">Setiap kategori punya beranda raknya sendiri—klik kategori untuk masuk ke daftar novelnya.</div>
+        <div class="cat-grid" id="categoryGrid"></div>
+      </div>
+    </div>
+
+    <!-- VIEW 2: BERANDA KHUSUS PER KATEGORI -->
+    <div id="categoryRoomView" class="hidden">
+      <div class="card">
+        <div class="room-banner">
+          <button type="button" class="btn" id="backToCategoriesBtn">⬅ Semua Kategori</button>
+          <div style="text-align:right;">
+            <div style="font-size:1.05rem;font-weight:800;" id="roomTitle">Kategori</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);" id="roomSubtitle">Daftar novel</div>
+          </div>
+        </div>
+        <input type="text" id="roomSearchInput" class="input" placeholder="Cari judul atau tokoh di kategori ini..." />
+        <div class="novel-list" id="roomNovelList"></div>
+      </div>
+    </div>
+
+    <!-- VIEW 3: READER VIEW -->
     <div id="readerView" class="hidden">
       <div class="card">
         <div class="reader-header">
-          <button type="button" class="btn" id="backToLibBtn">⬅ Kembali ke Rak</button>
+          <button type="button" class="btn" id="backFromReaderBtn">⬅ Kembali ke Kategori</button>
           <div class="row-flex">
             <button type="button" class="btn" id="fontMinusBtn">A-</button>
             <button type="button" class="btn" id="fontPlusBtn">A+</button>
@@ -358,7 +455,10 @@
         </div>
 
         <div style="margin-bottom:10px;">
-          <span class="badge" id="readerGenreBadge">Genre</span>
+          <div class="row-flex">
+            <span class="badge" id="readerGenreBadge">Genre</span>
+            <span class="badge-tamat" id="readerStatusBadge">TAMAT</span>
+          </div>
           <h2 style="font-size:1.2rem;font-weight:800;margin-top:6px;" id="readerNovelTitle">Judul Novel</h2>
           <div style="font-size:0.78rem;color:var(--text-muted);" id="readerNovelAuthor">Karya keii official</div>
         </div>
@@ -368,6 +468,7 @@
         <div class="reader-paper">
           <div class="chapter-heading" id="chapterTitle">Bab 1</div>
           <div id="chapterBody"></div>
+          <div id="tamatEndBanner" class="tamat-banner hidden">🎉 TAMAT — Terima kasih sudah membaca sampai akhir bab!</div>
         </div>
 
         <div class="reader-nav">
@@ -376,17 +477,69 @@
         </div>
       </div>
     </div>
+
+    <!-- VIEW 4: STUDIO TULIS NOVEL SENDIRI -->
+    <div id="studioView" class="hidden">
+      <div class="card" style="margin-bottom:12px;">
+        <div style="font-size:1.05rem;font-weight:800;margin-bottom:4px;">✍️ Studio Tulis Novel Sendiri</div>
+        <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:12px;">Buat novel baru atau tambahkan bab lanjutan ke novelmu—otomatis masuk ke kategori pilihannya dan tersimpan di HP!</div>
+
+        <label style="font-size:0.78rem;color:var(--text-muted);display:block;margin-bottom:4px;">Mode Penulisan:</label>
+        <select id="studioTargetNovel" class="select">
+          <option value="__NEW__">+ Buat Judul Novel Baru</option>
+        </select>
+
+        <div id="newNovelFields">
+          <input type="text" id="studioTitle" class="input" placeholder="Judul novel buatanmu..." />
+          <div class="row-flex" style="margin-bottom:10px;">
+            <select id="studioGenre" class="select" style="margin-bottom:0;flex:1;">
+              <option value="Fantasi">⚔️ Kategori: Fantasi & Guild</option>
+              <option value="Romantis">💖 Kategori: Romantis</option>
+              <option value="Misteri">🕵️ Kategori: Misteri</option>
+              <option value="Sci-Fi">🚀 Kategori: Sci-Fi</option>
+              <option value="Karya Sendiri">📝 Kategori: Karya Sendiri</option>
+            </select>
+            <select id="studioStatus" class="select" style="margin-bottom:0;flex:1;">
+              <option value="Ongoing">Status: Masih Lanjut</option>
+              <option value="Tamat">Status: TAMAT</option>
+            </select>
+          </div>
+          <input type="text" id="studioAuthor" class="input" placeholder="Nama penulis (default: keii official)..." />
+          <input type="text" id="studioSynopsis" class="input" placeholder="Sinopsis singkat cerita..." />
+        </div>
+
+        <input type="text" id="studioChapTitle" class="input" placeholder="Judul Bab (misal: Bab 1 • Awal Perjalanan)..." />
+        <textarea id="studioChapContent" class="textarea" placeholder="Tulis isi cerita bab di sini..."></textarea>
+
+        <button type="button" class="btn btn-primary btn-full" id="publishChapBtn">🚀 Terbitkan ke Rak Kategori</button>
+      </div>
+
+      <div class="card">
+        <div style="font-size:0.98rem;font-weight:800;margin-bottom:4px;">📂 Daftar Novel Buatanmu</div>
+        <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:10px;">Novel yang kamu tulis tersimpan lokal di browser ini.</div>
+        <div id="customNovelsManageList"></div>
+      </div>
+    </div>
   </div>
 
   <script>
     (function () {
-      const NOVELS = [
+      const CATEGORIES = [
+        { id: "Fantasi", icon: "⚔️", label: "Fantasi & Guild", desc: "Petualangan sihir, pemburu guild, dan dunia paralel." },
+        { id: "Romantis", icon: "💖", label: "Romantis", desc: "Kisah hangat, pertemuan malam, dan janji hati." },
+        { id: "Misteri", icon: "🕵️", label: "Misteri", desc: "Teka-teki menara tua, sandi rahasia, dan ketegangan." },
+        { id: "Sci-Fi", icon: "🚀", label: "Sci-Fi", desc: "Kota masa depan, teknologi neon, dan kurir langit." },
+        { id: "Karya Sendiri", icon: "📝", label: "Karya Sendiri", desc: "Kumpulan novel & bab yang kamu tulis langsung di Studio." }
+      ];
+
+      const BUILTIN_NOVELS = [
         {
           id: "guild-alex-rey",
           title: "Sumpah di Aula Guild: Alex & Rey",
           genre: "Fantasi",
+          status: "Tamat",
           author: "Keii Original Series",
-          synopsis: "Pertemuan tak terduga antara Alex, pemburu peringkat perak yang pendiam, dan Rey, penyihir pengembara yang membawa peta ruang bawah tanah terlarang.",
+          synopsis: "Pertemuan tak terduga antara Alex, pemburu peringkat perak yang pendiam, dan Rey, penyihir pengembara yang membawa peta ruang bawah tanah terlarang hingga rahasia Kompas Astral terungkap.",
           chapters: [
             {
               title: "Bab 1 • Pertemuan di Dalam Guild",
@@ -399,6 +552,14 @@
             {
               title: "Bab 3 • Ruang Rahasia & Kompas Perak",
               content: "Di balik gerbang batu yang runtuh, tersembunyi tangga melingkar menuju ruang bawah tanah yang dipenuhi ukiran rasi bintang. Di tengah ruangan berdiri sebuah altar marmer dengan kompas perak yang jarumnya terus berputar pelan.\n\nRey mendekat dengan mata berbinar. \"Ini dia... Kompas Astral yang dicari ayahku selama sepuluh tahun.\"\n\nNamun saat jari Rey menyentuh kompas itu, seluruh ukiran di dinding menyala terang dan pintu batu di belakang mereka mulai menutup perlahan. Alex segera berlari menahan celah pintu dengan sarung pedangnya.\n\n\"Ambil kompasnya dan cepat ke sini, Rey!\" teriak Alex menahan beban batu yang bergetar hebat.\n\nRey menyambar kompas perak itu, melompat melewati celah pintu tepat sedetik sebelum batu raksasa itu menutup rapat. Keduanya terjatuh di atas rumput lembah sambil terengah-engah. Rey menatap Alex yang bahunya sedikit memar akibat menahan pintu tadi.\n\n\"Tadi kau bilang bakal ninggalin aku kalau aku memperlambat langkahmu,\" ujar Rey setengah bercanda.\n\nAlex bangkit sambil membersihkan debu di jaketnya. \"Kontraknya belum selesai sebelum kita balik ke guild. Ayo pulang.\""
+            },
+            {
+              title: "Bab 4 • Pengejaran Bayangan Perak",
+              content: "Perjalanan kembali menuju gerbang kota Valtor ternyata tidak semulus keberangkatan mereka. Di tengah hutan pinus yang mulai gelap, panah berujung perak melesat menancap di batang pohon tepat di sebelah kepala Alex.\n\nDari atas dahan tinggi, tiga pemburu bayaran berjubah hitam melompat turun mengepung jalur setapak. Pemimpin mereka menunjuk kompas yang tersimpan di balik jubah Rey. \"Serahkan Kompas Astral itu. Klien kami membayar mahal untuk benda peninggalan menara kuno tersebut.\"\n\nAlex segera menarik belati kembarnya dan berdiri sejajar dengan Rey. \"Sepertinya kontrak kita dapat tambahan bonus, Rey.\"\n\nRey memutar tongkat sihirnya, memancarkan cahaya biru terang yang menyilaukan pandangan para penyerang. Dalam sekejap, Alex melesat menerobos kepungan, melumpuhkan dua pemburu dengan gerakan cepat sementara perisai angin Rey menangkis serangan balasan dari arah belakang. Sebelum bala bantuan musuh datang, keduanya berhasil meloloskan diri menembus kabut perbatasan kota."
+            },
+            {
+              title: "Bab 5 • Janji di Bawah Lentera Valtor (Tamat)",
+              content: "Malam itu, aula Guild Petualang kembali ramai, namun meja pojok dekat pilar batu kini tidak lagi ditempati satu orang. Laporan misi peringkat emas telah disahkan oleh kepala guild, lengkap dengan cap lunas dan kantong koin perak yang dibagi dua sama rata di atas meja.\n\nRey meletakkan Kompas Astral di tengah meja. Jarum kompas itu kini berhenti berputar, menunjuk lurus ke arah benua utara di balik samudra. \"Dengan kompas ini, aku akhirnya bisa mencari jejak ekspedisi ayahku yang hilang.\"\n\nAlex menyandarkan punggungnya ke kursi sambil menatap secangkir teh hangat di hadapannya. \"Benua utara penuh monster tingkat tinggi. Kau tidak bakal bertahan seminggu kalau jalan sendirian.\"\n\nRey tersenyum lebar mendengar kalimat itu. \"Kalau begitu... bagaimana kalau kita perpanjang kontrak kita jadi rekan tetap?\"\n\nAlex mengulurkan tangannya melintasi meja dan menjabat tangan Rey erat. \"Siapkan perbekalanmu. Besok pagi kita daftar tim resmi di papan guild.\"\n\nDi bawah cahaya lentera hangat kota Valtor, perjalanan dua petualang yang awalnya sekadar kontrak sementara resmi berubah menjadi legenda baru."
             }
           ]
         },
@@ -406,8 +567,9 @@
           id: "kereta-terakhir",
           title: "Kereta Terakhir Menuju Tengah Malam",
           genre: "Romantis",
+          status: "Tamat",
           author: "Keii Original Series",
-          synopsis: "Dua orang asing yang selalu bertemu di gerbong kereta terakhir pukul 23.40 mulai berbagi cerita tentang mimpi, lelah, dan alasan untuk tetap bertahan.",
+          synopsis: "Kisah lengkap Raka dan Lira yang selalu bertemu di gerbong kereta terakhir pukul 23.40 hingga akhirnya menemukan arah pulang yang sama.",
           chapters: [
             {
               title: "Bab 1 • Gerbong Nomor Empat",
@@ -418,8 +580,12 @@
               content: "Sejak malam itu, pertemuan pukul 23.40 bukan lagi sekadar kebetulan yang sunyi. Lira sering menunjukkan gambar pemandangan kota malam di buku sketsanya, sementara Raka bercerita tentang lagu-lagu ballad favoritnya dan rencana kecilnya membangun proyek web dari nol.\n\n\"Kenapa kamu selalu gambar langit malam?\" tanya Raka suatu malam ketika kereta melintasi jembatan sungai.\n\nLira menatap pantulan lampu kota di kaca jendela. \"Karena di malam hari, semua hal yang berisik di siang hari mendadak pelan. Rasanya lebih jujur saja.\"\n\nRaka mengangguk pelan. Di antara deru roda kereta yang stabil, ia menyadari bahwa pulang malam tidak lagi terasa melelahkan ketika ada seseorang yang menunggu untuk bercerita."
             },
             {
-              title: "Bab 3 • Stasiun Pemberhentian yang Sama",
-              content: "Hujan deras turun tepat saat kereta tiba di stasiun tujuan Lira. Raka membuka payung hitamnya di peron, lalu menoleh ke arah Lira yang berdiri menatap rintik hujan.\n\n\"Rumahmu masih dua blok dari sini, kan? Aku antar sampai depan gang,\" ucap Raka sederhana.\n\nDi bawah satu payung yang sama, langkah mereka melambat secara alami. Tidak ada janji besar yang diucapkan malam itu, hanya rasa hangat yang tumbuh pelan—seperti lagu tenang yang ingin terus diputar sampai habis."
+              title: "Bab 3 • Kursi Kosong di Stasiun Barat",
+              content: "Suatu malam di penghujung bulan, gerbong nomor empat terasa jauh lebih sunyi dari biasanya. Hingga pintu kereta menutup dan melaju meninggalkan Stasiun Barat, kursi di seberang Raka tetap kosong. Tidak ada tas kanvas, tidak ada buku sketsa.\n\nRaka menatap layar ponselnya dengan perasaan cemas yang sulit dijelaskan. Baru keesokan malamnya, ketika Raka turun lebih awal di peron Stasiun Barat dengan membawa payung dan dua gelas cokelat hangat, ia melihat Lira duduk di bangku peron dengan pergelangan tangan terbalut perban ringan.\n\n\"Kemarin buku sketsaku jatuh pas lari ngejar kereta, terus kesandung tangga stasiun,\" ujar Lira pelan saat Raka duduk di sebelahnya. \"Aku pikir kamu bakal langsung pulang.\"\n\n\"Kalau satu penumpang gerbong empat hilang, keretanya terasa kurang lengkap,\" jawab Raka sambil menyodorkan cokelat hangat itu."
+            },
+            {
+              title: "Bab 4 • Pameran Kecil & Stasiun yang Sama (Tamat)",
+              content: "Sebulan berselang, di sebuah galeri seni kecil di sudut kota, sketsa gerbong kereta nomor empat dan siluet seseorang yang memegang earphone tergantung di dinding utama dengan judul 'Perjalanan Pulang Pukul 23.40'.\n\nRaka berdiri di depan lukisan itu dengan senyum tak percaya, sementara Lira menghampiri dari samping sambil membawa dua tiket kereta komuter.\n\n\"Mulai minggu depan jadwal kerjaku pindah ke shift sore, jadi aku tidak naik kereta jam sebelas malam lagi,\" ucap Lira lembut.\n\nRaka menoleh cepat, sedikit terkejut sebelum Lira melanjutkan kalimatnya sambil tersenyum. \"Tapi kalau kamu mau, kita tetap bisa pulang bareng di jam tujuh malam dari stasiun yang sama.\"\n\nRaka tertawa kecil, merasa lega sekaligus bahagia. \"Deal. Mulai besok aku tunggu di peron nomor dua.\""
             }
           ]
         },
@@ -427,8 +593,9 @@
           id: "menara-bintang",
           title: "Catatan Penjaga Menara Bintang",
           genre: "Misteri",
+          status: "Tamat",
           author: "Keii Original Series",
-          synopsis: "Setiap malam di menara observasi tua, Arga mencatat sinyal misterius dari langit—hingga suatu malam sinyal itu membalas dengan menyebut namanya.",
+          synopsis: "Sinyal sandi Morse pukul dua pagi menuntun Arga mengungkap rahasia lintasan waktu di menara observasi tua.",
           chapters: [
             {
               title: "Bab 1 • Frekuensi Pukul Dua Pagi",
@@ -436,7 +603,11 @@
             },
             {
               title: "Bab 2 • Tamu dari Balik Kabut",
-              content: "Dengan senter di tangan kanan, Arga menaiki tangga besi menuju dek atap menara. Kabut tebal menyelimuti pagar pembatas, namun di dekat teleskop utama berdiri seorang gadis berjaket abu-abu yang memegang alat pemancar tua persis seperti yang ada di ruang bawah.\n\n\"Akhirnya kau naik juga,\" katanya tenang tanpa menoleh. \"Sinyal itu dikirim dari menara ini sendiri—tiga tahun di masa depan.\""
+              content: "Dengan senter di tangan kanan, Arga menaiki tangga besi menuju dek atap menara. Kabut tebal menyelimuti pagar pembatas, namun di dekat teleskop utama berdiri seorang gadis berjaket abu-abu yang memegang alat pemancar tua persis seperti yang ada di ruang bawah.\n\n\"Akhirnya kau naik juga,\" katanya tenang tanpa menoleh. \"Sinyal itu dikirim dari menara ini sendiri—tiga tahun di masa depan. Namaku Nadya, dan besok pagi pemancar utama di lantai bawah akan disegel selamanya kalau kita tidak mencatat koordinat komet malam ini.\""
+            },
+            {
+              title: "Bab 3 • Koordinat Sebelum Fajar (Tamat)",
+              content: "Berdua, Arga dan Nadya memutar tuas teleskop tua itu ke sudut langit utara tepat saat hujan meteor melintas menembus kabut. Cahaya perak memantul di lensa utama, memproyeksikan deretan angka koordinat ke buku catatan di meja batu.\n\nSaat Arga selesai menyalin angka terakhir dan menoleh kembali ke arah pagar pembatas, kabut pagi mulai terangkat—dan Nadya sudah menghilang, hanya menyisakan selembar foto polaroid menara yang baru diresmikan kembali dengan tulisan tangan di baliknya: 'Terima kasih sudah menjaga langit malam tetap terbuka.'\n\nPukul dua pagi berikutnya, radio di ruang kendali tidak lagi berbunyi ketukan panik—melainkan sunyi yang damai."
             }
           ]
         },
@@ -444,8 +615,9 @@
           id: "neon-courier",
           title: "Kurir Paket di Kota Neon 2089",
           genre: "Sci-Fi",
+          status: "Tamat",
           author: "Keii Original Series",
-          synopsis: "Di kota vertikal yang tidak pernah tidur, Kael mengantar paket-paket rahasia melintasi atap gedung menggunakan motor hover modifikasinya.",
+          synopsis: "Aksi Kael mengantar paket tanpa nama pengirim melintasi langit kota cyberpunk 2089 hingga membongkar arsip rahasia Sektor Atas.",
           chapters: [
             {
               title: "Bab 1 • Paket Tanpa Alamat Pengirim",
@@ -453,17 +625,37 @@
             },
             {
               title: "Bab 2 • Pengejaran di Jalur Langit",
-              content: "Baru lima menit memasuki jalur udara level tiga, tiga drone patroli berlogo korporasi muncul dari balik papan reklame raksasa dan menembakkan jaring elektromagnetik ke arahnya.\n\nKael memiringkan motornya tajam ke celah sempit antar-gedung pencakar langit, memacu pendorong cadangan hingga percikan api biru melesat di belakangnya. Apapun isi kotak logam di punggungnya, jelas ada pihak besar yang tidak ingin paket ini sampai tujuan."
+              content: "Baru lima menit memasuki jalur udara level tiga, tiga drone patroli berlogo korporasi muncul dari balik papan reklame raksasa dan menembakkan jaring elektromagnetik ke arahnya.\n\nKael memiringkan motornya tajam ke celah sempit antar-gedung pencakar langit, memacu pendorong cadangan hingga percikan api biru melesat di belakangnya. Ia mematikan lampu navigasi dan menyelip di bawah bayangan kereta magnetik yang melaju kencang hingga ketiga drone itu kehilangan jejak panas mesinnya."
+            },
+            {
+              title: "Bab 3 • Puncak Menara Aether (Tamat)",
+              content: "Di landasan udara lantai 120 Menara Aether, seorang peneliti muda berjas putih sudah menunggu dengan cemas. Begitu Kael menyerahkan kotak logam itu, pemindai biometrik terbuka dan menampilkan chip memori berisi data energi bersih untuk seluruh warga Sektor Bawah.\n\n\"Tanpa paket ini sampai sebelum tengah malam, jaringan listrik Sektor Bawah bakal diputus total,\" ujar peneliti itu sambil mentransfer penuh imbalan kredit ke gelang Kael.\n\nKael menyalakan kembali motor hover-nya, menatap lautan lampu neon di bawah sana yang kini tetap menyala terang. \"Kontrak tuntas. Kalau butuh kurir cepat lagi, tinggal kirim koordinatnya.\""
             }
           ]
         }
       ];
 
-      let activeGenre = "Semua";
-      let searchQuery = "";
+      function getCustomNovels() {
+        try {
+          return JSON.parse(localStorage.getItem("keii_custom_novels_v2") || "[]");
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveCustomNovels(list) {
+        localStorage.setItem("keii_custom_novels_v2", JSON.stringify(list));
+      }
+
+      function getAllNovels() {
+        return [...getCustomNovels(), ...BUILTIN_NOVELS];
+      }
+
+      let activeCategory = null;
       let currentNovel = null;
       let currentChapIdx = 0;
 
+      // Theme & Font
       let fontSize = Number(localStorage.getItem("keii_reader_font")) || 16;
       const readerPaper = document.querySelector(".reader-paper");
       function applyFont() {
@@ -502,60 +694,117 @@
         localStorage.setItem("keii_novel_bookmarks", JSON.stringify(bm));
       }
 
-      const libraryView = document.getElementById("libraryView");
+      // Views Management
+      const homeCategoriesView = document.getElementById("homeCategoriesView");
+      const categoryRoomView = document.getElementById("categoryRoomView");
       const readerView = document.getElementById("readerView");
-      const novelGrid = document.getElementById("novelGrid");
+      const studioView = document.getElementById("studioView");
+      const navHomeBtn = document.getElementById("navHomeBtn");
+      const navStudioBtn = document.getElementById("navStudioBtn");
 
-      function renderNovels() {
-        novelGrid.innerHTML = "";
+      function showOnlyView(viewEl) {
+        [homeCategoriesView, categoryRoomView, readerView, studioView].forEach((v) => v.classList.add("hidden"));
+        viewEl.classList.remove("hidden");
+      }
+
+      function renderCategoryGrid() {
+        const grid = document.getElementById("categoryGrid");
+        grid.innerHTML = "";
+        const all = getAllNovels();
+
+        CATEGORIES.forEach((cat) => {
+          const count = all.filter((n) => n.genre === cat.id).length;
+          const card = document.createElement("div");
+          card.className = "cat-card";
+          card.innerHTML =
+            '<div class="cat-icon">' + cat.icon + '</div>' +
+            '<div class="cat-name">' + cat.label + '</div>' +
+            '<div class="cat-desc">' + cat.desc + '</div>' +
+            '<div class="cat-count">' + count + ' Novel Tersedia →</div>';
+          card.addEventListener("click", () => openCategoryRoom(cat));
+          grid.appendChild(card);
+        });
+      }
+
+      function openCategoryRoom(catObj) {
+        activeCategory = catObj;
+        document.getElementById("roomTitle").textContent = catObj.icon + " Kategori " + catObj.label;
+        document.getElementById("roomSubtitle").textContent = catObj.desc;
+        document.getElementById("roomSearchInput").value = "";
+        renderRoomNovels("");
+        showOnlyView(categoryRoomView);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderRoomNovels(query) {
+        if (!activeCategory) return;
+        const listEl = document.getElementById("roomNovelList");
+        listEl.innerHTML = "";
         const bookmarks = getBookmarks();
-        const filtered = NOVELS.filter((n) => {
-          const matchGenre = activeGenre === "Semua" || n.genre === activeGenre;
-          const q = searchQuery.toLowerCase();
-          const matchSearch =
-            !q ||
-            n.title.toLowerCase().includes(q) ||
-            n.synopsis.toLowerCase().includes(q) ||
-            n.genre.toLowerCase().includes(q);
-          return matchGenre && matchSearch;
+        const q = query.toLowerCase().trim();
+
+        const novels = getAllNovels().filter((n) => {
+          const inCat = n.genre === activeCategory.id;
+          const matchQ = !q || n.title.toLowerCase().includes(q) || n.synopsis.toLowerCase().includes(q);
+          return inCat && matchQ;
         });
 
-        if (!filtered.length) {
-          novelGrid.innerHTML = '<div class="card" style="text-align:center;color:var(--text-muted);font-size:0.86rem;">Tidak ada novel yang cocok dengan pencarianmu.</div>';
+        if (!novels.length) {
+          listEl.innerHTML = '<div style="text-align:center;padding:18px;color:var(--text-muted);font-size:0.84rem;">Belum ada novel di kategori ini. Kamu bisa menulis novel pertama lewat tab "✍️ Tulis Novel Sendiri"!</div>';
           return;
         }
 
-        filtered.forEach((novel) => {
+        novels.forEach((novel) => {
           const savedChap = bookmarks[novel.id];
           const card = document.createElement("div");
           card.className = "novel-card";
           card.innerHTML =
             '<div class="novel-top">' +
-              '<span class="badge">' + novel.genre + '</span>' +
-              '<span class="chap-count">' + novel.chapters.length + ' Bab Lengkap</span>' +
+              '<span class="badge">' + novel.genre + ' • ' + novel.chapters.length + ' Bab</span>' +
+              '<span class="badge-tamat">' + (novel.status || "Tamat").toUpperCase() + '</span>' +
             '</div>' +
             '<div class="novel-title">' + novel.title + '</div>' +
             '<div class="novel-synopsis">' + novel.synopsis + '</div>' +
             '<div class="novel-footer">' +
               '<span>' + novel.author + '</span>' +
-              '<span>' + (typeof savedChap === "number" ? "Lanjut Bab " + (savedChap + 1) + " ▶" : "Mulai Baca ▶") + '</span>' +
+              '<span>' + (typeof savedChap === "number" ? "Lanjut Bab " + (savedChap + 1) + " ▶" : "Baca Sekarang ▶") + '</span>' +
             '</div>';
           card.addEventListener("click", () => {
-            openNovel(novel, typeof savedChap === "number" ? savedChap : 0);
+            openReader(novel, typeof savedChap === "number" ? savedChap : 0);
           });
-          novelGrid.appendChild(card);
+          listEl.appendChild(card);
         });
+      }
+
+      function openReader(novel, startChapIdx) {
+        currentNovel = novel;
+        currentChapIdx = Math.min(Math.max(0, startChapIdx), novel.chapters.length - 1);
+        saveBookmark(novel.id, currentChapIdx);
+        renderChapter();
+        showOnlyView(readerView);
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
       function renderChapter() {
         if (!currentNovel) return;
         const chap = currentNovel.chapters[currentChapIdx];
+        const isLastChap = currentChapIdx === currentNovel.chapters.length - 1;
+        const isTamat = (currentNovel.status || "Tamat").toLowerCase() === "tamat";
+
         document.getElementById("readerGenreBadge").textContent = currentNovel.genre;
+        document.getElementById("readerStatusBadge").textContent = isTamat ? "TAMAT" : "ONGOING";
         document.getElementById("readerNovelTitle").textContent = currentNovel.title;
         document.getElementById("readerNovelAuthor").textContent =
           currentNovel.author + " • Bab " + (currentChapIdx + 1) + " dari " + currentNovel.chapters.length;
         document.getElementById("chapterTitle").textContent = chap.title;
         document.getElementById("chapterBody").textContent = chap.content;
+
+        const tamatBanner = document.getElementById("tamatEndBanner");
+        if (isLastChap && isTamat) {
+          tamatBanner.classList.remove("hidden");
+        } else {
+          tamatBanner.classList.add("hidden");
+        }
 
         const tabsWrap = document.getElementById("chapterTabs");
         tabsWrap.innerHTML = "";
@@ -574,23 +823,41 @@
         });
 
         document.getElementById("prevChapBtn").disabled = currentChapIdx === 0;
-        document.getElementById("nextChapBtn").disabled = currentChapIdx >= currentNovel.chapters.length - 1;
+        document.getElementById("nextChapBtn").disabled = isLastChap;
       }
 
-      function openNovel(novel, startChapIdx) {
-        currentNovel = novel;
-        currentChapIdx = Math.min(Math.max(0, startChapIdx), novel.chapters.length - 1);
-        saveBookmark(novel.id, currentChapIdx);
-        libraryView.classList.add("hidden");
-        readerView.classList.remove("hidden");
-        renderChapter();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
+      // Navigation Listeners
+      navHomeBtn.addEventListener("click", () => {
+        navHomeBtn.classList.add("active");
+        navStudioBtn.classList.remove("active");
+        renderCategoryGrid();
+        showOnlyView(homeCategoriesView);
+      });
 
-      document.getElementById("backToLibBtn").addEventListener("click", () => {
-        readerView.classList.add("hidden");
-        libraryView.classList.remove("hidden");
-        renderNovels();
+      navStudioBtn.addEventListener("click", () => {
+        navStudioBtn.classList.add("active");
+        navHomeBtn.classList.remove("active");
+        refreshStudioUI();
+        showOnlyView(studioView);
+      });
+
+      document.getElementById("backToCategoriesBtn").addEventListener("click", () => {
+        renderCategoryGrid();
+        showOnlyView(homeCategoriesView);
+      });
+
+      document.getElementById("roomSearchInput").addEventListener("input", (e) => {
+        renderRoomNovels(e.target.value);
+      });
+
+      document.getElementById("backFromReaderBtn").addEventListener("click", () => {
+        if (activeCategory) {
+          renderRoomNovels(document.getElementById("roomSearchInput").value);
+          showOnlyView(categoryRoomView);
+        } else {
+          renderCategoryGrid();
+          showOnlyView(homeCategoriesView);
+        }
       });
 
       document.getElementById("prevChapBtn").addEventListener("click", () => {
@@ -611,21 +878,133 @@
         }
       });
 
-      document.getElementById("searchInput").addEventListener("input", (e) => {
-        searchQuery = e.target.value;
-        renderNovels();
+      // Studio Tulis Novel Sendiri
+      const studioTargetSelect = document.getElementById("studioTargetNovel");
+      const newNovelFields = document.getElementById("newNovelFields");
+
+      studioTargetSelect.addEventListener("change", () => {
+        newNovelFields.classList.toggle("hidden", studioTargetSelect.value !== "__NEW__");
       });
 
-      document.querySelectorAll("#genrePills .pill").forEach((pill) => {
-        pill.addEventListener("click", () => {
-          document.querySelectorAll("#genrePills .pill").forEach((p) => p.classList.remove("active"));
-          pill.classList.add("active");
-          activeGenre = pill.getAttribute("data-genre");
-          renderNovels();
+      function refreshStudioUI() {
+        const customs = getCustomNovels();
+        studioTargetSelect.innerHTML = '<option value="__NEW__">+ Buat Judul Novel Baru</option>';
+        customs.forEach((n) => {
+          const opt = document.createElement("option");
+          opt.value = n.id;
+          opt.textContent = "Tambah Bab ke: " + n.title + " (" + n.chapters.length + " Bab)";
+          studioTargetSelect.appendChild(opt);
         });
+        newNovelFields.classList.remove("hidden");
+
+        const manageList = document.getElementById("customNovelsManageList");
+        manageList.innerHTML = "";
+        if (!customs.length) {
+          manageList.innerHTML = '<div style="font-size:0.82rem;color:var(--text-muted);">Belum ada novel buatanmu. Tulis judul & bab pertama di atas!</div>';
+          return;
+        }
+
+        customs.forEach((novel) => {
+          const row = document.createElement("div");
+          row.className = "novel-card";
+          row.style.cursor = "default";
+          row.innerHTML =
+            '<div class="novel-top">' +
+              '<span class="badge">' + novel.genre + ' • ' + novel.chapters.length + ' Bab</span>' +
+              '<span class="badge-tamat">' + (novel.status || "Ongoing").toUpperCase() + '</span>' +
+            '</div>' +
+            '<div class="novel-title">' + novel.title + '</div>' +
+            '<div class="row-flex" style="margin-top:8px;">' +
+              '<button type="button" class="btn btn-primary read-custom-btn">📖 Baca</button>' +
+              '<button type="button" class="btn toggle-tamat-btn">' + (novel.status === "Tamat" ? "Ubah ke Ongoing" : "Tandai Tamat") + '</button>' +
+              '<button type="button" class="btn btn-danger del-custom-btn">🗑️ Hapus</button>' +
+            '</div>';
+
+          row.querySelector(".read-custom-btn").addEventListener("click", () => {
+            activeCategory = CATEGORIES.find((c) => c.id === novel.genre) || CATEGORIES[4];
+            openReader(novel, 0);
+          });
+
+          row.querySelector(".toggle-tamat-btn").addEventListener("click", () => {
+            const list = getCustomNovels();
+            const target = list.find((x) => x.id === novel.id);
+            if (target) {
+              target.status = target.status === "Tamat" ? "Ongoing" : "Tamat";
+              saveCustomNovels(list);
+              refreshStudioUI();
+            }
+          });
+
+          row.querySelector(".del-custom-btn").addEventListener("click", () => {
+            if (!confirm("Hapus novel \"" + novel.title + "\"?")) return;
+            const filtered = getCustomNovels().filter((x) => x.id !== novel.id);
+            saveCustomNovels(filtered);
+            refreshStudioUI();
+          });
+
+          manageList.appendChild(row);
+        });
+      }
+
+      document.getElementById("publishChapBtn").addEventListener("click", () => {
+        const targetId = studioTargetSelect.value;
+        const chapTitle = document.getElementById("studioChapTitle").value.trim();
+        const chapContent = document.getElementById("studioChapContent").value.trim();
+
+        if (!chapContent) {
+          alert("Isi cerita bab tidak boleh kosong!");
+          return;
+        }
+
+        const customs = getCustomNovels();
+
+        if (targetId === "__NEW__") {
+          const title = document.getElementById("studioTitle").value.trim();
+          if (!title) {
+            alert("Masukkan judul novel terlebih dahulu!");
+            return;
+          }
+          const genre = document.getElementById("studioGenre").value;
+          const status = document.getElementById("studioStatus").value;
+          const author = document.getElementById("studioAuthor").value.trim() || "keii official";
+          const synopsis = document.getElementById("studioSynopsis").value.trim() || "Novel original karya " + author + ".";
+
+          customs.unshift({
+            id: "custom-" + Date.now(),
+            title: title,
+            genre: genre,
+            status: status,
+            author: author,
+            synopsis: synopsis,
+            chapters: [
+              {
+                title: chapTitle || "Bab 1",
+                content: chapContent
+              }
+            ]
+          });
+          saveCustomNovels(customs);
+          document.getElementById("studioTitle").value = "";
+          document.getElementById("studioSynopsis").value = "";
+        } else {
+          const existing = customs.find((n) => n.id === targetId);
+          if (!existing) return;
+          const nextNum = existing.chapters.length + 1;
+          existing.chapters.push({
+            title: chapTitle || "Bab " + nextNum,
+            content: chapContent
+          });
+          saveCustomNovels(customs);
+        }
+
+        document.getElementById("studioChapTitle").value = "";
+        document.getElementById("studioChapContent").value = "";
+        refreshStudioUI();
+        alert("Berhasil diterbitkan! Sekarang novelmu sudah muncul di beranda kategori.");
       });
 
-      renderNovels();
+      // Init
+      renderCategoryGrid();
     })();
   </script>
 </body>
