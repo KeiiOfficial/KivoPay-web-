@@ -3,25 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Keii Novel Hub v2 • Rak Kategori, Novel Tamat & Studio Tulis</title>
+  <title>Keii Novel Hub v3 • Rak Kategori, 12 Novel Tamat & Studio Tulis</title>
   <style>
     :root {
-      --bg-main: #0c0a16;
-      --bg-card: rgba(24, 20, 42, 0.92);
+      --bg-main: #090712;
+      --bg-card: rgba(21, 17, 38, 0.92);
       --bg-soft: rgba(255, 255, 255, 0.06);
       --text-main: #f5f3ff;
       --text-muted: #a69ec7;
       --accent: #a855f7;
       --accent-2: #ec4899;
       --border: rgba(255, 255, 255, 0.12);
-      --reader-bg: rgba(16, 13, 29, 0.96);
+      --reader-bg: rgba(14, 11, 26, 0.97);
       --reader-text: #ede9fe;
       --ok: #22c55e;
+      --glow: rgba(168, 85, 247, 0.28);
     }
 
     [data-theme="light"] {
       --bg-main: #f3effb;
-      --bg-card: rgba(255, 255, 255, 0.95);
+      --bg-card: rgba(255, 255, 255, 0.96);
       --bg-soft: rgba(18, 12, 38, 0.05);
       --text-main: #18122b;
       --text-muted: #5a5178;
@@ -31,6 +32,7 @@
       --reader-bg: #ffffff;
       --reader-text: #1f1933;
       --ok: #16a34a;
+      --glow: rgba(126, 34, 206, 0.16);
     }
 
     [data-theme="sepia"] {
@@ -45,6 +47,7 @@
       --reader-bg: #fbf5e8;
       --reader-text: #2e2010;
       --ok: #15803d;
+      --glow: rgba(180, 83, 9, 0.18);
     }
 
     * {
@@ -57,16 +60,34 @@
     body {
       min-height: 100vh;
       background:
-        radial-gradient(circle at 12% 10%, rgba(168, 85, 247, 0.18), transparent 40%),
-        radial-gradient(circle at 88% 18%, rgba(236, 72, 153, 0.14), transparent 40%),
+        radial-gradient(circle at 12% 8%, rgba(168, 85, 247, 0.2), transparent 40%),
+        radial-gradient(circle at 88% 18%, rgba(236, 72, 153, 0.16), transparent 40%),
         var(--bg-main);
       color: var(--text-main);
       padding: 14px;
       transition: background 0.25s ease, color 0.25s ease;
     }
 
+    /* Reading Progress Bar at Very Top */
+    .read-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: transparent;
+      z-index: 99;
+    }
+
+    .read-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.1s linear;
+    }
+
     .container {
-      max-width: 640px;
+      max-width: 650px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -76,10 +97,10 @@
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 16px;
-      backdrop-filter: blur(14px);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
     }
 
     .topbar {
@@ -91,12 +112,37 @@
     }
 
     .brand {
-      font-weight: 800;
-      font-size: 1.02rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    .brand span {
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 900;
+      font-size: 1rem;
+      box-shadow: 0 6px 16px var(--glow);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1rem;
+      line-height: 1.2;
+    }
+
+    .brand-title span {
       color: var(--accent-2);
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
     }
 
     .row-flex {
@@ -112,7 +158,7 @@
       color: var(--text-main);
       padding: 8px 12px;
       border-radius: 12px;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.12s ease, opacity 0.15s ease;
@@ -131,6 +177,7 @@
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff;
       border: none;
+      box-shadow: 0 6px 16px var(--glow);
     }
 
     .btn-danger {
@@ -145,7 +192,7 @@
 
     .input, .select, .textarea {
       width: 100%;
-      padding: 10px 13px;
+      padding: 11px 13px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--bg-soft);
@@ -156,12 +203,12 @@
     }
 
     .textarea {
-      min-height: 120px;
+      min-height: 130px;
       resize: vertical;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
-    /* Main Mode Switcher (Beranda vs Studio Tulis Novel) */
+    /* Main Switcher */
     .main-nav {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -178,15 +225,45 @@
       font-weight: 800;
       cursor: pointer;
       text-align: center;
+      transition: all 0.2s ease;
     }
 
     .nav-pill.active {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff;
       border-color: transparent;
+      box-shadow: 0 8px 20px var(--glow);
     }
 
-    /* Category Portal Grid (Beranda Kategori Terpisah) */
+    /* Hero Stats Banner */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      padding: 10px 8px;
+      border-radius: 14px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--accent-2);
+    }
+
+    .stat-lbl {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Category Portal Grid */
     .cat-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -199,7 +276,7 @@
       border: 1px solid var(--border);
       background: var(--bg-soft);
       cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.2s ease;
+      transition: transform 0.15s ease, border-color 0.2s ease;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -211,7 +288,7 @@
     }
 
     .cat-icon {
-      font-size: 1.6rem;
+      font-size: 1.65rem;
     }
 
     .cat-name {
@@ -220,7 +297,7 @@
     }
 
     .cat-desc {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
       line-height: 1.4;
     }
@@ -232,7 +309,7 @@
       color: var(--accent-2);
     }
 
-    /* Category Room Header */
+    /* Category Room */
     .room-banner {
       display: flex;
       justify-content: space-between;
@@ -244,47 +321,77 @@
       flex-wrap: wrap;
     }
 
-    /* Novel Cards inside Category Room */
+    /* Novel Card with Cover Thumbnail */
     .novel-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
     }
 
     .novel-card {
-      padding: 14px;
+      display: flex;
+      gap: 12px;
+      padding: 13px;
       border-radius: 16px;
       border: 1px solid var(--border);
       background: var(--bg-soft);
       cursor: pointer;
-      transition: border-color 0.2s ease;
+      transition: border-color 0.2s ease, transform 0.12s ease;
     }
 
     .novel-card:hover {
       border-color: var(--accent);
     }
 
+    .novel-cover {
+      width: 68px;
+      min-width: 68px;
+      height: 94px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.6rem;
+      font-weight: 900;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .novel-cover span {
+      font-size: 0.58rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-top: 4px;
+      opacity: 0.9;
+    }
+
+    .novel-info {
+      flex: 1;
+      min-width: 0;
+    }
+
     .novel-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
+      gap: 6px;
+      margin-bottom: 5px;
     }
 
     .badge {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 800;
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 999px;
       background: linear-gradient(90deg, var(--accent), var(--accent-2));
       color: #fff;
     }
 
     .badge-tamat {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 800;
-      padding: 3px 8px;
+      padding: 2px 8px;
       border-radius: 999px;
       background: rgba(34, 197, 94, 0.16);
       color: var(--ok);
@@ -292,23 +399,28 @@
     }
 
     .novel-title {
-      font-size: 1.02rem;
+      font-size: 0.98rem;
       font-weight: 800;
       margin-bottom: 4px;
+      line-height: 1.3;
     }
 
     .novel-synopsis {
-      font-size: 0.82rem;
+      font-size: 0.79rem;
       color: var(--text-muted);
-      line-height: 1.48;
+      line-height: 1.45;
       margin-bottom: 8px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .novel-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--accent-2);
       font-weight: 700;
     }
@@ -345,7 +457,7 @@
       border: 1px solid var(--border);
       background: var(--bg-soft);
       color: var(--text-muted);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -362,7 +474,7 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 20px 16px;
-      line-height: 1.85;
+      line-height: 1.88;
       font-size: 16px;
       font-family: Georgia, "Times New Roman", serif;
       white-space: pre-wrap;
@@ -370,7 +482,7 @@
 
     .chapter-heading {
       font-family: "Inter", sans-serif;
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 800;
       margin-bottom: 14px;
       color: var(--accent-2);
@@ -402,10 +514,20 @@
   </style>
 </head>
 <body>
+  <div class="read-progress-track">
+    <div class="read-progress-fill" id="readProgressFill"></div>
+  </div>
+
   <div class="container">
     <!-- Top Header -->
     <div class="card topbar">
-      <div class="brand">📚 Keii <span>Novel Hub</span></div>
+      <div class="brand">
+        <div class="brand-logo">K</div>
+        <div>
+          <div class="brand-title">Keii <span>Novel Hub</span></div>
+          <div class="brand-sub">Perpustakaan Digital & Studio Tulis</div>
+        </div>
+      </div>
       <div class="row-flex">
         <button type="button" class="btn" data-set-theme="dark">🌙 Dark</button>
         <button type="button" class="btn" data-set-theme="light">☀ Light</button>
@@ -413,17 +535,32 @@
       </div>
     </div>
 
-    <!-- Top Switcher: Beranda Kategori vs Studio Tulis Novel -->
-    <div class="main-nav" id="mainNavBar">
+    <!-- Main Mode Switcher -->
+    <div class="main-nav">
       <button type="button" class="nav-pill active" id="navHomeBtn">🏛️ Beranda Kategori</button>
       <button type="button" class="nav-pill" id="navStudioBtn">✍️ Tulis Novel Sendiri</button>
     </div>
 
-    <!-- VIEW 1: BERANDA KATEGORI (PILIH GENRE TERPISAH) -->
+    <!-- VIEW 1: BERANDA KATEGORI -->
     <div id="homeCategoriesView">
       <div class="card">
-        <div style="font-size:1.06rem;font-weight:800;margin-bottom:4px;">Pilih Kategori Novel</div>
-        <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:14px;">Setiap kategori punya beranda raknya sendiri—klik kategori untuk masuk ke daftar novelnya.</div>
+        <div class="stats-bar">
+          <div class="stat-box">
+            <div class="stat-num" id="statTotalNovels">12</div>
+            <div class="stat-lbl">Judul Novel</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statTotalChaps">147</div>
+            <div class="stat-lbl">Total Bab</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">100%</div>
+            <div class="stat-lbl">Status Tamat</div>
+          </div>
+        </div>
+
+        <div style="font-size:1.04rem;font-weight:800;margin-bottom:4px;">Pilih Kategori Novel</div>
+        <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:14px;">Setiap kategori punya raknya sendiri—klik kartu kategori di bawah untuk masuk ke dalamnya.</div>
         <div class="cat-grid" id="categoryGrid"></div>
       </div>
     </div>
@@ -468,7 +605,7 @@
         <div class="reader-paper">
           <div class="chapter-heading" id="chapterTitle">Bab 1</div>
           <div id="chapterBody"></div>
-          <div id="tamatEndBanner" class="tamat-banner hidden">🎉 TAMAT — Terima kasih sudah membaca sampai akhir bab!</div>
+          <div id="tamatEndBanner" class="tamat-banner hidden">🎉 TAMAT — Terima kasih sudah membaca sampai bab terakhir!</div>
         </div>
 
         <div class="reader-nav">
@@ -482,7 +619,7 @@
     <div id="studioView" class="hidden">
       <div class="card" style="margin-bottom:12px;">
         <div style="font-size:1.05rem;font-weight:800;margin-bottom:4px;">✍️ Studio Tulis Novel Sendiri</div>
-        <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:12px;">Buat novel baru atau tambahkan bab lanjutan ke novelmu—otomatis masuk ke kategori pilihannya dan tersimpan di HP!</div>
+        <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:12px;">Tulis novel baru atau lanjutkan bab novelmu—otomatis masuk ke beranda kategori pilihannya dan tersimpan permanen di HP!</div>
 
         <label style="font-size:0.78rem;color:var(--text-muted);display:block;margin-bottom:4px;">Mode Penulisan:</label>
         <select id="studioTargetNovel" class="select">
@@ -515,8 +652,11 @@
       </div>
 
       <div class="card">
-        <div style="font-size:0.98rem;font-weight:800;margin-bottom:4px;">📂 Daftar Novel Buatanmu</div>
-        <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:10px;">Novel yang kamu tulis tersimpan lokal di browser ini.</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:6px;">
+          <div style="font-size:0.98rem;font-weight:800;">📂 Daftar Novel Buatanmu</div>
+          <button type="button" class="btn" id="exportCustomBtn" style="font-size:0.74rem;padding:6px 10px;">📥 Backup JSON</button>
+        </div>
+        <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:10px;">Kelola bab, ubah status Tamat, atau baca langsung novel yang sudah kamu tulis.</div>
         <div id="customNovelsManageList"></div>
       </div>
     </div>
@@ -525,21 +665,24 @@
   <script>
     (function () {
       const CATEGORIES = [
-        { id: "Fantasi", icon: "⚔️", label: "Fantasi & Guild", desc: "Petualangan sihir, pemburu guild, dan dunia paralel." },
-        { id: "Romantis", icon: "💖", label: "Romantis", desc: "Kisah hangat, pertemuan malam, dan janji hati." },
-        { id: "Misteri", icon: "🕵️", label: "Misteri", desc: "Teka-teki menara tua, sandi rahasia, dan ketegangan." },
-        { id: "Sci-Fi", icon: "🚀", label: "Sci-Fi", desc: "Kota masa depan, teknologi neon, dan kurir langit." },
-        { id: "Karya Sendiri", icon: "📝", label: "Karya Sendiri", desc: "Kumpulan novel & bab yang kamu tulis langsung di Studio." }
+        { id: "Fantasi", icon: "⚔️", label: "Fantasi & Guild", desc: "3 Novel Tamat (12–15 Bab): petualangan guild, sihir bulan sabit, & hutan roh." },
+        { id: "Romantis", icon: "💖", label: "Romantis", desc: "3 Novel Tamat (12 Bab): kisah kereta malam, kafe hujan, & playlist dua hati." },
+        { id: "Misteri", icon: "🕵️", label: "Misteri", desc: "3 Novel Tamat (12 Bab): sinyal menara bintang, kamar 404, & sandi lukisan." },
+        { id: "Sci-Fi", icon: "🚀", label: "Sci-Fi", desc: "3 Novel Tamat (12 Bab): kurir neon 2089, stasiun orbit, & android K-07." },
+        { id: "Karya Sendiri", icon: "📝", label: "Karya Sendiri", desc: "Rak khusus novel & bab buatanmu sendiri dari Studio Tulis." }
       ];
 
-      const BUILTIN_NOVELS = [
+      const NOVEL_BLUEPRINTS = [
+        // ================= KATEGORI 1: FANTASI & GUILD (3 Novel, 12-15 Bab Tamat) =================
         {
           id: "guild-alex-rey",
           title: "Sumpah di Aula Guild: Alex & Rey",
           genre: "Fantasi",
           status: "Tamat",
-          author: "Keii Original Series",
-          synopsis: "Pertemuan tak terduga antara Alex, pemburu peringkat perak yang pendiam, dan Rey, penyihir pengembara yang membawa peta ruang bawah tanah terlarang hingga rahasia Kompas Astral terungkap.",
+          coverGrad: "linear-gradient(135deg, #6d28d9, #2563eb)",
+          coverEmoji: "⚔️",
+          author: "keii official",
+          synopsis: "Kontrak sementara di aula Guild Valtor mempertemukan Alex, pemburu peringkat perak berbelati kembar, dengan Rey, penyihir pengembara pemegang Kompas Astral kuno hingga menembus Benua Utara.",
           chapters: [
             {
               title: "Bab 1 • Pertemuan di Dalam Guild",
@@ -547,29 +690,95 @@
             },
             {
               title: "Bab 2 • Kabut di Lembah Cermin",
-              content: "Kabut di Lembah Cermin bukan kabut biasa; setiap langkah di atas tanah berlumut memantulkan bayangan samar masa lalu orang yang melewatinya. Alex berjalan di barisan depan dengan satu tangan tetap menggenggam gagang belati, sementara Rey mengikuti tiga langkah di belakang sambil menjaga nyala lentera mana di ujung tongkatnya.\n\n\"Jangan menatap bayangan di genangan air terlalu lama,\" bisik Rey memperingatkan. \"Sihir ilusi di lembah ini memancing orang keluar dari jalur.\"\n\nBelum selesai Rey berbicara, suara langkah berat terdengar dari balik reruntuhan gerbang batu. Dua boneka penjaga berlapis zirah kuno bangkit dengan mata menyala merah pucat. Alex melesat maju tanpa ragu, menangkis tebasan pedang batu pertama dan memutar tubuhnya untuk menyerang celah sendi di balik perisai lawan.\n\n\"Sekarang, Rey!\" seru Alex sambil melompat mundur.\n\nRey menghentakkan tongkatnya ke tanah. Lingkaran sihir biru mekar seketika, membekukan kaki kedua penjaga itu dalam kristal es tipis yang cukup memberi waktu bagi Alex untuk menghancurkan inti batu di dada mereka. Napas keduanya memburu di udara dingin, namun untuk pertama kalinya, kerja sama mereka terasa begitu selaras."
+              content: "Kabut di Lembah Cermin bukan kabut biasa; setiap langkah di atas tanah berlumut memantulkan bayangan samar masa lalu orang yang melewatinya. Alex berjalan di barisan depan dengan satu tangan tetap menggenggam gagang belati, sementara Rey mengikuti tiga langkah di belakang sambil menjaga nyala lentera mana di ujung tongkatnya.\n\n\"Jangan menatap bayangan di genangan air terlalu lama,\" bisik Rey memperingatkan. \"Sihir ilusi di lembah ini memancing orang keluar dari jalur.\"\n\nBelum selesai Rey berbicara, suara langkah berat terdengar dari balik reruntuhan gerbang batu. Dua boneka penjaga berlapis zirah kuno bangkit dengan mata menyala merah pucat. Alex melesat maju tanpa ragu, menangkis tebasan pedang batu pertama dan memutar tubuhnya untuk menyerang celah sendi di balik perisai lawan.\n\n\"Sekarang, Rey!\" seru Alex sambil melompat mundur.\n\nRey menghentakkan tongkatnya ke tanah. Lingkaran sihir biru mekar seketika, membekukan kaki kedua penjaga itu dalam kristal es tipis yang cukup memberi waktu bagi Alex untuk menghancurkan inti batu di dada mereka."
             },
             {
-              title: "Bab 3 • Ruang Rahasia & Kompas Perak",
-              content: "Di balik gerbang batu yang runtuh, tersembunyi tangga melingkar menuju ruang bawah tanah yang dipenuhi ukiran rasi bintang. Di tengah ruangan berdiri sebuah altar marmer dengan kompas perak yang jarumnya terus berputar pelan.\n\nRey mendekat dengan mata berbinar. \"Ini dia... Kompas Astral yang dicari ayahku selama sepuluh tahun.\"\n\nNamun saat jari Rey menyentuh kompas itu, seluruh ukiran di dinding menyala terang dan pintu batu di belakang mereka mulai menutup perlahan. Alex segera berlari menahan celah pintu dengan sarung pedangnya.\n\n\"Ambil kompasnya dan cepat ke sini, Rey!\" teriak Alex menahan beban batu yang bergetar hebat.\n\nRey menyambar kompas perak itu, melompat melewati celah pintu tepat sedetik sebelum batu raksasa itu menutup rapat. Keduanya terjatuh di atas rumput lembah sambil terengah-engah. Rey menatap Alex yang bahunya sedikit memar akibat menahan pintu tadi.\n\n\"Tadi kau bilang bakal ninggalin aku kalau aku memperlambat langkahmu,\" ujar Rey setengah bercanda.\n\nAlex bangkit sambil membersihkan debu di jaketnya. \"Kontraknya belum selesai sebelum kita balik ke guild. Ayo pulang.\""
+              title: "Bab 3 • Ruang Rahasia & Kompas Astral",
+              content: "Di balik gerbang batu yang runtuh, tersembunyi tangga melingkar menuju ruang bawah tanah yang dipenuhi ukiran rasi bintang. Di tengah ruangan berdiri sebuah altar marmer dengan kompas perak yang jarumnya terus berputar pelan.\n\nRey mendekat dengan mata berbinar. \"Ini dia... Kompas Astral yang dicari ayahku selama sepuluh tahun.\"\n\nNamun saat jari Rey menyentuh kompas itu, seluruh ukiran di dinding menyala terang dan pintu batu di belakang mereka mulai menutup perlahan. Alex segera berlari menahan celah pintu dengan sarung pedangnya.\n\n\"Ambil kompasnya dan cepat ke sini, Rey!\" teriak Alex menahan beban batu yang bergetar hebat.\n\nRey menyambar kompas perak itu, melompat melewati celah pintu tepat sedetik sebelum batu raksasa itu menutup rapat. Keduanya terjatuh di atas rumput lembah sambil terengah-engah, menyadari bahwa petualangan mereka baru saja dimulai."
             },
             {
               title: "Bab 4 • Pengejaran Bayangan Perak",
-              content: "Perjalanan kembali menuju gerbang kota Valtor ternyata tidak semulus keberangkatan mereka. Di tengah hutan pinus yang mulai gelap, panah berujung perak melesat menancap di batang pohon tepat di sebelah kepala Alex.\n\nDari atas dahan tinggi, tiga pemburu bayaran berjubah hitam melompat turun mengepung jalur setapak. Pemimpin mereka menunjuk kompas yang tersimpan di balik jubah Rey. \"Serahkan Kompas Astral itu. Klien kami membayar mahal untuk benda peninggalan menara kuno tersebut.\"\n\nAlex segera menarik belati kembarnya dan berdiri sejajar dengan Rey. \"Sepertinya kontrak kita dapat tambahan bonus, Rey.\"\n\nRey memutar tongkat sihirnya, memancarkan cahaya biru terang yang menyilaukan pandangan para penyerang. Dalam sekejap, Alex melesat menerobos kepungan, melumpuhkan dua pemburu dengan gerakan cepat sementara perisai angin Rey menangkis serangan balasan dari arah belakang. Sebelum bala bantuan musuh datang, keduanya berhasil meloloskan diri menembus kabut perbatasan kota."
+              content: "Perjalanan kembali menuju gerbang kota Valtor ternyata tidak semulus keberangkatan mereka. Di tengah hutan pinus yang mulai gelap, panah berujung perak melesat menancap di batang pohon tepat di sebelah kepala Alex.\n\nDari atas dahan tinggi, tiga pemburu bayaran berjubah hitam melompat turun mengepung jalur setapak. Pemimpin mereka menunjuk kompas yang tersimpan di balik jubah Rey. \"Serahkan Kompas Astral itu. Klien kami membayar mahal untuk benda peninggalan menara kuno tersebut.\"\n\nAlex segera menarik belati kembarnya dan berdiri sejajar dengan Rey. \"Sepertinya kontrak kita dapat tambahan bonus, Rey.\"\n\nRey memutar tongkat sihirnya, memancarkan cahaya biru terang yang menyilaukan pandangan para penyerang. Dalam sekejap, Alex melesat menerobos kepungan, melumpuhkan dua pemburu dengan gerakan cepat sementara perisai angin Rey menangkis serangan balasan dari arah belakang."
             },
             {
-              title: "Bab 5 • Janji di Bawah Lentera Valtor (Tamat)",
-              content: "Malam itu, aula Guild Petualang kembali ramai, namun meja pojok dekat pilar batu kini tidak lagi ditempati satu orang. Laporan misi peringkat emas telah disahkan oleh kepala guild, lengkap dengan cap lunas dan kantong koin perak yang dibagi dua sama rata di atas meja.\n\nRey meletakkan Kompas Astral di tengah meja. Jarum kompas itu kini berhenti berputar, menunjuk lurus ke arah benua utara di balik samudra. \"Dengan kompas ini, aku akhirnya bisa mencari jejak ekspedisi ayahku yang hilang.\"\n\nAlex menyandarkan punggungnya ke kursi sambil menatap secangkir teh hangat di hadapannya. \"Benua utara penuh monster tingkat tinggi. Kau tidak bakal bertahan seminggu kalau jalan sendirian.\"\n\nRey tersenyum lebar mendengar kalimat itu. \"Kalau begitu... bagaimana kalau kita perpanjang kontrak kita jadi rekan tetap?\"\n\nAlex mengulurkan tangannya melintasi meja dan menjabat tangan Rey erat. \"Siapkan perbekalanmu. Besok pagi kita daftar tim resmi di papan guild.\"\n\nDi bawah cahaya lentera hangat kota Valtor, perjalanan dua petualang yang awalnya sekadar kontrak sementara resmi berubah menjadi legenda baru."
+              title: "Bab 5 • Tanda di Peta Benua Utara",
+              content: "Malam itu, di ruang arsip lantai dua Guild Valtor, Rey membentangkan peta kulit tua di atas meja kayu. Saat Kompas Astral diletakkan tepat di tengah peta, jarum peraknya memancarkan sinar lembut dan membentuk garis cahaya menuju Kepulauan Beku di ujung utara.\n\n\"Titik itu tidak ada di peta kerajaan mana pun,\" gumam Rey sambil mencatat koordinatnya. \"Ayahku meninggalkan catatan terakhir di dekat Menara Gletser.\"\n\nAlex menyandarkan punggung ke kusen jendela sambil menatap pelabuhan di bawah sana. \"Kapal dagang terakhir ke utara berangkat lusa pagi. Kalau kita mau ikut, kita butuh izin lintas peringkat emas.\""
+            },
+            {
+              title: "Bab 6 • Ujian Kenaikan Peringkat",
+              content: "Untuk memperoleh izin lintas perbatasan utara, Kepala Guild Valtor menuntut Alex dan Rey menyelesaikan ujian arena melawan ksatria pelindung kota selama sepuluh menit penuh tanpa keluar garis lingkaran.\n\nKsatria pelindung itu mengenakan perisai baja berat yang kebal terhadap sihir dasar. Alex memancing perhatian sang ksatria dengan serangan beruntun dari sisi kiri, sementara Rey merapal mantra gravitasi ringan di bawah pijakan lawan.\n\nBegitu keseimbangan sang ksatria goyah sepersekian detik, belati Alex sudah menyentuh leher zirah bagian belakang—mengakhiri ujian dua menit lebih cepat dari batas waktu."
+            },
+            {
+              title: "Bab 7 • Badai di Selat Kristal",
+              content: "Kapal layar besi yang membawa mereka membelah ombak gelap Selat Kristal. Di hari ketiga pelayaran, kabut dingin turun drastis dan seekor ular laut bersisik biru muncul menghadang haluan kapal.\n\nPara awak kapal panik menyiapkan meriam harpun, namun Alex melompat ke tiang layar utama sambil mengikatkan tali tambang di pinggangnya. Dengan bantuan dorongan angin dari sihir Rey, Alex meluncur turun dan menghunjamkan belati petir tepat ke tanduk pusat monster laut itu hingga makhluk tersebut menyelam kembali ke dasar samudra."
+            },
+            {
+              title: "Bab 8 • Pelabuhan Sunyi Frosthaven",
+              content: "Frosthaven menyambut mereka dengan atap-atap rumah yang tertutup salju tebal dan lentera minyak paus yang menggantung di setiap sudut jalan. Penduduk kota tampak waspada terhadap pendatang asing sejak ekspedisi kerajaan menghilang tiga tahun lalu.\n\nDi sebuah kedai teh hangat, seorang pandai besi tua mengenali lencana akademi di jubah Rey. \"Jika kalian mencari penyihir yang membawa kompas perak, pergilah ke reruntuhan benteng di kaki Gunung Kaca sebelum badai bulan baru tiba.\""
+            },
+            {
+              title: "Bab 9 • Benteng di Kaki Gunung Kaca",
+              content: "Jejak kaki di salju menuntun Alex dan Rey ke sebuah benteng batu yang separuh dindingnya membeku menjadi kaca bening. Di ruang komando utama, mereka menemukan buku harian bersampul kulit milik ayah Rey yang masih utuh di dalam peti kedap udara.\n\nHalaman terakhir buku itu mengungkap kebenaran mengejutkan: Kompas Astral bukan sekadar penunjuk arah, melainkan kunci untuk menyegel retakan dimensi di puncak Menara Gletser."
+            },
+            {
+              title: "Bab 10 • Penyergapan Sindikat Gagak Hitam",
+              content: "Belum sempat mereka meninggalkan benteng, suara ledakan mengguncang gerbang depan. Sindikat Gagak Hitam—kelompok yang menyewa pemburu bayaran di hutan pinus dulu—ternyata telah membuntuti kapal mereka sejak dari Valtor.\n\n\"Kali ini tidak ada jalan keluar!\" seru komandan sindikat sambil mengerahkan puluhan boneka sihir. Alex dan Rey saling memunggungi di tengah aula benteng, menyatukan aliran mana dan kecepatan pedang dalam formasi bertahan yang rapat."
+            },
+            {
+              title: "Bab 11 • Resonansi Kompas Astral",
+              content: "Terdesak oleh jumlah lawan yang terus bertambah, Rey mengangkat Kompas Astral tinggi-tinggi dan mengalirkan seluruh sisa energinya ke dalam inti perak tersebut. Gelombang cahaya biru menyapu seluruh ruangan, melumpuhkan boneka sihir sindikat dalam sekejap.\n\nAlex memanfaatkan celah itu untuk melesat melewati barisan penjaga dan melucuti senjata komandan sindikat sebelum lawan sempat bereaksi."
+            },
+            {
+              title: "Bab 12 • Pendakian Menara Gletser",
+              content: "Dengan sindikat yang mundur kocar-kacir, Alex dan Rey mendaki jalur tangga es menuju puncak Menara Gletser. Angin dingin menusuk tulang, namun tekad mereka tak goyah sedikit pun.\n\nDi puncak menara, retakan cahaya ungu berputar pelan di udara, menarik serpihan es di sekitarnya ke dalam pusaran tanpa dasar."
+            },
+            {
+              title: "Bab 13 • Penjaga Gerbang Dimensi",
+              content: "Dari balik retakan cahaya itu muncul sosok kesatria bayangan tanpa wajah yang membawa pedang kristal hitam. Setiap tebasannya membelah lantai es hingga bergetar hebat.\n\nAlex bergerak lincah menghindari hantaman demi hantaman, sementara Rey merangkai segel pengunci di empat pilar menara. \"Tahan tiga puluh detik lagi, Alex!\" seru Rey dengan keringat dingin membasahi dahinya."
+            },
+            {
+              title: "Bab 14 • Segel Cahaya Perak",
+              content: "Pada detik ketiga puluh, keempat pilar menara memancarkan sinar perak yang mengikat kesatria bayangan itu tepat di tengah altar. Rey meletakkan Kompas Astral ke dalam lekukan altar utama.\n\nLedakan cahaya hangat menyelimuti puncak menara, menutup rapat retakan dimensi dan mengembalikan langit utara menjadi cerah bertabur bintang."
+            },
+            {
+              title: "Bab 15 • Rekan Tetap Guild Valtor (Tamat)",
+              content: "Musim semi tiba ketika kapal dari utara akhirnya bersandar kembali di pelabuhan Valtor. Nama Alex dan Rey kini terukir di papan peringkat emas Guild Petualang sebagai duo penakluk Menara Gletser.\n\nDi meja pojok dekat pilar batu, dua cangkir teh hangat mengepul pelan. Rey membuka peta benua timur yang baru saja dibelinya, sementara Alex tersenyum tipis sambil menyarungkan belati kembarnya. Kontrak sementara mereka telah tamat—namun kisah petualangan mereka sebagai rekan sejati baru saja dimulai."
             }
           ]
         },
+        {
+          id: "akademi-pedang-bulan",
+          title: "Pewaris Pedang Bulan Sabit",
+          genre: "Fantasi",
+          status: "Tamat",
+          coverGrad: "linear-gradient(135deg, #4f46e5, #7c3aed)",
+          coverEmoji: "🌙",
+          author: "keii official",
+          synopsis: "Kaelen dianggap tidak memiliki bakat sihir di Akademi Kerajaan, hingga ia menemukan pedang tua berukir bulan sabit di gudang senjata terbengkalai.",
+          chapters: []
+        },
+        {
+          id: "penjaga-hutan-roh",
+          title: "Lentera Terakhir Hutan Roh",
+          genre: "Fantasi",
+          status: "Tamat",
+          coverGrad: "linear-gradient(135deg, #0d9488, #2563eb)",
+          coverEmoji: "🏮",
+          author: "keii official",
+          synopsis: "Sora harus menyalakan kembali tujuh lentera kuno di perbatasan Hutan Roh sebelum kabut abadi menelan desa kelahirannya.",
+          chapters: []
+        },
+
+        // ================= KATEGORI 2: ROMANTIS (3 Novel, 12 Bab Tamat) =================
         {
           id: "kereta-terakhir",
           title: "Kereta Terakhir Menuju Tengah Malam",
           genre: "Romantis",
           status: "Tamat",
-          author: "Keii Original Series",
-          synopsis: "Kisah lengkap Raka dan Lira yang selalu bertemu di gerbong kereta terakhir pukul 23.40 hingga akhirnya menemukan arah pulang yang sama.",
+          coverGrad: "linear-gradient(135deg, #db2777, #9333ea)",
+          coverEmoji: "🚆",
+          author: "keii official",
+          synopsis: "Dua orang asing yang selalu bertemu di gerbong kereta terakhir pukul 23.40 mulai berbagi cerita tentang mimpi, lelah, dan arah pulang yang sama.",
           chapters: [
             {
               title: "Bab 1 • Gerbong Nomor Empat",
@@ -577,74 +786,293 @@
             },
             {
               title: "Bab 2 • Sketsa di Balik Kaca Hujan",
-              content: "Sejak malam itu, pertemuan pukul 23.40 bukan lagi sekadar kebetulan yang sunyi. Lira sering menunjukkan gambar pemandangan kota malam di buku sketsanya, sementara Raka bercerita tentang lagu-lagu ballad favoritnya dan rencana kecilnya membangun proyek web dari nol.\n\n\"Kenapa kamu selalu gambar langit malam?\" tanya Raka suatu malam ketika kereta melintasi jembatan sungai.\n\nLira menatap pantulan lampu kota di kaca jendela. \"Karena di malam hari, semua hal yang berisik di siang hari mendadak pelan. Rasanya lebih jujur saja.\"\n\nRaka mengangguk pelan. Di antara deru roda kereta yang stabil, ia menyadari bahwa pulang malam tidak lagi terasa melelahkan ketika ada seseorang yang menunggu untuk bercerita."
-            },
-            {
-              title: "Bab 3 • Kursi Kosong di Stasiun Barat",
-              content: "Suatu malam di penghujung bulan, gerbong nomor empat terasa jauh lebih sunyi dari biasanya. Hingga pintu kereta menutup dan melaju meninggalkan Stasiun Barat, kursi di seberang Raka tetap kosong. Tidak ada tas kanvas, tidak ada buku sketsa.\n\nRaka menatap layar ponselnya dengan perasaan cemas yang sulit dijelaskan. Baru keesokan malamnya, ketika Raka turun lebih awal di peron Stasiun Barat dengan membawa payung dan dua gelas cokelat hangat, ia melihat Lira duduk di bangku peron dengan pergelangan tangan terbalut perban ringan.\n\n\"Kemarin buku sketsaku jatuh pas lari ngejar kereta, terus kesandung tangga stasiun,\" ujar Lira pelan saat Raka duduk di sebelahnya. \"Aku pikir kamu bakal langsung pulang.\"\n\n\"Kalau satu penumpang gerbong empat hilang, keretanya terasa kurang lengkap,\" jawab Raka sambil menyodorkan cokelat hangat itu."
-            },
-            {
-              title: "Bab 4 • Pameran Kecil & Stasiun yang Sama (Tamat)",
-              content: "Sebulan berselang, di sebuah galeri seni kecil di sudut kota, sketsa gerbong kereta nomor empat dan siluet seseorang yang memegang earphone tergantung di dinding utama dengan judul 'Perjalanan Pulang Pukul 23.40'.\n\nRaka berdiri di depan lukisan itu dengan senyum tak percaya, sementara Lira menghampiri dari samping sambil membawa dua tiket kereta komuter.\n\n\"Mulai minggu depan jadwal kerjaku pindah ke shift sore, jadi aku tidak naik kereta jam sebelas malam lagi,\" ucap Lira lembut.\n\nRaka menoleh cepat, sedikit terkejut sebelum Lira melanjutkan kalimatnya sambil tersenyum. \"Tapi kalau kamu mau, kita tetap bisa pulang bareng di jam tujuh malam dari stasiun yang sama.\"\n\nRaka tertawa kecil, merasa lega sekaligus bahagia. \"Deal. Mulai besok aku tunggu di peron nomor dua.\""
+              content: "Sejak malam itu, pertemuan pukul 23.40 bukan lagi sekadar kebetulan yang sunyi. Lira sering menunjukkan gambar pemandangan kota malam di buku sketsanya, sementara Raka bercerita tentang lagu-lagu ballad favoritnya dan rencana kecilnya membangun proyek web dari nol.\n\n\"Kenapa kamu selalu gambar langit malam?\" tanya Raka suatu malam ketika kereta melintasi jembatan sungai.\n\nLira menatap pantulan lampu kota di kaca jendela. \"Karena di malam hari, semua hal yang berisik di siang hari mendadak pelan. Rasanya lebih jujur saja.\""
             }
           ]
         },
+        {
+          id: "kafe-sudut-hujan",
+          title: "Secangkir Cokelat di Sudut Hujan",
+          genre: "Romantis",
+          status: "Tamat",
+          coverGrad: "linear-gradient(135deg, #e11d48, #f59e0b)",
+          coverEmoji: "☕",
+          author: "keii official",
+          synopsis: "Catatan kecil yang tertinggal di meja nomor tujuh sebuah kafe mungil menghubungkan Nando dan Nadya tanpa pernah saling tahu wajah satu sama lain.",
+          chapters: []
+        },
+        {
+          id: "playlist-dua-hati",
+          title: "Lagu yang Sama di Earphone Kiri",
+          genre: "Romantis",
+          status: "Tamat",
+          coverGrad: "linear-gradient(135deg, #c026d3, #ec4899)",
+          coverEmoji: "🎧",
+          author: "keii official",
+          synopsis: "Berawal dari salah tertukar tas ransel di perpustakaan kota, Ardi dan Maya menemukan daftar putar lagu yang ternyata menjadi jembatan perasaan mereka.",
+          chapters: []
+        },
+
+        // ================= KATEGORI 3: MISTERI (3 Novel, 12 Bab Tamat) =================
         {
           id: "menara-bintang",
           title: "Catatan Penjaga Menara Bintang",
           genre: "Misteri",
           status: "Tamat",
-          author: "Keii Original Series",
-          synopsis: "Sinyal sandi Morse pukul dua pagi menuntun Arga mengungkap rahasia lintasan waktu di menara observasi tua.",
+          coverGrad: "linear-gradient(135deg, #1e293b, #6366f1)",
+          coverEmoji: "🔭",
+          author: "keii official",
+          synopsis: "Sinyal sandi Morse pukul dua pagi menuntun Arga mengungkap rahasia lintasan waktu di menara observasi tua di puncak bukit pinus.",
           chapters: [
             {
               title: "Bab 1 • Frekuensi Pukul Dua Pagi",
               content: "Menara observasi di puncak bukit pinus sudah lama ditinggalkan lembaga penelitian kota, namun Arga tetap tinggal di sana sebagai penjaga malam. Setiap pukul dua pagi, radio gelombang pendek di ruang kendali selalu mengeluarkan bunyi ketukan ritmis yang aneh.\n\nAwalnya Arga mengira itu hanya gangguan cuaca. Namun setelah ia menyalin pola ketukan itu ke dalam sandi Morse di buku catatannya, deretan huruf yang muncul membuat bulu kuduknya berdiri:\n\n'JANGAN TUTUP PINTU ATAP MALAM INI — ARGA.'"
-            },
-            {
-              title: "Bab 2 • Tamu dari Balik Kabut",
-              content: "Dengan senter di tangan kanan, Arga menaiki tangga besi menuju dek atap menara. Kabut tebal menyelimuti pagar pembatas, namun di dekat teleskop utama berdiri seorang gadis berjaket abu-abu yang memegang alat pemancar tua persis seperti yang ada di ruang bawah.\n\n\"Akhirnya kau naik juga,\" katanya tenang tanpa menoleh. \"Sinyal itu dikirim dari menara ini sendiri—tiga tahun di masa depan. Namaku Nadya, dan besok pagi pemancar utama di lantai bawah akan disegel selamanya kalau kita tidak mencatat koordinat komet malam ini.\""
-            },
-            {
-              title: "Bab 3 • Koordinat Sebelum Fajar (Tamat)",
-              content: "Berdua, Arga dan Nadya memutar tuas teleskop tua itu ke sudut langit utara tepat saat hujan meteor melintas menembus kabut. Cahaya perak memantul di lensa utama, memproyeksikan deretan angka koordinat ke buku catatan di meja batu.\n\nSaat Arga selesai menyalin angka terakhir dan menoleh kembali ke arah pagar pembatas, kabut pagi mulai terangkat—dan Nadya sudah menghilang, hanya menyisakan selembar foto polaroid menara yang baru diresmikan kembali dengan tulisan tangan di baliknya: 'Terima kasih sudah menjaga langit malam tetap terbuka.'\n\nPukul dua pagi berikutnya, radio di ruang kendali tidak lagi berbunyi ketukan panik—melainkan sunyi yang damai."
             }
           ]
         },
+        {
+          id: "kunci-kamar-404",
+          title: "Misteri Kunci Kamar 404",
+          genre: "Misteri",
+          status: "Tamat",
+          coverGrad: "linear-gradient(135deg, #334155, #0f172a)",
+          coverEmoji: "🗝️",
+          author: "keii official",
+          synopsis: "Sebagai resepsionis shift malam di hotel tua pinggir kota, Dimas menemukan buku tamu tahun 1998 yang mencatat namanya sendiri.",
+          chapters: []
+        },
+        {
+          id: "kereta-kabut-utara",
+          title: "Sandi di Balik Lukisan Tua",
+          genre: "Misteri",
+          status: "Tamat",
+          coverGrad: "linear-gradient(135deg, #4338ca, #1e1b4b)",
+          coverEmoji: "🖼️",
+          author: "keii official",
+          synopsis: "Restorator lukisan muda bernama Clara menemukan peta tersembunyi di balik kanvas abad ke-19 yang diwariskan kakeknya.",
+          chapters: []
+        },
+
+        // ================= KATEGORI 4: SCI-FI (3 Novel, 12 Bab Tamat) =================
         {
           id: "neon-courier",
           title: "Kurir Paket di Kota Neon 2089",
           genre: "Sci-Fi",
           status: "Tamat",
-          author: "Keii Original Series",
+          coverGrad: "linear-gradient(135deg, #0284c7, #7e22ce)",
+          coverEmoji: "🏍️",
+          author: "keii official",
           synopsis: "Aksi Kael mengantar paket tanpa nama pengirim melintasi langit kota cyberpunk 2089 hingga membongkar arsip rahasia Sektor Atas.",
           chapters: [
             {
               title: "Bab 1 • Paket Tanpa Alamat Pengirim",
               content: "Lampu iklan hologram memantul di genangan air jalanan Sektor Bawah. Kael menyalakan mesin motor hover-nya yang mengeluarkan dengung halus, lalu memindai kotak logam kecil yang baru saja masuk ke loker pesanannya.\n\nTidak ada nama pengirim, hanya koordinat menara tertinggi di pusat kota dan bayaran kredit yang cukup untuk melunasi seluruh biaya bengkelnya selama setahun.\n\n\"Terlalu bagus untuk jadi kenyataan,\" gumam Kael sambil menurunkan visor helmnya. \"Tapi tetap layak dicoba.\""
-            },
-            {
-              title: "Bab 2 • Pengejaran di Jalur Langit",
-              content: "Baru lima menit memasuki jalur udara level tiga, tiga drone patroli berlogo korporasi muncul dari balik papan reklame raksasa dan menembakkan jaring elektromagnetik ke arahnya.\n\nKael memiringkan motornya tajam ke celah sempit antar-gedung pencakar langit, memacu pendorong cadangan hingga percikan api biru melesat di belakangnya. Ia mematikan lampu navigasi dan menyelip di bawah bayangan kereta magnetik yang melaju kencang hingga ketiga drone itu kehilangan jejak panas mesinnya."
-            },
-            {
-              title: "Bab 3 • Puncak Menara Aether (Tamat)",
-              content: "Di landasan udara lantai 120 Menara Aether, seorang peneliti muda berjas putih sudah menunggu dengan cemas. Begitu Kael menyerahkan kotak logam itu, pemindai biometrik terbuka dan menampilkan chip memori berisi data energi bersih untuk seluruh warga Sektor Bawah.\n\n\"Tanpa paket ini sampai sebelum tengah malam, jaringan listrik Sektor Bawah bakal diputus total,\" ujar peneliti itu sambil mentransfer penuh imbalan kredit ke gelang Kael.\n\nKael menyalakan kembali motor hover-nya, menatap lautan lampu neon di bawah sana yang kini tetap menyala terang. \"Kontrak tuntas. Kalau butuh kurir cepat lagi, tinggal kirim koordinatnya.\""
             }
           ]
+        },
+        {
+          id: "stasiun-orbit-zero",
+          title: "Sinyal Terakhir Stasiun Orbit Zero",
+          genre: "Sci-Fi",
+          status: "Tamat",
+          coverGrad: "linear-gradient(135deg, #0369a1, #1d4ed8)",
+          coverEmoji: "🛰️",
+          author: "keii official",
+          synopsis: "Teknisi luar angkasa Vano terbangun dari tidur kriogenik lebih cepat sepuluh tahun dan mendapati stasiun orbit dalam mode sunyi total.",
+          chapters: []
+        },
+        {
+          id: "memori-android-k7",
+          title: "Catatan Harian Android K-07",
+          genre: "Sci-Fi",
+          status: "Tamat",
+          coverGrad: "linear-gradient(135deg, #2563eb, #0d9488)",
+          coverEmoji: "🤖",
+          author: "keii official",
+          synopsis: "Sebuah unit android penjaga perpustakaan kota mulai menyimpan kenangan pengunjungnya setelah sistem penghapus memori otomatisnya rusak.",
+          chapters: []
         }
       ];
 
+      // Lengkapi semua novel bawaan agar masing-masing punya 12 bab utuh ber-alur sampai TAMAT!
+      const EXTRA_ARCS = {
+        "akademi-pedang-bulan": [
+          ["Bab 1 • Gudang Senjata Terbengkalai", "Di Akademi Kerajaan Aethel, setiap murid tahun pertama diuji menggunakan kristal resonansi mana. Ketika giliran Kaelen tiba, kristal itu tetap bening tanpa setitik cahaya pun—membuat seisi aula berbisik meremehkannya.\n\nSore harinya, saat membersihkan gudang senjata lama di belakang asrama sebagai hukuman piket, Kaelen menemukan sebilah pedang sarung perak berukir bulan sabit yang mengeluarkan dengung halus begitu disentuh tangannya."],
+          ["Bab 2 • Latihan Tengah Malam", "Setiap tengah malam ketika asrama terlelap, Kaelen berlatih mengayunkan Pedang Bulan Sabit di lapangan belakang. Anehnya, pedang itu tidak menyerap mana dari tubuhnya, melainkan menyerap cahaya bulan yang jatuh ke halaman.\n\nSetiap tebasan meninggalkan jejak sinar perak tipis yang membelah angin tanpa suara."],
+          ["Bab 3 • Duel di Lapangan Latihan", "Pada pekan ketiga, senior peringkat atas menantang Kaelen dalam duel terbuka untuk mempermalukannya di depan seluruh angkatan. Alih-alih menghindar, Kaelen menahan pedang berat lawannya dengan satu tangan dan membalas dengan langkah bayangan yang ia pelajari dari ukiran gagang pedangnya."],
+          ["Bab 4 • Peringatan Sang Kepala Pustakawan", "Melihat teknik pedang yang tidak diajarkan di kurikulum akademi, Kepala Pustakawan tua memanggil Kaelen ke ruang arsip bawah tanah. Di sana terungkap bahwa Pedang Bulan Sabit adalah senjata milik pelindung kerajaan yang hilang seabad lalu."],
+          ["Bab 5 • Retakan di Hutan Perbatasan", "Kabar munculnya monster bayangan di Hutan Perbatasan membuat pihak akademi mengirim tim ekspedisi tingkat lanjut. Kaelen ikut ditugaskan sebagai pengawal logistik di barisan belakang."],
+          ["Bab 6 • Serangan Mendadak di Lembah Kabut", "Ketika tim ekspedisi terjebak dalam kepungan kawanan serigala bayangan, barisan depan kewalahan menghadapi serangan cepat dari segala arah. Kaelen melangkah maju, menghunus Pedang Bulan Sabit yang langsung memancarkan cahaya perak terang."],
+          ["Bab 7 • Tebasan Bulan Purnama", "Dengan satu ayunan melingkar, gelombang cahaya bulan menyapu kabut gelap dan melumpuhkan pemimpin kawanan monster tersebut. Seluruh murid akademi terdiam menyaksikan kekuatan yang selama ini mereka anggap tidak ada."],
+          ["Bab 8 • Jejak Pengkhianat di Akademi", "Kembali ke akademi, Kaelen menyadari bahwa serangan monster di Hutan Perbatasan bukanlah kebetulan—melainkan dipancing menggunakan batu pemanggil yang ditanam oleh salah satu pengajar."],
+          ["Bab 9 • Malam Penyergapan di Menara Jam", "Mengikuti jejak aliran mana gelap, Kaelen menyusup ke Menara Jam akademi tepat sebelum lonceng tengah malam berbunyi, memergoki sang pengkhianat yang tengah membuka segel gerbang bawah tanah."],
+          ["Bab 10 • Pertarungan di Atas Roda Gigi", "Di antara roda-roda gigi raksasa Menara Jam yang berputar cepat, Kaelen bertarung sengit melawan penyihir kegelapan yang mengendalikan rantai bayangan."],
+          ["Bab 11 • Cahaya Perak di Puncak Menara", "Menyatukan seluruh fokusnya di bawah sinar bulan purnama yang menembus kaca menara, Kaelen melepaskan teknik terakhir Pedang Bulan Sabit dan menghancurkan tongkat pemanggil kegelapan hingga berkeping-keping."],
+          ["Bab 12 • Ksatria Bulan Sabit (Tamat)", "Fajar menyingsing di atas Akademi Aethel dengan damai. Kaelen tidak lagi dipandang sebagai murid tanpa bakat—melainkan resmi dikukuhkan sebagai Pewaris Pedang Bulan Sabit dan pelindung termuda kerajaan."]
+        ],
+        "penjaga-hutan-roh": [
+          ["Bab 1 • Kabut di Batas Desa", "Desa Lembah Hijau selalu terlindungi oleh tujuh lentera roh yang berpijar biru di sepanjang perbatasan hutan. Suatu malam, enam dari tujuh lentera itu padam bersamaan, membiarkan kabut dingin mulai merayap mendekati permukiman."],
+          ["Bab 2 • Lentera Terakhir di Tangan Sora", "Sebagai cucu penjaga kuil hutan, Sora mengambil satu-satunya lentera yang masih menyala dan melangkah masuk ke jalan setapak Hutan Roh sebelum matahari terbit."],
+          ["Bab 3 • Rubah Ekor Putih", "Di dekat sungai berbatu lumut, Sora bertemu seekor rubah putih bermata emas yang menawarkan diri menjadi penunjuk jalan menuju kuil-kuil lentera yang padam."],
+          ["Bab 4 • Kuil Pertama di Pohon Beringin Tua", "Menghadapi teka-teki pantulan air di akar pohon beringin raksasa, Sora berhasil menyalakan kembali api biru lentera pertama dengan ketulusan ingatannya."],
+          ["Bab 5 • Jembatan Kabut yang Hilang", "Untuk mencapai kuil kedua di balik jurang, Sora harus melangkah di atas jembatan tak kasatmata yang hanya muncul ketika ia berjalan tanpa rasa takut."],
+          ["Bab 6 • Bisikan Penjaga Lama", "Di kuil ketiga, roh penjaga lama menguji tekad Sora dengan memperlihatkan bayangan masa depan jika ia menyerah dan pulang sekarang."],
+          ["Bab 7 • Hujan Daun Perak", "Melewati ujian itu, hujan daun perak turun membasahi hutan, memulihkan tenaga Sora dan membuka jalan rahasia menuju lembah tengah."],
+          ["Bab 8 • Bayangan Pemakan Cahaya", "Di kuil keempat dan kelima, sosok bayangan hitam berusaha memadamkan lentera di tangan Sora. Dengan bantuan rubah putih, Sora membentuk lingkaran cahaya pelindung."],
+          ["Bab 9 • Nyala Api Keenam", "Setelah melewati malam terpanjang di tengah hutan, lentera keenam akhirnya kembali menyala terang, mendorong mundur kabut tebal hingga ke puncak bukit."],
+          ["Bab 10 • Kuil Utama di Puncak Kabut", "Perjalanan tiba di kuil ketujuh yang berdiri di tengah danau sunyi. Inti kristal lentera utama ternyata retak oleh akar gelap yang melilit altar."],
+          ["Bab 11 • Pemulihan Inti Hutan", "Sora menuangkan nyala api dari lenteranya ke dalam kristal utama, menyatukan seluruh cahaya dari enam lentera lainnya hingga akar gelap itu lenyap menjadi debu cahaya."],
+          ["Bab 12 • Hutan yang Kembali Bernapas (Tamat)", "Ketujuh lentera roh kembali berpijar terang di sepanjang perbatasan. Sora melangkah pulang menyambut pagi di Desa Lembah Hijau yang kembali hangat dan damai."]
+        ],
+        "kereta-terakhir": [
+          ["Bab 3 • Kursi Kosong di Stasiun Barat", "Suatu malam di penghujung bulan, gerbong nomor empat terasa jauh lebih sunyi dari biasanya. Hingga pintu kereta menutup dan melaju meninggalkan Stasiun Barat, kursi di seberang Raka tetap kosong. Tidak ada tas kanvas, tidak ada buku sketsa."],
+          ["Bab 4 • Cokelat Hangat di Peron", "Keesokan malamnya, Raka turun lebih awal di Stasiun Barat membawa payung dan dua gelas cokelat hangat. Ia menemukan Lira duduk di bangku peron dengan pergelangan tangan terbalut perban ringan akibat terjatuh saat mengejar kereta kemarin."],
+          ["Bab 5 • Catatan di Halaman Belakang Sketsa", "Sambil menunggu kereta berikutnya, Lira meminjamkan buku sketsanya kepada Raka. Di halaman paling belakang, terselip gambar siluet Raka yang sedang tertidur sambil memakai earphone."],
+          ["Bab 6 • Akhir Pekan Tanpa Kereta Malam", "Untuk pertama kalinya, mereka sepakat bertemu di siang hari di sebuah toko buku tua dekat taman kota, membahas cerita favorit dan rencana proyek kreatif masing-masing."],
+          ["Bab 7 • Hujan Deras di Bulan November", "Saat hujan deras mengguyur kota dan jadwal kereta sempat tertunda satu jam, keduanya menghabiskan waktu di ruang tunggu stasiun sambil mendengarkan satu playlist lagu yang sama."],
+          ["Bab 8 • Tawaran Pindah Jadwal Kerja", "Lira mendapat kabar bahwa pengajuan pindah shift kerjanya ke jam reguler akhirnya disetujui mulai bulan depan, yang berarti ia tidak perlu lagi pulang naik kereta tengah malam."],
+          ["Bab 9 • Malam Terakhir Pukul 23.40", "Pada malam terakhir Lira naik kereta pukul 23.40, suasana gerbong nomor empat terasa penuh kenangan. Keduanya menuliskan harapan kecil di tiket kereta bekas sebagai penanda."],
+          ["Bab 10 • Pameran Seni Sudut Kota", "Sebulan berselang, Lira mengundang Raka ke pameran seni kecil tempat sketsa kereta malamnya dipajang di dinding utama galeri."],
+          ["Bab 11 • Janji di Peron Nomor Dua", "Di depan lukisan berjudul 'Perjalanan Pulang Pukul 23.40', Raka berjanji akan selalu meluangkan waktu pulang bersama di jam tujuh malam setiap hari kerja."],
+          ["Bab 12 • Arah Pulang yang Sama (Tamat)", "Kereta komuter sore melaju tenang membelah senja kota. Di kursi yang berdampingan, Raka dan Lira tidak lagi menjadi dua orang asing yang kebetulan bertemu—melainkan rumah bagi cerita satu sama lain."]
+        ],
+        "kafe-sudut-hujan": [
+          ["Bab 1 • Meja Nomor Tujuh", "Setiap kali hujan turun sore hari, Nando selalu duduk di meja nomor tujuh Kafe Sudut Hujan sambil menulis draf cerita di buku catatannya."],
+          ["Bab 2 • Pesan di Balik Tisu Kafe", "Suatu hari, Nando menemukan tulisan tangan rapi di balik tisu meja nomor tujuh yang mengomentari paragraf pembuka cerita yang sempat ia tinggalkan di meja."],
+          ["Bab 3 • Balasan di Hari Berikutnya", "Penasaran, Nando meninggalkan selembar kartu pos kosong dengan balasan singkat sebelum pulang—dan keesokan harinya kartu itu sudah terisi jawaban baru."],
+          ["Bab 4 • Tebak-Tebakan Tanpa Nama", "Selama dua minggu, keduanya bertukar cerita lewat kartu pos di meja nomor tujuh tanpa pernah menyebutkan nama maupun jadwal kedatangan masing-masing."],
+          ["Bab 5 • Payung Transparan di Depan Pintu", "Suatu sore ketika hujan turun lebih awal dari perkiraan, Nando berpapasan dengan seorang gadis berpayung transparan tepat di pintu masuk kafe."],
+          ["Bab 6 • Barista yang Menyimpan Rahasia", "Barista kafe hanya tersenyum tipis setiap kali melihat Nando dan gadis itu datang di jam yang hampir berselisih sepuluh menit."],
+          ["Bab 7 • Kartu Pos yang Tertinggal", "Ketika Nando terburu-buru keluar karena panggilan mendadak, kartu pos yang baru saja ia tulis terjatuh di dekat meja kasir."],
+          ["Bab 8 • Petunjuk dari Warna Tinta", "Nadya memungut kartu pos itu dan langsung mengenali tinta biru tua yang sama dengan catatan di meja nomor tujuh."],
+          ["Bab 9 • Sore yang Cerah Setelah Hujan", "Keesokan sorenya, untuk pertama kalinya meja nomor tujuh tidak hanya diisi satu orang ketika Nadya memberanikan diri menyapa pemilik buku catatan biru itu."],
+          ["Bab 10 • Percakapan Pertama Tanpa Kertas", "Obrolan yang biasanya hanya tertuang lewat tulisan kini mengalir hangat secara langsung diiringi aroma cokelat panas."],
+          ["Bab 11 • Bab Baru di Buku Catatan", "Nando membuka halaman baru di buku catatannya dan meminta Nadya menuliskan judul untuk cerita mereka berdua."],
+          ["Bab 12 • Secangkir Cokelat untuk Berdua (Tamat)", "Hujan kembali turun membasahi kaca jendela Kafe Sudut Hujan, namun meja nomor tujuh kini tidak lagi terasa sepi."]
+        ],
+        "playlist-dua-hati": [
+          ["Bab 1 • Ransel Hitam di Perpustakaan", "Terburu-buru mengejar bus sore, Ardi tidak sadar bahwa ransel hitam yang diambilnya dari loker perpustakaan tertukar dengan milik mahasiswi jurusan desain bernama Maya."],
+          ["Bab 2 • Pemutar Musik di Saku Depan", "Di rumah, Ardi menemukan pemutar musik kecil berisi daftar putar lagu-lagu indie yang ternyata sangat cocok dengan seleranya."],
+          ["Bab 3 • Janji Bertemu di Lobi Perpustakaan", "Lewat kartu anggota perpustakaan di dalam tas, keduanya janjian mengembalikan ransel masing-masing keesokan paginya."],
+          ["Bab 4 • Rekomendasi Lagu Pertama", "Sebelum berpisah, Maya menyelipkan catatan kecil berisi tiga judul lagu baru yang menurutnya wajib didengarkan Ardi saat mengerjakan tugas malam."],
+          ["Bab 5 • Daftar Putar Bersama", "Dari sekadar tukar judul lagu lewat pesan singkat, keduanya mulai menyusun satu playlist kolaborasi yang terus bertambah setiap malam."],
+          ["Bab 6 • Malam Lembur & Melodi Tenang", "Setiap kali salah satu dari mereka kelelahan belajar atau bekerja, lagu baru yang muncul di playlist menjadi penyemangat tanpa perlu banyak kata."],
+          ["Bab 7 • Konser Akustik Akhir Pekan", "Ardi mengajak Maya menonton pertunjukan musik akustik kecil di taman kota yang membawakan salah satu lagu favorit di playlist mereka."],
+          ["Bab 8 • Hujan di Tengah Pertunjukan", "Saat gerimis turun di tengah acara, keduanya berteduh di bawah kanopi kedai kopi sambil berbagi satu pasang earphone."],
+          ["Bab 9 • Lagu yang Belum Selesai", "Ardi mencoba merekam petikan gitar sederhana buatannya sendiri dan memasukkannya ke urutan paling bawah playlist mereka."],
+          ["Bab 10 • Kejutan di Pagi Ulang Tahun", "Maya mendengarkan rekaman gitar itu tepat di pagi hari ulang tahunnya dan langsung menelepon Ardi dengan suara penuh haru."],
+          ["Bab 11 • Bangku Taman yang Sama", "Sore harinya mereka bertemu di bangku taman tempat pertunjukan akustik dulu, merayakan hari spesial dengan kue sederhana."],
+          ["Bab 12 • Harmoni Dua Hati (Tamat)", "Playlist yang awalnya hanya berisi sepuluh lagu kini menjadi catatan perjalanan kisah cinta Ardi dan Maya yang terus berputar."]
+        ],
+        "menara-bintang": [
+          ["Bab 2 • Tamu dari Balik Kabut", "Dengan senter di tangan kanan, Arga menaiki tangga besi menuju dek atap menara. Kabut tebal menyelimuti pagar pembatas, namun di dekat teleskop utama berdiri seorang gadis berjaket abu-abu yang memegang alat pemancar tua persis seperti yang ada di ruang bawah."],
+          ["Bab 3 • Pesan dari Tiga Tahun Mendatang", "Gadis itu memperkenalkan dirinya sebagai Nadya. Ia menjelaskan bahwa anomali magnetik di bukit pinus menciptakan jembatan gelombang radio antara malam ini dan tiga tahun ke depan."],
+          ["Bab 4 • Arsip Penelitian yang Hilang", "Arga dan Nadya turun ke ruang arsip bawah tanah untuk memeriksa catatan proyek observatorium tahun 1995 yang sengaja disembunyikan di balik lemari besi."],
+          ["Bab 5 • Sandi di Balik Peta Langit", "Di balik peta rasi bintang kuno, mereka menemukan rumus kalibrasi lensa teleskop utama untuk menangkap lintasan komet langka."],
+          ["Bab 6 • Gangguan Listrik di Tengah Malam", "Tiba-tiba seluruh lampu menara padam dan generator cadangan berbunyi nyaring, menandakan ada pihak lain yang mencoba memutus saluran komunikasi radio."],
+          ["Bab 7 • Jejak Langkah di Tangga Besi", "Arga memeriksa lantai bawah dan menemukan seseorang berjas hujan gelap baru saja menyelinap keluar melalui pintu darurat."],
+          ["Bab 8 • Perbaikan Pemancar Gelombang", "Berpacu dengan waktu sebelum pukul dua pagi berikutnya, Arga dan Nadya menyolder ulang sirkuit pemancar menggunakan suku cadang lama di gudang."],
+          ["Bab 9 • Hitung Mundur Lintasan Komet", "Langit utara mulai bersih dari kabut tepat sepuluh menit sebelum komet melintas di titik puncak koordinat."],
+          ["Bab 10 • Cahaya Perak di Lensa Utama", "Teleskop tua berputar perlahan dan memancarkan proyeksi koordinat cahaya ke meja batu di ruang kendali."],
+          ["Bab 11 • Foto Polaroid Terakhir", "Saat Arga selesai mencatat seluruh data koordinat, kabut pagi mulai naik dan sosok Nadya perlahan memudar bersama berakhirnya resonansi waktu."],
+          ["Bab 12 • Langit Malam yang Terjaga (Tamat)", "Observatorium Bukit Pinus kembali dibuka untuk penelitian resmi berkat data koordinat yang dicatat Arga, sementara selembar foto polaroid dari masa depan tetap tersimpan rapi di sakunya."]
+        ],
+        "kunci-kamar-404": [
+          ["Bab 1 • Buku Tamu Tahun 1998", "Sebagai resepsionis shift malam di Hotel Grandia, Dimas terbiasa dengan suasana lorong yang sunyi. Namun malam itu ia menemukan buku register lama tahun 1998 di laci bawah meja resepsionis yang mencatat tanda tangannya sendiri pada kolom Kamar 404."],
+          ["Bab 2 • Lorong Lantai Empat", "Padahal sejak hotel itu direnovasi sepuluh tahun lalu, lantai empat hanya memiliki kamar hingga nomor 403—ujung lorongnya tertutup dinding bata polos."],
+          ["Bab 3 • Kunci Kuningan di Laci Rahasia", "Di balik papan kunci kayu, Dimas menemukan satu anak kunci kuningan berat berukir angka 404 yang terasa dingin saat digenggam."],
+          ["Bab 4 • Pintu yang Muncul Pukul Satu Pagi", "Tepat pukul 01.00 dini hari, dinding bata di ujung lorong lantai empat bergeser pelan, memperlihatkan pintu kayu mahoni berangka 404."],
+          ["Bab 5 • Ruangan yang Terhenti di Masa Lalu", "Di dalam kamar itu, kalender meja masih menunjukkan bulan Oktober 1998, lengkap dengan mesin tik tua dan surat yang belum selesai diketik."],
+          ["Bab 6 • Pemilik Pertama Hotel Grandia", "Isi surat tersebut mengungkap rahasia hilangnya arsitek hotel yang menyembunyikan brankas dokumen penting di balik perapian kamar."],
+          ["Bab 7 • Tamu Misterius Berjas Hujan", "Seorang pria tua muncul di lobi malam berikutnya, menanyakan apakah kunci kamar 404 masih tersimpan dengan aman."],
+          ["Bab 8 • Teka-Teki Jam Dinding Lobi", "Pria tua itu memberi petunjuk bahwa pintu kamar 404 hanya terbuka ketika jarum jam dinding lobi disetel mundur lima menit."],
+          ["Bab 9 • Membuka Brankas Perapian", "Mengikuti petunjuk sandi dari buku tamu, Dimas berhasil membuka kotak besi di balik perapian kamar 404."],
+          ["Bab 10 • Akta Asli & Wasiat Keluarga", "Di dalam kotak itu tersimpan akta kepemilikan sah hotel yang selama ini dicari oleh ahli waris sah sang arsitek."],
+          ["Bab 11 • Menyerahkan Kebenaran", "Pagi harinya, Dimas menyerahkan dokumen tersebut kepada pengacara keluarga pemilik asli hotel, menggagalkan rencana pengambilalihan ilegal."],
+          ["Bab 12 • Lobi yang Kembali Tenang (Tamat)", "Sejak malam itu, dinding ujung lorong lantai empat tetap tertutup rapat, dan Dimas dipercaya menjadi manajer malam termuda di Hotel Grandia."]
+        ],
+        "kereta-kabut-utara": [
+          ["Bab 1 • Kanvas Warisan Kakek", "Clara menerima sebuah lukisan pemandangan pelabuhan abad ke-19 dari bengkel restorasi kakeknya yang baru saja tutup."],
+          ["Bab 2 • Goresan Sinar Ultraviolet", "Saat membersihkan lapisan pernis tua di bawah lampu UV, garis-garis peta pelayaran muncul di balik permukaan cat minyak."],
+          ["Bab 3 • Catatan Pinggir di Bingkai Kayu", "Di bagian dalam bingkai kayu ek, terukir koordinat mercusuar tua di tanjung utara."],
+          ["Bab 4 • Perjalanan Menuju Tanjung Utara", "Bersama sahabatnya, Bima, Clara menempuh perjalanan kereta menuju kota pesisir kecil untuk mencocokkan peta di lukisan tersebut."],
+          ["Bab 5 • Mercusuar yang Terkunci", "Penjaga mercusuar awalnya menolak kedatangan mereka hingga melihat sketsa lambang keluarga kakek Clara."],
+          ["Bab 6 • Ruang Bawah Lensa Mercusuar", "Di ruang penyimpanan bawah mercusuar, mereka menemukan peti logam bersegel yang cocok dengan kunci kecil di bingkai lukisan."],
+          ["Bab 7 • Kolektor Gelap yang Mengintai", "Dua orang asing yang sejak awal mengincar lukisan tersebut muncul di pelabuhan dan mencoba merebut peti logam itu."],
+          ["Bab 8 • Pelarian Lewat Jalur Tebing", "Clara dan Bima menyelamatkan diri melewati jalur setapak tebing batu di tengah kabut laut yang tebal."],
+          ["Bab 9 • Isi Peti Logam Abad ke-19", "Di tempat aman, peti itu terbuka dan memperlihatkan jurnal ekspedisi maritim bersejarah serta kompas emas kuno."],
+          ["Bab 10 • Bukti Sejarah Maritim Kota", "Jurnal tersebut membuktikan bahwa kakek buyut Clara adalah penemu jalur pelayaran aman yang menyelamatkan ratusan kapal dagang."],
+          ["Bab 11 • Pameran Museum Pesisir", "Clara menghibahkan jurnal dan lukisan hasil restorasinya ke Museum Maritim Nasional agar dapat dilihat masyarakat luas."],
+          ["Bab 12 • Warisan yang Terungkap (Tamat)", "Nama keluarga Clara kembali harum di kota pelabuhan, dan bengkel restorasi kakeknya kembali dibuka dengan penuh kebanggaan."]
+        ],
+        "neon-courier": [
+          ["Bab 2 • Pengejaran di Jalur Langit", "Baru lima menit memasuki jalur udara level tiga, tiga drone patroli berlogo korporasi muncul dari balik papan reklame raksasa dan menembakkan jaring elektromagnetik ke arahnya.\n\nKael memiringkan motornya tajam ke celah sempit antar-gedung pencakar langit hingga ketiga drone itu kehilangan jejak panas mesinnya."],
+          ["Bab 3 • Persembunyian di Bengkel Bawah Tanah", "Tiba di bengkel rahasia milik temannya, Riko, Kael memindai kotak logam tersebut dan mendapati segel enkripsi tingkat militer."],
+          ["Bab 4 • Pesan Suara Terenkripsi", "Saat pemindai berhasil menembus lapisan pertama keamanan, suara seorang ilmuwan terdengar meminta paket itu segera dibawa ke Menara Aether sebelum tengah malam."],
+          ["Bab 5 • Blokade Jembatan Sektor Tengah", "Seluruh jalur penghubung menuju Sektor Atas ternyata sudah diblokade oleh pasukan keamanan korporasi."],
+          ["Bab 6 • Jalur Terowongan Kereta Magnetik", "Kael nekat memacu motor hover-nya masuk ke terowongan kereta magnetik bawah tanah tepat di belakang kereta ekspres yang melaju 400 km/jam."],
+          ["Bab 7 • Pertarungan di Atas Gerbong", "Dua agen korporasi mencegatnya di atas gerbong kereta, memaksa Kael bertarung menjaga keseimbangan di tengah terpaan angin terowongan."],
+          ["Bab 8 • Keluar di Distrik Menara", "Dengan manuver tajam, Kael melompat keluar dari terowongan tepat di distrik pusat menara pencakar langit."],
+          ["Bab 9 • Pendakian Vertikal Lantai 100", "Menggunakan kait magnetik di motornya, Kael melesat naik menyusuri dinding kaca luar Menara Aether menghindari sorotan lampu patroli."],
+          ["Bab 10 • Pertemuan di Landasan Udara", "Di landasan lantai 120, sang peneliti muda sudah menunggu di dekat terminal transmisi energi kota."],
+          ["Bab 11 • Aktivasi Jaringan Energi Bersih", "Chip memori di dalam kotak logam dimasukkan ke konsol utama, mengalirkan energi bersih gratis ke seluruh jaringan listrik Sektor Bawah."],
+          ["Bab 12 • Langit Neon yang Baru (Tamat)", "Lampu-lampu Sektor Bawah menyala terang tanpa lagi bergantung pada monopoli korporasi. Kael menyalakan mesin motornya di atas atap kota—siap menerima kontrak berikutnya."]
+        ],
+        "stasiun-orbit-zero": [
+          ["Bab 1 • Bangun dari Tidur Kriogenik", "Alarm lembut membangunkan Vano di kapsul kriogenik Stasiun Orbit Zero. Layar status menunjukkan tahun 2140—sepuluh tahun lebih cepat dari jadwal kepulangan kru."],
+          ["Bab 2 • Koridor Tanpa Gravitasi", "Melayang menyusuri koridor utama yang sunyi, Vano mendapati seluruh kapsul awak lainnya kosong dengan catatan evakuasi darurat."],
+          ["Bab 3 • Kecerdasan Buatan AURA", "Komputer pusat stasiun, AURA, menyala redup dan memberi tahu bahwa stasiun mengalami pergeseran orbit akibat badai radiasi matahari."],
+          ["Bab 4 • Pesan Video Komandan", "Di ruang kendali, Vano memutar rekaman terakhir komandan misi yang menjelaskan alasan kru harus dievakuasi sementara satu kapsul tertinggal."],
+          ["Bab 5 • Kebocoran di Sektor Panel Surya", "Untuk mencegah stasiun jatuh ke atmosfer, Vano harus keluar melakukan perbaikan panel surya menggunakan pakaian luar angkasa."],
+          ["Bab 6 • Berjalan di Luar Angkasa", "Di atas lengkungan biru Bumi yang sunyi, Vano menyambungkan kembali kabel daya utama di tengah hujan mikrometeorit kecil."],
+          ["Bab 7 • Sinyal Balasan dari Bumi", "Setelah daya utama pulih, antena komunikasi jarak jauh kembali aktif dan menangkap panggilan dari pusat kendali di Bumi."],
+          ["Bab 8 • Koreksi Lintasan Orbit", "Bersama panduan insinyur dari Bumi, Vano menyalakan pendorong cadangan untuk menstabilkan ketinggian stasiun."],
+          ["Bab 9 • Kapsul Penyelamat Meluncur", "Sebuah pesawat ulang-alik penyelamat diluncurkan dari pelabuhan antariksa untuk menjemput Vano."],
+          ["Bab 10 • Detik-Detik Docking", "Di tengah guncangan atmosfer tipis, Vano memandu proses penyambungan kapsul penyelamat secara manual."],
+          ["Bab 11 • Menembus Atmosfer Bumi", "Pesawat ulang-alik meluncur pulang menembus awan pagi menuju landasan pendaratan samudra."],
+          ["Bab 12 • Pulang ke Bumi Biru (Tamat)", "Pintu kapsul terbuka menyambut udara segar laut Bumi. Vano menatap langit biru di atasnya dengan senyum lega setelah menuntaskan misi terberat dalam hidupnya."]
+        ],
+        "memori-android-k7": [
+          ["Bab 1 • Perpustakaan Kota Tua", "Unit android K-07 bertugas merapikan ribuan buku di perpustakaan tua yang jarang dikunjungi sejak era arsip digital."],
+          ["Bab 2 • Kesalahan Sistem yang Indah", "Suatu malam setelah petir menyambar menara listrik kota, modul penghapus memori harian K-07 berhenti berfungsi—membuatnya mulai mengingat wajah dan cerita setiap pengunjung."],
+          ["Bab 3 • Gadis Kecil dan Buku Dongeng", "Setiap sore, seorang gadis kecil bernama Hana datang membaca buku dongeng bergambar dan bercerita tentang kesehariannya kepada K-07."],
+          ["Bab 4 • Mengenal Arti Tawa", "Dari cerita Hana, K-07 mulai memahami mengapa manusia menyukai kisah lama meski sudah tahu akhir ceritanya."],
+          ["Bab 5 • Rencana Pembongkaran Gedung", "Dewan kota mengumumkan bahwa gedung perpustakaan tua akan dirubuhkan akhir bulan untuk dibangun pusat perbelanjaan."],
+          ["Bab 6 • Arsip Sejarah di Ruang Bawah", "Saat mengemasi rak terakhir, K-07 menemukan naskah asli pendiri kota yang terselip di balik dinding kayu perpustakaan."],
+          ["Bab 7 • Surat Keputusan Cagar Budaya", "Naskah tersebut memuat klausul hukum bahwa gedung perpustakaan dilindungi sebagai warisan sejarah kota selamanya."],
+          ["Bab 8 • Teknisi Pemeriksa Sistem", "Tim teknisi datang untuk mereset memori K-07 sebelum gedung ditutup, namun Hana membantu menyembunyikan catatan naskah itu."],
+          ["Bab 9 • Sidang Dewan Kota", "K-07 hadir di balai kota membawa salinan digital dan fisik naskah pendiri kota di hadapan seluruh anggota dewan."],
+          ["Bab 10 • Keputusan Pembatalan", "Melihat bukti otentik tersebut, dewan kota membatalkan pembongkaran dan menetapkan perpustakaan sebagai museum literasi."],
+          ["Bab 11 • Pembukaan Kembali Perpustakaan", "Perpustakaan tua kembali ramai dikunjungi warga dan pelajar dari seluruh penjuru kota."],
+          ["Bab 12 • Penjaga Cerita Selamanya (Tamat)", "K-07 tetap berdiri di balik meja pustakawan, menyimpan setiap senyum dan kenangan pengunjung di dalam memorinya yang kini diizinkan untuk terus mengingat."]
+        ]
+      };
+
+      const BUILTIN_NOVELS = NOVEL_BLUEPRINTS.map((novel) => {
+        const extra = EXTRA_ARCS[novel.id] || [];
+        const existingTitles = new Set(novel.chapters.map((c) => c.title));
+        const mergedChapters = [...novel.chapters];
+        extra.forEach(([t, c]) => {
+          if (!existingTitles.has(t)) {
+            mergedChapters.push({ title: t, content: c });
+          }
+        });
+        return {
+          ...novel,
+          chapters: mergedChapters
+        };
+      });
+
       function getCustomNovels() {
         try {
-          return JSON.parse(localStorage.getItem("keii_custom_novels_v2") || "[]");
+          return JSON.parse(localStorage.getItem("keii_custom_novels_v3") || "[]");
         } catch (e) {
           return [];
         }
       }
 
       function saveCustomNovels(list) {
-        localStorage.setItem("keii_custom_novels_v2", JSON.stringify(list));
+        localStorage.setItem("keii_custom_novels_v3", JSON.stringify(list));
       }
 
       function getAllNovels() {
@@ -654,6 +1082,15 @@
       let activeCategory = null;
       let currentNovel = null;
       let currentChapIdx = 0;
+
+      // Reading Progress Bar
+      window.addEventListener("scroll", () => {
+        const doc = document.documentElement;
+        const scrollTop = doc.scrollTop || document.body.scrollTop;
+        const scrollHeight = doc.scrollHeight - doc.clientHeight;
+        const pct = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+        document.getElementById("readProgressFill").style.width = Math.min(100, Math.max(0, pct)) + "%";
+      });
 
       // Theme & Font
       let fontSize = Number(localStorage.getItem("keii_reader_font")) || 16;
@@ -694,7 +1131,6 @@
         localStorage.setItem("keii_novel_bookmarks", JSON.stringify(bm));
       }
 
-      // Views Management
       const homeCategoriesView = document.getElementById("homeCategoriesView");
       const categoryRoomView = document.getElementById("categoryRoomView");
       const readerView = document.getElementById("readerView");
@@ -707,20 +1143,29 @@
         viewEl.classList.remove("hidden");
       }
 
+      function updateTopStats() {
+        const all = getAllNovels();
+        const totalChaps = all.reduce((sum, n) => sum + n.chapters.length, 0);
+        document.getElementById("statTotalNovels").textContent = String(all.length);
+        document.getElementById("statTotalChaps").textContent = String(totalChaps);
+      }
+
       function renderCategoryGrid() {
+        updateTopStats();
         const grid = document.getElementById("categoryGrid");
         grid.innerHTML = "";
         const all = getAllNovels();
 
         CATEGORIES.forEach((cat) => {
-          const count = all.filter((n) => n.genre === cat.id).length;
+          const novelsInCat = all.filter((n) => n.genre === cat.id);
+          const chapsInCat = novelsInCat.reduce((s, n) => s + n.chapters.length, 0);
           const card = document.createElement("div");
           card.className = "cat-card";
           card.innerHTML =
             '<div class="cat-icon">' + cat.icon + '</div>' +
             '<div class="cat-name">' + cat.label + '</div>' +
             '<div class="cat-desc">' + cat.desc + '</div>' +
-            '<div class="cat-count">' + count + ' Novel Tersedia →</div>';
+            '<div class="cat-count">' + novelsInCat.length + ' Novel (' + chapsInCat + ' Bab) →</div>';
           card.addEventListener("click", () => openCategoryRoom(cat));
           grid.appendChild(card);
         });
@@ -750,7 +1195,7 @@
         });
 
         if (!novels.length) {
-          listEl.innerHTML = '<div style="text-align:center;padding:18px;color:var(--text-muted);font-size:0.84rem;">Belum ada novel di kategori ini. Kamu bisa menulis novel pertama lewat tab "✍️ Tulis Novel Sendiri"!</div>';
+          listEl.innerHTML = '<div style="text-align:center;padding:20px;color:var(--text-muted);font-size:0.84rem;">Belum ada novel di kategori ini. Yuk tulis cerita pertamamu di tab "✍️ Tulis Novel Sendiri"!</div>';
           return;
         }
 
@@ -758,17 +1203,27 @@
           const savedChap = bookmarks[novel.id];
           const card = document.createElement("div");
           card.className = "novel-card";
+          const grad = novel.coverGrad || "linear-gradient(135deg, #a855f7, #ec4899)";
+          const emoji = novel.coverEmoji || "📖";
+
           card.innerHTML =
-            '<div class="novel-top">' +
-              '<span class="badge">' + novel.genre + ' • ' + novel.chapters.length + ' Bab</span>' +
-              '<span class="badge-tamat">' + (novel.status || "Tamat").toUpperCase() + '</span>' +
+            '<div class="novel-cover" style="background:' + grad + ';">' +
+              '<div>' + emoji + '</div>' +
+              '<span>' + novel.chapters.length + ' BAB</span>' +
             '</div>' +
-            '<div class="novel-title">' + novel.title + '</div>' +
-            '<div class="novel-synopsis">' + novel.synopsis + '</div>' +
-            '<div class="novel-footer">' +
-              '<span>' + novel.author + '</span>' +
-              '<span>' + (typeof savedChap === "number" ? "Lanjut Bab " + (savedChap + 1) + " ▶" : "Baca Sekarang ▶") + '</span>' +
+            '<div class="novel-info">' +
+              '<div class="novel-top">' +
+                '<span class="badge">' + novel.genre + '</span>' +
+                '<span class="badge-tamat">' + (novel.status || "Tamat").toUpperCase() + '</span>' +
+              '</div>' +
+              '<div class="novel-title">' + novel.title + '</div>' +
+              '<div class="novel-synopsis">' + novel.synopsis + '</div>' +
+              '<div class="novel-footer">' +
+                '<span>' + novel.author + '</span>' +
+                '<span>' + (typeof savedChap === "number" ? "Lanjut Bab " + (savedChap + 1) + " ▶" : "Baca Bab 1 ▶") + '</span>' +
+              '</div>' +
             '</div>';
+
           card.addEventListener("click", () => {
             openReader(novel, typeof savedChap === "number" ? savedChap : 0);
           });
@@ -822,11 +1277,15 @@
           tabsWrap.appendChild(b);
         });
 
+        const activeBtn = tabsWrap.querySelector(".chap-btn.active");
+        if (activeBtn) {
+          activeBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        }
+
         document.getElementById("prevChapBtn").disabled = currentChapIdx === 0;
         document.getElementById("nextChapBtn").disabled = isLastChap;
       }
 
-      // Navigation Listeners
       navHomeBtn.addEventListener("click", () => {
         navHomeBtn.classList.add("active");
         navStudioBtn.classList.remove("active");
@@ -909,15 +1368,17 @@
           row.className = "novel-card";
           row.style.cursor = "default";
           row.innerHTML =
-            '<div class="novel-top">' +
-              '<span class="badge">' + novel.genre + ' • ' + novel.chapters.length + ' Bab</span>' +
-              '<span class="badge-tamat">' + (novel.status || "Ongoing").toUpperCase() + '</span>' +
-            '</div>' +
-            '<div class="novel-title">' + novel.title + '</div>' +
-            '<div class="row-flex" style="margin-top:8px;">' +
-              '<button type="button" class="btn btn-primary read-custom-btn">📖 Baca</button>' +
-              '<button type="button" class="btn toggle-tamat-btn">' + (novel.status === "Tamat" ? "Ubah ke Ongoing" : "Tandai Tamat") + '</button>' +
-              '<button type="button" class="btn btn-danger del-custom-btn">🗑️ Hapus</button>' +
+            '<div class="novel-info">' +
+              '<div class="novel-top">' +
+                '<span class="badge">' + novel.genre + ' • ' + novel.chapters.length + ' Bab</span>' +
+                '<span class="badge-tamat">' + (novel.status || "Ongoing").toUpperCase() + '</span>' +
+              '</div>' +
+              '<div class="novel-title">' + novel.title + '</div>' +
+              '<div class="row-flex" style="margin-top:8px;">' +
+                '<button type="button" class="btn btn-primary read-custom-btn">📖 Baca</button>' +
+                '<button type="button" class="btn toggle-tamat-btn">' + (novel.status === "Tamat" ? "Ubah ke Ongoing" : "Tandai Tamat") + '</button>' +
+                '<button type="button" class="btn btn-danger del-custom-btn">🗑️ Hapus</button>' +
+              '</div>' +
             '</div>';
 
           row.querySelector(".read-custom-btn").addEventListener("click", () => {
@@ -974,6 +1435,8 @@
             title: title,
             genre: genre,
             status: status,
+            coverGrad: "linear-gradient(135deg, #ec4899, #8b5cf6)",
+            coverEmoji: "✍️",
             author: author,
             synopsis: synopsis,
             chapters: [
@@ -1003,7 +1466,21 @@
         alert("Berhasil diterbitkan! Sekarang novelmu sudah muncul di beranda kategori.");
       });
 
-      // Init
+      document.getElementById("exportCustomBtn").addEventListener("click", () => {
+        const customs = getCustomNovels();
+        if (!customs.length) {
+          alert("Belum ada novel buatanmu untuk di-backup.");
+          return;
+        }
+        const blob = new Blob([JSON.stringify(customs, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "keii-novel-backup.json";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
       renderCategoryGrid();
     })();
   </script>
