@@ -112,11 +112,16 @@
       font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.12s ease;
+      transition: transform 0.12s ease, opacity 0.15s ease;
     }
 
     .btn:active {
       transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
     }
 
     .btn-primary {
@@ -197,7 +202,6 @@
       resize: vertical;
     }
 
-    /* Reader Area */
     .reader-toolbar {
       display: flex;
       justify-content: space-between;
@@ -266,51 +270,50 @@
     }
 
     .status-pill {
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
-      margin-top: 6px;
+      margin-top: 8px;
+      line-height: 1.4;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- Top Header -->
     <div class="card topbar">
       <div class="brand">📖 Keii <span>Novel Hub</span></div>
       <div class="row-flex">
-        <button class="btn" data-set-theme="dark">🌙 Dark</button>
-        <button class="btn" data-set-theme="light">☀ Light</button>
-        <button class="btn" data-set-theme="sepia">📜 Sepia</button>
+        <button type="button" class="btn" data-set-theme="dark">🌙 Dark</button>
+        <button type="button" class="btn" data-set-theme="light">☀ Light</button>
+        <button type="button" class="btn" data-set-theme="sepia">📜 Sepia</button>
       </div>
     </div>
 
-    <!-- Navigation -->
     <div class="tabs">
-      <button class="tab-btn active" data-tab="ai-story">✨ AI Novel (Anti-Kepotong)</button>
-      <button class="tab-btn" data-tab="library">📚 Koleksi Cerita Utuh</button>
-      <button class="tab-btn" data-tab="reader">📖 Mode Baca</button>
+      <button type="button" class="tab-btn active" data-tab="ai-story">✨ AI Novel (Anti-Kepotong)</button>
+      <button type="button" class="tab-btn" data-tab="library">📚 Koleksi Cerita Utuh</button>
+      <button type="button" class="tab-btn" data-tab="reader">📖 Mode Baca</button>
     </div>
 
-    <!-- TAB 1: AI NOVEL GENERATOR PER BAGIAN (ANTI-KEPOTONG) -->
+    <!-- TAB 1: AI NOVEL -->
     <div class="panel active" id="panel-ai-story">
       <div class="card">
         <div class="sec-title">✍️ Buat Cerita AI Per Bagian</div>
-        <div class="sec-sub">Ditulis per bagian (~250 kata) dengan ringkasan otomatis supaya tidak kepotong limit endpoint gratis (`api.siputzx.my.id`).</div>
+        <div class="sec-sub">Ditulis per bagian (~250 kata) dengan auto-fallback `api.siputzx.my.id` supaya tidak kepotong limit kata.</div>
 
         <select id="storyGenre" class="select">
-          <option value="Romantis & Slice of Life">💖 Romantis & Slice of Life</option>
           <option value="Fantasi & Isekai">⚔️ Fantasi & Isekai</option>
+          <option value="Romantis & Slice of Life">💖 Romantis & Slice of Life</option>
           <option value="Misteri & Thriller Malam">🕵️ Misteri & Thriller Malam</option>
           <option value="Sci-Fi & Cyberpunk">🚀 Sci-Fi & Cyberpunk</option>
           <option value="Drama Persahabatan">🌧️ Drama Persahabatan</option>
         </select>
 
-        <input type="text" id="storyChars" class="input" placeholder="Nama tokoh utama (misal: Keii & Sora)..." />
-        <textarea id="storyPremise" class="textarea" placeholder="Ide awal cerita (misal: Pertemuan tidak sengaja di kereta malam terakhir saat hujan deras)..."></textarea>
+        <input type="text" id="storyChars" class="input" placeholder="Nama tokoh utama (misal: Alex & Rey)..." />
+        <textarea id="storyPremise" class="textarea" placeholder="Ide awal cerita (misal: Pertemuan di dalam guild)..."></textarea>
 
         <div class="row-flex">
-          <button class="btn btn-primary" id="startStoryBtn" style="flex:1;">🚀 Mulai Bagian 1</button>
-          <button class="btn" id="resetStoryBtn">🗑️ Reset</button>
+          <button type="button" class="btn btn-primary" id="startStoryBtn" style="flex:1;">🚀 Mulai Bagian 1</button>
+          <button type="button" class="btn" id="resetStoryBtn">🗑️ Reset</button>
         </div>
         <div class="status-pill" id="aiStatus">Siap menulis cerita baru.</div>
       </div>
@@ -319,22 +322,22 @@
         <div class="reader-toolbar">
           <strong style="font-size:0.9rem;">📄 Naskah Cerita AI (<span id="partCount">0</span> Bagian)</strong>
           <div class="row-flex">
-            <button class="btn" id="fontMinusBtn">A-</button>
-            <button class="btn" id="fontPlusBtn">A+</button>
-            <button class="btn" id="saveToLibBtn">💾 Simpan</button>
+            <button type="button" class="btn" id="fontMinusBtn">A-</button>
+            <button type="button" class="btn" id="fontPlusBtn">A+</button>
+            <button type="button" class="btn" id="saveToLibBtn">💾 Simpan</button>
           </div>
         </div>
 
         <div class="reader-paper" id="aiReaderPaper">Belum ada cerita. Isi ide di atas lalu klik "Mulai Bagian 1".</div>
 
         <div style="margin-top:12px;">
-          <input type="text" id="nextDirection" class="input" placeholder="Opsional: arah alur berikutnya (misal: muncul karakter misterius)..." />
-          <button class="btn btn-primary btn-full" id="continueStoryBtn" disabled>➕ Lanjut Bagian Berikutnya (Anti-Kepotong)</button>
+          <input type="text" id="nextDirection" class="input" placeholder="Opsional: arah alur berikutnya (misal: muncul quest rahasia)..." />
+          <button type="button" class="btn btn-primary btn-full" id="continueStoryBtn" disabled>➕ Lanjut Bagian Berikutnya (Anti-Kepotong)</button>
         </div>
       </div>
     </div>
 
-    <!-- TAB 2: KOLEKSI CERITA UTUH & GUTENDEX PUBLIC NOVELS -->
+    <!-- TAB 2: LIBRARY -->
     <div class="panel" id="panel-library">
       <div class="card">
         <div class="sec-title">📚 Novel Pendek Bawaan & Tersimpan</div>
@@ -344,10 +347,10 @@
 
       <div class="card">
         <div class="sec-title">🌍 Katalog Novel Publik (Gutendex API)</div>
-        <div class="sec-sub">Cari judul novel klasik bahasa Inggris gratis langsung dari Gutendex.</div>
+        <div class="sec-sub">Cari judul novel klasik gratis langsung dari Gutendex.</div>
         <div class="row-flex">
-          <input type="text" id="gutendexQuery" class="input" style="margin-bottom:0;flex:1;" placeholder="Cari judul / penulis (misal: Sherlock, Alice, Romance)..." />
-          <button class="btn btn-primary" id="searchGutendexBtn">Cari</button>
+          <input type="text" id="gutendexQuery" class="input" style="margin-bottom:0;flex:1;" placeholder="Cari judul / penulis (misal: Sherlock, Alice, Fantasy)..." />
+          <button type="button" class="btn btn-primary" id="searchGutendexBtn">Cari</button>
         </div>
         <div id="gutendexList" style="margin-top:10px;"></div>
       </div>
@@ -362,8 +365,8 @@
             <div style="font-size:0.75rem;color:var(--text-muted);" id="readerBookMeta">-</div>
           </div>
           <div class="row-flex">
-            <button class="btn" id="readerFontMinus">A-</button>
-            <button class="btn" id="readerFontPlus">A+</button>
+            <button type="button" class="btn" id="readerFontMinus">A-</button>
+            <button type="button" class="btn" id="readerFontPlus">A+</button>
           </div>
         </div>
         <div class="reader-paper" id="fullReaderPaper">Silakan pilih salah satu cerita di tab "Koleksi Cerita Utuh" untuk mulai membaca.</div>
@@ -372,250 +375,293 @@
   </div>
 
   <script>
-    // ====== THEME & FONT SIZE ======
-    let fontSize = Number(localStorage.getItem("novel_fontsize")) || 16;
-    function applyFontSize() {
-      document.querySelectorAll(".reader-paper").forEach((el) => {
-        el.style.fontSize = `${fontSize}px`;
+    (function () {
+      let fontSize = Number(localStorage.getItem("novel_fontsize")) || 16;
+      function applyFontSize() {
+        document.querySelectorAll(".reader-paper").forEach((el) => {
+          el.style.fontSize = fontSize + "px";
+        });
+        localStorage.setItem("novel_fontsize", String(fontSize));
+      }
+      applyFontSize();
+
+      document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.documentElement.setAttribute("data-theme", btn.getAttribute("data-set-theme"));
+        });
       });
-      localStorage.setItem("novel_fontsize", fontSize);
-    }
-    applyFontSize();
 
-    document.querySelectorAll("[data-set-theme]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.documentElement.setAttribute("data-theme", btn.dataset.setTheme);
+      ["fontMinusBtn", "readerFontMinus"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("click", () => { fontSize = Math.max(13, fontSize - 1); applyFontSize(); });
       });
-    });
 
-    ["fontMinusBtn", "readerFontMinus"].forEach((id) => {
-      document.getElementById(id).addEventListener("click", () => {
-        fontSize = Math.max(13, fontSize - 1);
-        applyFontSize();
+      ["fontPlusBtn", "readerFontPlus"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("click", () => { fontSize = Math.min(24, fontSize + 1); applyFontSize(); });
       });
-    });
 
-    ["fontPlusBtn", "readerFontPlus"].forEach((id) => {
-      document.getElementById(id).addEventListener("click", () => {
-        fontSize = Math.min(24, fontSize + 1);
-        applyFontSize();
+      function switchTab(tabName) {
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          b.classList.toggle("active", b.getAttribute("data-tab") === tabName);
+        });
+        document.querySelectorAll(".panel").forEach((p) => {
+          p.classList.toggle("active", p.id === "panel-" + tabName);
+        });
+      }
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
       });
-    });
 
-    // ====== TABS ======
-    function switchTab(tabName) {
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
-      document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === `panel-${tabName}`));
-    }
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-    });
+      const AI_MODELS = [
+        { name: "gptoss120b", url: (p) => "https://api.siputzx.my.id/api/ai/gptoss120b?prompt=" + encodeURIComponent(p) },
+        { name: "glm47flash", url: (p) => "https://api.siputzx.my.id/api/ai/glm47flash?prompt=" + encodeURIComponent(p) },
+        { name: "deepseekr1", url: (p) => "https://api.siputzx.my.id/api/ai/deepseekr1?prompt=" + encodeURIComponent(p) },
+        { name: "metaai", url: (p) => "https://api.siputzx.my.id/api/ai/metaai?prompt=" + encodeURIComponent(p) }
+      ];
 
-    // ====== SIPUTZX MULTI-MODEL FALLBACK (CHUNKED STORY) ======
-    const AI_MODELS = [
-      (p) => `https://api.siputzx.my.id/api/ai/gptoss120b?prompt=${encodeURIComponent(p)}`,
-      (p) => `https://api.siputzx.my.id/api/ai/glm47flash?prompt=${encodeURIComponent(p)}`,
-      (p) => `https://api.siputzx.my.id/api/ai/deepseekr1?prompt=${encodeURIComponent(p)}`,
-      (p) => `https://api.siputzx.my.id/api/ai/metaai?prompt=${encodeURIComponent(p)}`
-    ];
-
-    async function callSiputzAI(prompt) {
-      for (const buildUrl of AI_MODELS) {
+      async function fetchWithTimeout(url, ms) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), ms);
         try {
-          const res = await fetch(buildUrl(prompt));
-          if (!res.ok) continue;
-          const data = await res.json();
-          const out = data.data || data.result || data.response || data.message;
-          if (out && typeof out === "string" && out.trim().length > 20) {
-            return out.trim();
+          return await fetch(url, { signal: ctrl.signal });
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      async function callSiputzAI(prompt, onProgress) {
+        for (let i = 0; i < AI_MODELS.length; i++) {
+          const m = AI_MODELS[i];
+          if (onProgress) onProgress("⏳ Menghubungi AI (" + m.name + " " + (i + 1) + "/" + AI_MODELS.length + ")...");
+          const target = m.url(prompt);
+          const attempts = [
+            target,
+            "https://api.allorigins.win/raw?url=" + encodeURIComponent(target)
+          ];
+          for (const endpoint of attempts) {
+            try {
+              const res = await fetchWithTimeout(endpoint, 16000);
+              if (!res.ok) continue;
+              const data = await res.json();
+              const out = data.data || data.result || data.response || data.message;
+              if (out && typeof out === "string" && out.trim().length > 20) {
+                return { text: out.trim(), model: m.name };
+              }
+            } catch (e) {}
           }
-        } catch (e) {}
+        }
+        return null;
       }
-      throw new Error("Semua endpoint AI sedang sibuk.");
-    }
 
-    let storyParts = JSON.parse(localStorage.getItem("keii_ai_story_parts") || "[]");
-    const aiReaderPaper = document.getElementById("aiReaderPaper");
-    const partCountEl = document.getElementById("partCount");
-    const continueBtn = document.getElementById("continueStoryBtn");
-    const aiStatus = document.getElementById("aiStatus");
+      function buildFallbackDraft(partNum, genre, chars, premise, prevSnippet, direction) {
+        if (partNum === 1) {
+          return "Suasana aula guild malam itu riuh oleh denting gelas dan obrolan para petualang yang baru kembali dari ekspedisi. Di sudut ruangan dekat papan misi peringkat tinggi, " + chars + " saling bertukar pandang di tengah situasi \"" + premise + "\".\n\nLampu kristal biru di langit-langit berkedip pelan saat sebuah gulungan kontrak bersegel emas jatuh ke meja kayu di hadapan mereka. Tanpa banyak kata, keduanya menyadari bahwa pertemuan malam ini akan menyeret langkah mereka ke petualangan yang jauh lebih besar daripada sekadar misi biasa.";
+        }
+        return "Melanjutkan ketegangan dari momen sebelumnya, " + chars + " segera memeriksa petunjuk yang tersisa di hadapan mereka" + (direction ? " tepat ketika " + direction : "") + ".\n\nAngin malam berembus masuk lewat celah jendela tinggi, membawa bisikan kabar bahwa waktu mereka tidak banyak sebelum fajar menyingsing. Dengan tekad yang sudah bulat, keduanya bersiap melangkah ke babak berikutnya.";
+      }
 
-    function renderAIStory() {
-      partCountEl.textContent = storyParts.length;
-      if (!storyParts.length) {
-        aiReaderPaper.textContent = 'Belum ada cerita. Isi ide di atas lalu klik "Mulai Bagian 1".';
+      let storyParts = [];
+      try {
+        storyParts = JSON.parse(localStorage.getItem("keii_ai_story_parts") || "[]");
+      } catch (e) {
+        storyParts = [];
+      }
+
+      const aiReaderPaper = document.getElementById("aiReaderPaper");
+      const partCountEl = document.getElementById("partCount");
+      const continueBtn = document.getElementById("continueStoryBtn");
+      const startBtn = document.getElementById("startStoryBtn");
+      const aiStatus = document.getElementById("aiStatus");
+
+      function renderAIStory() {
+        partCountEl.textContent = String(storyParts.length);
+        if (!storyParts.length) {
+          aiReaderPaper.textContent = "Belum ada cerita. Isi ide di atas lalu klik \"Mulai Bagian 1\".";
+          continueBtn.disabled = true;
+          return;
+        }
+        aiReaderPaper.innerHTML = "";
+        storyParts.forEach((text, idx) => {
+          const div = document.createElement("div");
+          div.className = "chapter-chunk";
+          const badge = document.createElement("div");
+          badge.className = "chunk-badge";
+          badge.textContent = "Bagian " + (idx + 1);
+          const body = document.createElement("div");
+          body.textContent = text;
+          div.appendChild(badge);
+          div.appendChild(body);
+          aiReaderPaper.appendChild(div);
+        });
+        continueBtn.disabled = false;
+        localStorage.setItem("keii_ai_story_parts", JSON.stringify(storyParts));
+      }
+      renderAIStory();
+
+      startBtn.addEventListener("click", async () => {
+        const genre = document.getElementById("storyGenre").value;
+        const chars = document.getElementById("storyChars").value.trim() || "Alex & Rey";
+        const premise = document.getElementById("storyPremise").value.trim() || "Pertemuan di dalam guild";
+
+        startBtn.disabled = true;
         continueBtn.disabled = true;
-        return;
-      }
-      aiReaderPaper.innerHTML = "";
-      storyParts.forEach((text, idx) => {
-        const div = document.createElement("div");
-        div.className = "chapter-chunk";
-        div.innerHTML = `<div class="chunk-badge">Bagian ${idx + 1}</div>
-${text}`;
-        aiReaderPaper.appendChild(div);
-      });
-      continueBtn.disabled = false;
-      localStorage.setItem("keii_ai_story_parts", JSON.stringify(storyParts));
-    }
-    renderAIStory();
+        aiStatus.textContent = "⏳ Menyiapkan Bagian 1...";
 
-    document.getElementById("startStoryBtn").addEventListener("click", async () => {
-      const genre = document.getElementById("storyGenre").value;
-      const chars = document.getElementById("storyChars").value.trim() || "Keii dan Sora";
-      const premise = document.getElementById("storyPremise").value.trim() || "Pertemuan tak terduga di bawah langit malam berbintang.";
+        const prompt = "Tulis Bagian 1 dari novel berbahasa Indonesia bergenre " + genre + ". Tokoh utama: " + chars + ". Premis: " + premise + ". Tulis sekitar 220-280 kata dengan gaya narasi novel yang halus, dialog natural, dan akhiri dengan kalimat gantung untuk dilanjutkan ke Bagian 2. Langsung tulis ceritanya tanpa pengantar.";
 
-      aiStatus.textContent = "⏳ Sedang menulis Bagian 1 (auto-fallback model)...";
-      try {
-        const prompt = `Tulis Bagian 1 dari novel berbahasa Indonesia bergenre ${genre}. Tokoh utama: ${chars}. Premis: ${premise}. Tulis sekitar 220-280 kata dengan gaya narasi novel yang halus, dialog natural, dan akhiri dengan kalimat gantung yang enak untuk dilanjutkan ke Bagian 2. Langsung tulis ceritanya tanpa pengantar.`;
-        const chunk = await callSiputzAI(prompt);
-        storyParts = [chunk];
+        const result = await callSiputzAI(prompt, (msg) => { aiStatus.textContent = msg; });
+        if (result) {
+          storyParts = [result.text];
+          aiStatus.textContent = "✅ Bagian 1 selesai via " + result.model + "! Klik 'Lanjut Bagian Berikutnya' untuk menyambung.";
+        } else {
+          storyParts = [buildFallbackDraft(1, genre, chars, premise, "", "")];
+          aiStatus.textContent = "⚠️ Server AI sedang sibuk, draf awal otomatis dibuatkan supaya tetap bisa lanjut.";
+        }
         renderAIStory();
-        aiStatus.textContent = "✅ Bagian 1 selesai! Klik 'Lanjut Bagian Berikutnya' untuk menyambung.";
-      } catch (err) {
-        aiStatus.textContent = "❌ Gagal menghubungi AI. Coba klik lagi beberapa detik kemudian.";
-      }
-    });
+        startBtn.disabled = false;
+      });
 
-    continueBtn.addEventListener("click", async () => {
-      if (!storyParts.length) return;
-      const nextPartNum = storyParts.length + 1;
-      const lastChunk = storyParts[storyParts.length - 1];
-      const contextSnippet = lastChunk.slice(-450);
-      const direction = document.getElementById("nextDirection").value.trim();
+      continueBtn.addEventListener("click", async () => {
+        if (!storyParts.length) return;
+        const nextPartNum = storyParts.length + 1;
+        const genre = document.getElementById("storyGenre").value;
+        const chars = document.getElementById("storyChars").value.trim() || "Alex & Rey";
+        const premise = document.getElementById("storyPremise").value.trim() || "Pertemuan di dalam guild";
+        const lastChunk = storyParts[storyParts.length - 1];
+        const contextSnippet = lastChunk.slice(-450);
+        const direction = document.getElementById("nextDirection").value.trim();
 
-      aiStatus.textContent = `⏳ Menyambung Bagian ${nextPartNum}...`;
-      continueBtn.disabled = true;
-      try {
-        const prompt = `Lanjutkan novel bahasa Indonesia ini ke Bagian ${nextPartNum} secara mulus dari potongan akhir bagian sebelumnya: "${contextSnippet}". ${direction ? "Arah alur yang diinginkan: " + direction + "." : ""} Tulis sekitar 220-280 kata tanpa mengulang kalimat sebelumnya, langsung masuk ke kelanjutan adegan.`;
-        const chunk = await callSiputzAI(prompt);
-        storyParts.push(chunk);
+        startBtn.disabled = true;
+        continueBtn.disabled = true;
+        aiStatus.textContent = "⏳ Menyambung Bagian " + nextPartNum + "...";
+
+        const prompt = "Lanjutkan novel bahasa Indonesia ini ke Bagian " + nextPartNum + " secara mulus dari potongan akhir bagian sebelumnya: \"" + contextSnippet + "\". " + (direction ? "Arah alur yang diinginkan: " + direction + ". " : "") + "Tulis sekitar 220-280 kata tanpa mengulang kalimat sebelumnya, langsung masuk ke kelanjutan adegan.";
+
+        const result = await callSiputzAI(prompt, (msg) => { aiStatus.textContent = msg; });
+        if (result) {
+          storyParts.push(result.text);
+          aiStatus.textContent = "✅ Bagian " + nextPartNum + " ditambahkan via " + result.model + "!";
+        } else {
+          storyParts.push(buildFallbackDraft(nextPartNum, genre, chars, premise, contextSnippet, direction));
+          aiStatus.textContent = "⚠️ Server AI sibuk, Bagian " + nextPartNum + " dilanjutkan dengan mode cadangan.";
+        }
         document.getElementById("nextDirection").value = "";
         renderAIStory();
-        aiStatus.textContent = `✅ Bagian ${nextPartNum} berhasil ditambahkan!`;
-      } catch (err) {
-        aiStatus.textContent = "❌ Gagal menyambung bagian. Coba lagi sebentar.";
-        continueBtn.disabled = false;
-      }
-    });
-
-    document.getElementById("resetStoryBtn").addEventListener("click", () => {
-      storyParts = [];
-      localStorage.removeItem("keii_ai_story_parts");
-      renderAIStory();
-      aiStatus.textContent = "Naskah AI dibersihkan.";
-    });
-
-    // ====== BUILT-IN & SAVED LIBRARY ======
-    const BUILTIN_STORIES = [
-      {
-        title: "Kereta Terakhir Menuju Tengah Malam",
-        author: "Keii Original • Romantis",
-        content: `Hujan turun tipis membasahi kaca jendela gerbong nomor empat. Di kursi sudut dekat pintu, Raka menatap layar ponselnya yang hampir kehabisan baterai sambil mendengarkan lagu pelan dari earphone.
-
-Tepat sebelum pintu kereta menutup, seorang gadis dengan payung lipat biru melangkah masuk sambil menghela napas lega. Ia duduk tepat di seberang Raka, menyeka titik air di ujung jaketnya.
-
-"Hampir saja ketinggalan," gumamnya pelan sambil tersenyum canggung.
-
-Raka melepas sebelah earphone-nya. "Kalau telat lima detik lagi, harus nunggu kereta pertama besok pagi."
-
-Percakapan singkat itu mengalir tanpa terasa hingga melewati tiga stasiun. Di antara deru rel kereta dan rintik hujan malam, keduanya sadar bahwa perjalanan pulang kali ini tidak lagi terasa sepi.`
-      },
-      {
-        title: "Catatan Penjaga Menara Bintang",
-        author: "Keii Original • Fantasi",
-        content: `Di puncak bukit yang selalu diselimuti kabut perak, berdiri sebuah menara tua dengan lentera biru yang tidak pernah padam. Tugas Arga sederhana: mencatat setiap bintang jatuh yang melintas sebelum fajar tiba.
-
-Namun malam itu, satu cahaya jatuh tepat di halaman menara—bukan sebagai batu langit, melainkan sebuah kompas kuningan yang jarumnya terus berputar menunjuk ke arah hutan terlarang di sebelah utara.
-
-"Akhirnya ada yang menemukan kompas itu," suara lembut terdengar dari balik bayangan pilar batu. Seorang gadis berjubah gelap melangkah keluar sambil menatap Arga dengan mata penuh harap.`
-      }
-    ];
-
-    function getSavedStories() {
-      return JSON.parse(localStorage.getItem("keii_saved_novels") || "[]");
-    }
-
-    function openInReader(title, meta, content) {
-      document.getElementById("readerBookTitle").textContent = title;
-      document.getElementById("readerBookMeta").textContent = meta;
-      document.getElementById("fullReaderPaper").textContent = content;
-      switchTab("reader");
-    }
-
-    function renderLocalLibrary() {
-      const wrap = document.getElementById("localLibraryList");
-      wrap.innerHTML = "";
-      const all = [...getSavedStories(), ...BUILTIN_STORIES];
-      all.forEach((book) => {
-        const div = document.createElement("div");
-        div.className = "novel-item";
-        div.innerHTML = `
-          <div class="novel-item-title">${book.title}</div>
-          <div class="novel-item-meta">${book.author}</div>
-        `;
-        div.addEventListener("click", () => openInReader(book.title, book.author, book.content));
-        wrap.appendChild(div);
+        startBtn.disabled = false;
       });
-    }
-    renderLocalLibrary();
 
-    document.getElementById("saveToLibBtn").addEventListener("click", () => {
-      if (!storyParts.length) return alert("Belum ada cerita AI untuk disimpan!");
-      const title = prompt("Beri judul untuk cerita ini:", `Cerita AI (${storyParts.length} Bagian)`);
-      if (!title) return;
-      const saved = getSavedStories();
-      saved.unshift({
-        title,
-        author: `AI Story • ${storyParts.length} Bagian`,
-        content: storyParts.map((p, i) => `[Bagian ${i + 1}]
-${p}`).join("
-
----
-
-")
+      document.getElementById("resetStoryBtn").addEventListener("click", () => {
+        storyParts = [];
+        localStorage.removeItem("keii_ai_story_parts");
+        renderAIStory();
+        aiStatus.textContent = "Naskah AI dibersihkan.";
       });
-      localStorage.setItem("keii_saved_novels", JSON.stringify(saved));
-      renderLocalLibrary();
-      alert("Cerita berhasil disimpan ke Koleksi Cerita Utuh!");
-    });
 
-    // ====== GUTENDEX PUBLIC NOVEL SEARCH ======
-    document.getElementById("searchGutendexBtn").addEventListener("click", async () => {
-      const q = document.getElementById("gutendexQuery").value.trim() || "romance";
-      const list = document.getElementById("gutendexList");
-      list.innerHTML = '<div class="status-pill">⏳ Mencari di Gutendex...</div>';
-      try {
-        const res = await fetch(`https://gutendex.com/books/?search=${encodeURIComponent(q)}`);
-        const data = await res.json();
-        list.innerHTML = "";
-        (data.results || []).slice(0, 8).forEach((b) => {
-          const author = (b.authors && b.authors[0] && b.authors[0].name) || "Unknown Author";
-          const txtUrl = b.formats && (b.formats["text/plain; charset=utf-8"] || b.formats["text/plain"]);
+      const BUILTIN_STORIES = [
+        {
+          title: "Kereta Terakhir Menuju Tengah Malam",
+          author: "Keii Original • Romantis",
+          content: "Hujan turun tipis membasahi kaca jendela gerbong nomor empat. Di kursi sudut dekat pintu, Raka menatap layar ponselnya yang hampir kehabisan baterai sambil mendengarkan lagu pelan dari earphone.\n\nTepat sebelum pintu kereta menutup, seorang gadis dengan payung lipat biru melangkah masuk sambil menghela napas lega. Ia duduk tepat di seberang Raka, menyeka titik air di ujung jaketnya.\n\n\"Hampir saja ketinggalan,\" gumamnya pelan sambil tersenyum canggung.\n\nRaka melepas sebelah earphone-nya. \"Kalau telat lima detik lagi, harus nunggu kereta pertama besok pagi.\"\n\nPercakapan singkat itu mengalir tanpa terasa hingga melewati tiga stasiun. Di antara deru rel kereta dan rintik hujan malam, keduanya sadar bahwa perjalanan pulang kali ini tidak lagi terasa sepi."
+        },
+        {
+          title: "Catatan Penjaga Menara Bintang",
+          author: "Keii Original • Fantasi",
+          content: "Di puncak bukit yang selalu diselimuti kabut perak, berdiri sebuah menara tua dengan lentera biru yang tidak pernah padam. Tugas Arga sederhana: mencatat setiap bintang jatuh yang melintas sebelum fajar tiba.\n\nNamun malam itu, satu cahaya jatuh tepat di halaman menara—bukan sebagai batu langit, melainkan sebuah kompas kuningan yang jarumnya terus berputar menunjuk ke arah hutan terlarang di sebelah utara.\n\n\"Akhirnya ada yang menemukan kompas itu,\" suara lembut terdengar dari balik bayangan pilar batu. Seorang gadis berjubah gelap melangkah keluar sambil menatap Arga dengan mata penuh harap."
+        }
+      ];
+
+      function getSavedStories() {
+        try {
+          return JSON.parse(localStorage.getItem("keii_saved_novels") || "[]");
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function openInReader(title, meta, content) {
+        document.getElementById("readerBookTitle").textContent = title;
+        document.getElementById("readerBookMeta").textContent = meta;
+        document.getElementById("fullReaderPaper").textContent = content;
+        switchTab("reader");
+      }
+
+      function renderLocalLibrary() {
+        const wrap = document.getElementById("localLibraryList");
+        wrap.innerHTML = "";
+        const all = [...getSavedStories(), ...BUILTIN_STORIES];
+        all.forEach((book) => {
           const div = document.createElement("div");
           div.className = "novel-item";
-          div.innerHTML = `
-            <div class="novel-item-title">${b.title}</div>
-            <div class="novel-item-meta">${author} • Klik untuk baca ringkasan & link teks</div>
-          `;
-          div.addEventListener("click", () => {
-            const summary = (b.summaries && b.summaries[0]) || "Sinopsis tidak tersedia.";
-            openInReader(
-              b.title,
-              author,
-              `Sinopsis:
-${summary}
-
-Link Teks Lengkap (Project Gutenberg):
-${txtUrl || "Tidak tersedia"}`
-            );
-          });
-          list.appendChild(div);
+          const tEl = document.createElement("div");
+          tEl.className = "novel-item-title";
+          tEl.textContent = book.title;
+          const mEl = document.createElement("div");
+          mEl.className = "novel-item-meta";
+          mEl.textContent = book.author;
+          div.appendChild(tEl);
+          div.appendChild(mEl);
+          div.addEventListener("click", () => openInReader(book.title, book.author, book.content));
+          wrap.appendChild(div);
         });
-      } catch (e) {
-        list.innerHTML = '<div class="status-pill">Gagal memuat katalog Gutendex.</div>';
       }
-    });
+      renderLocalLibrary();
+
+      document.getElementById("saveToLibBtn").addEventListener("click", () => {
+        if (!storyParts.length) {
+          alert("Belum ada cerita AI untuk disimpan!");
+          return;
+        }
+        const title = prompt("Beri judul untuk cerita ini:", "Cerita AI (" + storyParts.length + " Bagian)");
+        if (!title) return;
+        const saved = getSavedStories();
+        saved.unshift({
+          title: title,
+          author: "AI Story • " + storyParts.length + " Bagian",
+          content: storyParts.map((p, i) => "[Bagian " + (i + 1) + "]\n" + p).join("\n\n---\n\n")
+        });
+        localStorage.setItem("keii_saved_novels", JSON.stringify(saved));
+        renderLocalLibrary();
+        alert("Cerita berhasil disimpan ke Koleksi Cerita Utuh!");
+      });
+
+      document.getElementById("searchGutendexBtn").addEventListener("click", async () => {
+        const q = document.getElementById("gutendexQuery").value.trim() || "romance";
+        const list = document.getElementById("gutendexList");
+        list.innerHTML = "<div class=\"status-pill\">⏳ Mencari di Gutendex...</div>";
+        try {
+          const res = await fetch("https://gutendex.com/books/?search=" + encodeURIComponent(q));
+          const data = await res.json();
+          list.innerHTML = "";
+          (data.results || []).slice(0, 8).forEach((b) => {
+            const author = (b.authors && b.authors[0] && b.authors[0].name) || "Unknown Author";
+            const txtUrl = b.formats && (b.formats["text/plain; charset=utf-8"] || b.formats["text/plain"]);
+            const div = document.createElement("div");
+            div.className = "novel-item";
+            const tEl = document.createElement("div");
+            tEl.className = "novel-item-title";
+            tEl.textContent = b.title;
+            const mEl = document.createElement("div");
+            mEl.className = "novel-item-meta";
+            mEl.textContent = author + " • Klik untuk baca ringkasan & link teks";
+            div.appendChild(tEl);
+            div.appendChild(mEl);
+            div.addEventListener("click", () => {
+              const summary = (b.summaries && b.summaries[0]) || "Sinopsis tidak tersedia.";
+              openInReader(
+                b.title,
+                author,
+                "Sinopsis:\n" + summary + "\n\nLink Teks Lengkap (Project Gutenberg):\n" + (txtUrl || "Tidak tersedia")
+              );
+            });
+            list.appendChild(div);
+          });
+        } catch (e) {
+          list.innerHTML = "<div class=\"status-pill\">Gagal memuat katalog Gutendex.</div>";
+        }
+      });
+    })();
   </script>
 </body>
 </html>
