@@ -2207,29 +2207,42 @@
         setButtonLoading(btn, true, "Mencari Data...", "Cek Data Profil");
         resultArea.innerHTML = renderLoadingHTML(
           "Melacak Data Akun (" + platform.toUpperCase() + ")",
-          "Sedang mengambil informasi profil dari server BetaBotz..."
+          "Mengambil data via GET " + url.replace(BTZ_CONFIG.apikey, "VIP-***") + "..."
         );
 
         try {
           const res = await fetch(url);
           const json = await res.json();
-          const r = json?.result || json?.data || json;
-
-          if (!r || json?.status === false) {
-            throw new Error(json?.message || "Akun tidak ditemukan.");
+          let r = json?.result || json?.data || json;
+          if (r && typeof r === "object" && r.userInfo) {
+            r = {
+              ...(r.userInfo.user || {}),
+              ...(r.userInfo.stats || {})
+            };
           }
 
-          const avatar = r.avatar || r.profilePic || r.photo || r.image || r.avatarLarger || "";
-          const displayName = r.nickname || r.fullName || r.name || r.username || r.userName || "Profil Ditemukan";
-          const subHandle = r.username ? "@" + r.username : r.id ? "ID: " + r.id : "";
+          if (!res.ok || !r || json?.status === false) {
+            throw new Error(json?.message || ("HTTP " + res.status));
+          }
+
+          const avatar =
+            r.avatar || r.avatarThumb || r.avatarMedium || r.avatarLarger ||
+            r.profilePic || r.photo || r.image || "";
+          const displayName =
+            r.nickname || r.nickName || r.fullName || r.name ||
+            r.username || r.userName || r.uniqueId || "Profil Ditemukan";
+          const handleRaw = r.username || r.userName || r.uniqueId || "";
+          const subHandle = handleRaw
+            ? "@" + String(handleRaw).replace(/^@+/, "")
+            : r.id ? "ID: " + r.id : "";
 
           let rowsHtml = "";
           Object.keys(r).forEach((key) => {
             const val = r[key];
-            if (val !== null && val !== "" && typeof val !== "object" && !String(val).startsWith("http")) {
+            if (val !== null && val !== undefined && val !== "" && typeof val !== "object" && !String(val).startsWith("http")) {
               rowsHtml +=
                 '<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--border);font-size:0.78rem;">' +
-                  '<span style="color:var(--text-muted);text-transform:capitalize;">' + key.replace(/_/g, " ") + '</span>' +
+                  '<span style="color:var(--text-muted);text-transform:capitalize;">' + key.replace(/([A-Z])/g, " $1").replace(/_/g, " ") + '</span>' +
                   '<strong style="text-align:right;word-break:break-word;">' + String(val) + '</strong>' +
                 '</div>';
             }
