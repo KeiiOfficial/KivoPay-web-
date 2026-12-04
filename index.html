@@ -571,14 +571,36 @@
       margin-bottom: 10px;
     }
 
+    #mainToolGroupChips {
+      flex-wrap: wrap;
+      overflow-x: visible;
+    }
+
     .chat-bubble {
       max-width: 86%;
       padding: 10px 13px;
       border-radius: 15px;
       font-size: 0.83rem;
       line-height: 1.5;
-      white-space: pre-wrap;
+      white-space: normal;
       word-break: break-word;
+    }
+
+    .chat-bubble-body {
+      white-space: pre-wrap;
+    }
+
+    .ai-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .ai-input-row .input {
+      flex: 1 1 180px;
+      margin-bottom: 0;
     }
 
     .chat-bubble.user {
@@ -1529,12 +1551,12 @@
           <div class="chat-box-stream" id="aiChatStream">
             <div class="chat-bubble bot">
               <div class="chat-meta">BetaBotz AI</div>
-              Halo! Pilih mode AI di atas lalu kirim pertanyaan atau obrolanmu.
+              <div class="chat-bubble-body">Halo! Pilih mode AI di atas lalu kirim pertanyaan atau obrolanmu.</div>
             </div>
           </div>
 
-          <div class="row-flex">
-            <input type="text" id="aiPromptInput" class="input" style="margin-bottom:0;flex:1;" placeholder="Tulis pesan untuk AI..." />
+          <div class="ai-input-row">
+            <input type="text" id="aiPromptInput" class="input" placeholder="Tulis pesan untuk AI..." />
             <button type="button" class="btn btn-primary" id="aiSendBtn">Kirim</button>
             <button type="button" class="btn" id="aiClearBtn">Reset</button>
           </div>
@@ -2030,16 +2052,41 @@
         div.className = "chat-bubble " + (isUser ? "user" : "bot");
         div.innerHTML =
           '<div class="chat-meta">' + senderLabel + '</div>' +
-          '<div></div>';
-        div.querySelector("div:last-child").textContent = text;
+          '<div class="chat-bubble-body"></div>';
+        div.querySelector(".chat-bubble-body").textContent = text;
         aiChatStream.appendChild(div);
         aiChatStream.scrollTop = aiChatStream.scrollHeight;
       }
 
       document.getElementById("aiClearBtn").addEventListener("click", () => {
         aiChatStream.innerHTML =
-          '<div class="chat-bubble bot"><div class="chat-meta">BetaBotz AI</div>Riwayat chat dibersihkan. Silakan mulai obrolan baru!</div>';
+          '<div class="chat-bubble bot"><div class="chat-meta">BetaBotz AI</div><div class="chat-bubble-body">Riwayat chat dibersihkan. Silakan mulai obrolan baru!</div></div>';
       });
+
+      async function requestWithPostFallbackGet(path, postBody, getParams) {
+        try {
+          const resPost = await fetch(BTZ_CONFIG.baseUrl + path, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(postBody)
+          });
+          if (resPost.ok) {
+            const dataPost = await resPost.json();
+            if (dataPost && (dataPost.status !== false || dataPost.result || dataPost.data)) {
+              return dataPost;
+            }
+          }
+        } catch (e) {
+          // Lanjut fallback ke GET
+        }
+        const qs = new URLSearchParams(getParams).toString();
+        const resGet = await fetch(BTZ_CONFIG.baseUrl + path + "?" + qs);
+        const dataGet = await resGet.json();
+        if (!resGet.ok || dataGet?.status === false) {
+          throw new Error(dataGet?.message || "HTTP " + resGet.status);
+        }
+        return dataGet;
+      }
 
       async function sendAiMessage() {
         const mode = aiModeSelect.value;
@@ -2063,74 +2110,39 @@
 
           if (mode === "c-ai") {
             const charName = document.getElementById("aiCharInput").value.trim() || "Kirito";
-            // Coba POST dulu, fallback ke GET
-            try {
-              const resPost = await fetch(BTZ_CONFIG.baseUrl + "/api/search/c-ai", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                  apikey: BTZ_CONFIG.apikey,
-                  char: charName,
-                  prompt: prompt
-                })
-              });
-              json = await resPost.json();
-            } catch (e) {
-              const getUrl =
-                BTZ_CONFIG.baseUrl +
-                "/api/search/c-ai?apikey=" +
-                encodeURIComponent(BTZ_CONFIG.apikey) +
-                "&char=" +
-                encodeURIComponent(charName) +
-                "&prompt=" +
-                encodeURIComponent(prompt);
-              const resGet = await fetch(getUrl);
-              json = await resGet.json();
-            }
+            json = await requestWithPostFallbackGet(
+              "/api/search/c-ai",
+              { apikey: BTZ_CONFIG.apikey, char: charName, prompt: prompt },
+              { apikey: BTZ_CONFIG.apikey, char: charName, prompt: prompt }
+            );
             const reply = json?.result || json?.message || json?.data || "Tidak ada balasan dari karakter.";
             appendChatBubble("C-AI • " + charName, typeof reply === "string" ? reply : JSON.stringify(reply), false);
           } else if (mode === "openai-chat") {
-            try {
-              const resPost = await fetch(BTZ_CONFIG.baseUrl + "/api/search/openai-chat", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                  apikey: BTZ_CONFIG.apikey,
-                  text: prompt
-                })
-              });
-              json = await resPost.json();
-            } catch (e) {
-              const getUrl =
-                BTZ_CONFIG.baseUrl +
-                "/api/search/openai-chat?apikey=" +
-                encodeURIComponent(BTZ_CONFIG.apikey) +
-                "&text=" +
-                encodeURIComponent(prompt);
-              const resGet = await fetch(getUrl);
-              json = await resGet.json();
-            }
+            json = await requestWithPostFallbackGet(
+              "/api/search/openai-chat",
+              { apikey: BTZ_CONFIG.apikey, text: prompt },
+              { apikey: BTZ_CONFIG.apikey, text: prompt }
+            );
             const reply = json?.result || json?.message || json?.data || "Tidak ada balasan.";
             appendChatBubble("OpenAI Chat", typeof reply === "string" ? reply : JSON.stringify(reply), false);
           } else if (mode === "openai-custom") {
             const sysPrompt =
               document.getElementById("aiSystemInput").value.trim() ||
               "Kamu adalah asisten cerdas buatan keii official.";
-            const resPost = await fetch(BTZ_CONFIG.baseUrl + "/api/search/openai-custom", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                apikey: BTZ_CONFIG.apikey,
-                text: prompt,
-                prompt: sysPrompt
-              })
-            });
-            json = await resPost.json();
+            json = await requestWithPostFallbackGet(
+              "/api/search/openai-custom",
+              { apikey: BTZ_CONFIG.apikey, text: prompt, prompt: sysPrompt },
+              { apikey: BTZ_CONFIG.apikey, text: prompt, prompt: sysPrompt }
+            );
             const reply = json?.result || json?.message || json?.data || "Tidak ada balasan.";
             appendChatBubble("OpenAI Custom", typeof reply === "string" ? reply : JSON.stringify(reply), false);
           }
         } catch (err) {
-          appendChatBubble("Sistem", "Gagal terhubung ke server AI. Coba kirim ulang.", false);
+          appendChatBubble(
+            "Sistem",
+            "Gagal terhubung ke server AI (" + (err?.message || "Network/CORS Error") + "). Coba kirim ulang.",
+            false
+          );
         } finally {
           loadingBanner.innerHTML = "";
           setButtonLoading(sendBtn, false, "", "Kirim");
