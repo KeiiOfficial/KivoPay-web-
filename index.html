@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Keii Novel Hub v6 • Studio Edit, Global Search & Backup Restore</title>
+  <title>Keii Novel Hub v7 • Menu Garis Tiga & Tools Downloader Terpisah</title>
   <style>
     :root {
       --bg-main: #090712;
@@ -116,7 +116,41 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
+    }
+
+    /* TOMBOL GARIS TIGA DI SEBELAH KIRI LOGO K */
+    .hamburger-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.12s ease;
+      flex-shrink: 0;
+    }
+
+    .hamburger-btn:hover {
+      border-color: var(--accent-2);
+    }
+
+    .hamburger-btn:active {
+      transform: scale(0.95);
+    }
+
+    .hamburger-btn span {
+      display: block;
+      width: 17px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--text-main);
     }
 
     .brand-logo {
@@ -130,6 +164,7 @@
       font-weight: 900;
       font-size: 1rem;
       box-shadow: 0 6px 16px var(--glow);
+      flex-shrink: 0;
     }
 
     .brand-title {
@@ -145,6 +180,105 @@
     .brand-sub {
       font-size: 0.72rem;
       color: var(--text-muted);
+    }
+
+    /* SIDEBAR DRAWER MENU GARIS TIGA */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 3, 12, 0.7);
+      backdrop-filter: blur(4px);
+      z-index: 140;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 280px;
+      max-width: 82vw;
+      background: var(--bg-card);
+      border-right: 1px solid var(--border);
+      z-index: 150;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform: translateX(-105%);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 16px 0 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .side-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .drawer-section-lbl {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      margin: 10px 6px 6px;
+    }
+
+    .drawer-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 13px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      margin-bottom: 5px;
+      transition: all 0.16s ease;
+    }
+
+    .drawer-item:hover {
+      background: var(--bg-soft);
+      border-color: var(--border);
+    }
+
+    .drawer-item.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      box-shadow: 0 6px 16px var(--glow);
+    }
+
+    .drawer-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      display: grid;
+      place-items: center;
+      font-size: 0.78rem;
+      font-weight: 900;
+      flex-shrink: 0;
     }
 
     .row-flex {
@@ -164,6 +298,10 @@
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.12s ease, opacity 0.15s ease, border-color 0.15s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .btn:active {
@@ -269,7 +407,6 @@
       font-weight: 600;
     }
 
-    /* Filter Pills for Global Search */
     .filter-chips {
       display: flex;
       gap: 6px;
@@ -526,7 +663,6 @@
       overflow: hidden;
     }
 
-    /* Mini Read Progress Bar inside Novel Card */
     .mini-progress-wrap {
       display: flex;
       align-items: center;
@@ -691,13 +827,37 @@
       margin-bottom: 10px;
     }
 
-    /* Inline Edit Panel */
     .edit-box {
       margin-top: 10px;
       padding: 12px;
       border-radius: 14px;
       background: var(--bg-card);
       border: 1px solid var(--accent);
+    }
+
+    /* HALAMAN TOOLS DOWNLOADER TERPISAH */
+    .tools-result-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+    }
+
+    .tools-media-preview {
+      width: 100%;
+      max-height: 320px;
+      border-radius: 12px;
+      background: #000;
+      margin-bottom: 10px;
+      object-fit: contain;
+    }
+
+    .tools-dl-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 10px;
     }
 
     /* Developer Credit Footer */
@@ -824,7 +984,6 @@
       color: var(--text-muted);
     }
 
-    /* Toast Notification */
     .toast {
       position: fixed;
       bottom: 18px;
@@ -841,7 +1000,7 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 120;
+      z-index: 160;
       white-space: nowrap;
     }
 
@@ -862,13 +1021,65 @@
 
   <div class="toast" id="toastMsg">Tersimpan!</div>
 
+  <!-- SIDEBAR MENU GARIS TIGA -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="side-drawer" id="sideDrawer">
+    <div>
+      <div class="drawer-header">
+        <div class="brand">
+          <div class="brand-logo" style="width:32px;height:32px;font-size:0.9rem;">K</div>
+          <div>
+            <div class="brand-title" style="font-size:0.92rem;">Keii <span>Portal</span></div>
+            <div class="brand-sub">Navigasi Halaman Terpisah</div>
+          </div>
+        </div>
+        <button type="button" class="btn" id="closeDrawerBtn" style="padding:6px 10px;">✕</button>
+      </div>
+
+      <div class="drawer-section-lbl">Halaman Utama Novel</div>
+      <button type="button" class="drawer-item active" data-drawer-page="novel-home">
+        <span class="drawer-icon">N</span>
+        <span>Beranda Kategori Novel</span>
+      </button>
+      <button type="button" class="drawer-item" data-drawer-page="novel-studio">
+        <span class="drawer-icon">+</span>
+        <span>Studio Tulis Novel</span>
+      </button>
+
+      <div class="drawer-section-lbl">Halaman Tools (Love Hub API)</div>
+      <button type="button" class="drawer-item" data-drawer-page="tool-tiktok">
+        <span class="drawer-icon">TT</span>
+        <span>TikTok Downloader (No WM)</span>
+      </button>
+      <button type="button" class="drawer-item" data-drawer-page="tool-capcut">
+        <span class="drawer-icon">CC</span>
+        <span>CapCut & Douyin Downloader</span>
+      </button>
+      <button type="button" class="drawer-item" data-drawer-page="tool-stalk">
+        <span class="drawer-icon">ST</span>
+        <span>TikTok Profile Stalker</span>
+      </button>
+    </div>
+
+    <div style="padding-top:12px;border-top:1px solid var(--border);font-size:0.72rem;color:var(--text-muted);">
+      Powered by <strong>keii official</strong><br />
+      API: api.siputzx.my.id
+    </div>
+  </aside>
+
   <div class="container">
     <div class="card topbar">
       <div class="brand">
+        <!-- GARIS TIGA DI SEBELAH KIRI (BELAKANG) LOGO K -->
+        <button type="button" class="hamburger-btn" id="openDrawerBtn" aria-label="Buka Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
         <div class="brand-logo">K</div>
         <div>
           <div class="brand-title">Keii <span>Novel Hub</span></div>
-          <div class="brand-sub">Visual Library & Studio Upload</div>
+          <div class="brand-sub" id="topbarSubLabel">Visual Library & Studio Upload</div>
         </div>
       </div>
       <div class="row-flex">
@@ -878,12 +1089,13 @@
       </div>
     </div>
 
-    <div class="main-nav">
+    <!-- NAVIGASI NOVEL (HANYA MUNCUL DI HALAMAN NOVEL) -->
+    <div class="main-nav" id="novelMainNav">
       <button type="button" class="nav-pill active" id="navHomeBtn">Beranda Kategori</button>
       <button type="button" class="nav-pill" id="navStudioBtn">Tulis Novel Sendiri</button>
     </div>
 
-    <!-- BERANDA KATEGORI + PENCARIAN LINTAS GENRE -->
+    <!-- 1. BERANDA KATEGORI NOVEL -->
     <div id="homeCategoriesView">
       <div class="card">
         <div class="stats-bar">
@@ -910,7 +1122,6 @@
           <button type="button" class="chip" data-gfilter="CUSTOM">Karya Buatanmu</button>
         </div>
 
-        <!-- Hasil Pencarian Global (Muncul saat user mengetik atau memilih filter status) -->
         <div id="globalSearchResultsBox" class="hidden" style="margin-bottom:14px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
             <span style="font-size:0.86rem;font-weight:800;color:var(--accent-2);" id="globalResultLabel">Hasil Pencarian</span>
@@ -927,7 +1138,7 @@
       </div>
     </div>
 
-    <!-- RUANG RAK KATEGORI -->
+    <!-- 2. RUANG RAK KATEGORI NOVEL -->
     <div id="categoryRoomView" class="hidden">
       <div class="card">
         <div class="room-hero">
@@ -952,7 +1163,7 @@
       </div>
     </div>
 
-    <!-- READER BACA NOVEL -->
+    <!-- 3. READER BACA NOVEL -->
     <div id="readerView" class="hidden">
       <div class="card">
         <div class="reader-header">
@@ -992,7 +1203,7 @@
       </div>
     </div>
 
-    <!-- STUDIO TULIS, EDIT, BACKUP & RESTORE -->
+    <!-- 4. STUDIO TULIS NOVEL -->
     <div id="studioView" class="hidden">
       <div class="card" style="margin-bottom:12px;">
         <div class="stats-bar" style="margin-bottom:12px;">
@@ -1078,6 +1289,58 @@
       </div>
     </div>
 
+    <!-- 5. HALAMAN TERPISAH: TOOLS DOWNLOADER (TIKTOK / CAPCUT / DOUYIN / STALK) -->
+    <div id="toolsPageView" class="hidden">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+          <button type="button" class="btn" id="backFromToolsToNovelBtn">← Kembali ke Novel</button>
+          <span class="badge">Love Hub API</span>
+        </div>
+
+        <div class="filter-chips" style="margin-bottom:14px;">
+          <button type="button" class="chip active" data-tool-tab="tiktok">TikTok Downloader</button>
+          <button type="button" class="chip" data-tool-tab="capcut">CapCut & Douyin</button>
+          <button type="button" class="chip" data-tool-tab="stalk">TikTok Stalker</button>
+        </div>
+
+        <!-- SUB-HALAMAN A: TIKTOK DOWNLOADER -->
+        <div id="toolTabTiktok">
+          <div style="font-size:1.06rem;font-weight:800;margin-bottom:4px;">TikTok Video & Audio Downloader</div>
+          <div style="font-size:0.79rem;color:var(--text-muted);margin-bottom:12px;">Unduh video TikTok tanpa watermark (HD / SD) dan audio MP3 langsung via endpoint Love Hub.</div>
+
+          <input type="url" id="ttUrlInput" class="input" placeholder="Tempel link video TikTok (https://vt.tiktok.com/... atau https://www.tiktok.com/...)" />
+          <div class="row-flex">
+            <button type="button" class="btn btn-primary" id="ttFetchBtn" style="flex:1;">Ambil Video TikTok</button>
+            <button type="button" class="btn" id="ttPasteBtn">Tempel Link</button>
+          </div>
+          <div id="ttResultArea"></div>
+        </div>
+
+        <!-- SUB-HALAMAN B: CAPCUT & DOUYIN DOWNLOADER -->
+        <div id="toolTabCapcut" class="hidden">
+          <div style="font-size:1.06rem;font-weight:800;margin-bottom:4px;">CapCut Template & Douyin Downloader</div>
+          <div style="font-size:0.79rem;color:var(--text-muted);margin-bottom:12px;">Otomatis mendeteksi tautan CapCut atau Douyin dan mengambil video bersih tanpa watermark.</div>
+
+          <input type="url" id="ccUrlInput" class="input" placeholder="Tempel link CapCut (capcut.com/t/...) atau Douyin (v.douyin.com/...)" />
+          <div class="row-flex">
+            <button type="button" class="btn btn-primary" id="ccFetchBtn" style="flex:1;">Proses Link Media</button>
+            <button type="button" class="btn" id="ccPasteBtn">Tempel Link</button>
+          </div>
+          <div id="ccResultArea"></div>
+        </div>
+
+        <!-- SUB-HALAMAN C: TIKTOK PROFILE STALKER -->
+        <div id="toolTabStalk" class="hidden">
+          <div style="font-size:1.06rem;font-weight:800;margin-bottom:4px;">TikTok Profile Stalker</div>
+          <div style="font-size:0.79rem;color:var(--text-muted);margin-bottom:12px;">Cek statistik akun TikTok (Followers, Following, Likes, Bio, dan Avatar) tanpa login.</div>
+
+          <input type="text" id="stalkUserInput" class="input" placeholder="Masukkan username TikTok (tanpa atau dengan @)..." />
+          <button type="button" class="btn btn-primary btn-full" id="stalkFetchBtn">Cek Profil TikTok</button>
+          <div id="stalkResultArea"></div>
+        </div>
+      </div>
+    </div>
+
     <!-- KREDIT & PROFIL PENGEMBANG -->
     <footer class="dev-credit-card">
       <div class="dev-credit-glow"></div>
@@ -1089,20 +1352,20 @@
               <span class="dev-name">keii official</span>
               <span class="dev-verified">CREATOR & DEV</span>
             </div>
-            <div class="dev-role">Lead Developer • Keii Novel Hub</div>
+            <div class="dev-role">Lead Developer • Keii Novel Hub & Love Hub</div>
           </div>
         </div>
-        <span class="dev-version-pill">v6.0 Studio+</span>
+        <span class="dev-version-pill">v7.0 Multi-Page</span>
       </div>
 
       <p class="dev-bio">
-        Platform baca & studio menulis novel digital dengan sistem ruang kategori, pencarian lintas genre, editor bab langsung, backup & restore JSON, serta mode baca nyaman (Dark, Light, Sepia).
+        Platform baca & studio menulis novel digital dengan menu garis tiga terintegrasi untuk Tools Downloader (TikTok, CapCut, Douyin, Stalker) di halaman terpisah.
       </p>
 
       <div class="dev-tags">
-        <span class="dev-tag">Global Search & Filter</span>
-        <span class="dev-tag">Chapter Editor</span>
-        <span class="dev-tag">JSON Backup & Restore</span>
+        <span class="dev-tag">Drawer Menu</span>
+        <span class="dev-tag">Love Hub Downloader</span>
+        <span class="dev-tag">Novel Studio</span>
       </div>
 
       <div class="dev-bottom">
@@ -1129,152 +1392,47 @@
       const CATEGORY_ARTWORKS = {
         "Fantasi": svgToDataUri(
           '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380">' +
-            '<defs>' +
-              '<linearGradient id="skyF" x1="0" y1="0" x2="1" y2="1">' +
-                '<stop offset="0%" stop-color="#170b3b"/>' +
-                '<stop offset="50%" stop-color="#4c1d95"/>' +
-                '<stop offset="100%" stop-color="#1e3a8a"/>' +
-              '</linearGradient>' +
-              '<radialGradient id="moonF" cx="76%" cy="28%" r="34%">' +
-                '<stop offset="0%" stop-color="#fef08a" stop-opacity="0.95"/>' +
-                '<stop offset="45%" stop-color="#c084fc" stop-opacity="0.45"/>' +
-                '<stop offset="100%" stop-color="#4c1d95" stop-opacity="0"/>' +
-              '</radialGradient>' +
-            '</defs>' +
+            '<defs><linearGradient id="skyF" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#170b3b"/><stop offset="50%" stop-color="#4c1d95"/><stop offset="100%" stop-color="#1e3a8a"/></linearGradient></defs>' +
             '<rect width="640" height="380" fill="url(#skyF)"/>' +
-            '<circle cx="485" cy="105" r="130" fill="url(#moonF)"/>' +
             '<circle cx="485" cy="105" r="42" fill="#fef9c3" opacity="0.9"/>' +
-            '<circle cx="468" cy="95" r="36" fill="#3b1678"/>' +
-            '<circle cx="110" cy="60" r="2.2" fill="#fff" opacity="0.8"/>' +
-            '<circle cx="210" cy="45" r="1.8" fill="#fff" opacity="0.7"/>' +
-            '<circle cx="310" cy="80" r="2.5" fill="#e9d5ff" opacity="0.9"/>' +
-            '<circle cx="570" cy="55" r="2" fill="#fff" opacity="0.8"/>' +
             '<path d="M0 265 L120 175 L235 250 L360 155 L490 245 L640 165 L640 380 L0 380 Z" fill="#130a2e" opacity="0.7"/>' +
-            '<path d="M350 280 L350 185 L368 150 L386 185 L386 280 Z" fill="#0c0620"/>' +
             '<path d="M405 280 L405 140 L430 95 L455 140 L455 280 Z" fill="#090418"/>' +
-            '<path d="M472 280 L472 175 L492 138 L512 175 L512 280 Z" fill="#0c0620"/>' +
-            '<rect x="335" y="215" width="190" height="75" fill="#090418"/>' +
-            '<circle cx="430" cy="155" r="6" fill="#fde047"/>' +
-            '<circle cx="368" cy="198" r="4" fill="#c084fc"/>' +
-            '<circle cx="492" cy="192" r="4" fill="#38bdf8"/>' +
-            '<g transform="translate(150,155) rotate(-28)">' +
-              '<polygon points="0,-75 8,35 -8,35" fill="#e0f2fe"/>' +
-              '<rect x="-24" y="35" width="48" height="7" rx="3" fill="#facc15"/>' +
-              '<rect x="-4" y="42" width="8" height="26" rx="2" fill="#7c3aed"/>' +
-            '</g>' +
             '<path d="M0 300 Q180 255 360 305 T640 280 L640 380 L0 380 Z" fill="#070412"/>' +
           '</svg>'
         ),
         "Romantis": svgToDataUri(
           '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380">' +
-            '<defs>' +
-              '<linearGradient id="skyR" x1="0" y1="0" x2="1" y2="1">' +
-                '<stop offset="0%" stop-color="#3b0764"/>' +
-                '<stop offset="48%" stop-color="#be185d"/>' +
-                '<stop offset="100%" stop-color="#f97316"/>' +
-              '</linearGradient>' +
-              '<radialGradient id="sunR" cx="52%" cy="48%" r="48%">' +
-                '<stop offset="0%" stop-color="#fde68a" stop-opacity="0.95"/>' +
-                '<stop offset="55%" stop-color="#fb7185" stop-opacity="0.4"/>' +
-                '<stop offset="100%" stop-color="#831843" stop-opacity="0"/>' +
-              '</radialGradient>' +
-            '</defs>' +
+            '<defs><linearGradient id="skyR" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3b0764"/><stop offset="48%" stop-color="#be185d"/><stop offset="100%" stop-color="#f97316"/></linearGradient></defs>' +
             '<rect width="640" height="380" fill="url(#skyR)"/>' +
-            '<circle cx="335" cy="180" r="165" fill="url(#sunR)"/>' +
             '<circle cx="335" cy="175" r="54" fill="#fef3c7" opacity="0.88"/>' +
-            '<ellipse cx="140" cy="85" rx="9" ry="5" transform="rotate(25 140 85)" fill="#fbcfe8" opacity="0.85"/>' +
-            '<ellipse cx="220" cy="115" rx="7" ry="4" transform="rotate(-20 220 115)" fill="#fce7f3" opacity="0.75"/>' +
-            '<ellipse cx="470" cy="75" rx="10" ry="5" transform="rotate(35 470 75)" fill="#fbcfe8" opacity="0.85"/>' +
-            '<ellipse cx="530" cy="135" rx="8" ry="4" transform="rotate(-15 530 135)" fill="#fed7aa" opacity="0.8"/>' +
-            '<path d="M0 245 Q170 215 320 242 T640 225 L640 380 L0 380 Z" fill="#4c0519" opacity="0.65"/>' +
             '<path d="M0 285 Q220 240 440 285 T640 265 L640 380 L0 380 Z" fill="#1f0718"/>' +
-            '<path d="M485 275 Q492 215 470 175 M488 220 Q518 195 540 180 M482 205 Q455 185 435 175" stroke="#1f0718" stroke-width="8" fill="none" stroke-linecap="round"/>' +
             '<circle cx="470" cy="160" r="46" fill="#f472b6" opacity="0.55"/>' +
-            '<circle cx="520" cy="168" r="38" fill="#fb7185" opacity="0.5"/>' +
-            '<circle cx="435" cy="168" r="34" fill="#f9a8d4" opacity="0.5"/>' +
           '</svg>'
         ),
         "Misteri": svgToDataUri(
           '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380">' +
-            '<defs>' +
-              '<linearGradient id="skyM" x1="0" y1="0" x2="0" y2="1">' +
-                '<stop offset="0%" stop-color="#050816"/>' +
-                '<stop offset="55%" stop-color="#1e1b4b"/>' +
-                '<stop offset="100%" stop-color="#0f172a"/>' +
-              '</linearGradient>' +
-              '<radialGradient id="beamM" cx="50%" cy="32%" r="48%">' +
-                '<stop offset="0%" stop-color="#818cf8" stop-opacity="0.55"/>' +
-                '<stop offset="60%" stop-color="#312e81" stop-opacity="0.2"/>' +
-                '<stop offset="100%" stop-color="#050816" stop-opacity="0"/>' +
-              '</radialGradient>' +
-            '</defs>' +
+            '<defs><linearGradient id="skyM" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#050816"/><stop offset="55%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs>' +
             '<rect width="640" height="380" fill="url(#skyM)"/>' +
-            '<circle cx="320" cy="130" r="185" fill="url(#beamM)"/>' +
             '<circle cx="320" cy="132" r="68" fill="none" stroke="#a5b4fc" stroke-width="2.5" opacity="0.65"/>' +
-            '<circle cx="320" cy="132" r="54" fill="none" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.8"/>' +
             '<line x1="320" y1="132" x2="320" y2="86" stroke="#e0e7ff" stroke-width="3" stroke-linecap="round"/>' +
-            '<line x1="320" y1="132" x2="352" y2="146" stroke="#c7d2fe" stroke-width="2.5" stroke-linecap="round"/>' +
-            '<circle cx="320" cy="132" r="5" fill="#fde047"/>' +
-            '<polygon points="70,295 95,180 120,295" fill="#090d1f"/>' +
-            '<polygon points="115,295 148,155 180,295" fill="#060917"/>' +
-            '<polygon points="465,295 498,160 530,295" fill="#060917"/>' +
-            '<polygon points="518,295 548,185 578,295" fill="#090d1f"/>' +
             '<rect x="0" y="275" width="640" height="105" fill="#040610"/>' +
-            '<ellipse cx="320" cy="275" rx="280" ry="24" fill="#6366f1" opacity="0.16"/>' +
           '</svg>'
         ),
         "Sci-Fi": svgToDataUri(
           '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380">' +
-            '<defs>' +
-              '<linearGradient id="skyS" x1="0" y1="0" x2="1" y2="1">' +
-                '<stop offset="0%" stop-color="#030712"/>' +
-                '<stop offset="55%" stop-color="#0c4a6e"/>' +
-                '<stop offset="100%" stop-color="#4c1d95"/>' +
-              '</linearGradient>' +
-              '<linearGradient id="planetS" x1="0" y1="0" x2="1" y2="1">' +
-                '<stop offset="0%" stop-color="#38bdf8"/>' +
-                '<stop offset="60%" stop-color="#1d4ed8"/>' +
-                '<stop offset="100%" stop-color="#090d16"/>' +
-              '</linearGradient>' +
-            '</defs>' +
+            '<defs><linearGradient id="skyS" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#030712"/><stop offset="55%" stop-color="#0c4a6e"/><stop offset="100%" stop-color="#4c1d95"/></linearGradient></defs>' +
             '<rect width="640" height="380" fill="url(#skyS)"/>' +
-            '<circle cx="475" cy="108" r="56" fill="url(#planetS)"/>' +
-            '<ellipse cx="475" cy="112" rx="96" ry="18" transform="rotate(-18 475 112)" fill="none" stroke="#7dd3fc" stroke-width="4" opacity="0.75"/>' +
-            '<circle cx="95" cy="55" r="2" fill="#fff"/>' +
-            '<circle cx="185" cy="85" r="2.2" fill="#38bdf8"/>' +
-            '<circle cx="295" cy="45" r="1.8" fill="#fff"/>' +
-            '<circle cx="370" cy="70" r="2" fill="#e879f9"/>' +
-            '<rect x="45" y="175" width="48" height="165" fill="#081226"/>' +
+            '<circle cx="475" cy="108" r="56" fill="#38bdf8" opacity="0.8"/>' +
             '<rect x="105" y="135" width="58" height="205" fill="#0b1936"/>' +
-            '<rect x="175" y="160" width="46" height="180" fill="#081226"/>' +
             '<rect x="235" y="110" width="64" height="230" fill="#0f2147"/>' +
-            '<rect x="315" y="150" width="52" height="190" fill="#081226"/>' +
-            '<rect x="380" y="170" width="60" height="170" fill="#0b1936"/>' +
-            '<line x1="115" y1="155" x2="152" y2="155" stroke="#22d3ee" stroke-width="3"/>' +
-            '<line x1="248" y1="135" x2="286" y2="135" stroke="#f472b6" stroke-width="3"/>' +
-            '<line x1="248" y1="152" x2="286" y2="152" stroke="#38bdf8" stroke-width="3"/>' +
-            '<line x1="0" y1="305" x2="640" y2="305" stroke="#22d3ee" stroke-width="2" opacity="0.7"/>' +
             '<rect x="0" y="305" width="640" height="75" fill="#040814"/>' +
           '</svg>'
         ),
         "Karya Sendiri": svgToDataUri(
           '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380">' +
-            '<defs>' +
-              '<linearGradient id="skyK" x1="0" y1="0" x2="1" y2="1">' +
-                '<stop offset="0%" stop-color="#2e1065"/>' +
-                '<stop offset="50%" stop-color="#7e22ce"/>' +
-                '<stop offset="100%" stop-color="#db2777"/>' +
-              '</linearGradient>' +
-            '</defs>' +
+            '<defs><linearGradient id="skyK" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2e1065"/><stop offset="50%" stop-color="#7e22ce"/><stop offset="100%" stop-color="#db2777"/></linearGradient></defs>' +
             '<rect width="640" height="380" fill="url(#skyK)"/>' +
-            '<circle cx="515" cy="95" r="110" fill="#f472b6" opacity="0.22"/>' +
-            '<circle cx="130" cy="290" r="120" fill="#38bdf8" opacity="0.16"/>' +
             '<path d="M220 245 Q270 225 320 248 Q370 225 420 245 L420 165 Q370 145 320 168 Q270 145 220 165 Z" fill="#fdf4ff" opacity="0.92"/>' +
-            '<line x1="320" y1="168" x2="320" y2="248" stroke="#a855f7" stroke-width="2.5"/>' +
-            '<path d="M350 145 L418 78 L432 92 L364 159 L344 165 Z" fill="#fde047"/>' +
-            '<circle cx="445" cy="70" r="3" fill="#fff"/>' +
-            '<circle cx="195" cy="115" r="2.5" fill="#fde047"/>' +
-            '<circle cx="465" cy="150" r="2.5" fill="#fbcfe8"/>' +
           '</svg>'
         )
       };
@@ -1282,25 +1440,9 @@
       function makeArtCover(title, sub, c1, c2, c3) {
         const svg =
           '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">' +
-          '<defs>' +
-            '<linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
-              '<stop offset="0%" stop-color="' + c1 + '"/>' +
-              '<stop offset="55%" stop-color="' + c2 + '"/>' +
-              '<stop offset="100%" stop-color="' + c3 + '"/>' +
-            '</linearGradient>' +
-            '<radialGradient id="orb" cx="75%" cy="28%" r="45%">' +
-              '<stop offset="0%" stop-color="#ffffff" stop-opacity="0.45"/>' +
-              '<stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>' +
-            '</radialGradient>' +
-          '</defs>' +
+          '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + c1 + '"/><stop offset="55%" stop-color="' + c2 + '"/><stop offset="100%" stop-color="' + c3 + '"/></linearGradient></defs>' +
           '<rect width="600" height="400" fill="url(#g)"/>' +
-          '<circle cx="450" cy="110" r="150" fill="url(#orb)"/>' +
-          '<path d="M0 290 Q160 220 320 280 T600 250 L600 400 L0 400 Z" fill="rgba(9,7,18,0.45)"/>' +
           '<path d="M0 330 Q210 270 410 330 T600 305 L600 400 L0 400 Z" fill="rgba(9,7,18,0.72)"/>' +
-          '<circle cx="110" cy="80" r="2.5" fill="#fff" opacity="0.7"/>' +
-          '<circle cx="190" cy="55" r="2" fill="#fff" opacity="0.6"/>' +
-          '<circle cx="290" cy="95" r="3" fill="#fff" opacity="0.8"/>' +
-          '<circle cx="520" cy="65" r="2.5" fill="#fff" opacity="0.75"/>' +
           '<text x="34" y="345" fill="rgba(255,255,255,0.9)" font-family="sans-serif" font-size="22" font-weight="800" letter-spacing="2">' + title.toUpperCase() + '</text>' +
           '<text x="34" y="372" fill="rgba(255,255,255,0.7)" font-family="sans-serif" font-size="14" font-weight="600">' + sub + '</text>' +
           '</svg>';
@@ -1338,66 +1480,21 @@
           author: "keii official",
           synopsis: "Kontrak sementara di aula Guild Valtor mempertemukan Alex, pemburu peringkat perak berbelati kembar, dengan Rey, penyihir pengembara pemegang Kompas Astral kuno hingga menembus Benua Utara.",
           chapters: [
-            {
-              title: "Bab 1 • Pertemuan di Dalam Guild",
-              content: "Hujan deras mengguyur kota pelabuhan Valtor sejak senja, membuat papan kayu di depan Guild Petualang berderit pelan tertiup angin laut. Di dalam aula utama, aroma sup hangat dan kayu bakar bercampur dengan riuh tawa para pemburu yang baru pulang menuntaskan kontrak.\n\nAlex duduk sendirian di meja pojok dekat pilar batu, memeriksa bilah belati kembarnya dengan kain minyak. Sebagai petualang peringkat perak yang terbiasa bekerja solo, ia jarang melirik papan misi peringkat emas di tengah ruangan.\n\nNamun langkah seseorang berhenti tepat di depan mejanya. Seorang pemuda berjubah biru tua dengan lencana akademi sihir yang sudah pudar meletakkan sebuah gulungan perkamen bersegel perak.\n\n\"Kau Alex, kan?\" tanya pemuda itu sambil menarik kursi tanpa menunggu izin. \"Namaku Rey. Semua tim peringkat emas menolak kontrak ini karena takut kabut di Lembah Cermin. Aku butuh satu petarung jarak dekat yang tidak banyak tanya.\"\n\nAlex menatap segel di perkamen itu selama beberapa detik sebelum mengangkat wajahnya. \"Bayarannya dibagi dua rata, dan kalau kau memperlambat langkahku, aku tinggal.\"\n\nRey tersenyum tipis sambil mengulurkan tangan. \"Sepakat. Besok sebelum fajar, kita berangkat.\""
-            },
-            {
-              title: "Bab 2 • Kabut di Lembah Cermin",
-              content: "Kabut di Lembah Cermin bukan kabut biasa; setiap langkah di atas tanah berlumut memantulkan bayangan samar masa lalu orang yang melewatinya. Alex berjalan di barisan depan dengan satu tangan tetap menggenggam gagang belati, sementara Rey mengikuti tiga langkah di belakang sambil menjaga nyala lentera mana di ujung tongkatnya.\n\n\"Jangan menatap bayangan di genangan air terlalu lama,\" bisik Rey memperingatkan. \"Sihir ilusi di lembah ini memancing orang keluar dari jalur.\"\n\nBelum selesai Rey berbicara, suara langkah berat terdengar dari balik reruntuhan gerbang batu. Dua boneka penjaga berlapis zirah kuno bangkit dengan mata menyala merah pucat. Alex melesat maju tanpa ragu, menangkis tebasan pedang batu pertama dan memutar tubuhnya untuk menyerang celah sendi di balik perisai lawan.\n\n\"Sekarang, Rey!\" seru Alex sambil melompat mundur.\n\nRey menghentakkan tongkatnya ke tanah. Lingkaran sihir biru mekar seketika, membekukan kaki kedua penjaga itu dalam kristal es tipis yang cukup memberi waktu bagi Alex untuk menghancurkan inti batu di dada mereka."
-            },
-            {
-              title: "Bab 3 • Ruang Rahasia & Kompas Astral",
-              content: "Di balik gerbang batu yang runtuh, tersembunyi tangga melingkar menuju ruang bawah tanah yang dipenuhi ukiran rasi bintang. Di tengah ruangan berdiri sebuah altar marmer dengan kompas perak yang jarumnya terus berputar pelan.\n\nRey mendekat dengan mata berbinar. \"Ini dia... Kompas Astral yang dicari ayahku selama sepuluh tahun.\"\n\nNamun saat jari Rey menyentuh kompas itu, seluruh ukiran di dinding menyala terang dan pintu batu di belakang mereka mulai menutup perlahan. Alex segera berlari menahan celah pintu dengan sarung pedangnya.\n\n\"Ambil kompasnya dan cepat ke sini, Rey!\" teriak Alex menahan beban batu yang bergetar hebat.\n\nRey menyambar kompas perak itu, melompat melewati celah pintu tepat sedetik sebelum batu raksasa itu menutup rapat. Keduanya terjatuh di atas rumput lembah sambil terengah-engah."
-            },
-            {
-              title: "Bab 4 • Pengejaran Bayangan Perak",
-              content: "Perjalanan kembali menuju gerbang kota Valtor ternyata tidak semulus keberangkatan mereka. Di tengah hutan pinus yang mulai gelap, panah berujung perak melesat menancap di batang pohon tepat di sebelah kepala Alex.\n\nDari atas dahan tinggi, tiga pemburu bayaran berjubah hitam melompat turun mengepung jalur setapak. Pemimpin mereka menunjuk kompas yang tersimpan di balik jubah Rey. \"Serahkan Kompas Astral itu.\"\n\nAlex segera menarik belati kembarnya dan berdiri sejajar dengan Rey. \"Sepertinya kontrak kita dapat tambahan bonus, Rey.\"\n\nRey memutar tongkat sihirnya, memancarkan cahaya biru terang yang menyilaukan pandangan para penyerang. Dalam sekejap, Alex melesat menerobos kepungan dan melumpuhkan dua pemburu dengan gerakan cepat."
-            },
-            {
-              title: "Bab 5 • Tanda di Peta Benua Utara",
-              content: "Malam itu, di ruang arsip lantai dua Guild Valtor, Rey membentangkan peta kulit tua di atas meja kayu. Saat Kompas Astral diletakkan tepat di tengah peta, jarum peraknya memancarkan sinar lembut dan membentuk garis cahaya menuju Kepulauan Beku di ujung utara.\n\n\"Titik itu tidak ada di peta kerajaan mana pun,\" gumam Rey sambil mencatat koordinatnya. \"Ayahku meninggalkan catatan terakhir di dekat Menara Gletser.\""
-            },
-            {
-              title: "Bab 6 • Ujian Kenaikan Peringkat",
-              content: "Untuk memperoleh izin lintas perbatasan utara, Kepala Guild Valtor menuntut Alex dan Rey menyelesaikan ujian arena melawan ksatria pelindung kota selama sepuluh menit penuh tanpa keluar garis lingkaran.\n\nAlex memancing perhatian sang ksatria dengan serangan beruntun dari sisi kiri, sementara Rey merapal mantra gravitasi ringan di bawah pijakan lawan hingga keseimbangannya goyah."
-            },
-            {
-              title: "Bab 7 • Badai di Selat Kristal",
-              content: "Kapal layar besi yang membawa mereka membelah ombak gelap Selat Kristal. Di hari ketiga pelayaran, kabut dingin turun drastis dan seekor ular laut bersisik biru muncul menghadang haluan kapal.\n\nDengan bantuan dorongan angin dari sihir Rey, Alex meluncur dari tiang layar utama dan menghunjamkan belati petir tepat ke tanduk pusat monster laut itu."
-            },
-            {
-              title: "Bab 8 • Pelabuhan Sunyi Frosthaven",
-              content: "Frosthaven menyambut mereka dengan atap-atap rumah yang tertutup salju tebal dan lentera minyak paus yang menggantung di setiap sudut jalan. Di sebuah kedai teh hangat, seorang pandai besi tua mengenali lencana akademi di jubah Rey."
-            },
-            {
-              title: "Bab 9 • Benteng di Kaki Gunung Kaca",
-              content: "Jejak kaki di salju menuntun Alex dan Rey ke sebuah benteng batu yang separuh dindingnya membeku menjadi kaca bening. Di ruang komando utama, mereka menemukan buku harian bersampul kulit milik ayah Rey."
-            },
-            {
-              title: "Bab 10 • Penyergapan Sindikat Gagak Hitam",
-              content: "Belum sempat mereka meninggalkan benteng, suara ledakan mengguncang gerbang depan. Sindikat Gagak Hitam ternyata telah membuntuti kapal mereka sejak dari Valtor."
-            },
-            {
-              title: "Bab 11 • Resonansi Kompas Astral",
-              content: "Terdesak oleh jumlah lawan yang terus bertambah, Rey mengangkat Kompas Astral tinggi-tinggi dan mengalirkan seluruh sisa energinya ke dalam inti perak tersebut."
-            },
-            {
-              title: "Bab 12 • Pendakian Menara Gletser",
-              content: "Dengan sindikat yang mundur kocar-kacir, Alex dan Rey mendaki jalur tangga es menuju puncak Menara Gletser di tengah badai salju."
-            },
-            {
-              title: "Bab 13 • Penjaga Gerbang Dimensi",
-              content: "Dari balik retakan cahaya ungu di puncak menara muncul sosok kesatria bayangan tanpa wajah yang membawa pedang kristal hitam."
-            },
-            {
-              title: "Bab 14 • Segel Cahaya Perak",
-              content: "Keempat pilar menara memancarkan sinar perak yang mengikat kesatria bayangan itu tepat di tengah altar saat Rey meletakkan Kompas Astral ke lekukan utama."
-            },
-            {
-              title: "Bab 15 • Rekan Tetap Guild Valtor (Tamat)",
-              content: "Musim semi tiba ketika kapal dari utara akhirnya bersandar kembali di pelabuhan Valtor. Nama Alex dan Rey kini terukir di papan peringkat emas Guild Petualang sebagai duo penakluk Menara Gletser.\n\nDi meja pojok dekat pilar batu, dua cangkir teh hangat mengepul pelan. Rey membuka peta benua timur yang baru saja dibelinya, sementara Alex tersenyum tipis sambil menyarungkan belati kembarnya. Kontrak sementara mereka telah tamat—namun kisah petualangan mereka sebagai rekan sejati baru saja dimulai."
-            }
+            { title: "Bab 1 • Pertemuan di Dalam Guild", content: "Hujan deras mengguyur kota pelabuhan Valtor sejak senja, membuat papan kayu di depan Guild Petualang berderit pelan tertiup angin laut. Di dalam aula utama, aroma sup hangat dan kayu bakar bercampur dengan riuh tawa para pemburu yang baru pulang menuntaskan kontrak.\n\nAlex duduk sendirian di meja pojok dekat pilar batu, memeriksa bilah belati kembarnya dengan kain minyak. Sebagai petualang peringkat perak yang terbiasa bekerja solo, ia jarang melirik papan misi peringkat emas di tengah ruangan.\n\nNamun langkah seseorang berhenti tepat di depan mejanya. Seorang pemuda berjubah biru tua dengan lencana akademi sihir yang sudah pudar meletakkan sebuah gulungan perkamen bersegel perak.\n\n\"Kau Alex, kan?\" tanya pemuda itu sambil menarik kursi tanpa menunggu izin. \"Namaku Rey. Semua tim peringkat emas menolak kontrak ini karena takut kabut di Lembah Cermin. Aku butuh satu petarung jarak dekat yang tidak banyak tanya.\"\n\nAlex menatap segel di perkamen itu selama beberapa detik sebelum mengangkat wajahnya. \"Bayarannya dibagi dua rata, dan kalau kau memperlambat langkahku, aku tinggal.\"\n\nRey tersenyum tipis sambil mengulurkan tangan. \"Sepakat. Besok sebelum fajar, kita berangkat.\"" },
+            { title: "Bab 2 • Kabut di Lembah Cermin", content: "Kabut di Lembah Cermin bukan kabut biasa; setiap langkah di atas tanah berlumut memantulkan bayangan samar masa lalu orang yang melewatinya. Alex berjalan di barisan depan dengan satu tangan tetap menggenggam gagang belati, sementara Rey mengikuti tiga langkah di belakang sambil menjaga nyala lentera mana di ujung tongkatnya." },
+            { title: "Bab 3 • Ruang Rahasia & Kompas Astral", content: "Di balik gerbang batu yang runtuh, tersembunyi tangga melingkar menuju ruang bawah tanah yang dipenuhi ukiran rasi bintang. Di tengah ruangan berdiri sebuah altar marmer dengan kompas perak yang jarumnya terus berputar pelan." },
+            { title: "Bab 4 • Pengejaran Bayangan Perak", content: "Perjalanan kembali menuju gerbang kota Valtor ternyata tidak semulus keberangkatan mereka. Di tengah hutan pinus yang mulai gelap, panah berujung perak melesat menancap di batang pohon tepat di sebelah kepala Alex." },
+            { title: "Bab 5 • Tanda di Peta Benua Utara", content: "Malam itu, di ruang arsip lantai dua Guild Valtor, Rey membentangkan peta kulit tua di atas meja kayu. Saat Kompas Astral diletakkan tepat di tengah peta, jarum peraknya memancarkan sinar lembut menuju Kepulauan Beku." },
+            { title: "Bab 6 • Ujian Kenaikan Peringkat", content: "Untuk memperoleh izin lintas perbatasan utara, Kepala Guild Valtor menuntut Alex dan Rey menyelesaikan ujian arena melawan ksatria pelindung kota selama sepuluh menit penuh." },
+            { title: "Bab 7 • Badai di Selat Kristal", content: "Kapal layar besi yang membawa mereka membelah ombak gelap Selat Kristal. Di hari ketiga pelayaran, seekor ular laut bersisik biru muncul menghadang haluan kapal." },
+            { title: "Bab 8 • Pelabuhan Sunyi Frosthaven", content: "Frosthaven menyambut mereka dengan atap-atap rumah yang tertutup salju tebal dan lentera minyak paus yang menggantung di setiap sudut jalan." },
+            { title: "Bab 9 • Benteng di Kaki Gunung Kaca", content: "Jejak kaki di salju menuntun Alex dan Rey ke sebuah benteng batu yang separuh dindingnya membeku menjadi kaca bening." },
+            { title: "Bab 10 • Penyergapan Sindikat Gagak Hitam", content: "Belum sempat mereka meninggalkan benteng, suara ledakan mengguncang gerbang depan. Sindikat Gagak Hitam ternyata telah membuntuti kapal mereka." },
+            { title: "Bab 11 • Resonansi Kompas Astral", content: "Terdesak oleh jumlah lawan yang terus bertambah, Rey mengangkat Kompas Astral tinggi-tinggi dan mengalirkan seluruh sisa energinya." },
+            { title: "Bab 12 • Pendakian Menara Gletser", content: "Dengan sindikat yang mundur kocar-kacir, Alex dan Rey mendaki jalur tangga es menuju puncak Menara Gletser di tengah badai salju." },
+            { title: "Bab 13 • Penjaga Gerbang Dimensi", content: "Dari balik retakan cahaya ungu di puncak menara muncul sosok kesatria bayangan tanpa wajah yang membawa pedang kristal hitam." },
+            { title: "Bab 14 • Segel Cahaya Perak", content: "Keempat pilar menara memancarkan sinar perak yang mengikat kesatria bayangan itu tepat di tengah altar saat Rey meletakkan Kompas Astral." },
+            { title: "Bab 15 • Rekan Tetap Guild Valtor (Tamat)", content: "Musim semi tiba ketika kapal dari utara akhirnya bersandar kembali di pelabuhan Valtor. Nama Alex dan Rey kini terukir di papan peringkat emas Guild Petualang sebagai duo penakluk Menara Gletser." }
           ]
         },
         {
@@ -1429,14 +1526,8 @@
           author: "keii official",
           synopsis: "Dua orang asing yang selalu bertemu di gerbong kereta terakhir pukul 23.40 mulai berbagi cerita tentang mimpi, lelah, dan arah pulang yang sama.",
           chapters: [
-            {
-              title: "Bab 1 • Gerbong Nomor Empat",
-              content: "Pukul 23.40 malam, stasiun kota selalu menyisakan keheningan yang menenangkan. Raka selalu memilih kursi sudut di gerbong nomor empat—tempat paling sepi untuk memejamkan mata setelah seharian penuh bekerja.\n\nMalam itu, seorang gadis dengan tas kanvas penuh buku sketsa masuk terburu-buru tepat sebelum pintu menutup. Ia duduk di kursi seberang Raka sambil mengatur napasnya yang tersengal."
-            },
-            {
-              title: "Bab 2 • Sketsa di Balik Kaca Hujan",
-              content: "Sejak malam itu, pertemuan pukul 23.40 bukan lagi sekadar kebetulan yang sunyi. Lira sering menunjukkan gambar pemandangan kota malam di buku sketsanya, sementara Raka bercerita tentang lagu-lagu ballad favoritnya."
-            }
+            { title: "Bab 1 • Gerbong Nomor Empat", content: "Pukul 23.40 malam, stasiun kota selalu menyisakan keheningan yang menenangkan. Raka selalu memilih kursi sudut di gerbong nomor empat—tempat paling sepi untuk memejamkan mata setelah seharian penuh bekerja." },
+            { title: "Bab 2 • Sketsa di Balik Kaca Hujan", content: "Sejak malam itu, pertemuan pukul 23.40 bukan lagi sekadar kebetulan yang sunyi. Lira sering menunjukkan gambar pemandangan kota malam di buku sketsanya." }
           ]
         },
         {
@@ -1468,10 +1559,7 @@
           author: "keii official",
           synopsis: "Sinyal sandi Morse pukul dua pagi menuntun Arga mengungkap rahasia lintasan waktu di menara observasi tua di puncak bukit pinus.",
           chapters: [
-            {
-              title: "Bab 1 • Frekuensi Pukul Dua Pagi",
-              content: "Menara observasi di puncak bukit pinus sudah lama ditinggalkan lembaga penelitian kota, namun Arga tetap tinggal di sana sebagai penjaga malam. Setiap pukul dua pagi, radio gelombang pendek di ruang kendali selalu mengeluarkan bunyi ketukan ritmis yang aneh."
-            }
+            { title: "Bab 1 • Frekuensi Pukul Dua Pagi", content: "Menara observasi di puncak bukit pinus sudah lama ditinggalkan lembaga penelitian kota, namun Arga tetap tinggal di sana sebagai penjaga malam." }
           ]
         },
         {
@@ -1503,10 +1591,7 @@
           author: "keii official",
           synopsis: "Aksi Kael mengantar paket tanpa nama pengirim melintasi langit kota cyberpunk 2089 hingga membongkar arsip rahasia Sektor Atas.",
           chapters: [
-            {
-              title: "Bab 1 • Paket Tanpa Alamat Pengirim",
-              content: "Lampu iklan hologram memantul di genangan air jalanan Sektor Bawah. Kael menyalakan mesin motor hover-nya yang mengeluarkan dengung halus, lalu memindai kotak logam kecil yang baru saja masuk ke loker pesanannya."
-            }
+            { title: "Bab 1 • Paket Tanpa Alamat Pengirim", content: "Lampu iklan hologram memantul di genangan air jalanan Sektor Bawah. Kael menyalakan mesin motor hover-nya yang mengeluarkan dengung halus." }
           ]
         },
         {
@@ -1533,154 +1618,154 @@
 
       const EXTRA_ARCS = {
         "akademi-pedang-bulan": [
-          ["Bab 1 • Gudang Senjata Terbengkalai", "Di Akademi Kerajaan Aethel, setiap murid tahun pertama diuji menggunakan kristal resonansi mana. Ketika giliran Kaelen tiba, kristal itu tetap bening tanpa setitik cahaya pun. Sore harinya di gudang senjata lama, Kaelen menemukan sebilah pedang sarung perak berukir bulan sabit yang berdengung halus saat disentuh."],
-          ["Bab 2 • Latihan Tengah Malam", "Setiap tengah malam ketika asrama terlelap, Kaelen berlatih mengayunkan Pedang Bulan Sabit di lapangan belakang. Pedang itu menyerap cahaya bulan dan meninggalkan jejak sinar perak tipis."],
-          ["Bab 3 • Duel di Lapangan Latihan", "Senior peringkat atas menantang Kaelen dalam duel terbuka, namun Kaelen menangkis pedang berat lawannya dengan langkah bayangan dari ukiran gagang pedangnya."],
-          ["Bab 4 • Peringatan Sang Kepala Pustakawan", "Kepala Pustakawan tua mengungkap bahwa Pedang Bulan Sabit adalah senjata milik pelindung kerajaan yang hilang seabad lalu."],
-          ["Bab 5 • Retakan di Hutan Perbatasan", "Kabar munculnya monster bayangan di Hutan Perbatasan membuat akademi mengirim tim ekspedisi tingkat lanjut, dan Kaelen ditugaskan di barisan logistik."],
-          ["Bab 6 • Serangan Mendadak di Lembah Kabut", "Ketika tim ekspedisi terjebak kepungan serigala bayangan, Kaelen menghunus Pedang Bulan Sabit yang langsung memancarkan cahaya perak terang."],
-          ["Bab 7 • Tebasan Bulan Purnama", "Dengan satu ayunan melingkar, gelombang cahaya bulan menyapu kabut gelap dan melumpuhkan pemimpin kawanan monster tersebut."],
-          ["Bab 8 • Jejak Pengkhianat di Akademi", "Kaelen menyadari serangan monster di Hutan Perbatasan dipancing menggunakan batu pemanggil yang ditanam oleh salah satu pengajar."],
-          ["Bab 9 • Malam Penyergapan di Menara Jam", "Kaelen menyusup ke Menara Jam akademi sebelum lonceng tengah malam berbunyi dan memergoki sang pengkhianat membuka segel bawah tanah."],
-          ["Bab 10 • Pertarungan di Atas Roda Gigi", "Di antara roda-roda gigi raksasa Menara Jam yang berputar cepat, Kaelen bertarung sengit melawan penyihir kegelapan."],
-          ["Bab 11 • Cahaya Perak di Puncak Menara", "Menyatukan fokusnya di bawah sinar bulan purnama, Kaelen menghancurkan tongkat pemanggil kegelapan hingga berkeping-keping."],
-          ["Bab 12 • Ksatria Bulan Sabit (Tamat)", "Fajar menyingsing di atas Akademi Aethel dengan damai. Kaelen resmi dikukuhkan sebagai Pewaris Pedang Bulan Sabit dan pelindung termuda kerajaan."]
+          ["Bab 1 • Gudang Senjata Terbengkalai", "Di Akademi Kerajaan Aethel, Kaelen menemukan sebilah pedang sarung perak berukir bulan sabit di gudang senjata lama."],
+          ["Bab 2 • Latihan Tengah Malam", "Setiap tengah malam Kaelen berlatih mengayunkan Pedang Bulan Sabit di lapangan belakang."],
+          ["Bab 3 • Duel di Lapangan Latihan", "Senior peringkat atas menantang Kaelen dalam duel terbuka, namun Kaelen menangkis pedang berat lawannya."],
+          ["Bab 4 • Peringatan Sang Kepala Pustakawan", "Kepala Pustakawan tua mengungkap bahwa Pedang Bulan Sabit adalah senjata milik pelindung kerajaan."],
+          ["Bab 5 • Retakan di Hutan Perbatasan", "Kabar munculnya monster bayangan di Hutan Perbatasan membuat akademi mengirim tim ekspedisi."],
+          ["Bab 6 • Serangan Mendadak di Lembah Kabut", "Kaelen menghunus Pedang Bulan Sabit yang langsung memancarkan cahaya perak terang."],
+          ["Bab 7 • Tebasan Bulan Purnama", "Dengan satu ayunan melingkar, gelombang cahaya bulan menyapu kabut gelap."],
+          ["Bab 8 • Jejak Pengkhianat di Akademi", "Kaelen menyadari serangan monster dipancing menggunakan batu pemanggil."],
+          ["Bab 9 • Malam Penyergapan di Menara Jam", "Kaelen menyusup ke Menara Jam akademi sebelum lonceng tengah malam berbunyi."],
+          ["Bab 10 • Pertarungan di Atas Roda Gigi", "Di antara roda-roda gigi raksasa Menara Jam, Kaelen bertarung sengit."],
+          ["Bab 11 • Cahaya Perak di Puncak Menara", "Menyatukan fokusnya di bawah sinar bulan purnama, Kaelen menghancurkan tongkat pemanggil kegelapan."],
+          ["Bab 12 • Ksatria Bulan Sabit (Tamat)", "Fajar menyingsing di atas Akademi Aethel dengan damai. Kaelen resmi dikukuhkan sebagai Pewaris Pedang Bulan Sabit."]
         ],
         "penjaga-hutan-roh": [
-          ["Bab 1 • Kabut di Batas Desa", "Enam dari tujuh lentera roh di perbatasan Desa Lembah Hijau padam bersamaan, membiarkan kabut dingin merayap mendekati permukiman."],
-          ["Bab 2 • Lentera Terakhir di Tangan Sora", "Sora mengambil satu-satunya lentera yang masih menyala dan melangkah masuk ke jalan setapak Hutan Roh sebelum matahari terbit."],
-          ["Bab 3 • Rubah Ekor Putih", "Di dekat sungai berbatu lumut, Sora bertemu seekor rubah putih bermata emas yang menjadi penunjuk jalan menuju kuil-kuil lentera."],
-          ["Bab 4 • Kuil Pertama di Pohon Beringin Tua", "Menghadapi teka-teki pantulan air di akar pohon beringin raksasa, Sora berhasil menyalakan kembali api biru lentera pertama."],
-          ["Bab 5 • Jembatan Kabut yang Hilang", "Sora melangkah di atas jembatan tak kasatmata yang hanya muncul ketika ia berjalan tanpa rasa takut."],
-          ["Bab 6 • Bisikan Penjaga Lama", "Roh penjaga lama di kuil ketiga menguji tekad Sora dengan memperlihatkan bayangan masa depan jika ia menyerah."],
-          ["Bab 7 • Hujan Daun Perak", "Melewati ujian itu, hujan daun perak turun membasahi hutan dan membuka jalan rahasia menuju lembah tengah."],
-          ["Bab 8 • Bayangan Pemakan Cahaya", "Sosok bayangan hitam berusaha memadamkan lentera Sora, namun rubah putih membantu membentuk lingkaran cahaya pelindung."],
-          ["Bab 9 • Nyala Api Keenam", "Lentera keenam akhirnya kembali menyala terang, mendorong mundur kabut tebal hingga ke puncak bukit."],
-          ["Bab 10 • Kuil Utama di Puncak Kabut", "Di kuil ketujuh yang berdiri di tengah danau sunyi, inti kristal lentera utama ternyata retak oleh akar gelap."],
-          ["Bab 11 • Pemulihan Inti Hutan", "Sora menuangkan nyala api dari lenteranya ke dalam kristal utama hingga akar gelap itu lenyap menjadi debu cahaya."],
-          ["Bab 12 • Hutan yang Kembali Bernapas (Tamat)", "Ketujuh lentera roh kembali berpijar terang di sepanjang perbatasan, menyambut pagi hangat di Desa Lembah Hijau."]
+          ["Bab 1 • Kabut di Batas Desa", "Enam dari tujuh lentera roh di perbatasan Desa Lembah Hijau padam bersamaan."],
+          ["Bab 2 • Lentera Terakhir di Tangan Sora", "Sora mengambil satu-satunya lentera yang masih menyala dan melangkah masuk ke Hutan Roh."],
+          ["Bab 3 • Rubah Ekor Putih", "Di dekat sungai berbatu lumut, Sora bertemu seekor rubah putih bermata emas."],
+          ["Bab 4 • Kuil Pertama di Pohon Beringin Tua", "Sora berhasil menyalakan kembali api biru lentera pertama."],
+          ["Bab 5 • Jembatan Kabut yang Hilang", "Sora melangkah di atas jembatan tak kasatmata."],
+          ["Bab 6 • Bisikan Penjaga Lama", "Roh penjaga lama menguji tekad Sora."],
+          ["Bab 7 • Hujan Daun Perak", "Hujan daun perak turun membasahi hutan dan membuka jalan rahasia."],
+          ["Bab 8 • Bayangan Pemakan Cahaya", "Rubah putih membantu membentuk lingkaran cahaya pelindung."],
+          ["Bab 9 • Nyala Api Keenam", "Lentera keenam akhirnya kembali menyala terang."],
+          ["Bab 10 • Kuil Utama di Puncak Kabut", "Inti kristal lentera utama ternyata retak oleh akar gelap."],
+          ["Bab 11 • Pemulihan Inti Hutan", "Sora menuangkan nyala api dari lenteranya ke dalam kristal utama."],
+          ["Bab 12 • Hutan yang Kembali Bernapas (Tamat)", "Ketujuh lentera roh kembali berpijar terang menyambut pagi hangat di Desa Lembah Hijau."]
         ],
         "kereta-terakhir": [
-          ["Bab 3 • Kursi Kosong di Stasiun Barat", "Suatu malam di penghujung bulan, kursi di seberang Raka tetap kosong hingga kereta meninggalkan Stasiun Barat."],
-          ["Bab 4 • Cokelat Hangat di Peron", "Keesokan malamnya, Raka turun lebih awal di Stasiun Barat membawa payung dan dua gelas cokelat hangat untuk Lira yang pergelangan tangannya terkilir."],
-          ["Bab 5 • Catatan di Halaman Belakang Sketsa", "Di halaman paling belakang buku sketsa Lira, terselip gambar siluet Raka yang sedang tertidur sambil memakai earphone."],
-          ["Bab 6 • Akhir Pekan Tanpa Kereta Malam", "Untuk pertama kalinya mereka bertemu di siang hari di sebuah toko buku tua dekat taman kota."],
-          ["Bab 7 • Hujan Deras di Bulan November", "Saat jadwal kereta tertunda satu jam karena badai, keduanya mendengarkan satu playlist lagu yang sama di ruang tunggu."],
-          ["Bab 8 • Tawaran Pindah Jadwal Kerja", "Lira mendapat kabar bahwa pengajuan pindah shift kerjanya ke jam reguler akhirnya disetujui mulai bulan depan."],
-          ["Bab 9 • Malam Terakhir Pukul 23.40", "Pada malam terakhir Lira naik kereta pukul 23.40, keduanya menuliskan harapan kecil di tiket kereta bekas."],
-          ["Bab 10 • Pameran Seni Sudut Kota", "Sebulan berselang, Lira mengundang Raka ke pameran seni kecil tempat sketsa kereta malamnya dipajang."],
-          ["Bab 11 • Janji di Peron Nomor Dua", "Di depan lukisan 'Perjalanan Pulang Pukul 23.40', Raka berjanji selalu meluangkan waktu pulang bersama di jam tujuh malam."],
-          ["Bab 12 • Arah Pulang yang Sama (Tamat)", "Kereta komuter sore melaju tenang membelah senja kota. Di kursi yang berdampingan, Raka dan Lira akhirnya menemukan arah pulang yang sama."]
+          ["Bab 3 • Kursi Kosong di Stasiun Barat", "Kursi di seberang Raka tetap kosong hingga kereta meninggalkan Stasiun Barat."],
+          ["Bab 4 • Cokelat Hangat di Peron", "Raka turun lebih awal membawa payung dan dua gelas cokelat hangat untuk Lira."],
+          ["Bab 5 • Catatan di Halaman Belakang Sketsa", "Terselip gambar siluet Raka yang sedang tertidur sambil memakai earphone."],
+          ["Bab 6 • Akhir Pekan Tanpa Kereta Malam", "Mereka bertemu di siang hari di sebuah toko buku tua."],
+          ["Bab 7 • Hujan Deras di Bulan November", "Keduanya mendengarkan satu playlist lagu yang sama di ruang tunggu."],
+          ["Bab 8 • Tawaran Pindah Jadwal Kerja", "Pengajuan pindah shift kerja Lira ke jam reguler akhirnya disetujui."],
+          ["Bab 9 • Malam Terakhir Pukul 23.40", "Keduanya menuliskan harapan kecil di tiket kereta bekas."],
+          ["Bab 10 • Pameran Seni Sudut Kota", "Lira mengundang Raka ke pameran seni kecil tempat sketsa kereta malamnya dipajang."],
+          ["Bab 11 • Janji di Peron Nomor Dua", "Raka berjanji selalu meluangkan waktu pulang bersama di jam tujuh malam."],
+          ["Bab 12 • Arah Pulang yang Sama (Tamat)", "Di kursi yang berdampingan, Raka dan Lira akhirnya menemukan arah pulang yang sama."]
         ],
         "kafe-sudut-hujan": [
-          ["Bab 1 • Meja Nomor Tujuh", "Setiap kali hujan turun sore hari, Nando selalu duduk di meja nomor tujuh Kafe Sudut Hujan sambil menulis draf cerita."],
-          ["Bab 2 • Pesan di Balik Tisu Kafe", "Nando menemukan tulisan tangan rapi di balik tisu meja nomor tujuh yang mengomentari paragraf pembuka ceritanya."],
-          ["Bab 3 • Balasan di Hari Berikutnya", "Nando meninggalkan kartu pos kosong dengan balasan singkat—dan keesokan harinya kartu itu sudah terisi jawaban baru."],
-          ["Bab 4 • Tebak-Tebakan Tanpa Nama", "Selama dua minggu, keduanya bertukar cerita lewat kartu pos tanpa pernah menyebutkan nama masing-masing."],
-          ["Bab 5 • Payung Transparan di Depan Pintu", "Suatu sore ketika hujan turun lebih awal, Nando berpapasan dengan gadis berpayung transparan tepat di pintu kafe."],
-          ["Bab 6 • Barista yang Menyimpan Rahasia", "Barista kafe hanya tersenyum tipis setiap kali melihat Nando dan gadis itu datang berselisih sepuluh menit."],
-          ["Bab 7 • Kartu Pos yang Tertinggal", "Ketika Nando terburu-buru keluar, kartu pos yang baru ditulisnya terjatuh di dekat meja kasir."],
-          ["Bab 8 • Petunjuk dari Warna Tinta", "Nadya memungut kartu pos itu dan langsung mengenali tinta biru tua yang sama dengan catatan di meja nomor tujuh."],
-          ["Bab 9 • Sore yang Cerah Setelah Hujan", "Keesokan sorenya, Nadya memberanikan diri menyapa pemilik buku catatan biru di meja nomor tujuh."],
-          ["Bab 10 • Percakapan Pertama Tanpa Kertas", "Obrolan yang biasanya hanya tertuang lewat tulisan kini mengalir hangat secara langsung diiringi aroma cokelat panas."],
-          ["Bab 11 • Bab Baru di Buku Catatan", "Nando membuka halaman baru di buku catatannya dan meminta Nadya menuliskan judul untuk cerita mereka berdua."],
-          ["Bab 12 • Secangkir Cokelat untuk Berdua (Tamat)", "Hujan kembali turun membasahi kaca jendela Kafe Sudut Hujan, namun meja nomor tujuh kini tidak lagi terasa sepi."]
+          ["Bab 1 • Meja Nomor Tujuh", "Nando selalu duduk di meja nomor tujuh Kafe Sudut Hujan sambil menulis draf cerita."],
+          ["Bab 2 • Pesan di Balik Tisu Kafe", "Nando menemukan tulisan tangan rapi di balik tisu meja nomor tujuh."],
+          ["Bab 3 • Balasan di Hari Berikutnya", "Nando meninggalkan kartu pos kosong dengan balasan singkat."],
+          ["Bab 4 • Tebak-Tebakan Tanpa Nama", "Keduanya bertukar cerita lewat kartu pos tanpa menyebutkan nama."],
+          ["Bab 5 • Payung Transparan di Depan Pintu", "Nando berpapasan dengan gadis berpayung transparan tepat di pintu kafe."],
+          ["Bab 6 • Barista yang Menyimpan Rahasia", "Barista kafe hanya tersenyum tipis melihat keduanya."],
+          ["Bab 7 • Kartu Pos yang Tertinggal", "Kartu pos yang baru ditulis Nando terjatuh di dekat meja kasir."],
+          ["Bab 8 • Petunjuk dari Warna Tinta", "Nadya memungut kartu pos itu dan mengenali tinta biru tua Nando."],
+          ["Bab 9 • Sore yang Cerah Setelah Hujan", "Nadya memberanikan diri menyapa pemilik buku catatan biru."],
+          ["Bab 10 • Percakapan Pertama Tanpa Kertas", "Obrolan mengalir hangat secara langsung diiringi aroma cokelat panas."],
+          ["Bab 11 • Bab Baru di Buku Catatan", "Nando meminta Nadya menuliskan judul untuk cerita mereka berdua."],
+          ["Bab 12 • Secangkir Cokelat untuk Berdua (Tamat)", "Meja nomor tujuh kini tidak lagi terasa sepi."]
         ],
         "playlist-dua-hati": [
-          ["Bab 1 • Ransel Hitam di Perpustakaan", "Terburu-buru mengejar bus sore, ransel hitam Ardi tertukar dengan milik mahasiswi desain bernama Maya."],
-          ["Bab 2 • Pemutar Musik di Saku Depan", "Di rumah, Ardi menemukan pemutar musik kecil berisi daftar putar lagu-lagu indie yang sangat cocok dengan seleranya."],
-          ["Bab 3 • Janji Bertemu di Lobi Perpustakaan", "Lewat kartu anggota perpustakaan di dalam tas, keduanya janjian mengembalikan ransel keesokan paginya."],
-          ["Bab 4 • Rekomendasi Lagu Pertama", "Maya menyelipkan catatan kecil berisi tiga judul lagu baru yang wajib didengarkan Ardi saat lembur malam."],
-          ["Bab 5 • Daftar Putar Bersama", "Keduanya mulai menyusun satu playlist kolaborasi yang terus bertambah setiap malam."],
-          ["Bab 6 • Malam Lembur & Melodi Tenang", "Setiap kali salah satu kelelahan, lagu baru di playlist menjadi penyemangat tanpa perlu banyak kata."],
-          ["Bab 7 • Konser Akustik Akhir Pekan", "Ardi mengajak Maya menonton pertunjukan musik akustik kecil di taman kota."],
-          ["Bab 8 • Hujan di Tengah Pertunjukan", "Saat gerimis turun, keduanya berteduh di bawah kanopi kedai kopi sambil berbagi satu pasang earphone."],
-          ["Bab 9 • Lagu yang Belum Selesai", "Ardi merekam petikan gitar sederhana buatannya sendiri dan memasukkannya ke urutan paling bawah playlist."],
-          ["Bab 10 • Kejutan di Pagi Ulang Tahun", "Maya mendengarkan rekaman gitar itu tepat di pagi hari ulang tahunnya dengan penuh haru."],
-          ["Bab 11 • Bangku Taman yang Sama", "Sore harinya mereka merayakan hari spesial itu di bangku taman tempat pertunjukan akustik dulu."],
-          ["Bab 12 • Harmoni Dua Hati (Tamat)", "Playlist yang awalnya hanya berisi sepuluh lagu kini menjadi catatan perjalanan kisah cinta Ardi dan Maya."]
+          ["Bab 1 • Ransel Hitam di Perpustakaan", "Ransel hitam Ardi tertukar dengan milik mahasiswi desain bernama Maya."],
+          ["Bab 2 • Pemutar Musik di Saku Depan", "Ardi menemukan pemutar musik kecil berisi daftar putar lagu-lagu indie."],
+          ["Bab 3 • Janji Bertemu di Lobi Perpustakaan", "Keduanya janjian mengembalikan ransel keesokan paginya."],
+          ["Bab 4 • Rekomendasi Lagu Pertama", "Maya menyelipkan catatan kecil berisi tiga judul lagu baru."],
+          ["Bab 5 • Daftar Putar Bersama", "Keduanya mulai menyusun satu playlist kolaborasi."],
+          ["Bab 6 • Malam Lembur & Melodi Tenang", "Lagu baru di playlist menjadi penyemangat saat lembur malam."],
+          ["Bab 7 • Konser Akustik Akhir Pekan", "Ardi mengajak Maya menonton pertunjukan musik akustik kecil."],
+          ["Bab 8 • Hujan di Tengah Pertunjukan", "Keduanya berteduh di bawah kanopi sambil berbagi satu pasang earphone."],
+          ["Bab 9 • Lagu yang Belum Selesai", "Ardi merekam petikan gitar sederhana buatannya sendiri."],
+          ["Bab 10 • Kejutan di Pagi Ulang Tahun", "Maya mendengarkan rekaman gitar itu tepat di pagi hari ulang tahunnya."],
+          ["Bab 11 • Bangku Taman yang Sama", "Mereka merayakan hari spesial itu di bangku taman."],
+          ["Bab 12 • Harmoni Dua Hati (Tamat)", "Playlist itu menjadi catatan perjalanan kisah cinta Ardi dan Maya."]
         ],
         "menara-bintang": [
-          ["Bab 2 • Tamu dari Balik Kabut", "Di dek atap menara, Arga bertemu seorang gadis berjaket abu-abu yang memegang alat pemancar tua persis seperti di ruang bawah."],
-          ["Bab 3 • Pesan dari Tiga Tahun Mendatang", "Gadis bernama Nadya itu menjelaskan bahwa anomali magnetik di bukit pinus menciptakan jembatan gelombang radio antarwaktu."],
-          ["Bab 4 • Arsip Penelitian yang Hilang", "Arga dan Nadya memeriksa catatan proyek observatorium tahun 1995 di ruang arsip bawah tanah."],
-          ["Bab 5 • Sandi di Balik Peta Langit", "Di balik peta rasi bintang kuno, mereka menemukan rumus kalibrasi lensa teleskop utama."],
-          ["Bab 6 • Gangguan Listrik di Tengah Malam", "Seluruh lampu menara padam mendadak saat seseorang mencoba memutus saluran komunikasi radio."],
-          ["Bab 7 • Jejak Langkah di Tangga Besi", "Arga menemukan seseorang berjas hujan gelap menyelinap keluar melalui pintu darurat."],
-          ["Bab 8 • Perbaikan Pemancar Gelombang", "Arga dan Nadya menyolder ulang sirkuit pemancar menggunakan suku cadang lama di gudang."],
-          ["Bab 9 • Hitung Mundur Lintasan Komet", "Langit utara bersih dari kabut tepat sepuluh menit sebelum komet melintas di titik puncak koordinat."],
-          ["Bab 10 • Cahaya Perak di Lensa Utama", "Teleskop tua memancarkan proyeksi koordinat cahaya ke meja batu di ruang kendali."],
-          ["Bab 11 • Foto Polaroid Terakhir", "Saat Arga selesai mencatat data koordinat, kabut pagi naik dan sosok Nadya perlahan memudar."],
-          ["Bab 12 • Langit Malam yang Terjaga (Tamat)", "Observatorium Bukit Pinus kembali dibuka untuk penelitian resmi berkat data koordinat yang dicatat Arga."]
+          ["Bab 2 • Tamu dari Balik Kabut", "Arga bertemu gadis berjaket abu-abu yang memegang alat pemancar tua."],
+          ["Bab 3 • Pesan dari Tiga Tahun Mendatang", "Anomali magnetik menciptakan jembatan gelombang radio antarwaktu."],
+          ["Bab 4 • Arsip Penelitian yang Hilang", "Mereka memeriksa catatan proyek observatorium tahun 1995."],
+          ["Bab 5 • Sandi di Balik Peta Langit", "Mereka menemukan rumus kalibrasi lensa teleskop utama."],
+          ["Bab 6 • Gangguan Listrik di Tengah Malam", "Seluruh lampu menara padam mendadak."],
+          ["Bab 7 • Jejak Langkah di Tangga Besi", "Seseorang berjas hujan gelap menyelinap keluar melalui pintu darurat."],
+          ["Bab 8 • Perbaikan Pemancar Gelombang", "Arga dan Nadya menyolder ulang sirkuit pemancar."],
+          ["Bab 9 • Hitung Mundur Lintasan Komet", "Langit utara bersih tepat sepuluh menit sebelum komet melintas."],
+          ["Bab 10 • Cahaya Perak di Lensa Utama", "Teleskop tua memancarkan proyeksi koordinat cahaya."],
+          ["Bab 11 • Foto Polaroid Terakhir", "Saat Arga selesai mencatat data koordinat, kabut pagi naik."],
+          ["Bab 12 • Langit Malam yang Terjaga (Tamat)", "Observatorium Bukit Pinus kembali dibuka untuk penelitian resmi."]
         ],
         "kunci-kamar-404": [
-          ["Bab 1 • Buku Tamu Tahun 1998", "Resepsionis shift malam Dimas menemukan buku register lama tahun 1998 yang mencatat tanda tangannya sendiri di Kamar 404."],
-          ["Bab 2 • Lorong Lantai Empat", "Padahal sejak direnovasi sepuluh tahun lalu, ujung lorong lantai empat tertutup dinding bata polos."],
-          ["Bab 3 • Kunci Kuningan di Laci Rahasia", "Di balik papan kunci kayu, Dimas menemukan anak kunci kuningan berat berukir angka 404."],
-          ["Bab 4 • Pintu yang Muncul Pukul Satu Pagi", "Tepat pukul 01.00 dini hari, dinding bata di ujung lorong lantai empat bergeser memperlihatkan pintu mahoni 404."],
-          ["Bab 5 • Ruangan yang Terhenti di Masa Lalu", "Di dalam kamar itu, kalender meja masih menunjukkan bulan Oktober 1998 lengkap dengan mesin tik tua."],
-          ["Bab 6 • Pemilik Pertama Hotel Grandia", "Surat di mesin tik mengungkap rahasia arsitek hotel yang menyembunyikan brankas dokumen penting."],
-          ["Bab 7 • Tamu Misterius Berjas Hujan", "Seorang pria tua muncul di lobi malam berikutnya, menanyakan keamanan kunci kamar 404."],
-          ["Bab 8 • Teka-Teki Jam Dinding Lobi", "Pria tua itu memberi petunjuk menyetel jarum jam dinding lobi mundur lima menit."],
-          ["Bab 9 • Membuka Brankas Perapian", "Dimas berhasil membuka kotak besi di balik perapian kamar 404 menggunakan sandi buku tamu."],
-          ["Bab 10 • Akta Asli & Wasiat Keluarga", "Di dalam kotak tersimpan akta kepemilikan sah hotel yang selama ini dicari ahli waris sang arsitek."],
-          ["Bab 11 • Menyerahkan Kebenaran", "Dimas menyerahkan dokumen tersebut kepada pengacara keluarga pemilik asli hotel."],
-          ["Bab 12 • Lobi yang Kembali Tenang (Tamat)", "Dinding ujung lorong lantai empat tetap tertutup rapat, dan Dimas dipercaya menjadi manajer malam termuda."]
+          ["Bab 1 • Buku Tamu Tahun 1998", "Dimas menemukan buku register lama tahun 1998 yang mencatat tanda tangannya."],
+          ["Bab 2 • Lorong Lantai Empat", "Ujung lorong lantai empat tertutup dinding bata polos."],
+          ["Bab 3 • Kunci Kuningan di Laci Rahasia", "Dimas menemukan anak kunci kuningan berukir angka 404."],
+          ["Bab 4 • Pintu yang Muncul Pukul Satu Pagi", "Dinding bata bergeser memperlihatkan pintu mahoni 404."],
+          ["Bab 5 • Ruangan yang Terhenti di Masa Lalu", "Kalender meja masih menunjukkan bulan Oktober 1998."],
+          ["Bab 6 • Pemilik Pertama Hotel Grandia", "Surat di mesin tik mengungkap rahasia arsitek hotel."],
+          ["Bab 7 • Tamu Misterius Berjas Hujan", "Seorang pria tua muncul di lobi menanyakan kunci kamar 404."],
+          ["Bab 8 • Teka-Teki Jam Dinding Lobi", "Pria tua itu memberi petunjuk menyetel jarum jam dinding lobi."],
+          ["Bab 9 • Membuka Brankas Perapian", "Dimas membuka kotak besi di balik perapian kamar 404."],
+          ["Bab 10 • Akta Asli & Wasiat Keluarga", "Di dalam kotak tersimpan akta kepemilikan sah hotel."],
+          ["Bab 11 • Menyerahkan Kebenaran", "Dimas menyerahkan dokumen tersebut kepada pengacara keluarga."],
+          ["Bab 12 • Lobi yang Kembali Tenang (Tamat)", "Dimas dipercaya menjadi manajer malam termuda."]
         ],
         "kereta-kabut-utara": [
-          ["Bab 1 • Kanvas Warisan Kakek", "Clara menerima lukisan pemandangan pelabuhan abad ke-19 dari bengkel restorasi kakeknya."],
-          ["Bab 2 • Goresan Sinar Ultraviolet", "Di bawah lampu UV, garis-garis peta pelayaran muncul di balik permukaan cat minyak."],
-          ["Bab 3 • Catatan Pinggir di Bingkai Kayu", "Di bagian dalam bingkai kayu ek, terukir koordinat mercusuar tua di tanjung utara."],
-          ["Bab 4 • Perjalanan Menuju Tanjung Utara", "Bersama Bima, Clara menempuh perjalanan kereta menuju kota pesisir untuk mencocokkan peta."],
-          ["Bab 5 • Mercusuar yang Terkunci", "Penjaga mercusuar mengizinkan mereka masuk setelah melihat sketsa lambang keluarga kakek Clara."],
-          ["Bab 6 • Ruang Bawah Lensa Mercusuar", "Mereka menemukan peti logam bersegel yang cocok dengan kunci kecil di bingkai lukisan."],
-          ["Bab 7 • Kolektor Gelap yang Mengintai", "Dua orang asing yang mengincar lukisan tersebut muncul di pelabuhan dan mencoba merebut peti logam."],
-          ["Bab 8 • Pelarian Lewat Jalur Tebing", "Clara dan Bima menyelamatkan diri melewati jalur setapak tebing batu di tengah kabut laut."],
-          ["Bab 9 • Isi Peti Logam Abad ke-19", "Peti terbuka dan memperlihatkan jurnal ekspedisi maritim bersejarah serta kompas emas kuno."],
-          ["Bab 10 • Bukti Sejarah Maritim Kota", "Jurnal tersebut membuktikan kakek buyut Clara adalah penemu jalur pelayaran aman bagi kapal dagang."],
-          ["Bab 11 • Pameran Museum Pesisir", "Clara menghibahkan jurnal dan lukisan hasil restorasinya ke Museum Maritim Nasional."],
-          ["Bab 12 • Warisan yang Terungkap (Tamat)", "Nama keluarga Clara kembali harum di kota pelabuhan, dan bengkel restorasi kakeknya dibuka kembali."]
+          ["Bab 1 • Kanvas Warisan Kakek", "Clara menerima lukisan pemandangan pelabuhan abad ke-19."],
+          ["Bab 2 • Goresan Sinar Ultraviolet", "Garis-garis peta pelayaran muncul di balik cat minyak."],
+          ["Bab 3 • Catatan Pinggir di Bingkai Kayu", "Terukir koordinat mercusuar tua di tanjung utara."],
+          ["Bab 4 • Perjalanan Menuju Tanjung Utara", "Clara menempuh perjalanan kereta menuju kota pesisir."],
+          ["Bab 5 • Mercusuar yang Terkunci", "Penjaga mercusuar mengizinkan mereka masuk."],
+          ["Bab 6 • Ruang Bawah Lensa Mercusuar", "Mereka menemukan peti logam bersegel."],
+          ["Bab 7 • Kolektor Gelap yang Mengintai", "Dua orang asing mencoba merebut peti logam."],
+          ["Bab 8 • Pelarian Lewat Jalur Tebing", "Clara dan Bima menyelamatkan diri melewati jalur tebing batu."],
+          ["Bab 9 • Isi Peti Logam Abad ke-19", "Peti terbuka dan memperlihatkan jurnal ekspedisi maritim."],
+          ["Bab 10 • Bukti Sejarah Maritim Kota", "Jurnal membuktikan kakek buyut Clara penemu jalur aman."],
+          ["Bab 11 • Pameran Museum Pesisir", "Clara menghibahkan jurnal ke Museum Maritim Nasional."],
+          ["Bab 12 • Warisan yang Terungkap (Tamat)", "Bengkel restorasi kakeknya dibuka kembali."]
         ],
         "neon-courier": [
-          ["Bab 2 • Pengejaran di Jalur Langit", "Tiga drone patroli korporasi mengejar Kael di jalur udara level tiga, namun ia lolos melewati celah gedung pencakar langit."],
-          ["Bab 3 • Persembunyian di Bengkel Bawah Tanah", "Di bengkel temannya Riko, Kael mendapati kotak logam itu memiliki segel enkripsi militer."],
-          ["Bab 4 • Pesan Suara Terenkripsi", "Suara seorang ilmuwan terdengar meminta paket itu dibawa ke Menara Aether sebelum tengah malam."],
-          ["Bab 5 • Blokade Jembatan Sektor Tengah", "Seluruh jalur penghubung menuju Sektor Atas ternyata sudah diblokade pasukan korporasi."],
-          ["Bab 6 • Jalur Terowongan Kereta Magnetik", "Kael memacu motor hover-nya masuk ke terowongan kereta magnetik tepat di belakang kereta ekspres."],
-          ["Bab 7 • Pertarungan di Atas Gerbong", "Dua agen korporasi mencegatnya di atas gerbong kereta di tengah terpaan angin terowongan."],
-          ["Bab 8 • Keluar di Distrik Menara", "Kael melompat keluar dari terowongan tepat di distrik pusat menara pencakar langit."],
-          ["Bab 9 • Pendakian Vertikal Lantai 100", "Menggunakan kait magnetik motornya, Kael melesat naik menyusuri dinding kaca luar Menara Aether."],
-          ["Bab 10 • Pertemuan di Landasan Udara", "Di landasan lantai 120, sang peneliti muda sudah menunggu di dekat terminal transmisi energi."],
-          ["Bab 11 • Aktivasi Jaringan Energi Bersih", "Chip memori dimasukkan ke konsol utama, mengalirkan energi bersih gratis ke seluruh Sektor Bawah."],
-          ["Bab 12 • Langit Neon yang Baru (Tamat)", "Lampu-lampu Sektor Bawah menyala terang tanpa monopoli korporasi, sementara Kael bersiap menerima kontrak berikutnya."]
+          ["Bab 2 • Pengejaran di Jalur Langit", "Tiga drone patroli korporasi mengejar Kael di jalur udara level tiga."],
+          ["Bab 3 • Persembunyian di Bengkel Bawah Tanah", "Kotak logam itu memiliki segel enkripsi militer."],
+          ["Bab 4 • Pesan Suara Terenkripsi", "Suara seorang ilmuwan meminta paket dibawa ke Menara Aether."],
+          ["Bab 5 • Blokade Jembatan Sektor Tengah", "Jalur penghubung menuju Sektor Atas sudah diblokade."],
+          ["Bab 6 • Jalur Terowongan Kereta Magnetik", "Kael memacu motor hover-nya masuk ke terowongan."],
+          ["Bab 7 • Pertarungan di Atas Gerbong", "Dua agen korporasi mencegatnya di atas gerbong kereta."],
+          ["Bab 8 • Keluar di Distrik Menara", "Kael melompat keluar tepat di distrik pusat menara."],
+          ["Bab 9 • Pendakian Vertikal Lantai 100", "Kael melesat naik menyusuri dinding kaca luar Menara Aether."],
+          ["Bab 10 • Pertemuan di Landasan Udara", "Sang peneliti muda sudah menunggu di dekat terminal energi."],
+          ["Bab 11 • Aktivasi Jaringan Energi Bersih", "Chip memori mengalirkan energi bersih gratis ke Sektor Bawah."],
+          ["Bab 12 • Langit Neon yang Baru (Tamat)", "Lampu-lampu Sektor Bawah menyala terang tanpa monopoli korporasi."]
         ],
         "stasiun-orbit-zero": [
-          ["Bab 1 • Bangun dari Tidur Kriogenik", "Alarm membangunkan Vano di Stasiun Orbit Zero pada tahun 2140—sepuluh tahun lebih cepat dari jadwal."],
-          ["Bab 2 • Koridor Tanpa Gravitasi", "Menyusuri koridor utama yang sunyi, Vano mendapati seluruh kapsul awak lainnya kosong."],
-          ["Bab 3 • Kecerdasan Buatan AURA", "Komputer pusat AURA memberi tahu bahwa stasiun mengalami pergeseran orbit akibat badai matahari."],
-          ["Bab 4 • Pesan Video Komandan", "Vano memutar rekaman terakhir komandan yang menjelaskan proses evakuasi darurat kru."],
-          ["Bab 5 • Kebocoran di Sektor Panel Surya", "Vano mengenakan pakaian luar angkasa untuk memperbaiki panel surya utama."],
-          ["Bab 6 • Berjalan di Luar Angkasa", "Di atas lengkungan biru Bumi, Vano menyambungkan kembali kabel daya utama di tengah hujan mikrometeorit."],
-          ["Bab 7 • Sinyal Balasan dari Bumi", "Antena komunikasi jarak jauh kembali aktif dan menangkap panggilan dari pusat kendali Bumi."],
-          ["Bab 8 • Koreksi Lintasan Orbit", "Bersama panduan insinyur Bumi, Vano menyalakan pendorong cadangan untuk menstabilkan stasiun."],
-          ["Bab 9 • Kapsul Penyelamat Meluncur", "Pesawat ulang-alik penyelamat diluncurkan dari pelabuhan antariksa untuk menjemput Vano."],
-          ["Bab 10 • Detik-Detik Docking", "Vano memandu proses penyambungan kapsul penyelamat secara manual dengan presisi."],
-          ["Bab 11 • Menembus Atmosfer Bumi", "Pesawat ulang-alik meluncur pulang menembus awan pagi menuju landasan samudra."],
-          ["Bab 12 • Pulang ke Bumi Biru (Tamat)", "Pintu kapsul terbuka menyambut udara segar Bumi setelah Vano menuntaskan misi terberatnya."]
+          ["Bab 1 • Bangun dari Tidur Kriogenik", "Alarm membangunkan Vano di Stasiun Orbit Zero pada tahun 2140."],
+          ["Bab 2 • Koridor Tanpa Gravitasi", "Seluruh kapsul awak lainnya kosong."],
+          ["Bab 3 • Kecerdasan Buatan AURA", "Stasiun mengalami pergeseran orbit akibat badai matahari."],
+          ["Bab 4 • Pesan Video Komandan", "Vano memutar rekaman terakhir komandan."],
+          ["Bab 5 • Kebocoran di Sektor Panel Surya", "Vano mengenakan pakaian luar angkasa."],
+          ["Bab 6 • Berjalan di Luar Angkasa", "Vano menyambungkan kembali kabel daya utama."],
+          ["Bab 7 • Sinyal Balasan dari Bumi", "Antena komunikasi menangkap panggilan dari pusat kendali Bumi."],
+          ["Bab 8 • Koreksi Lintasan Orbit", "Vano menyalakan pendorong cadangan untuk menstabilkan stasiun."],
+          ["Bab 9 • Kapsul Penyelamat Meluncur", "Pesawat ulang-alik penyelamat diluncurkan untuk menjemput Vano."],
+          ["Bab 10 • Detik-Detik Docking", "Vano memandu proses penyambungan kapsul secara manual."],
+          ["Bab 11 • Menembus Atmosfer Bumi", "Pesawat ulang-alik meluncur pulang menembus awan pagi."],
+          ["Bab 12 • Pulang ke Bumi Biru (Tamat)", "Pintu kapsul terbuka menyambut udara segar Bumi."]
         ],
         "memori-android-k7": [
-          ["Bab 1 • Perpustakaan Kota Tua", "Unit android K-07 bertugas merapikan ribuan buku di perpustakaan tua yang jarang dikunjungi."],
-          ["Bab 2 • Kesalahan Sistem yang Indah", "Setelah petir menyambar menara listrik, modul penghapus memori harian K-07 berhenti berfungsi."],
-          ["Bab 3 • Gadis Kecil dan Buku Dongeng", "Setiap sore, Hana datang membaca buku dongeng dan bercerita kepada K-07."],
-          ["Bab 4 • Mengenal Arti Tawa", "Dari cerita Hana, K-07 mulai memahami mengapa manusia menyukai kisah lama."],
-          ["Bab 5 • Rencana Pembongkaran Gedung", "Dewan kota mengumumkan gedung perpustakaan tua akan dirubuhkan akhir bulan."],
-          ["Bab 6 • Arsip Sejarah di Ruang Bawah", "K-07 menemukan naskah asli pendiri kota yang terselip di balik dinding kayu perpustakaan."],
-          ["Bab 7 • Surat Keputusan Cagar Budaya", "Naskah tersebut memuat klausul hukum bahwa gedung perpustakaan dilindungi selamanya."],
-          ["Bab 8 • Teknisi Pemeriksa Sistem", "Tim teknisi datang mereset memori K-07, namun Hana membantu menyembunyikan catatan naskah itu."],
-          ["Bab 9 • Sidang Dewan Kota", "K-07 hadir di balai kota membawa salinan naskah pendiri kota di hadapan anggota dewan."],
-          ["Bab 10 • Keputusan Pembatalan", "Dewan kota membatalkan pembongkaran dan menetapkan perpustakaan sebagai museum literasi."],
-          ["Bab 11 • Pembukaan Kembali Perpustakaan", "Perpustakaan tua kembali ramai dikunjungi warga dan pelajar dari seluruh penjuru kota."],
-          ["Bab 12 • Penjaga Cerita Selamanya (Tamat)", "K-07 tetap berdiri di balik meja pustakawan, menyimpan setiap kenangan pengunjung di memorinya."]
+          ["Bab 1 • Perpustakaan Kota Tua", "Unit android K-07 merapikan ribuan buku di perpustakaan tua."],
+          ["Bab 2 • Kesalahan Sistem yang Indah", "Modul penghapus memori harian K-07 berhenti berfungsi."],
+          ["Bab 3 • Gadis Kecil dan Buku Dongeng", "Setiap sore, Hana datang membaca buku dongeng."],
+          ["Bab 4 • Mengenal Arti Tawa", "K-07 mulai memahami mengapa manusia menyukai kisah lama."],
+          ["Bab 5 • Rencana Pembongkaran Gedung", "Gedung perpustakaan tua akan dirubuhkan akhir bulan."],
+          ["Bab 6 • Arsip Sejarah di Ruang Bawah", "K-07 menemukan naskah asli pendiri kota."],
+          ["Bab 7 • Surat Keputusan Cagar Budaya", "Gedung perpustakaan dilindungi selamanya."],
+          ["Bab 8 • Teknisi Pemeriksa Sistem", "Hana membantu menyembunyikan catatan naskah itu."],
+          ["Bab 9 • Sidang Dewan Kota", "K-07 hadir di balai kota membawa salinan naskah."],
+          ["Bab 10 • Keputusan Pembatalan", "Dewan kota menetapkan perpustakaan sebagai museum literasi."],
+          ["Bab 11 • Pembukaan Kembali Perpustakaan", "Perpustakaan tua kembali ramai dikunjungi warga."],
+          ["Bab 12 • Penjaga Cerita Selamanya (Tamat)", "K-07 menyimpan setiap kenangan pengunjung di memorinya."]
         ]
       };
 
@@ -1709,7 +1794,7 @@
           localStorage.setItem("keii_custom_novels_v4", JSON.stringify(list));
           return true;
         } catch (e) {
-          alert("Memori penyimpanan penuh! Coba gunakan foto berukuran lebih kecil atau hapus novel lama.");
+          alert("Memori penyimpanan penuh! Coba gunakan foto berukuran lebih kecil.");
           return false;
         }
       }
@@ -1748,11 +1833,342 @@
         });
       }
 
+      /* SIDEBAR MENU GARIS TIGA NAVIGATION */
+      const sideDrawer = document.getElementById("sideDrawer");
+      const drawerBackdrop = document.getElementById("drawerBackdrop");
+
+      function openDrawer() {
+        sideDrawer.classList.add("open");
+        drawerBackdrop.classList.add("open");
+      }
+
+      function closeDrawer() {
+        sideDrawer.classList.remove("open");
+        drawerBackdrop.classList.remove("open");
+      }
+
+      document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
+      document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+      drawerBackdrop.addEventListener("click", closeDrawer);
+
+      const homeCategoriesView = document.getElementById("homeCategoriesView");
+      const categoryRoomView = document.getElementById("categoryRoomView");
+      const readerView = document.getElementById("readerView");
+      const studioView = document.getElementById("studioView");
+      const toolsPageView = document.getElementById("toolsPageView");
+      const novelMainNav = document.getElementById("novelMainNav");
+      const navHomeBtn = document.getElementById("navHomeBtn");
+      const navStudioBtn = document.getElementById("navStudioBtn");
+      const topbarSubLabel = document.getElementById("topbarSubLabel");
+
+      function setDrawerActive(pageKey) {
+        document.querySelectorAll("[data-drawer-page]").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-drawer-page") === pageKey);
+        });
+      }
+
+      function showOnlyView(viewEl, isToolsPage) {
+        [homeCategoriesView, categoryRoomView, readerView, studioView, toolsPageView].forEach((v) =>
+          v.classList.add("hidden")
+        );
+        viewEl.classList.remove("hidden");
+        novelMainNav.classList.toggle("hidden", Boolean(isToolsPage));
+        topbarSubLabel.textContent = isToolsPage
+          ? "Love Hub Media Tools"
+          : "Visual Library & Studio Upload";
+      }
+
+      function switchToolSubTab(tabName) {
+        document.querySelectorAll("[data-tool-tab]").forEach((c) => {
+          c.classList.toggle("active", c.getAttribute("data-tool-tab") === tabName);
+        });
+        document.getElementById("toolTabTiktok").classList.toggle("hidden", tabName !== "tiktok");
+        document.getElementById("toolTabCapcut").classList.toggle("hidden", tabName !== "capcut");
+        document.getElementById("toolTabStalk").classList.toggle("hidden", tabName !== "stalk");
+      }
+
+      document.querySelectorAll("[data-tool-tab]").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const tab = chip.getAttribute("data-tool-tab");
+          switchToolSubTab(tab);
+          if (tab === "tiktok") setDrawerActive("tool-tiktok");
+          if (tab === "capcut") setDrawerActive("tool-capcut");
+          if (tab === "stalk") setDrawerActive("tool-stalk");
+        });
+      });
+
+      document.querySelectorAll("[data-drawer-page]").forEach((item) => {
+        item.addEventListener("click", () => {
+          const page = item.getAttribute("data-drawer-page");
+          setDrawerActive(page);
+          closeDrawer();
+
+          if (page === "novel-home") {
+            navHomeBtn.classList.add("active");
+            navStudioBtn.classList.remove("active");
+            renderCategoryGrid();
+            updateGlobalSearchView();
+            showOnlyView(homeCategoriesView, false);
+          } else if (page === "novel-studio") {
+            navStudioBtn.classList.add("active");
+            navHomeBtn.classList.remove("active");
+            refreshStudioUI();
+            showOnlyView(studioView, false);
+          } else if (page === "tool-tiktok") {
+            switchToolSubTab("tiktok");
+            showOnlyView(toolsPageView, true);
+          } else if (page === "tool-capcut") {
+            switchToolSubTab("capcut");
+            showOnlyView(toolsPageView, true);
+          } else if (page === "tool-stalk") {
+            switchToolSubTab("stalk");
+            showOnlyView(toolsPageView, true);
+          }
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      document.getElementById("backFromToolsToNovelBtn").addEventListener("click", () => {
+        setDrawerActive("novel-home");
+        navHomeBtn.classList.add("active");
+        navStudioBtn.classList.remove("active");
+        renderCategoryGrid();
+        showOnlyView(homeCategoriesView, false);
+      });
+
+      /* LOVE HUB API ENGINE (api.siputzx.my.id) */
+      const API_BASE = "https://api.siputzx.my.id";
+
+      async function fetchWithFallback(urls) {
+        let lastErr = null;
+        for (const u of urls) {
+          try {
+            const res = await fetch(u);
+            if (!res.ok) continue;
+            const json = await res.json();
+            if (json && (json.status === true || json.data || json.result)) {
+              return json;
+            }
+          } catch (e) {
+            lastErr = e;
+          }
+        }
+        throw lastErr || new Error("Gagal mengambil data dari server.");
+      }
+
+      /* 1. TIKTOK DOWNLOADER */
+      document.getElementById("ttPasteBtn").addEventListener("click", async () => {
+        try {
+          const text = await navigator.clipboard.readText();
+          if (text) {
+            document.getElementById("ttUrlInput").value = text.trim();
+            showToast("Link ditempel!");
+          }
+        } catch (e) {
+          showToast("Tempel link secara manual di kolom input.");
+        }
+      });
+
+      document.getElementById("ttFetchBtn").addEventListener("click", async () => {
+        const rawUrl = document.getElementById("ttUrlInput").value.trim();
+        const resultArea = document.getElementById("ttResultArea");
+        if (!rawUrl) {
+          alert("Masukkan link video TikTok terlebih dahulu!");
+          return;
+        }
+
+        const btn = document.getElementById("ttFetchBtn");
+        btn.disabled = true;
+        btn.textContent = "Mengambil Video...";
+        resultArea.innerHTML =
+          '<div class="tools-result-box" style="text-align:center;color:var(--text-muted);font-size:0.82rem;">Menghubungkan ke server Love Hub API...</div>';
+
+        try {
+          const encoded = encodeURIComponent(rawUrl);
+          const payload = await fetchWithFallback([
+            API_BASE + "/api/d/tiktok?url=" + encoded,
+            API_BASE + "/api/d/tiktok/v2?url=" + encoded
+          ]);
+
+          const d = payload.data || payload.result || payload;
+          const videoUrl =
+            d.play ||
+            d.nowm ||
+            d.video ||
+            (d.download && (d.download.nowm || d.download.video || d.download.hd)) ||
+            (Array.isArray(d.media) && d.media[0] && d.media[0].url) ||
+            "";
+          const hdUrl =
+            d.hdplay ||
+            (d.download && d.download.hd) ||
+            videoUrl;
+          const audioUrl =
+            d.music ||
+            (d.music_info && d.music_info.play) ||
+            (d.download && d.download.audio) ||
+            "";
+          const title = d.title || d.desc || "Video TikTok Tanpa Watermark";
+          const authorName =
+            (d.author && (d.author.nickname || d.author.unique_id)) ||
+            d.nickname ||
+            "Creator TikTok";
+
+          if (!videoUrl && !audioUrl) {
+            throw new Error("Tautan video tidak ditemukan pada respons API.");
+          }
+
+          let html = '<div class="tools-result-box">';
+          if (videoUrl) {
+            html += '<video class="tools-media-preview" controls playsinline src="' + videoUrl + '"></video>';
+          }
+          html +=
+            '<div style="font-size:0.86rem;font-weight:800;margin-bottom:3px;">' + authorName + '</div>' +
+            '<div style="font-size:0.78rem;color:var(--text-muted);line-height:1.45;">' + title + '</div>' +
+            '<div class="tools-dl-grid">';
+
+          if (hdUrl) {
+            html += '<a href="' + hdUrl + '" target="_blank" rel="noopener" download class="btn btn-primary">Download Video HD (No Watermark)</a>';
+          }
+          if (videoUrl && videoUrl !== hdUrl) {
+            html += '<a href="' + videoUrl + '" target="_blank" rel="noopener" download class="btn">Download Video SD</a>';
+          }
+          if (audioUrl) {
+            html += '<a href="' + audioUrl + '" target="_blank" rel="noopener" download class="btn btn-amber">Download Audio MP3</a>';
+          }
+          html += '</div></div>';
+          resultArea.innerHTML = html;
+          showToast("Video TikTok siap diunduh!");
+        } catch (err) {
+          resultArea.innerHTML =
+            '<div class="tools-result-box" style="color:#f87171;font-size:0.82rem;">Gagal mengunduh video. Pastikan link TikTok publik valid dan tidak di-private.</div>';
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Ambil Video TikTok";
+        }
+      });
+
+      /* 2. CAPCUT & DOUYIN DOWNLOADER */
+      document.getElementById("ccPasteBtn").addEventListener("click", async () => {
+        try {
+          const text = await navigator.clipboard.readText();
+          if (text) {
+            document.getElementById("ccUrlInput").value = text.trim();
+            showToast("Link ditempel!");
+          }
+        } catch (e) {
+          showToast("Tempel link secara manual di kolom input.");
+        }
+      });
+
+      document.getElementById("ccFetchBtn").addEventListener("click", async () => {
+        const rawUrl = document.getElementById("ccUrlInput").value.trim();
+        const resultArea = document.getElementById("ccResultArea");
+        if (!rawUrl) {
+          alert("Masukkan link CapCut atau Douyin terlebih dahulu!");
+          return;
+        }
+
+        const btn = document.getElementById("ccFetchBtn");
+        btn.disabled = true;
+        btn.textContent = "Memproses...";
+        resultArea.innerHTML =
+          '<div class="tools-result-box" style="text-align:center;color:var(--text-muted);font-size:0.82rem;">Mengambil media dari server...</div>';
+
+        try {
+          const encoded = encodeURIComponent(rawUrl);
+          const isDouyin = rawUrl.toLowerCase().includes("douyin");
+          const endpoints = isDouyin
+            ? [API_BASE + "/api/d/douyin?url=" + encoded, API_BASE + "/api/d/tiktok?url=" + encoded]
+            : [API_BASE + "/api/d/capcut?url=" + encoded, API_BASE + "/api/d/capcutv2?url=" + encoded];
+
+          const payload = await fetchWithFallback(endpoints);
+          const d = payload.data || payload.result || payload;
+          const videoUrl = d.video || d.play || d.nowm || d.url || "";
+          const title = d.title || d.description || "Media Berhasil Diambil";
+
+          if (!videoUrl) {
+            throw new Error("Video tidak ditemukan.");
+          }
+
+          resultArea.innerHTML =
+            '<div class="tools-result-box">' +
+              '<video class="tools-media-preview" controls playsinline src="' + videoUrl + '"></video>' +
+              '<div style="font-size:0.84rem;font-weight:800;margin-bottom:8px;">' + title + '</div>' +
+              '<a href="' + videoUrl + '" target="_blank" rel="noopener" download class="btn btn-primary btn-full">Download Video (No Watermark)</a>' +
+            '</div>';
+          showToast("Media siap diunduh!");
+        } catch (err) {
+          resultArea.innerHTML =
+            '<div class="tools-result-box" style="color:#f87171;font-size:0.82rem;">Gagal mengambil media CapCut/Douyin. Pastikan link valid.</div>';
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Proses Link Media";
+        }
+      });
+
+      /* 3. TIKTOK PROFILE STALKER */
+      document.getElementById("stalkFetchBtn").addEventListener("click", async () => {
+        const rawUser = document.getElementById("stalkUserInput").value.trim().replace(/^@+/, "");
+        const resultArea = document.getElementById("stalkResultArea");
+        if (!rawUser) {
+          alert("Masukkan username TikTok terlebih dahulu!");
+          return;
+        }
+
+        const btn = document.getElementById("stalkFetchBtn");
+        btn.disabled = true;
+        btn.textContent = "Mencari Profil...";
+        resultArea.innerHTML =
+          '<div class="tools-result-box" style="text-align:center;color:var(--text-muted);font-size:0.82rem;">Mengambil info profil @' + rawUser + '...</div>';
+
+        try {
+          const payload = await fetchWithFallback([
+            API_BASE + "/api/stalk/tiktok?username=" + encodeURIComponent(rawUser)
+          ]);
+          const d = payload.data || payload.result || payload;
+          const user = d.user || d;
+          const stats = d.stats || d;
+
+          const nickname = user.nickname || rawUser;
+          const username = user.uniqueId || user.username || rawUser;
+          const avatar = user.avatarLarger || user.avatarMedium || user.avatar || "";
+          const bio = user.signature || user.bio || "Tidak ada bio.";
+          const followers = Number(stats.followerCount || stats.followers || 0).toLocaleString("id-ID");
+          const following = Number(stats.followingCount || stats.following || 0).toLocaleString("id-ID");
+          const likes = Number(stats.heartCount || stats.likes || 0).toLocaleString("id-ID");
+
+          resultArea.innerHTML =
+            '<div class="tools-result-box">' +
+              '<div style="display:flex;gap:12px;align-items:center;margin-bottom:12px;">' +
+                (avatar ? '<img src="' + avatar + '" alt="Avatar" style="width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid var(--accent-2);" />' : '') +
+                '<div>' +
+                  '<div style="font-size:0.98rem;font-weight:800;">' + nickname + '</div>' +
+                  '<div style="font-size:0.78rem;color:var(--accent-2);font-weight:700;">@' + username + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="stats-bar" style="margin-bottom:10px;">' +
+                '<div class="stat-box"><div class="stat-num">' + followers + '</div><div class="stat-lbl">Followers</div></div>' +
+                '<div class="stat-box"><div class="stat-num">' + following + '</div><div class="stat-lbl">Following</div></div>' +
+                '<div class="stat-box"><div class="stat-num">' + likes + '</div><div class="stat-lbl">Total Likes</div></div>' +
+              '</div>' +
+              '<div style="font-size:0.79rem;color:var(--text-muted);line-height:1.45;">' + bio + '</div>' +
+            '</div>';
+          showToast("Data profil ditemukan!");
+        } catch (err) {
+          resultArea.innerHTML =
+            '<div class="tools-result-box" style="color:#f87171;font-size:0.82rem;">Akun @' + rawUser + ' tidak ditemukan atau server sedang sibuk.</div>';
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Cek Profil TikTok";
+        }
+      });
+
+      /* LOGIKA NOVEL HUB */
       let activeCategory = null;
       let currentNovel = null;
       let currentChapIdx = 0;
       let globalFilterMode = "ALL";
-      let lastOriginView = "HOME"; // HOME or ROOM
+      let lastOriginView = "HOME";
 
       window.addEventListener("scroll", () => {
         const doc = document.documentElement;
@@ -1798,18 +2214,6 @@
         const bm = getBookmarks();
         bm[novelId] = Math.max(bm[novelId] || 0, chapIdx);
         localStorage.setItem("keii_novel_bookmarks", JSON.stringify(bm));
-      }
-
-      const homeCategoriesView = document.getElementById("homeCategoriesView");
-      const categoryRoomView = document.getElementById("categoryRoomView");
-      const readerView = document.getElementById("readerView");
-      const studioView = document.getElementById("studioView");
-      const navHomeBtn = document.getElementById("navHomeBtn");
-      const navStudioBtn = document.getElementById("navStudioBtn");
-
-      function showOnlyView(viewEl) {
-        [homeCategoriesView, categoryRoomView, readerView, studioView].forEach((v) => v.classList.add("hidden"));
-        viewEl.classList.remove("hidden");
       }
 
       function updateTopStats() {
@@ -1871,7 +2275,6 @@
         return card;
       }
 
-      /* GLOBAL SEARCH & STATUS FILTER */
       const globalSearchInput = document.getElementById("globalSearchInput");
       const globalSearchResultsBox = document.getElementById("globalSearchResultsBox");
       const globalNovelList = document.getElementById("globalNovelList");
@@ -1990,7 +2393,7 @@
         document.getElementById("roomSubtitle").textContent = catObj.desc;
         document.getElementById("roomSearchInput").value = "";
         renderRoomNovels("");
-        showOnlyView(categoryRoomView);
+        showOnlyView(categoryRoomView, false);
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
@@ -2039,7 +2442,7 @@
         saveBookmark(novel.id, currentChapIdx);
         updateTopStats();
         renderChapter();
-        showOnlyView(readerView);
+        showOnlyView(readerView, false);
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
@@ -2129,21 +2532,23 @@
       navHomeBtn.addEventListener("click", () => {
         navHomeBtn.classList.add("active");
         navStudioBtn.classList.remove("active");
+        setDrawerActive("novel-home");
         renderCategoryGrid();
         updateGlobalSearchView();
-        showOnlyView(homeCategoriesView);
+        showOnlyView(homeCategoriesView, false);
       });
 
       navStudioBtn.addEventListener("click", () => {
         navStudioBtn.classList.add("active");
         navHomeBtn.classList.remove("active");
+        setDrawerActive("novel-studio");
         refreshStudioUI();
-        showOnlyView(studioView);
+        showOnlyView(studioView, false);
       });
 
       document.getElementById("backToCategoriesBtn").addEventListener("click", () => {
         renderCategoryGrid();
-        showOnlyView(homeCategoriesView);
+        showOnlyView(homeCategoriesView, false);
       });
 
       document.getElementById("roomSearchInput").addEventListener("input", (e) => {
@@ -2153,11 +2558,11 @@
       document.getElementById("backFromReaderBtn").addEventListener("click", () => {
         if (lastOriginView === "ROOM" && activeCategory) {
           renderRoomNovels(document.getElementById("roomSearchInput").value);
-          showOnlyView(categoryRoomView);
+          showOnlyView(categoryRoomView, false);
         } else {
           renderCategoryGrid();
           updateGlobalSearchView();
-          showOnlyView(homeCategoriesView);
+          showOnlyView(homeCategoriesView, false);
         }
       });
 
@@ -2342,7 +2747,6 @@
 
           wrapper.appendChild(row);
 
-          /* INLINE CHAPTER & METADATA EDITOR */
           if (editingNovelId === novel.id) {
             const editBox = document.createElement("div");
             editBox.className = "edit-box";
@@ -2416,7 +2820,7 @@
 
             editBox.querySelector(".del-chap-btn").addEventListener("click", () => {
               if (novel.chapters.length <= 1) {
-                alert("Novel minimal harus memiliki 1 bab. Gunakan tombol Hapus novel jika ingin menghapus seluruhnya.");
+                alert("Novel minimal harus memiliki 1 bab.");
                 return;
               }
               const idx = Number(chapSelect.value) || 0;
@@ -2509,7 +2913,6 @@
         showToast("Berhasil diterbitkan ke rak kategori!");
       });
 
-      /* EXPORT BACKUP JSON */
       document.getElementById("exportCustomBtn").addEventListener("click", () => {
         const customs = getCustomNovels();
         if (!customs.length) {
@@ -2520,13 +2923,12 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = "keii-novel-backup-v6.json";
+        a.download = "keii-novel-backup-v7.json";
         a.click();
         URL.revokeObjectURL(url);
         showToast("File backup JSON diunduh!");
       });
 
-      /* IMPORT / RESTORE JSON */
       document.getElementById("importCustomInput").addEventListener("change", (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
@@ -2542,7 +2944,7 @@
               (item) => item && typeof item.title === "string" && Array.isArray(item.chapters) && item.chapters.length > 0
             );
             if (!validItems.length) {
-              alert("Tidak ditemukan data novel yang valid di dalam file JSON tersebut.");
+              alert("Tidak ditemukan data novel yang valid.");
               return;
             }
 
@@ -2560,10 +2962,10 @@
 
             if (saveCustomNovels(existing)) {
               refreshStudioUI();
-              showToast("Berhasil memulihkan " + addedCount + " novel dari JSON!");
+              showToast("Berhasil memulihkan " + addedCount + " novel!");
             }
           } catch (err) {
-            alert("Gagal membaca file JSON. Pastikan file backup tidak rusak.");
+            alert("Gagal membaca file JSON.");
           }
           e.target.value = "";
         };
