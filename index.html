@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Keii Novel Hub v7 • Menu Garis Tiga & Tools Downloader Terpisah</title>
+  <title>Keii Novel Hub v8 • All-in-One BetaBotz Portal & Studio</title>
   <style>
     :root {
       --bg-main: #090712;
-      --bg-card: rgba(21, 17, 38, 0.92);
+      --bg-card: rgba(21, 17, 38, 0.94);
       --bg-soft: rgba(255, 255, 255, 0.06);
       --text-main: #f5f3ff;
       --text-muted: #a69ec7;
@@ -186,7 +186,7 @@
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(5, 3, 12, 0.7);
+      background: rgba(5, 3, 12, 0.72);
       backdrop-filter: blur(4px);
       z-index: 140;
       opacity: 0;
@@ -204,8 +204,8 @@
       top: 0;
       left: 0;
       bottom: 0;
-      width: 280px;
-      max-width: 82vw;
+      width: 288px;
+      max-width: 84vw;
       background: var(--bg-card);
       border-right: 1px solid var(--border);
       z-index: 150;
@@ -213,6 +213,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      overflow-y: auto;
       transform: translateX(-105%);
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
       box-shadow: 16px 0 40px rgba(0, 0, 0, 0.45);
@@ -228,16 +229,16 @@
       justify-content: space-between;
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .drawer-section-lbl {
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.8px;
       color: var(--text-muted);
-      margin: 10px 6px 6px;
+      margin: 12px 6px 6px;
     }
 
     .drawer-item {
@@ -245,16 +246,16 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 11px 12px;
+      padding: 10px 12px;
       border-radius: 13px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--text-main);
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       font-weight: 700;
       text-align: left;
       cursor: pointer;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
       transition: all 0.16s ease;
     }
 
@@ -273,10 +274,10 @@
       width: 26px;
       height: 26px;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.12);
       display: grid;
       place-items: center;
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       font-weight: 900;
       flex-shrink: 0;
     }
@@ -302,6 +303,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 6px;
     }
 
     .btn:active {
@@ -309,7 +311,7 @@
     }
 
     .btn:disabled {
-      opacity: 0.45;
+      opacity: 0.55;
       cursor: not-allowed;
     }
 
@@ -349,9 +351,9 @@
     }
 
     .textarea {
-      min-height: 140px;
+      min-height: 110px;
       resize: vertical;
-      line-height: 1.65;
+      line-height: 1.6;
     }
 
     .main-nav {
@@ -413,6 +415,7 @@
       overflow-x: auto;
       margin-bottom: 12px;
       scrollbar-width: none;
+      padding-bottom: 2px;
     }
 
     .filter-chips::-webkit-scrollbar {
@@ -420,7 +423,7 @@
     }
 
     .chip {
-      padding: 6px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--bg-soft);
@@ -429,6 +432,7 @@
       font-weight: 700;
       white-space: nowrap;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
 
     .chip.active {
@@ -437,6 +441,178 @@
       border-color: transparent;
     }
 
+    /* LOADING ANIMATION & OVERLAY UNTUK SETIAP REQUEST API */
+    @keyframes spinLoader {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes pulseBar {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(250%); }
+    }
+
+    .spinner-sm {
+      width: 15px;
+      height: 15px;
+      border: 2.5px solid rgba(255, 255, 255, 0.25);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spinLoader 0.75s linear infinite;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .api-loading-card {
+      margin-top: 14px;
+      padding: 18px 14px;
+      border-radius: 16px;
+      background: var(--bg-soft);
+      border: 1px solid var(--accent);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .api-loading-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 40%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      animation: pulseBar 1.2s ease-in-out infinite;
+    }
+
+    .api-loading-ring {
+      width: 34px;
+      height: 34px;
+      margin: 0 auto 10px;
+      border: 3px solid rgba(168, 85, 247, 0.25);
+      border-top-color: var(--accent-2);
+      border-radius: 50%;
+      animation: spinLoader 0.8s linear infinite;
+    }
+
+    .api-loading-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+
+    .api-loading-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    /* TOOLS RESULT & CHAT STYLING */
+    .tools-result-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+    }
+
+    .tools-media-preview {
+      width: 100%;
+      max-height: 340px;
+      border-radius: 12px;
+      background: #000;
+      margin-bottom: 10px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .slide-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .slide-item {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .slide-item img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .tools-dl-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* CHAT INTERFACE (C-AI, OPENAI, OPENAI CUSTOM) */
+    .chat-box-stream {
+      max-height: 340px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 12px;
+      border-radius: 16px;
+      background: var(--reader-bg);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .chat-bubble {
+      max-width: 86%;
+      padding: 10px 13px;
+      border-radius: 15px;
+      font-size: 0.83rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .chat-bubble.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-bubble.bot {
+      align-self: flex-start;
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+
+    .chat-meta {
+      font-size: 0.67rem;
+      font-weight: 800;
+      opacity: 0.78;
+      margin-bottom: 3px;
+    }
+
+    /* TEMP MAIL INBOX CARD */
+    .mail-msg-card {
+      padding: 11px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      margin-top: 8px;
+    }
+
+    /* NOVEL GRID & CARDS */
     .cat-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -835,32 +1011,6 @@
       border: 1px solid var(--accent);
     }
 
-    /* HALAMAN TOOLS DOWNLOADER TERPISAH */
-    .tools-result-box {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 16px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-    }
-
-    .tools-media-preview {
-      width: 100%;
-      max-height: 320px;
-      border-radius: 12px;
-      background: #000;
-      margin-bottom: 10px;
-      object-fit: contain;
-    }
-
-    .tools-dl-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    /* Developer Credit Footer */
     .dev-credit-card {
       position: relative;
       overflow: hidden;
@@ -1030,7 +1180,7 @@
           <div class="brand-logo" style="width:32px;height:32px;font-size:0.9rem;">K</div>
           <div>
             <div class="brand-title" style="font-size:0.92rem;">Keii <span>Portal</span></div>
-            <div class="brand-sub">Navigasi Halaman Terpisah</div>
+            <div class="brand-sub">BetaBotz VIP & Novel Hub</div>
           </div>
         </div>
         <button type="button" class="btn" id="closeDrawerBtn" style="padding:6px 10px;">✕</button>
@@ -1046,31 +1196,43 @@
         <span>Studio Tulis Novel</span>
       </button>
 
-      <div class="drawer-section-lbl">Halaman Tools (Love Hub API)</div>
-      <button type="button" class="drawer-item" data-drawer-page="tool-tiktok">
-        <span class="drawer-icon">TT</span>
-        <span>TikTok Downloader (No WM)</span>
+      <div class="drawer-section-lbl">Tools Terpisah (BetaBotz VIP)</div>
+      <button type="button" class="drawer-item" data-drawer-page="tools-downloader">
+        <span class="drawer-icon">DL</span>
+        <span>Tools Downloader (TT/YT/Spot/Douyin)</span>
       </button>
-      <button type="button" class="drawer-item" data-drawer-page="tool-capcut">
-        <span class="drawer-icon">CC</span>
-        <span>CapCut & Douyin Downloader</span>
+      <button type="button" class="drawer-item" data-drawer-page="tools-maker">
+        <span class="drawer-icon">MK</span>
+        <span>Tools Maker (IQC Chat iPhone)</span>
       </button>
-      <button type="button" class="drawer-item" data-drawer-page="tool-stalk">
+      <button type="button" class="drawer-item" data-drawer-page="tools-ai">
+        <span class="drawer-icon">AI</span>
+        <span>Tools Search & AI (C-AI / OpenAI)</span>
+      </button>
+      <button type="button" class="drawer-item" data-drawer-page="tools-stalker">
         <span class="drawer-icon">ST</span>
-        <span>TikTok Profile Stalker</span>
+        <span>Tools Stalker (IG / ML / Roblox / TT)</span>
+      </button>
+      <button type="button" class="drawer-item" data-drawer-page="tools-story">
+        <span class="drawer-icon">CR</span>
+        <span>Tools Story (Cerpen & Dongeng)</span>
+      </button>
+      <button type="button" class="drawer-item" data-drawer-page="tools-tempmail">
+        <span class="drawer-icon">EM</span>
+        <span>Tools Temp Mail & Cek Inbox</span>
       </button>
     </div>
 
-    <div style="padding-top:12px;border-top:1px solid var(--border);font-size:0.72rem;color:var(--text-muted);">
+    <div style="padding-top:12px;margin-top:14px;border-top:1px solid var(--border);font-size:0.72rem;color:var(--text-muted);">
       Powered by <strong>keii official</strong><br />
-      API: api.siputzx.my.id
+      Engine: BetaBotz VIP API
     </div>
   </aside>
 
   <div class="container">
     <div class="card topbar">
       <div class="brand">
-        <!-- GARIS TIGA DI SEBELAH KIRI (BELAKANG) LOGO K -->
+        <!-- GARIS TIGA DI BELAKANG / SEBELAH KIRI IKON K -->
         <button type="button" class="hamburger-btn" id="openDrawerBtn" aria-label="Buka Menu">
           <span></span>
           <span></span>
@@ -1089,7 +1251,7 @@
       </div>
     </div>
 
-    <!-- NAVIGASI NOVEL (HANYA MUNCUL DI HALAMAN NOVEL) -->
+    <!-- NAVIGASI NOVEL (HANYA TAMPIL SAAT DI HALAMAN NOVEL) -->
     <div class="main-nav" id="novelMainNav">
       <button type="button" class="nav-pill active" id="navHomeBtn">Beranda Kategori</button>
       <button type="button" class="nav-pill" id="navStudioBtn">Tulis Novel Sendiri</button>
@@ -1289,54 +1451,167 @@
       </div>
     </div>
 
-    <!-- 5. HALAMAN TERPISAH: TOOLS DOWNLOADER (TIKTOK / CAPCUT / DOUYIN / STALK) -->
-    <div id="toolsPageView" class="hidden">
+    <!-- =========================================================
+         5. HALAMAN TERPISAH: SEMUA TOOLS BETABOTZ VIP
+         (TIDAK DITUMPUK DI BERANDA NOVEL)
+         ========================================================= -->
+    <div id="toolsHubView" class="hidden">
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
           <button type="button" class="btn" id="backFromToolsToNovelBtn">← Kembali ke Novel</button>
-          <span class="badge">Love Hub API</span>
+          <span class="badge">BetaBotz VIP</span>
         </div>
 
-        <div class="filter-chips" style="margin-bottom:14px;">
-          <button type="button" class="chip active" data-tool-tab="tiktok">TikTok Downloader</button>
-          <button type="button" class="chip" data-tool-tab="capcut">CapCut & Douyin</button>
-          <button type="button" class="chip" data-tool-tab="stalk">TikTok Stalker</button>
+        <!-- NAVIGASI KATEGORI TOOLS UTAMA -->
+        <div class="filter-chips" id="mainToolGroupChips" style="margin-bottom:14px;">
+          <button type="button" class="chip active" data-tool-group="downloader">Downloader</button>
+          <button type="button" class="chip" data-tool-group="maker">Maker (IQC)</button>
+          <button type="button" class="chip" data-tool-group="ai">Search & AI</button>
+          <button type="button" class="chip" data-tool-group="stalker">Stalker</button>
+          <button type="button" class="chip" data-tool-group="story">Story</button>
+          <button type="button" class="chip" data-tool-group="tempmail">Temp Mail</button>
         </div>
 
-        <!-- SUB-HALAMAN A: TIKTOK DOWNLOADER -->
-        <div id="toolTabTiktok">
-          <div style="font-size:1.06rem;font-weight:800;margin-bottom:4px;">TikTok Video & Audio Downloader</div>
-          <div style="font-size:0.79rem;color:var(--text-muted);margin-bottom:12px;">Unduh video TikTok tanpa watermark (HD / SD) dan audio MP3 langsung via endpoint Love Hub.</div>
+        <!-- PANEL A: TOOLS DOWNLOADER -->
+        <div id="panelToolDownloader">
+          <div style="font-size:1.06rem;font-weight:800;margin-bottom:4px;">Tools Downloader All-in-One</div>
+          <div style="font-size:0.79rem;color:var(--text-muted);margin-bottom:12px;">Unduh media dari TikTok Video, TikTok Slide, Douyin Slide, YouTube (YT/MP3/MP4), dan Spotify Track.</div>
 
-          <input type="url" id="ttUrlInput" class="input" placeholder="Tempel link video TikTok (https://vt.tiktok.com/... atau https://www.tiktok.com/...)" />
+          <label class="upload-label">Pilih Platform / Jenis Unduhan:</label>
+          <select id="dlPlatformSelect" class="select">
+            <option value="tiktok">TikTok Video (No Watermark)</option>
+            <option value="ttslide">TikTok Foto / Slide</option>
+            <option value="douyin-slide">Douyin Foto / Slide</option>
+            <option value="yt">YouTube Downloader (Auto)</option>
+            <option value="ytmp3">YouTube Audio (YTMP3)</option>
+            <option value="ytmp4">YouTube Video (YTMP4)</option>
+            <option value="spotify">Spotify Track Downloader</option>
+          </select>
+
+          <input type="url" id="dlUrlInput" class="input" placeholder="Tempel link video / lagu / slide di sini..." />
           <div class="row-flex">
-            <button type="button" class="btn btn-primary" id="ttFetchBtn" style="flex:1;">Ambil Video TikTok</button>
-            <button type="button" class="btn" id="ttPasteBtn">Tempel Link</button>
+            <button type="button" class="btn btn-primary" id="dlFetchBtn" style="flex:1;">Ambil & Proses Media</button>
+            <button type="button" class="btn" id="dlPasteBtn">Tempel Link</button>
           </div>
-          <div id="ttResultArea"></div>
+          <div id="dlResultArea"></div>
         </div>
 
-        <!-- SUB-HALAMAN B: CAPCUT & DOUYIN DOWNLOADER -->
-        <div id="toolTabCapcut" class="hidden">
-          <div style="font-size:1.06rem;font-weight:800;margin-bottom:4px;">CapCut Template & Douyin Downloader</div>
-          <div style="font-size:0.79rem;color:var(--text-muted);margin-bottom:12px;">Otomatis mendeteksi tautan CapCut atau Douyin dan mengambil video bersih tanpa watermark.</div>
+        <!-- PANEL B: TOOLS MAKER (IQC) -->
+        <div id="panelToolMaker" class="hidden">
+          <div style="font-size:1.06rem;font-weight:800;margin-bottom:4px;">Tools Maker • iPhone Quoted Chat (IQC)</div>
+          <div style="font-size:0.79rem;color:var(--text-muted);margin-bottom:12px;">Buat gambar kutipan chat gaya layar kunci / bubble iPhone dari teks bebas.</div>
 
-          <input type="url" id="ccUrlInput" class="input" placeholder="Tempel link CapCut (capcut.com/t/...) atau Douyin (v.douyin.com/...)" />
+          <textarea id="iqcTextInput" class="textarea" style="min-height:90px;" placeholder="Tulis kata-kata untuk gambar IQC (misal: BetaBotz dan keii official Menyala)..."></textarea>
+          <button type="button" class="btn btn-primary btn-full" id="iqcGenerateBtn">Buat Gambar IQC</button>
+          <div id="iqcResultArea"></div>
+        </div>
+
+        <!-- PANEL C: TOOLS SEARCH & AI (C-AI, OPENAI CHAT, OPENAI CUSTOM) -->
+        <div id="panelToolAi" class="hidden">
+          <div style="font-size:1.06rem;font-weight:800;margin-bottom:4px;">Tools Search & AI Chat</div>
+          <div style="font-size:0.79rem;color:var(--text-muted);margin-bottom:12px;">Ngobrol dengan Character AI (C-AI), OpenAI Chat, atau OpenAI Custom Prompt.</div>
+
+          <label class="upload-label">Pilih Mode AI:</label>
+          <select id="aiModeSelect" class="select">
+            <option value="c-ai">Character AI (C-AI • GET / POST)</option>
+            <option value="openai-chat">OpenAI Chat (GET / POST)</option>
+            <option value="openai-custom">OpenAI Custom Persona (POST)</option>
+          </select>
+
+          <div id="aiCharWrap">
+            <input type="text" id="aiCharInput" class="input" value="Kirito" placeholder="Nama karakter C-AI (misal: Kirito, Hu Tao, Gojo)..." />
+          </div>
+
+          <div id="aiCustomSystemWrap" class="hidden">
+            <input type="text" id="aiSystemInput" class="input" value="Kamu adalah asisten AI cerdas buatan keii official yang ramah dan asik." placeholder="Atur kepribadian / system prompt AI..." />
+          </div>
+
+          <div class="chat-box-stream" id="aiChatStream">
+            <div class="chat-bubble bot">
+              <div class="chat-meta">BetaBotz AI</div>
+              Halo! Pilih mode AI di atas lalu kirim pertanyaan atau obrolanmu.
+            </div>
+          </div>
+
           <div class="row-flex">
-            <button type="button" class="btn btn-primary" id="ccFetchBtn" style="flex:1;">Proses Link Media</button>
-            <button type="button" class="btn" id="ccPasteBtn">Tempel Link</button>
+            <input type="text" id="aiPromptInput" class="input" style="margin-bottom:0;flex:1;" placeholder="Tulis pesan untuk AI..." />
+            <button type="button" class="btn btn-primary" id="aiSendBtn">Kirim</button>
+            <button type="button" class="btn" id="aiClearBtn">Reset</button>
           </div>
-          <div id="ccResultArea"></div>
+          <div id="aiLoadingBanner"></div>
         </div>
 
-        <!-- SUB-HALAMAN C: TIKTOK PROFILE STALKER -->
-        <div id="toolTabStalk" class="hidden">
-          <div style="font-size:1.06rem;font-weight:800;margin-bottom:4px;">TikTok Profile Stalker</div>
-          <div style="font-size:0.79rem;color:var(--text-muted);margin-bottom:12px;">Cek statistik akun TikTok (Followers, Following, Likes, Bio, dan Avatar) tanpa login.</div>
+        <!-- PANEL D: TOOLS STALKER (IG, ML, ROBLOX, TT) -->
+        <div id="panelToolStalker" class="hidden">
+          <div style="font-size:1.06rem;font-weight:800;margin-bottom:4px;">Tools Stalker Akun & Game</div>
+          <div style="font-size:0.79rem;color:var(--text-muted);margin-bottom:12px;">Cek detail profil Instagram, Mobile Legends (ID & Server), Roblox, dan TikTok.</div>
 
-          <input type="text" id="stalkUserInput" class="input" placeholder="Masukkan username TikTok (tanpa atau dengan @)..." />
-          <button type="button" class="btn btn-primary btn-full" id="stalkFetchBtn">Cek Profil TikTok</button>
+          <label class="upload-label">Pilih Target Stalker:</label>
+          <select id="stalkPlatformSelect" class="select">
+            <option value="tt">TikTok Stalker (Username)</option>
+            <option value="ig">Instagram Stalker (Username)</option>
+            <option value="ml">Mobile Legends Stalker (ID & Server)</option>
+            <option value="roblox">Roblox Stalker (Username)</option>
+          </select>
+
+          <div id="stalkSingleUserWrap">
+            <input type="text" id="stalkUsernameInput" class="input" placeholder="Masukkan username (tanpa @)..." />
+          </div>
+
+          <div id="stalkMlWrap" class="hidden">
+            <div class="row-flex">
+              <input type="text" id="stalkMlIdInput" class="input" style="flex:1;" placeholder="User ID ML (contoh: 214885010)" />
+              <input type="text" id="stalkMlServerInput" class="input" style="flex:1;" placeholder="Server / Zone ID (contoh: 2253)" />
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-full" id="stalkExecBtn">Cek Data Profil</button>
           <div id="stalkResultArea"></div>
+        </div>
+
+        <!-- PANEL E: TOOLS STORY (CERPEN & DONGENG) -->
+        <div id="panelToolStory" class="hidden">
+          <div style="font-size:1.06rem;font-weight:800;margin-bottom:4px;">Tools Story Generator (Cerpen & Dongeng)</div>
+          <div style="font-size:0.79rem;color:var(--text-muted);margin-bottom:12px;">Ambil cerita pendek acak berdasarkan tema atau dongeng nusantara/dunia secara instan.</div>
+
+          <label class="upload-label">Jenis Bacaan:</label>
+          <select id="storyKindSelect" class="select">
+            <option value="cerpen">Cerpen (Cerita Pendek)</option>
+            <option value="dongeng">Dongeng Acak</option>
+          </select>
+
+          <div id="cerpenTypeWrap">
+            <label class="upload-label">Kategori Cerpen:</label>
+            <select id="cerpenTypeSelect" class="select">
+              <option value="petualangan">Petualangan</option>
+              <option value="cinta">Cinta / Romantis</option>
+              <option value="misteri">Misteri</option>
+              <option value="fantasi">Fantasi</option>
+              <option value="persahabatan">Persahabatan</option>
+              <option value="inspiratif">Inspiratif</option>
+              <option value="lucu">Lucu / Komedi</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-full" id="storyFetchBtn">Ambil Cerita Sekarang</button>
+          <div id="storyResultArea"></div>
+        </div>
+
+        <!-- PANEL F: TOOLS TEMP MAIL -->
+        <div id="panelToolTempmail" class="hidden">
+          <div style="font-size:1.06rem;font-weight:800;margin-bottom:4px;">Tools Temp Mail & Cek Inbox</div>
+          <div style="font-size:0.79rem;color:var(--text-muted);margin-bottom:12px;">Buat alamat email sementara instan untuk verifikasi dan cek pesan masuk langsung di sini.</div>
+
+          <button type="button" class="btn btn-primary btn-full" id="createMailBtn" style="margin-bottom:10px;">+ Buat Alamat Temp Mail Baru</button>
+
+          <label class="upload-label">Alamat Email Aktif:</label>
+          <div class="row-flex" style="margin-bottom:10px;">
+            <input type="text" id="tempMailAddressInput" class="input" style="margin-bottom:0;flex:1;" placeholder="Klik tombol buat di atas atau ketik email temp..." />
+            <button type="button" class="btn" id="copyMailBtn">Salin</button>
+          </div>
+
+          <button type="button" class="btn btn-amber btn-full" id="checkMailInboxBtn">Refresh & Cek Pesan Masuk</button>
+          <div id="tempMailResultArea"></div>
         </div>
       </div>
     </div>
@@ -1352,20 +1627,20 @@
               <span class="dev-name">keii official</span>
               <span class="dev-verified">CREATOR & DEV</span>
             </div>
-            <div class="dev-role">Lead Developer • Keii Novel Hub & Love Hub</div>
+            <div class="dev-role">Lead Developer • Keii Novel Hub & BetaBotz Tools</div>
           </div>
         </div>
-        <span class="dev-version-pill">v7.0 Multi-Page</span>
+        <span class="dev-version-pill">v8.0 VIP Suite</span>
       </div>
 
       <p class="dev-bio">
-        Platform baca & studio menulis novel digital dengan menu garis tiga terintegrasi untuk Tools Downloader (TikTok, CapCut, Douyin, Stalker) di halaman terpisah.
+        Platform baca & studio menulis novel digital dengan menu garis tiga terintegrasi untuk Downloader, Maker IQC, C-AI/OpenAI, Stalker, Story, dan Temp Mail di halaman terpisah.
       </p>
 
       <div class="dev-tags">
-        <span class="dev-tag">Drawer Menu</span>
-        <span class="dev-tag">Love Hub Downloader</span>
-        <span class="dev-tag">Novel Studio</span>
+        <span class="dev-tag">BetaBotz VIP</span>
+        <span class="dev-tag">Multi-Tools</span>
+        <span class="dev-tag">Visual Novel Studio</span>
       </div>
 
       <div class="dev-bottom">
@@ -1377,6 +1652,14 @@
 
   <script>
     (function () {
+      /* =========================================================
+         KONFIGURASI API UTAMA (BETABOTZ VIP + FALLBACK)
+         ========================================================= */
+      const BTZ_CONFIG = {
+        baseUrl: "https://api.betabotz.eu.org",
+        apikey: "VIP-6b12aa4fad9ea08ca974"
+      };
+
       function showToast(text) {
         const el = document.getElementById("toastMsg");
         el.textContent = text;
@@ -1385,6 +1668,759 @@
         window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2300);
       }
 
+      /* HELPER ANIMASI LOADING SAAT REQUEST API */
+      function renderLoadingHTML(title, subtitle) {
+        return (
+          '<div class="api-loading-card">' +
+            '<div class="api-loading-bar"></div>' +
+            '<div class="api-loading-ring"></div>' +
+            '<div class="api-loading-title">' + (title || "Sedang memproses permintaan...") + '</div>' +
+            '<div class="api-loading-sub">' + (subtitle || "Menghubungkan ke server BetaBotz VIP, mohon tunggu sebentar...") + '</div>' +
+          '</div>'
+        );
+      }
+
+      function setButtonLoading(btn, isLoading, loadingText, defaultText) {
+        if (!btn) return;
+        btn.disabled = isLoading;
+        if (isLoading) {
+          btn.innerHTML = '<span class="spinner-sm"></span><span>' + loadingText + '</span>';
+        } else {
+          btn.textContent = defaultText;
+        }
+      }
+
+      /* =========================================================
+         NAVIGASI SIDEBAR GARIS TIGA & PEMISAH HALAMAN
+         ========================================================= */
+      const sideDrawer = document.getElementById("sideDrawer");
+      const drawerBackdrop = document.getElementById("drawerBackdrop");
+
+      function openDrawer() {
+        sideDrawer.classList.add("open");
+        drawerBackdrop.classList.add("open");
+      }
+
+      function closeDrawer() {
+        sideDrawer.classList.remove("open");
+        drawerBackdrop.classList.remove("open");
+      }
+
+      document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
+      document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+      drawerBackdrop.addEventListener("click", closeDrawer);
+
+      const homeCategoriesView = document.getElementById("homeCategoriesView");
+      const categoryRoomView = document.getElementById("categoryRoomView");
+      const readerView = document.getElementById("readerView");
+      const studioView = document.getElementById("studioView");
+      const toolsHubView = document.getElementById("toolsHubView");
+      const novelMainNav = document.getElementById("novelMainNav");
+      const navHomeBtn = document.getElementById("navHomeBtn");
+      const navStudioBtn = document.getElementById("navStudioBtn");
+      const topbarSubLabel = document.getElementById("topbarSubLabel");
+
+      function setDrawerActive(pageKey) {
+        document.querySelectorAll("[data-drawer-page]").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-drawer-page") === pageKey);
+        });
+      }
+
+      function showOnlyView(viewEl, isToolsPage) {
+        [homeCategoriesView, categoryRoomView, readerView, studioView, toolsHubView].forEach((v) =>
+          v.classList.add("hidden")
+        );
+        viewEl.classList.remove("hidden");
+        novelMainNav.classList.toggle("hidden", Boolean(isToolsPage));
+        topbarSubLabel.textContent = isToolsPage
+          ? "BetaBotz VIP Multi-Tools"
+          : "Visual Library & Studio Upload";
+      }
+
+      const TOOL_PANELS = {
+        downloader: document.getElementById("panelToolDownloader"),
+        maker: document.getElementById("panelToolMaker"),
+        ai: document.getElementById("panelToolAi"),
+        stalker: document.getElementById("panelToolStalker"),
+        story: document.getElementById("panelToolStory"),
+        tempmail: document.getElementById("panelToolTempmail")
+      };
+
+      function switchToolGroup(groupName) {
+        document.querySelectorAll("[data-tool-group]").forEach((chip) => {
+          chip.classList.toggle("active", chip.getAttribute("data-tool-group") === groupName);
+        });
+        Object.keys(TOOL_PANELS).forEach((k) => {
+          TOOL_PANELS[k].classList.toggle("hidden", k !== groupName);
+        });
+        setDrawerActive("tools-" + groupName);
+      }
+
+      document.querySelectorAll("[data-tool-group]").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          switchToolGroup(chip.getAttribute("data-tool-group"));
+        });
+      });
+
+      document.querySelectorAll("[data-drawer-page]").forEach((item) => {
+        item.addEventListener("click", () => {
+          const page = item.getAttribute("data-drawer-page");
+          setDrawerActive(page);
+          closeDrawer();
+
+          if (page === "novel-home") {
+            navHomeBtn.classList.add("active");
+            navStudioBtn.classList.remove("active");
+            renderCategoryGrid();
+            updateGlobalSearchView();
+            showOnlyView(homeCategoriesView, false);
+          } else if (page === "novel-studio") {
+            navStudioBtn.classList.add("active");
+            navHomeBtn.classList.remove("active");
+            refreshStudioUI();
+            showOnlyView(studioView, false);
+          } else if (page.startsWith("tools-")) {
+            const grp = page.replace("tools-", "");
+            switchToolGroup(grp);
+            showOnlyView(toolsHubView, true);
+          }
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      document.getElementById("backFromToolsToNovelBtn").addEventListener("click", () => {
+        setDrawerActive("novel-home");
+        navHomeBtn.classList.add("active");
+        navStudioBtn.classList.remove("active");
+        renderCategoryGrid();
+        showOnlyView(homeCategoriesView, false);
+      });
+
+      /* =========================================================
+         A. TOOLS DOWNLOADER (SPOTIFY, TIKTOK, TTSLIDE, DOUYIN-SLIDE, YT, YTMP3, YTMP4)
+         ========================================================= */
+      const dlPlatformSelect = document.getElementById("dlPlatformSelect");
+      const dlUrlInput = document.getElementById("dlUrlInput");
+
+      const DL_PLACEHOLDERS = {
+        tiktok: "Tempel link video TikTok (https://vt.tiktok.com/...)",
+        ttslide: "Tempel link slide foto TikTok (https://vt.tiktok.com/...)",
+        "douyin-slide": "Tempel link slide Douyin (https://v.douyin.com/...)",
+        yt: "Tempel link YouTube (https://youtu.be/... atau youtube.com/watch?v=...)",
+        ytmp3: "Tempel link YouTube untuk audio MP3...",
+        ytmp4: "Tempel link YouTube untuk video MP4...",
+        spotify: "Tempel link lagu Spotify (https://open.spotify.com/track/...)"
+      };
+
+      dlPlatformSelect.addEventListener("change", () => {
+        dlUrlInput.placeholder = DL_PLACEHOLDERS[dlPlatformSelect.value] || "Tempel link media...";
+      });
+
+      document.getElementById("dlPasteBtn").addEventListener("click", async () => {
+        try {
+          const t = await navigator.clipboard.readText();
+          if (t) {
+            dlUrlInput.value = t.trim();
+            showToast("Link berhasil ditempel!");
+          }
+        } catch (e) {
+          showToast("Tempel manual pada kolom input.");
+        }
+      });
+
+      document.getElementById("dlFetchBtn").addEventListener("click", async () => {
+        const type = dlPlatformSelect.value;
+        const urlVal = dlUrlInput.value.trim();
+        const resultArea = document.getElementById("dlResultArea");
+        const btn = document.getElementById("dlFetchBtn");
+
+        if (!urlVal) {
+          alert("Masukkan link URL terlebih dahulu!");
+          return;
+        }
+
+        setButtonLoading(btn, true, "Sedang Mengambil...", "Ambil & Proses Media");
+        resultArea.innerHTML = renderLoadingHTML(
+          "Mengambil Media (" + type.toUpperCase() + ")",
+          "Sedang mengekstrak tautan unduhan dari server BetaBotz..."
+        );
+
+        try {
+          const endpoint =
+            BTZ_CONFIG.baseUrl +
+            "/api/download/" +
+            type +
+            "?apikey=" +
+            encodeURIComponent(BTZ_CONFIG.apikey) +
+            "&url=" +
+            encodeURIComponent(urlVal);
+
+          const res = await fetch(endpoint);
+          const json = await res.json();
+
+          if (!json || (!json.status && !json.result)) {
+            throw new Error(json?.message || "Respon server kosong.");
+          }
+
+          const r = json.result || json.data || json;
+          let html = '<div class="tools-result-box">';
+
+          // 1. Jika hasil berupa Slide Gambar (ttslide / douyin-slide)
+          const slideImages = Array.isArray(r.images)
+            ? r.images
+            : Array.isArray(r.image)
+            ? r.image
+            : Array.isArray(r.slides)
+            ? r.slides
+            : null;
+
+          if (slideImages && slideImages.length > 0) {
+            html +=
+              '<div style="font-size:0.9rem;font-weight:800;margin-bottom:4px;">' +
+              (r.title || "Slide Berhasil Diambil (" + slideImages.length + " Foto)") +
+              '</div><div class="slide-grid">';
+
+            slideImages.forEach((imgUrl, idx) => {
+              const cleanImg = typeof imgUrl === "string" ? imgUrl : imgUrl.url || "";
+              if (cleanImg) {
+                html +=
+                  '<div class="slide-item">' +
+                    '<img src="' + cleanImg + '" alt="Slide ' + (idx + 1) + '" />' +
+                    '<a href="' + cleanImg + '" target="_blank" rel="noopener" download class="btn btn-primary" style="padding:6px;font-size:0.72rem;">Unduh Foto ' + (idx + 1) + '</a>' +
+                  '</div>';
+              }
+            });
+            html += '</div>';
+
+            const slideAudio = Array.isArray(r.audio) ? r.audio[0] : r.audio || r.music || "";
+            if (slideAudio) {
+              html +=
+                '<div class="tools-dl-grid">' +
+                  '<audio controls src="' + slideAudio + '" style="width:100%;margin-top:4px;"></audio>' +
+                  '<a href="' + slideAudio + '" target="_blank" rel="noopener" download class="btn btn-amber">Download Audio Latar (MP3)</a>' +
+                '</div>';
+            }
+          } else {
+            // 2. Hasil Video / Audio Tunggal (TikTok, YT, YTMP3, YTMP4, Spotify)
+            const videoLink =
+              r.video ||
+              r.mp4 ||
+              r.play ||
+              r.nowm ||
+              (Array.isArray(r.video) ? r.video[0] : "") ||
+              (r.url && (type === "tiktok" || type === "ytmp4" || type === "yt") ? r.url : "");
+
+            const audioLink =
+              r.audio ||
+              r.mp3 ||
+              r.music ||
+              (Array.isArray(r.audio) ? r.audio[0] : "") ||
+              (r.url && (type === "spotify" || type === "ytmp3") ? r.url : "") ||
+              (typeof r.download === "string" ? r.download : "");
+
+            const thumb = r.thumbnail || r.thumb || r.cover || "";
+            const title = r.title || r.name || "Media Siap Diunduh";
+            const artist = r.artist || r.author || r.channel || "";
+
+            if (videoLink && type !== "spotify" && type !== "ytmp3") {
+              html += '<video class="tools-media-preview" controls playsinline poster="' + thumb + '" src="' + videoLink + '"></video>';
+            } else if (thumb) {
+              html += '<img src="' + thumb + '" alt="Thumbnail" style="width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-bottom:10px;" />';
+            }
+
+            html += '<div style="font-size:0.9rem;font-weight:800;margin-bottom:3px;">' + title + '</div>';
+            if (artist) {
+              html += '<div style="font-size:0.76rem;color:var(--accent-2);font-weight:700;margin-bottom:6px;">' + artist + '</div>';
+            }
+
+            if (audioLink) {
+              html += '<audio controls src="' + audioLink + '" style="width:100%;margin:8px 0;"></audio>';
+            }
+
+            html += '<div class="tools-dl-grid">';
+            if (videoLink && type !== "spotify" && type !== "ytmp3") {
+              html += '<a href="' + videoLink + '" target="_blank" rel="noopener" download class="btn btn-primary">Download Video (MP4 / No WM)</a>';
+            }
+            if (audioLink) {
+              html += '<a href="' + audioLink + '" target="_blank" rel="noopener" download class="btn btn-amber">Download Audio (MP3)</a>';
+            }
+            if (!videoLink && !audioLink && typeof r.url === "string") {
+              html += '<a href="' + r.url + '" target="_blank" rel="noopener" download class="btn btn-primary">Buka / Unduh File</a>';
+            }
+            html += '</div>';
+          }
+
+          html += '</div>';
+          resultArea.innerHTML = html;
+          showToast("Berhasil mengambil media!");
+        } catch (err) {
+          resultArea.innerHTML =
+            '<div class="tools-result-box" style="color:#f87171;font-size:0.82rem;">Gagal mengambil media: ' +
+            (err.message || "Pastikan link publik valid dan coba lagi.") +
+            '</div>';
+        } finally {
+          setButtonLoading(btn, false, "", "Ambil & Proses Media");
+        }
+      });
+
+      /* =========================================================
+         B. TOOLS MAKER (/api/maker/iqc)
+         ========================================================= */
+      document.getElementById("iqcGenerateBtn").addEventListener("click", async () => {
+        const txt = document.getElementById("iqcTextInput").value.trim();
+        const resultArea = document.getElementById("iqcResultArea");
+        const btn = document.getElementById("iqcGenerateBtn");
+
+        if (!txt) {
+          alert("Tulis teks untuk gambar IQC terlebih dahulu!");
+          return;
+        }
+
+        setButtonLoading(btn, true, "Membuat Gambar...", "Buat Gambar IQC");
+        resultArea.innerHTML = renderLoadingHTML(
+          "Merender Gambar IQC",
+          "Sedang mencetak tampilan chat iPhone dengan teks kamu..."
+        );
+
+        const imgUrl =
+          BTZ_CONFIG.baseUrl +
+          "/api/maker/iqc?apikey=" +
+          encodeURIComponent(BTZ_CONFIG.apikey) +
+          "&text=" +
+          encodeURIComponent(txt);
+
+        try {
+          const probe = new Image();
+          probe.onload = function () {
+            resultArea.innerHTML =
+              '<div class="tools-result-box">' +
+                '<img src="' + imgUrl + '" alt="IQC Result" style="width:100%;border-radius:12px;margin-bottom:10px;border:1px solid var(--border);" />' +
+                '<a href="' + imgUrl + '" target="_blank" rel="noopener" download="iqc-keii.png" class="btn btn-primary btn-full">Download Gambar IQC</a>' +
+              '</div>';
+            setButtonLoading(btn, false, "", "Buat Gambar IQC");
+            showToast("Gambar IQC berhasil dibuat!");
+          };
+          probe.onerror = function () {
+            resultArea.innerHTML =
+              '<div class="tools-result-box" style="color:#f87171;font-size:0.82rem;">Gagal memuat gambar IQC. Coba teks yang lebih singkat.</div>';
+            setButtonLoading(btn, false, "", "Buat Gambar IQC");
+          };
+          probe.src = imgUrl;
+        } catch (err) {
+          setButtonLoading(btn, false, "", "Buat Gambar IQC");
+        }
+      });
+
+      /* =========================================================
+         C. TOOLS SEARCH & AI (C-AI, OPENAI-CHAT, OPENAI-CUSTOM)
+         ========================================================= */
+      const aiModeSelect = document.getElementById("aiModeSelect");
+      const aiCharWrap = document.getElementById("aiCharWrap");
+      const aiCustomSystemWrap = document.getElementById("aiCustomSystemWrap");
+      const aiChatStream = document.getElementById("aiChatStream");
+
+      aiModeSelect.addEventListener("change", () => {
+        const mode = aiModeSelect.value;
+        aiCharWrap.classList.toggle("hidden", mode !== "c-ai");
+        aiCustomSystemWrap.classList.toggle("hidden", mode !== "openai-custom");
+      });
+
+      function appendChatBubble(senderLabel, text, isUser) {
+        const div = document.createElement("div");
+        div.className = "chat-bubble " + (isUser ? "user" : "bot");
+        div.innerHTML =
+          '<div class="chat-meta">' + senderLabel + '</div>' +
+          '<div></div>';
+        div.querySelector("div:last-child").textContent = text;
+        aiChatStream.appendChild(div);
+        aiChatStream.scrollTop = aiChatStream.scrollHeight;
+      }
+
+      document.getElementById("aiClearBtn").addEventListener("click", () => {
+        aiChatStream.innerHTML =
+          '<div class="chat-bubble bot"><div class="chat-meta">BetaBotz AI</div>Riwayat chat dibersihkan. Silakan mulai obrolan baru!</div>';
+      });
+
+      async function sendAiMessage() {
+        const mode = aiModeSelect.value;
+        const promptInput = document.getElementById("aiPromptInput");
+        const prompt = promptInput.value.trim();
+        const sendBtn = document.getElementById("aiSendBtn");
+        const loadingBanner = document.getElementById("aiLoadingBanner");
+
+        if (!prompt) return;
+
+        appendChatBubble("Kamu", prompt, true);
+        promptInput.value = "";
+        setButtonLoading(sendBtn, true, "...", "Kirim");
+        loadingBanner.innerHTML = renderLoadingHTML(
+          "AI Sedang Mengetik Jawaban...",
+          "Menghubungi endpoint " + mode.toUpperCase() + "..."
+        );
+
+        try {
+          let json = null;
+
+          if (mode === "c-ai") {
+            const charName = document.getElementById("aiCharInput").value.trim() || "Kirito";
+            // Coba POST dulu, fallback ke GET
+            try {
+              const resPost = await fetch(BTZ_CONFIG.baseUrl + "/api/search/c-ai", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  apikey: BTZ_CONFIG.apikey,
+                  char: charName,
+                  prompt: prompt
+                })
+              });
+              json = await resPost.json();
+            } catch (e) {
+              const getUrl =
+                BTZ_CONFIG.baseUrl +
+                "/api/search/c-ai?apikey=" +
+                encodeURIComponent(BTZ_CONFIG.apikey) +
+                "&char=" +
+                encodeURIComponent(charName) +
+                "&prompt=" +
+                encodeURIComponent(prompt);
+              const resGet = await fetch(getUrl);
+              json = await resGet.json();
+            }
+            const reply = json?.result || json?.message || json?.data || "Tidak ada balasan dari karakter.";
+            appendChatBubble("C-AI • " + charName, typeof reply === "string" ? reply : JSON.stringify(reply), false);
+          } else if (mode === "openai-chat") {
+            try {
+              const resPost = await fetch(BTZ_CONFIG.baseUrl + "/api/search/openai-chat", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  apikey: BTZ_CONFIG.apikey,
+                  text: prompt
+                })
+              });
+              json = await resPost.json();
+            } catch (e) {
+              const getUrl =
+                BTZ_CONFIG.baseUrl +
+                "/api/search/openai-chat?apikey=" +
+                encodeURIComponent(BTZ_CONFIG.apikey) +
+                "&text=" +
+                encodeURIComponent(prompt);
+              const resGet = await fetch(getUrl);
+              json = await resGet.json();
+            }
+            const reply = json?.result || json?.message || json?.data || "Tidak ada balasan.";
+            appendChatBubble("OpenAI Chat", typeof reply === "string" ? reply : JSON.stringify(reply), false);
+          } else if (mode === "openai-custom") {
+            const sysPrompt =
+              document.getElementById("aiSystemInput").value.trim() ||
+              "Kamu adalah asisten cerdas buatan keii official.";
+            const resPost = await fetch(BTZ_CONFIG.baseUrl + "/api/search/openai-custom", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                apikey: BTZ_CONFIG.apikey,
+                text: prompt,
+                prompt: sysPrompt
+              })
+            });
+            json = await resPost.json();
+            const reply = json?.result || json?.message || json?.data || "Tidak ada balasan.";
+            appendChatBubble("OpenAI Custom", typeof reply === "string" ? reply : JSON.stringify(reply), false);
+          }
+        } catch (err) {
+          appendChatBubble("Sistem", "Gagal terhubung ke server AI. Coba kirim ulang.", false);
+        } finally {
+          loadingBanner.innerHTML = "";
+          setButtonLoading(sendBtn, false, "", "Kirim");
+        }
+      }
+
+      document.getElementById("aiSendBtn").addEventListener("click", sendAiMessage);
+      document.getElementById("aiPromptInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") sendAiMessage();
+      });
+
+      /* =========================================================
+         D. TOOLS STALKER (/api/stalk/ig, ml, roblox, tt)
+         ========================================================= */
+      const stalkPlatformSelect = document.getElementById("stalkPlatformSelect");
+      const stalkSingleUserWrap = document.getElementById("stalkSingleUserWrap");
+      const stalkMlWrap = document.getElementById("stalkMlWrap");
+
+      stalkPlatformSelect.addEventListener("change", () => {
+        const isMl = stalkPlatformSelect.value === "ml";
+        stalkSingleUserWrap.classList.toggle("hidden", isMl);
+        stalkMlWrap.classList.toggle("hidden", !isMl);
+      });
+
+      document.getElementById("stalkExecBtn").addEventListener("click", async () => {
+        const platform = stalkPlatformSelect.value;
+        const resultArea = document.getElementById("stalkResultArea");
+        const btn = document.getElementById("stalkExecBtn");
+        let url = "";
+
+        if (platform === "ml") {
+          const mlId = document.getElementById("stalkMlIdInput").value.trim();
+          const mlServer = document.getElementById("stalkMlServerInput").value.trim();
+          if (!mlId || !mlServer) {
+            alert("Masukkan User ID dan Server Mobile Legends!");
+            return;
+          }
+          url =
+            BTZ_CONFIG.baseUrl +
+            "/api/stalk/ml?apikey=" +
+            encodeURIComponent(BTZ_CONFIG.apikey) +
+            "&id=" +
+            encodeURIComponent(mlId) +
+            "&server=" +
+            encodeURIComponent(mlServer);
+        } else {
+          const uname = document.getElementById("stalkUsernameInput").value.trim().replace(/^@+/, "");
+          if (!uname) {
+            alert("Masukkan username terlebih dahulu!");
+            return;
+          }
+          url =
+            BTZ_CONFIG.baseUrl +
+            "/api/stalk/" +
+            platform +
+            "?apikey=" +
+            encodeURIComponent(BTZ_CONFIG.apikey) +
+            "&username=" +
+            encodeURIComponent(uname);
+        }
+
+        setButtonLoading(btn, true, "Mencari Data...", "Cek Data Profil");
+        resultArea.innerHTML = renderLoadingHTML(
+          "Melacak Data Akun (" + platform.toUpperCase() + ")",
+          "Sedang mengambil informasi profil dari server BetaBotz..."
+        );
+
+        try {
+          const res = await fetch(url);
+          const json = await res.json();
+          const r = json?.result || json?.data || json;
+
+          if (!r || json?.status === false) {
+            throw new Error(json?.message || "Akun tidak ditemukan.");
+          }
+
+          const avatar = r.avatar || r.profilePic || r.photo || r.image || r.avatarLarger || "";
+          const displayName = r.nickname || r.fullName || r.name || r.username || r.userName || "Profil Ditemukan";
+          const subHandle = r.username ? "@" + r.username : r.id ? "ID: " + r.id : "";
+
+          let rowsHtml = "";
+          Object.keys(r).forEach((key) => {
+            const val = r[key];
+            if (val !== null && val !== "" && typeof val !== "object" && !String(val).startsWith("http")) {
+              rowsHtml +=
+                '<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--border);font-size:0.78rem;">' +
+                  '<span style="color:var(--text-muted);text-transform:capitalize;">' + key.replace(/_/g, " ") + '</span>' +
+                  '<strong style="text-align:right;word-break:break-word;">' + String(val) + '</strong>' +
+                '</div>';
+            }
+          });
+
+          resultArea.innerHTML =
+            '<div class="tools-result-box">' +
+              '<div style="display:flex;gap:12px;align-items:center;margin-bottom:10px;">' +
+                (avatar ? '<img src="' + avatar + '" alt="Avatar" style="width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid var(--accent-2);" />' : '') +
+                '<div>' +
+                  '<div style="font-size:0.96rem;font-weight:800;">' + displayName + '</div>' +
+                  (subHandle ? '<div style="font-size:0.76rem;color:var(--accent-2);font-weight:700;">' + subHandle + '</div>' : '') +
+                '</div>' +
+              '</div>' +
+              rowsHtml +
+            '</div>';
+          showToast("Data profil ditemukan!");
+        } catch (err) {
+          resultArea.innerHTML =
+            '<div class="tools-result-box" style="color:#f87171;font-size:0.82rem;">Gagal melacak profil: ' +
+            (err.message || "Pastikan username / ID benar.") +
+            '</div>';
+        } finally {
+          setButtonLoading(btn, false, "", "Cek Data Profil");
+        }
+      });
+
+      /* =========================================================
+         E. TOOLS STORY (/api/story/cerpen & /api/story/dongeng)
+         ========================================================= */
+      const storyKindSelect = document.getElementById("storyKindSelect");
+      const cerpenTypeWrap = document.getElementById("cerpenTypeWrap");
+
+      storyKindSelect.addEventListener("change", () => {
+        cerpenTypeWrap.classList.toggle("hidden", storyKindSelect.value !== "cerpen");
+      });
+
+      document.getElementById("storyFetchBtn").addEventListener("click", async () => {
+        const kind = storyKindSelect.value;
+        const cType = document.getElementById("cerpenTypeSelect").value;
+        const resultArea = document.getElementById("storyResultArea");
+        const btn = document.getElementById("storyFetchBtn");
+
+        setButtonLoading(btn, true, "Mengambil Cerita...", "Ambil Cerita Sekarang");
+        resultArea.innerHTML = renderLoadingHTML(
+          "Menyiapkan " + (kind === "cerpen" ? "Cerpen " + cType : "Dongeng"),
+          "Mengambil naskah cerita dari server BetaBotz..."
+        );
+
+        try {
+          const url =
+            kind === "cerpen"
+              ? BTZ_CONFIG.baseUrl +
+                "/api/story/cerpen?apikey=" +
+                encodeURIComponent(BTZ_CONFIG.apikey) +
+                "&type=" +
+                encodeURIComponent(cType)
+              : BTZ_CONFIG.baseUrl +
+                "/api/story/dongeng?apikey=" +
+                encodeURIComponent(BTZ_CONFIG.apikey);
+
+          const res = await fetch(url);
+          const json = await res.json();
+          const r = json?.result || json?.data || json;
+
+          const title = r?.title || r?.judul || (kind === "cerpen" ? "Cerpen Pilihan" : "Dongeng Pilihan");
+          const author = r?.author || r?.penulis || "Koleksi BetaBotz Story";
+          const storyBody = r?.cerita || r?.story || r?.content || r?.dongeng || (typeof r === "string" ? r : "");
+
+          if (!storyBody) {
+            throw new Error("Isi cerita tidak ditemukan.");
+          }
+
+          resultArea.innerHTML =
+            '<div class="reader-paper" style="margin-top:14px;">' +
+              '<div class="chapter-heading">' + title + '</div>' +
+              '<div style="font-family:Inter,sans-serif;font-size:0.75rem;color:var(--text-muted);margin-top:-10px;margin-bottom:12px;">Oleh: ' + author + '</div>' +
+              '<div id="fetchedStoryBody"></div>' +
+            '</div>';
+          document.getElementById("fetchedStoryBody").textContent = storyBody;
+          showToast("Cerita siap dibaca!");
+        } catch (err) {
+          resultArea.innerHTML =
+            '<div class="tools-result-box" style="color:#f87171;font-size:0.82rem;">Gagal mengambil cerita. Silakan coba klik lagi.</div>';
+        } finally {
+          setButtonLoading(btn, false, "", "Ambil Cerita Sekarang");
+        }
+      });
+
+      /* =========================================================
+         F. TOOLS TEMP MAIL (create-temp-mail & cek-msg-tmp-mail)
+         ========================================================= */
+      const tempMailAddressInput = document.getElementById("tempMailAddressInput");
+      const tempMailResultArea = document.getElementById("tempMailResultArea");
+
+      document.getElementById("copyMailBtn").addEventListener("click", async () => {
+        const val = tempMailAddressInput.value.trim();
+        if (!val) return;
+        try {
+          await navigator.clipboard.writeText(val);
+          showToast("Email disalin: " + val);
+        } catch (e) {
+          showToast("Salin manual dari kolom input.");
+        }
+      });
+
+      document.getElementById("createMailBtn").addEventListener("click", async () => {
+        const btn = document.getElementById("createMailBtn");
+        setButtonLoading(btn, true, "Membuat Email...", "+ Buat Alamat Temp Mail Baru");
+        tempMailResultArea.innerHTML = renderLoadingHTML(
+          "Membuat Alamat Temp Mail",
+          "Meminta alamat email baru dari server BetaBotz..."
+        );
+
+        try {
+          const url =
+            BTZ_CONFIG.baseUrl +
+            "/api/tools/create-temp-mail?apikey=" +
+            encodeURIComponent(BTZ_CONFIG.apikey);
+          const res = await fetch(url);
+          const json = await res.json();
+          const r = json?.result || json?.data || json;
+          const mailAddr = typeof r === "string" ? r : r?.email || r?.address || r?.mail || "";
+
+          if (!mailAddr) {
+            throw new Error("Alamat email gagal dibuat.");
+          }
+
+          tempMailAddressInput.value = mailAddr;
+          tempMailResultArea.innerHTML =
+            '<div class="tools-result-box" style="font-size:0.8rem;color:var(--ok);">Alamat email siap dipakai: <strong>' +
+            mailAddr +
+            '</strong><br/><span style="color:var(--text-muted);">Gunakan untuk daftar/verifikasi lalu klik "Refresh & Cek Pesan Masuk".</span></div>';
+          showToast("Temp Mail berhasil dibuat!");
+        } catch (err) {
+          tempMailResultArea.innerHTML =
+            '<div class="tools-result-box" style="color:#f87171;font-size:0.82rem;">Gagal membuat Temp Mail. Coba lagi sesaat lagi.</div>';
+        } finally {
+          setButtonLoading(btn, false, "", "+ Buat Alamat Temp Mail Baru");
+        }
+      });
+
+      document.getElementById("checkMailInboxBtn").addEventListener("click", async () => {
+        const emailVal = tempMailAddressInput.value.trim();
+        const btn = document.getElementById("checkMailInboxBtn");
+
+        if (!emailVal) {
+          alert("Buat atau masukkan alamat email terlebih dahulu!");
+          return;
+        }
+
+        setButtonLoading(btn, true, "Mengecek Inbox...", "Refresh & Cek Pesan Masuk");
+        tempMailResultArea.innerHTML = renderLoadingHTML(
+          "Mengecek Kotak Masuk (" + emailVal + ")",
+          "Sedang memuat pesan masuk dari server..."
+        );
+
+        try {
+          const url =
+            BTZ_CONFIG.baseUrl +
+            "/api/tools/cek-msg-tmp-mail?apikey=" +
+            encodeURIComponent(BTZ_CONFIG.apikey) +
+            "&email=" +
+            encodeURIComponent(emailVal);
+          const res = await fetch(url);
+          const json = await res.json();
+          const r = json?.result || json?.data || json;
+          const messages = Array.isArray(r) ? r : Array.isArray(r?.messages) ? r.messages : [];
+
+          if (!messages.length) {
+            tempMailResultArea.innerHTML =
+              '<div class="tools-result-box" style="text-align:center;font-size:0.82rem;color:var(--text-muted);">Belum ada pesan masuk untuk <strong>' +
+              emailVal +
+              '</strong>. Tunggu beberapa detik lalu klik Refresh lagi.</div>';
+            return;
+          }
+
+          let html = '<div class="tools-result-box"><div style="font-size:0.84rem;font-weight:800;margin-bottom:6px;">Ditemukan ' + messages.length + ' Pesan Masuk:</div>';
+          messages.forEach((m) => {
+            const from = m.from || m.sender || "Pengirim";
+            const subject = m.subject || "(Tanpa Subjek)";
+            const body = m.text || m.body || m.message || m.html || "";
+            html +=
+              '<div class="mail-msg-card">' +
+                '<div style="font-size:0.74rem;color:var(--accent-2);font-weight:800;">Dari: ' + from + '</div>' +
+                '<div style="font-size:0.84rem;font-weight:800;margin:2px 0 4px;">' + subject + '</div>' +
+                '<div style="font-size:0.78rem;color:var(--text-muted);white-space:pre-wrap;word-break:break-word;">' + String(body).replace(/<[^>]*>/g, "") + '</div>' +
+              '</div>';
+          });
+          html += '</div>';
+          tempMailResultArea.innerHTML = html;
+          showToast("Inbox diperbarui!");
+        } catch (err) {
+          tempMailResultArea.innerHTML =
+            '<div class="tools-result-box" style="color:#f87171;font-size:0.82rem;">Gagal mengecek inbox email.</div>';
+        } finally {
+          setButtonLoading(btn, false, "", "Refresh & Cek Pesan Masuk");
+        }
+      });
+
+      /* =========================================================
+         G. LOGIKA NOVEL HUB & STUDIO UPLOAD (LENGKAP)
+         ========================================================= */
       function svgToDataUri(svgString) {
         return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svgString);
       }
@@ -1481,20 +2517,20 @@
           synopsis: "Kontrak sementara di aula Guild Valtor mempertemukan Alex, pemburu peringkat perak berbelati kembar, dengan Rey, penyihir pengembara pemegang Kompas Astral kuno hingga menembus Benua Utara.",
           chapters: [
             { title: "Bab 1 • Pertemuan di Dalam Guild", content: "Hujan deras mengguyur kota pelabuhan Valtor sejak senja, membuat papan kayu di depan Guild Petualang berderit pelan tertiup angin laut. Di dalam aula utama, aroma sup hangat dan kayu bakar bercampur dengan riuh tawa para pemburu yang baru pulang menuntaskan kontrak.\n\nAlex duduk sendirian di meja pojok dekat pilar batu, memeriksa bilah belati kembarnya dengan kain minyak. Sebagai petualang peringkat perak yang terbiasa bekerja solo, ia jarang melirik papan misi peringkat emas di tengah ruangan.\n\nNamun langkah seseorang berhenti tepat di depan mejanya. Seorang pemuda berjubah biru tua dengan lencana akademi sihir yang sudah pudar meletakkan sebuah gulungan perkamen bersegel perak.\n\n\"Kau Alex, kan?\" tanya pemuda itu sambil menarik kursi tanpa menunggu izin. \"Namaku Rey. Semua tim peringkat emas menolak kontrak ini karena takut kabut di Lembah Cermin. Aku butuh satu petarung jarak dekat yang tidak banyak tanya.\"\n\nAlex menatap segel di perkamen itu selama beberapa detik sebelum mengangkat wajahnya. \"Bayarannya dibagi dua rata, dan kalau kau memperlambat langkahku, aku tinggal.\"\n\nRey tersenyum tipis sambil mengulurkan tangan. \"Sepakat. Besok sebelum fajar, kita berangkat.\"" },
-            { title: "Bab 2 • Kabut di Lembah Cermin", content: "Kabut di Lembah Cermin bukan kabut biasa; setiap langkah di atas tanah berlumut memantulkan bayangan samar masa lalu orang yang melewatinya. Alex berjalan di barisan depan dengan satu tangan tetap menggenggam gagang belati, sementara Rey mengikuti tiga langkah di belakang sambil menjaga nyala lentera mana di ujung tongkatnya." },
-            { title: "Bab 3 • Ruang Rahasia & Kompas Astral", content: "Di balik gerbang batu yang runtuh, tersembunyi tangga melingkar menuju ruang bawah tanah yang dipenuhi ukiran rasi bintang. Di tengah ruangan berdiri sebuah altar marmer dengan kompas perak yang jarumnya terus berputar pelan." },
-            { title: "Bab 4 • Pengejaran Bayangan Perak", content: "Perjalanan kembali menuju gerbang kota Valtor ternyata tidak semulus keberangkatan mereka. Di tengah hutan pinus yang mulai gelap, panah berujung perak melesat menancap di batang pohon tepat di sebelah kepala Alex." },
-            { title: "Bab 5 • Tanda di Peta Benua Utara", content: "Malam itu, di ruang arsip lantai dua Guild Valtor, Rey membentangkan peta kulit tua di atas meja kayu. Saat Kompas Astral diletakkan tepat di tengah peta, jarum peraknya memancarkan sinar lembut menuju Kepulauan Beku." },
-            { title: "Bab 6 • Ujian Kenaikan Peringkat", content: "Untuk memperoleh izin lintas perbatasan utara, Kepala Guild Valtor menuntut Alex dan Rey menyelesaikan ujian arena melawan ksatria pelindung kota selama sepuluh menit penuh." },
-            { title: "Bab 7 • Badai di Selat Kristal", content: "Kapal layar besi yang membawa mereka membelah ombak gelap Selat Kristal. Di hari ketiga pelayaran, seekor ular laut bersisik biru muncul menghadang haluan kapal." },
-            { title: "Bab 8 • Pelabuhan Sunyi Frosthaven", content: "Frosthaven menyambut mereka dengan atap-atap rumah yang tertutup salju tebal dan lentera minyak paus yang menggantung di setiap sudut jalan." },
-            { title: "Bab 9 • Benteng di Kaki Gunung Kaca", content: "Jejak kaki di salju menuntun Alex dan Rey ke sebuah benteng batu yang separuh dindingnya membeku menjadi kaca bening." },
-            { title: "Bab 10 • Penyergapan Sindikat Gagak Hitam", content: "Belum sempat mereka meninggalkan benteng, suara ledakan mengguncang gerbang depan. Sindikat Gagak Hitam ternyata telah membuntuti kapal mereka." },
-            { title: "Bab 11 • Resonansi Kompas Astral", content: "Terdesak oleh jumlah lawan yang terus bertambah, Rey mengangkat Kompas Astral tinggi-tinggi dan mengalirkan seluruh sisa energinya." },
-            { title: "Bab 12 • Pendakian Menara Gletser", content: "Dengan sindikat yang mundur kocar-kacir, Alex dan Rey mendaki jalur tangga es menuju puncak Menara Gletser di tengah badai salju." },
-            { title: "Bab 13 • Penjaga Gerbang Dimensi", content: "Dari balik retakan cahaya ungu di puncak menara muncul sosok kesatria bayangan tanpa wajah yang membawa pedang kristal hitam." },
-            { title: "Bab 14 • Segel Cahaya Perak", content: "Keempat pilar menara memancarkan sinar perak yang mengikat kesatria bayangan itu tepat di tengah altar saat Rey meletakkan Kompas Astral." },
-            { title: "Bab 15 • Rekan Tetap Guild Valtor (Tamat)", content: "Musim semi tiba ketika kapal dari utara akhirnya bersandar kembali di pelabuhan Valtor. Nama Alex dan Rey kini terukir di papan peringkat emas Guild Petualang sebagai duo penakluk Menara Gletser." }
+            { title: "Bab 2 • Kabut di Lembah Cermin", content: "Kabut di Lembah Cermin bukan kabut biasa; setiap langkah di atas tanah berlumut memantulkan bayangan samar masa lalu orang yang melewatinya." },
+            { title: "Bab 3 • Ruang Rahasia & Kompas Astral", content: "Di balik gerbang batu yang runtuh, tersembunyi tangga melingkar menuju ruang bawah tanah yang dipenuhi ukiran rasi bintang." },
+            { title: "Bab 4 • Pengejaran Bayangan Perak", content: "Perjalanan kembali menuju gerbang kota Valtor ternyata tidak semulus keberangkatan mereka." },
+            { title: "Bab 5 • Tanda di Peta Benua Utara", content: "Malam itu, di ruang arsip lantai dua Guild Valtor, Rey membentangkan peta kulit tua di atas meja kayu." },
+            { title: "Bab 6 • Ujian Kenaikan Peringkat", content: "Untuk memperoleh izin lintas perbatasan utara, Kepala Guild Valtor menuntut Alex dan Rey menyelesaikan ujian arena." },
+            { title: "Bab 7 • Badai di Selat Kristal", content: "Kapal layar besi yang membawa mereka membelah ombak gelap Selat Kristal." },
+            { title: "Bab 8 • Pelabuhan Sunyi Frosthaven", content: "Frosthaven menyambut mereka dengan atap-atap rumah yang tertutup salju tebal." },
+            { title: "Bab 9 • Benteng di Kaki Gunung Kaca", content: "Jejak kaki di salju menuntun Alex dan Rey ke sebuah benteng batu yang separuh dindingnya membeku." },
+            { title: "Bab 10 • Penyergapan Sindikat Gagak Hitam", content: "Suara ledakan mengguncang gerbang depan saat Sindikat Gagak Hitam mengepung benteng." },
+            { title: "Bab 11 • Resonansi Kompas Astral", content: "Terdesak oleh jumlah lawan, Rey mengangkat Kompas Astral tinggi-tinggi." },
+            { title: "Bab 12 • Pendakian Menara Gletser", content: "Alex dan Rey mendaki jalur tangga es menuju puncak Menara Gletser di tengah badai salju." },
+            { title: "Bab 13 • Penjaga Gerbang Dimensi", content: "Dari balik retakan cahaya ungu muncul kesatria bayangan tanpa wajah." },
+            { title: "Bab 14 • Segel Cahaya Perak", content: "Keempat pilar menara memancarkan sinar perak yang mengikat kesatria bayangan itu." },
+            { title: "Bab 15 • Rekan Tetap Guild Valtor (Tamat)", content: "Nama Alex dan Rey kini terukir di papan peringkat emas Guild Petualang sebagai duo penakluk Menara Gletser." }
           ]
         },
         {
@@ -1526,8 +2562,8 @@
           author: "keii official",
           synopsis: "Dua orang asing yang selalu bertemu di gerbong kereta terakhir pukul 23.40 mulai berbagi cerita tentang mimpi, lelah, dan arah pulang yang sama.",
           chapters: [
-            { title: "Bab 1 • Gerbong Nomor Empat", content: "Pukul 23.40 malam, stasiun kota selalu menyisakan keheningan yang menenangkan. Raka selalu memilih kursi sudut di gerbong nomor empat—tempat paling sepi untuk memejamkan mata setelah seharian penuh bekerja." },
-            { title: "Bab 2 • Sketsa di Balik Kaca Hujan", content: "Sejak malam itu, pertemuan pukul 23.40 bukan lagi sekadar kebetulan yang sunyi. Lira sering menunjukkan gambar pemandangan kota malam di buku sketsanya." }
+            { title: "Bab 1 • Gerbong Nomor Empat", content: "Pukul 23.40 malam, stasiun kota selalu menyisakan keheningan yang menenangkan. Raka selalu memilih kursi sudut di gerbong nomor empat." },
+            { title: "Bab 2 • Sketsa di Balik Kaca Hujan", content: "Lira sering menunjukkan gambar pemandangan kota malam di buku sketsanya." }
           ]
         },
         {
@@ -1547,7 +2583,7 @@
           status: "Tamat",
           coverImg: makeArtCover("Shared Beat", "Lagu di Earphone Kiri", "#a21caf", "#ec4899", "#1e1b4b"),
           author: "keii official",
-          synopsis: "Berawal dari salah tertukar tas ransel di perpustakaan kota, Ardi dan Maya menemukan daftar putar lagu yang ternyata menjadi jembatan perasaan mereka.",
+          synopsis: "Berawal dari salah tertukar tas ransel di perpustakaan kota, Ardi dan Maya menemukan daftar putar lagu yang menjadi jembatan perasaan mereka.",
           chapters: []
         },
         {
@@ -1591,7 +2627,7 @@
           author: "keii official",
           synopsis: "Aksi Kael mengantar paket tanpa nama pengirim melintasi langit kota cyberpunk 2089 hingga membongkar arsip rahasia Sektor Atas.",
           chapters: [
-            { title: "Bab 1 • Paket Tanpa Alamat Pengirim", content: "Lampu iklan hologram memantul di genangan air jalanan Sektor Bawah. Kael menyalakan mesin motor hover-nya yang mengeluarkan dengung halus." }
+            { title: "Bab 1 • Paket Tanpa Alamat Pengirim", content: "Lampu iklan hologram memantul di genangan air jalanan Sektor Bawah. Kael menyalakan mesin motor hover-nya." }
           ]
         },
         {
@@ -1833,337 +2869,6 @@
         });
       }
 
-      /* SIDEBAR MENU GARIS TIGA NAVIGATION */
-      const sideDrawer = document.getElementById("sideDrawer");
-      const drawerBackdrop = document.getElementById("drawerBackdrop");
-
-      function openDrawer() {
-        sideDrawer.classList.add("open");
-        drawerBackdrop.classList.add("open");
-      }
-
-      function closeDrawer() {
-        sideDrawer.classList.remove("open");
-        drawerBackdrop.classList.remove("open");
-      }
-
-      document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
-      document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
-      drawerBackdrop.addEventListener("click", closeDrawer);
-
-      const homeCategoriesView = document.getElementById("homeCategoriesView");
-      const categoryRoomView = document.getElementById("categoryRoomView");
-      const readerView = document.getElementById("readerView");
-      const studioView = document.getElementById("studioView");
-      const toolsPageView = document.getElementById("toolsPageView");
-      const novelMainNav = document.getElementById("novelMainNav");
-      const navHomeBtn = document.getElementById("navHomeBtn");
-      const navStudioBtn = document.getElementById("navStudioBtn");
-      const topbarSubLabel = document.getElementById("topbarSubLabel");
-
-      function setDrawerActive(pageKey) {
-        document.querySelectorAll("[data-drawer-page]").forEach((btn) => {
-          btn.classList.toggle("active", btn.getAttribute("data-drawer-page") === pageKey);
-        });
-      }
-
-      function showOnlyView(viewEl, isToolsPage) {
-        [homeCategoriesView, categoryRoomView, readerView, studioView, toolsPageView].forEach((v) =>
-          v.classList.add("hidden")
-        );
-        viewEl.classList.remove("hidden");
-        novelMainNav.classList.toggle("hidden", Boolean(isToolsPage));
-        topbarSubLabel.textContent = isToolsPage
-          ? "Love Hub Media Tools"
-          : "Visual Library & Studio Upload";
-      }
-
-      function switchToolSubTab(tabName) {
-        document.querySelectorAll("[data-tool-tab]").forEach((c) => {
-          c.classList.toggle("active", c.getAttribute("data-tool-tab") === tabName);
-        });
-        document.getElementById("toolTabTiktok").classList.toggle("hidden", tabName !== "tiktok");
-        document.getElementById("toolTabCapcut").classList.toggle("hidden", tabName !== "capcut");
-        document.getElementById("toolTabStalk").classList.toggle("hidden", tabName !== "stalk");
-      }
-
-      document.querySelectorAll("[data-tool-tab]").forEach((chip) => {
-        chip.addEventListener("click", () => {
-          const tab = chip.getAttribute("data-tool-tab");
-          switchToolSubTab(tab);
-          if (tab === "tiktok") setDrawerActive("tool-tiktok");
-          if (tab === "capcut") setDrawerActive("tool-capcut");
-          if (tab === "stalk") setDrawerActive("tool-stalk");
-        });
-      });
-
-      document.querySelectorAll("[data-drawer-page]").forEach((item) => {
-        item.addEventListener("click", () => {
-          const page = item.getAttribute("data-drawer-page");
-          setDrawerActive(page);
-          closeDrawer();
-
-          if (page === "novel-home") {
-            navHomeBtn.classList.add("active");
-            navStudioBtn.classList.remove("active");
-            renderCategoryGrid();
-            updateGlobalSearchView();
-            showOnlyView(homeCategoriesView, false);
-          } else if (page === "novel-studio") {
-            navStudioBtn.classList.add("active");
-            navHomeBtn.classList.remove("active");
-            refreshStudioUI();
-            showOnlyView(studioView, false);
-          } else if (page === "tool-tiktok") {
-            switchToolSubTab("tiktok");
-            showOnlyView(toolsPageView, true);
-          } else if (page === "tool-capcut") {
-            switchToolSubTab("capcut");
-            showOnlyView(toolsPageView, true);
-          } else if (page === "tool-stalk") {
-            switchToolSubTab("stalk");
-            showOnlyView(toolsPageView, true);
-          }
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        });
-      });
-
-      document.getElementById("backFromToolsToNovelBtn").addEventListener("click", () => {
-        setDrawerActive("novel-home");
-        navHomeBtn.classList.add("active");
-        navStudioBtn.classList.remove("active");
-        renderCategoryGrid();
-        showOnlyView(homeCategoriesView, false);
-      });
-
-      /* LOVE HUB API ENGINE (api.siputzx.my.id) */
-      const API_BASE = "https://api.siputzx.my.id";
-
-      async function fetchWithFallback(urls) {
-        let lastErr = null;
-        for (const u of urls) {
-          try {
-            const res = await fetch(u);
-            if (!res.ok) continue;
-            const json = await res.json();
-            if (json && (json.status === true || json.data || json.result)) {
-              return json;
-            }
-          } catch (e) {
-            lastErr = e;
-          }
-        }
-        throw lastErr || new Error("Gagal mengambil data dari server.");
-      }
-
-      /* 1. TIKTOK DOWNLOADER */
-      document.getElementById("ttPasteBtn").addEventListener("click", async () => {
-        try {
-          const text = await navigator.clipboard.readText();
-          if (text) {
-            document.getElementById("ttUrlInput").value = text.trim();
-            showToast("Link ditempel!");
-          }
-        } catch (e) {
-          showToast("Tempel link secara manual di kolom input.");
-        }
-      });
-
-      document.getElementById("ttFetchBtn").addEventListener("click", async () => {
-        const rawUrl = document.getElementById("ttUrlInput").value.trim();
-        const resultArea = document.getElementById("ttResultArea");
-        if (!rawUrl) {
-          alert("Masukkan link video TikTok terlebih dahulu!");
-          return;
-        }
-
-        const btn = document.getElementById("ttFetchBtn");
-        btn.disabled = true;
-        btn.textContent = "Mengambil Video...";
-        resultArea.innerHTML =
-          '<div class="tools-result-box" style="text-align:center;color:var(--text-muted);font-size:0.82rem;">Menghubungkan ke server Love Hub API...</div>';
-
-        try {
-          const encoded = encodeURIComponent(rawUrl);
-          const payload = await fetchWithFallback([
-            API_BASE + "/api/d/tiktok?url=" + encoded,
-            API_BASE + "/api/d/tiktok/v2?url=" + encoded
-          ]);
-
-          const d = payload.data || payload.result || payload;
-          const videoUrl =
-            d.play ||
-            d.nowm ||
-            d.video ||
-            (d.download && (d.download.nowm || d.download.video || d.download.hd)) ||
-            (Array.isArray(d.media) && d.media[0] && d.media[0].url) ||
-            "";
-          const hdUrl =
-            d.hdplay ||
-            (d.download && d.download.hd) ||
-            videoUrl;
-          const audioUrl =
-            d.music ||
-            (d.music_info && d.music_info.play) ||
-            (d.download && d.download.audio) ||
-            "";
-          const title = d.title || d.desc || "Video TikTok Tanpa Watermark";
-          const authorName =
-            (d.author && (d.author.nickname || d.author.unique_id)) ||
-            d.nickname ||
-            "Creator TikTok";
-
-          if (!videoUrl && !audioUrl) {
-            throw new Error("Tautan video tidak ditemukan pada respons API.");
-          }
-
-          let html = '<div class="tools-result-box">';
-          if (videoUrl) {
-            html += '<video class="tools-media-preview" controls playsinline src="' + videoUrl + '"></video>';
-          }
-          html +=
-            '<div style="font-size:0.86rem;font-weight:800;margin-bottom:3px;">' + authorName + '</div>' +
-            '<div style="font-size:0.78rem;color:var(--text-muted);line-height:1.45;">' + title + '</div>' +
-            '<div class="tools-dl-grid">';
-
-          if (hdUrl) {
-            html += '<a href="' + hdUrl + '" target="_blank" rel="noopener" download class="btn btn-primary">Download Video HD (No Watermark)</a>';
-          }
-          if (videoUrl && videoUrl !== hdUrl) {
-            html += '<a href="' + videoUrl + '" target="_blank" rel="noopener" download class="btn">Download Video SD</a>';
-          }
-          if (audioUrl) {
-            html += '<a href="' + audioUrl + '" target="_blank" rel="noopener" download class="btn btn-amber">Download Audio MP3</a>';
-          }
-          html += '</div></div>';
-          resultArea.innerHTML = html;
-          showToast("Video TikTok siap diunduh!");
-        } catch (err) {
-          resultArea.innerHTML =
-            '<div class="tools-result-box" style="color:#f87171;font-size:0.82rem;">Gagal mengunduh video. Pastikan link TikTok publik valid dan tidak di-private.</div>';
-        } finally {
-          btn.disabled = false;
-          btn.textContent = "Ambil Video TikTok";
-        }
-      });
-
-      /* 2. CAPCUT & DOUYIN DOWNLOADER */
-      document.getElementById("ccPasteBtn").addEventListener("click", async () => {
-        try {
-          const text = await navigator.clipboard.readText();
-          if (text) {
-            document.getElementById("ccUrlInput").value = text.trim();
-            showToast("Link ditempel!");
-          }
-        } catch (e) {
-          showToast("Tempel link secara manual di kolom input.");
-        }
-      });
-
-      document.getElementById("ccFetchBtn").addEventListener("click", async () => {
-        const rawUrl = document.getElementById("ccUrlInput").value.trim();
-        const resultArea = document.getElementById("ccResultArea");
-        if (!rawUrl) {
-          alert("Masukkan link CapCut atau Douyin terlebih dahulu!");
-          return;
-        }
-
-        const btn = document.getElementById("ccFetchBtn");
-        btn.disabled = true;
-        btn.textContent = "Memproses...";
-        resultArea.innerHTML =
-          '<div class="tools-result-box" style="text-align:center;color:var(--text-muted);font-size:0.82rem;">Mengambil media dari server...</div>';
-
-        try {
-          const encoded = encodeURIComponent(rawUrl);
-          const isDouyin = rawUrl.toLowerCase().includes("douyin");
-          const endpoints = isDouyin
-            ? [API_BASE + "/api/d/douyin?url=" + encoded, API_BASE + "/api/d/tiktok?url=" + encoded]
-            : [API_BASE + "/api/d/capcut?url=" + encoded, API_BASE + "/api/d/capcutv2?url=" + encoded];
-
-          const payload = await fetchWithFallback(endpoints);
-          const d = payload.data || payload.result || payload;
-          const videoUrl = d.video || d.play || d.nowm || d.url || "";
-          const title = d.title || d.description || "Media Berhasil Diambil";
-
-          if (!videoUrl) {
-            throw new Error("Video tidak ditemukan.");
-          }
-
-          resultArea.innerHTML =
-            '<div class="tools-result-box">' +
-              '<video class="tools-media-preview" controls playsinline src="' + videoUrl + '"></video>' +
-              '<div style="font-size:0.84rem;font-weight:800;margin-bottom:8px;">' + title + '</div>' +
-              '<a href="' + videoUrl + '" target="_blank" rel="noopener" download class="btn btn-primary btn-full">Download Video (No Watermark)</a>' +
-            '</div>';
-          showToast("Media siap diunduh!");
-        } catch (err) {
-          resultArea.innerHTML =
-            '<div class="tools-result-box" style="color:#f87171;font-size:0.82rem;">Gagal mengambil media CapCut/Douyin. Pastikan link valid.</div>';
-        } finally {
-          btn.disabled = false;
-          btn.textContent = "Proses Link Media";
-        }
-      });
-
-      /* 3. TIKTOK PROFILE STALKER */
-      document.getElementById("stalkFetchBtn").addEventListener("click", async () => {
-        const rawUser = document.getElementById("stalkUserInput").value.trim().replace(/^@+/, "");
-        const resultArea = document.getElementById("stalkResultArea");
-        if (!rawUser) {
-          alert("Masukkan username TikTok terlebih dahulu!");
-          return;
-        }
-
-        const btn = document.getElementById("stalkFetchBtn");
-        btn.disabled = true;
-        btn.textContent = "Mencari Profil...";
-        resultArea.innerHTML =
-          '<div class="tools-result-box" style="text-align:center;color:var(--text-muted);font-size:0.82rem;">Mengambil info profil @' + rawUser + '...</div>';
-
-        try {
-          const payload = await fetchWithFallback([
-            API_BASE + "/api/stalk/tiktok?username=" + encodeURIComponent(rawUser)
-          ]);
-          const d = payload.data || payload.result || payload;
-          const user = d.user || d;
-          const stats = d.stats || d;
-
-          const nickname = user.nickname || rawUser;
-          const username = user.uniqueId || user.username || rawUser;
-          const avatar = user.avatarLarger || user.avatarMedium || user.avatar || "";
-          const bio = user.signature || user.bio || "Tidak ada bio.";
-          const followers = Number(stats.followerCount || stats.followers || 0).toLocaleString("id-ID");
-          const following = Number(stats.followingCount || stats.following || 0).toLocaleString("id-ID");
-          const likes = Number(stats.heartCount || stats.likes || 0).toLocaleString("id-ID");
-
-          resultArea.innerHTML =
-            '<div class="tools-result-box">' +
-              '<div style="display:flex;gap:12px;align-items:center;margin-bottom:12px;">' +
-                (avatar ? '<img src="' + avatar + '" alt="Avatar" style="width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid var(--accent-2);" />' : '') +
-                '<div>' +
-                  '<div style="font-size:0.98rem;font-weight:800;">' + nickname + '</div>' +
-                  '<div style="font-size:0.78rem;color:var(--accent-2);font-weight:700;">@' + username + '</div>' +
-                '</div>' +
-              '</div>' +
-              '<div class="stats-bar" style="margin-bottom:10px;">' +
-                '<div class="stat-box"><div class="stat-num">' + followers + '</div><div class="stat-lbl">Followers</div></div>' +
-                '<div class="stat-box"><div class="stat-num">' + following + '</div><div class="stat-lbl">Following</div></div>' +
-                '<div class="stat-box"><div class="stat-num">' + likes + '</div><div class="stat-lbl">Total Likes</div></div>' +
-              '</div>' +
-              '<div style="font-size:0.79rem;color:var(--text-muted);line-height:1.45;">' + bio + '</div>' +
-            '</div>';
-          showToast("Data profil ditemukan!");
-        } catch (err) {
-          resultArea.innerHTML =
-            '<div class="tools-result-box" style="color:#f87171;font-size:0.82rem;">Akun @' + rawUser + ' tidak ditemukan atau server sedang sibuk.</div>';
-        } finally {
-          btn.disabled = false;
-          btn.textContent = "Cek Profil TikTok";
-        }
-      });
-
-      /* LOGIKA NOVEL HUB */
       let activeCategory = null;
       let currentNovel = null;
       let currentChapIdx = 0;
@@ -2923,7 +3628,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = "keii-novel-backup-v7.json";
+        a.download = "keii-novel-backup-v8.json";
         a.click();
         URL.revokeObjectURL(url);
         showToast("File backup JSON diunduh!");
