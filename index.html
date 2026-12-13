@@ -3,39 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>POV: Buat Kamu Yang Lagi Aku Kangenin</title>
+  <title>POV: Buat Kamu Yang Lagi Aku Kangenin ♡</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-1: #0b0714;
-      --bg-2: #170d29;
-      --card: rgba(24, 15, 42, 0.78);
-      --card-solid: #180f2a;
-      --soft: rgba(255, 255, 255, 0.07);
-      --border: rgba(255, 182, 224, 0.22);
+      --bg-1: #090512;
+      --bg-2: #190c2e;
+      --card: rgba(25, 14, 46, 0.78);
+      --card-solid: #190e2e;
+      --soft: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 168, 219, 0.25);
       --text: #fff5fb;
-      --muted: #cbb6d9;
+      --muted: #d2badf;
       --pink: #ff5ca8;
       --purple: #9d5cff;
       --peach: #ff9a76;
-      --glow: rgba(255, 92, 168, 0.34);
+      --glow: rgba(255, 92, 168, 0.38);
     }
 
     [data-theme="blush"] {
       --bg-1: #fff0f6;
-      --bg-2: #ffe3ef;
-      --card: rgba(255, 255, 255, 0.86);
+      --bg-2: #ffdce9;
+      --card: rgba(255, 255, 255, 0.88);
       --card-solid: #ffffff;
-      --soft: rgba(255, 92, 168, 0.08);
-      --border: rgba(255, 92, 168, 0.26);
+      --soft: rgba(255, 92, 168, 0.09);
+      --border: rgba(255, 92, 168, 0.28);
       --text: #2a1224;
       --muted: #7a4c6b;
       --pink: #e83e8c;
       --purple: #8b46ff;
       --peach: #ff7b54;
-      --glow: rgba(232, 62, 140, 0.24);
+      --glow: rgba(232, 62, 140, 0.28);
     }
 
     * {
@@ -49,17 +49,17 @@
     body {
       min-height: 100vh;
       background:
-        radial-gradient(circle at 15% 12%, rgba(255, 92, 168, 0.24), transparent 42%),
-        radial-gradient(circle at 85% 22%, rgba(157, 92, 255, 0.24), transparent 44%),
-        radial-gradient(circle at 50% 90%, rgba(255, 154, 118, 0.16), transparent 46%),
+        radial-gradient(circle at 14% 10%, rgba(255, 92, 168, 0.28), transparent 44%),
+        radial-gradient(circle at 86% 20%, rgba(157, 92, 255, 0.26), transparent 46%),
+        radial-gradient(circle at 50% 92%, rgba(255, 154, 118, 0.2), transparent 48%),
         linear-gradient(160deg, var(--bg-1), var(--bg-2));
       color: var(--text);
       overflow-x: hidden;
-      padding: 16px 14px 36px;
+      padding: 16px 14px 40px;
       transition: background 0.35s ease, color 0.35s ease;
     }
 
-    /* FLOATING HEARTS & SPARKLES BACKGROUND */
+    /* AMBIENT PARTICLE LAYER (DARI AWAL SAMPAI AKHIR) */
     .ambient-layer {
       position: fixed;
       inset: 0;
@@ -74,23 +74,81 @@
       opacity: 0;
       animation: floatUp linear forwards;
       user-select: none;
+      filter: drop-shadow(0 0 8px rgba(255, 92, 168, 0.45));
     }
 
     @keyframes floatUp {
       0% {
-        transform: translateY(0) scale(0.7) rotate(0deg);
+        transform: translateY(0) scale(0.65) rotate(0deg);
         opacity: 0;
       }
       15% {
-        opacity: 0.85;
+        opacity: 0.9;
       }
       85% {
-        opacity: 0.7;
+        opacity: 0.75;
       }
       100% {
-        transform: translateY(-112vh) scale(1.25) rotate(24deg);
+        transform: translateY(-112vh) scale(1.3) rotate(26deg);
         opacity: 0;
       }
+    }
+
+    /* TAP RIPPLE HEART EFFECT */
+    .tap-spark {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+      font-size: 18px;
+      animation: tapPop 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes tapPop {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.5);
+      }
+      60% {
+        opacity: 1;
+        transform: translate(-50%, -140%) scale(1.25) rotate(12deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -210%) scale(0.9) rotate(-10deg);
+      }
+    }
+
+    /* AMBIENT AURORA ORBS */
+    .aurora-blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: 0.36;
+      pointer-events: none;
+      z-index: 0;
+      animation: driftOrb 9s ease-in-out infinite alternate;
+    }
+
+    .aurora-1 {
+      width: 220px;
+      height: 220px;
+      background: var(--pink);
+      top: -40px;
+      left: -50px;
+    }
+
+    .aurora-2 {
+      width: 240px;
+      height: 240px;
+      background: var(--purple);
+      bottom: -60px;
+      right: -50px;
+      animation-delay: 2.5s;
+    }
+
+    @keyframes driftOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(28px, 32px) scale(1.18); }
     }
 
     .app-wrap {
@@ -114,14 +172,20 @@
       background: var(--card);
       border: 1px solid var(--border);
       backdrop-filter: blur(18px);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+      animation: fadeSlideDown 0.55s ease;
+    }
+
+    @keyframes fadeSlideDown {
+      0% { opacity: 0; transform: translateY(-14px); }
+      100% { opacity: 1; transform: translateY(0); }
     }
 
     .pov-badge {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 800;
       letter-spacing: 0.2px;
     }
@@ -137,7 +201,7 @@
 
     @keyframes pulseDot {
       0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.45); opacity: 0.55; }
+      50% { transform: scale(1.5); opacity: 0.55; }
     }
 
     .top-actions {
@@ -150,36 +214,42 @@
       border: 1px solid var(--border);
       background: var(--soft);
       color: var(--text);
-      padding: 5px 10px;
+      padding: 6px 11px;
       border-radius: 999px;
       font-size: 0.72rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.14s ease, background 0.2s ease;
+      transition: transform 0.14s ease, background 0.2s ease, border-color 0.2s ease;
     }
 
     .mini-pill-btn:active {
-      transform: scale(0.94);
+      transform: scale(0.93);
     }
 
-    /* GLASS CARD */
+    /* GLASS CARD WITH SHIMMER BORDER */
     .glass-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 26px;
-      padding: 20px 18px;
+      padding: 22px 18px;
       backdrop-filter: blur(20px);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.26);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
       position: relative;
       overflow: hidden;
+      animation: cardPopIn 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes cardPopIn {
+      0% { opacity: 0; transform: translateY(20px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .card-glow-orb {
       position: absolute;
       top: -50px;
       right: -50px;
-      width: 150px;
-      height: 150px;
+      width: 160px;
+      height: 160px;
       border-radius: 50%;
       background: radial-gradient(circle, var(--glow), transparent 70%);
       pointer-events: none;
@@ -187,15 +257,22 @@
 
     .handwriting {
       font-family: "Caveat", cursive;
-      font-size: 1.48rem;
+      font-size: 1.54rem;
       color: var(--pink);
       line-height: 1.2;
+      animation: gentleWave 2.8s ease-in-out infinite;
+      display: inline-block;
+    }
+
+    @keyframes gentleWave {
+      0%, 100% { transform: rotate(-1deg); }
+      50% { transform: rotate(1.5deg); }
     }
 
     .hero-title {
-      font-size: 1.42rem;
+      font-size: 1.44rem;
       font-weight: 800;
-      line-height: 1.28;
+      line-height: 1.3;
       margin: 4px 0 8px;
       background: linear-gradient(120deg, var(--text), var(--pink), var(--peach));
       -webkit-background-clip: text;
@@ -203,19 +280,19 @@
     }
 
     .sub-caption {
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       color: var(--muted);
-      line-height: 1.55;
+      line-height: 1.58;
     }
 
     /* FORM SETUP NAMA & TANGGAL */
     .field-group {
-      margin-top: 12px;
+      margin-top: 13px;
     }
 
     .field-label {
       display: block;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--muted);
       margin-bottom: 5px;
@@ -231,18 +308,19 @@
       font-size: 0.9rem;
       font-weight: 600;
       outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
     }
 
     .cute-input:focus {
       border-color: var(--pink);
       box-shadow: 0 0 0 3px var(--glow);
+      transform: translateY(-1px);
     }
 
     .btn-gradient {
       width: 100%;
-      margin-top: 14px;
-      padding: 13px 18px;
+      margin-top: 16px;
+      padding: 14px 18px;
       border-radius: 16px;
       border: none;
       background: linear-gradient(135deg, var(--pink), var(--purple));
@@ -250,12 +328,31 @@
       font-size: 0.92rem;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 10px 24px var(--glow);
+      box-shadow: 0 10px 26px var(--glow);
       transition: transform 0.15s ease, box-shadow 0.2s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-gradient::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: skewX(-22deg);
+      animation: btnShine 3.2s infinite;
+    }
+
+    @keyframes btnShine {
+      0%, 65% { left: -75%; }
+      100% { left: 135%; }
     }
 
     .btn-gradient:active {
@@ -291,7 +388,7 @@
     }
 
     .story-bar-track {
-      height: 4px;
+      height: 4.5px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.16);
       overflow: hidden;
@@ -299,7 +396,7 @@
     }
 
     [data-theme="blush"] .story-bar-track {
-      background: rgba(232, 62, 140, 0.18);
+      background: rgba(232, 62, 140, 0.2);
     }
 
     .story-bar-fill {
@@ -434,6 +531,7 @@
       border: 1px solid var(--border);
       color: var(--pink);
       margin-bottom: 10px;
+      display: inline-block;
     }
 
     .step-headline {
@@ -475,7 +573,7 @@
       margin-top: 12px;
       padding: 11px 14px;
       border-radius: 16px;
-      background: linear-gradient(135deg, rgba(255, 92, 168, 0.14), rgba(157, 92, 255, 0.14));
+      background: linear-gradient(135deg, rgba(255, 92, 168, 0.16), rgba(157, 92, 255, 0.16));
       border: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -484,7 +582,7 @@
     }
 
     .days-num {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 800;
       color: var(--pink);
     }
@@ -505,7 +603,7 @@
       border: 1px dashed var(--border);
       text-align: center;
       position: relative;
-      min-height: 118px;
+      min-height: 122px;
     }
 
     .playful-btn-row {
@@ -526,7 +624,7 @@
       font-size: 0.86rem;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(255, 77, 148, 0.35);
+      box-shadow: 0 8px 20px rgba(255, 77, 148, 0.38);
       transition: transform 0.15s ease;
     }
 
@@ -568,10 +666,10 @@
     /* TOAST */
     .toast-pill {
       position: fixed;
-      bottom: 18px;
+      bottom: 20px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background: rgba(20, 12, 36, 0.94);
+      background: rgba(20, 12, 36, 0.95);
       color: #fff;
       border: 1px solid var(--pink);
       padding: 9px 16px;
@@ -583,7 +681,7 @@
       transition: all 0.25s ease;
       z-index: 99;
       white-space: nowrap;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
     }
 
     .toast-pill.show {
@@ -597,6 +695,8 @@
   </style>
 </head>
 <body>
+  <div class="aurora-blob aurora-1"></div>
+  <div class="aurora-blob aurora-2"></div>
   <div class="ambient-layer" id="ambientLayer"></div>
   <div class="toast-pill" id="toastPill">Tersimpan!</div>
 
@@ -622,7 +722,7 @@
       <div class="handwriting">haii, bentar dulu yaa...</div>
       <h1 class="hero-title">Isi dulu nama kamu sama pasangan kamu</h1>
       <p class="sub-caption">
-        Biar kata-kata sama lagunya pas banget buat dia. Nanti setiap ganti step, lagunya juga ikut ganti otomatis.
+        Jangan buru-buru ditutup dulu ya, isi sebentar nama kalian di bawah ini—aku udah nyiapin sesuatu yang manis banget buat dibaca pelan-pelan ♡
       </p>
 
       <div class="field-group">
@@ -786,36 +886,49 @@
         window.__toastT = setTimeout(() => el.classList.remove("show"), 2200);
       }
 
-      /* SPAWN FLOATING HEARTS / SPARKLES */
+      /* EFEK PARTIKEL HATI & SPARKLE DARI AWAL SAMPAI AKHIR */
       function spawnFloatingHeart(burst) {
         const icons = ["♡", "♥", "✦", "❀", "✨"];
-        const count = burst ? 14 : 1;
+        const count = burst ? 16 : 1;
         for (let i = 0; i < count; i++) {
           const span = document.createElement("span");
           span.className = "floating-item";
           span.textContent = icons[Math.floor(Math.random() * icons.length)];
           span.style.left = Math.random() * 94 + 2 + "vw";
-          span.style.fontSize = (burst ? 16 + Math.random() * 14 : 12 + Math.random() * 10) + "px";
+          span.style.fontSize = (burst ? 16 + Math.random() * 14 : 12 + Math.random() * 11) + "px";
           span.style.color = Math.random() > 0.45 ? "#ff5ca8" : "#ffb3d9";
-          const dur = burst ? 2.4 + Math.random() * 1.8 : 5.5 + Math.random() * 3.5;
+          const dur = burst ? 2.5 + Math.random() * 1.8 : 5.2 + Math.random() * 3.5;
           span.style.animationDuration = dur + "s";
           ambientLayer.appendChild(span);
           setTimeout(() => span.remove(), dur * 1000);
         }
       }
 
+      /* EFEK HATI KECIL TIAP LAYAR DI-TAP */
+      document.addEventListener("pointerdown", (e) => {
+        const spark = document.createElement("span");
+        spark.className = "tap-spark";
+        spark.textContent = Math.random() > 0.5 ? "♡" : "✨";
+        spark.style.left = e.clientX + "px";
+        spark.style.top = e.clientY + "px";
+        spark.style.color = "#ff5ca8";
+        document.body.appendChild(spark);
+        setTimeout(() => spark.remove(), 850);
+      });
+
+      /* JALANKAN PARTIKEL MELAYANG SEJAK AWAL HALAMAN DIBUKA */
+      spawnFloatingHeart(true);
       setInterval(() => {
-        if (!experienceSection.classList.contains("hidden")) {
-          spawnFloatingHeart(false);
-        }
-      }, 1300);
+        spawnFloatingHeart(false);
+      }, 950);
 
       /* THEME TOGGLE */
       document.getElementById("toggleThemeBtn").addEventListener("click", () => {
         const cur = document.documentElement.getAttribute("data-theme");
         const next = cur === "midnight" ? "blush" : "midnight";
         document.documentElement.setAttribute("data-theme", next);
-        showToast(next === "blush" ? "Mode Soft Pink" : "Mode Midnight Aesthetic");
+        spawnFloatingHeart(true);
+        showToast(next === "blush" ? "Mode Soft Pink ♡" : "Mode Midnight Aesthetic ✨");
       });
 
       /* HITUNG HARI OTOMATIS JIKA TANGGAL BISA DIPARSE, TETAP TAMPILKAN TEKS MANUAL */
@@ -950,13 +1063,11 @@
       function renderStep(stepIdx) {
         state.step = Math.max(0, Math.min(2, stepIdx));
 
-        // Update story progress bars
         document.querySelectorAll(".story-bar-track").forEach((bar, i) => {
           bar.classList.toggle("done", i < state.step);
           bar.classList.toggle("active", i === state.step);
         });
 
-        // Trigger smooth re-entry animation
         const stage = document.getElementById("stepStageContainer");
         stage.style.animation = "none";
         stage.offsetHeight;
@@ -967,7 +1078,6 @@
         document.getElementById("stepHeadline").textContent = content.headline;
         runTypewriter(content.text);
 
-        // Date banner
         const dateBanner = document.getElementById("dateDisplayBanner");
         const dateInfo = formatDateInfo(state.specialDate);
         if (dateInfo && state.step === 0) {
@@ -978,10 +1088,8 @@
           dateBanner.classList.add("hidden");
         }
 
-        // Step 2 tap card
         document.getElementById("randomReasonCard").classList.toggle("hidden", state.step !== 1);
 
-        // Step 3 playful arena
         const arena = document.getElementById("finalPlayfulArena");
         arena.classList.toggle("hidden", state.step !== 2);
         if (state.step === 2) {
@@ -989,7 +1097,6 @@
             "Jadi... hari ini senyum dulu dong buat " + (state.sender || "aku") + ", mau kan?";
         }
 
-        // Buttons label
         const prevBtn = document.getElementById("prevStepBtn");
         const nextBtn = document.getElementById("nextStepBtn");
         prevBtn.disabled = state.step === 0;
@@ -1096,10 +1203,12 @@
         state.partner = p;
         state.specialDate = d;
 
-        localStorage.setItem(
-          "keii_romantic_v1",
-          JSON.stringify({ sender: s, partner: p, specialDate: d })
-        );
+        try {
+          localStorage.setItem(
+            "keii_romantic_v1",
+            JSON.stringify({ sender: s, partner: p, specialDate: d })
+          );
+        } catch (e) {}
         enterExperience();
       });
 
