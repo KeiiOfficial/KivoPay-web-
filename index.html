@@ -59,7 +59,6 @@
       transition: background 0.35s ease, color 0.35s ease;
     }
 
-    /* AMBIENT PARTICLE LAYER (DARI AWAL SAMPAI AKHIR) */
     .ambient-layer {
       position: fixed;
       inset: 0;
@@ -78,23 +77,12 @@
     }
 
     @keyframes floatUp {
-      0% {
-        transform: translateY(0) scale(0.65) rotate(0deg);
-        opacity: 0;
-      }
-      15% {
-        opacity: 0.9;
-      }
-      85% {
-        opacity: 0.75;
-      }
-      100% {
-        transform: translateY(-112vh) scale(1.3) rotate(26deg);
-        opacity: 0;
-      }
+      0% { transform: translateY(0) scale(0.65) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.75; }
+      100% { transform: translateY(-112vh) scale(1.3) rotate(26deg); opacity: 0; }
     }
 
-    /* TAP RIPPLE HEART EFFECT */
     .tap-spark {
       position: fixed;
       pointer-events: none;
@@ -104,21 +92,11 @@
     }
 
     @keyframes tapPop {
-      0% {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(0.5);
-      }
-      60% {
-        opacity: 1;
-        transform: translate(-50%, -140%) scale(1.25) rotate(12deg);
-      }
-      100% {
-        opacity: 0;
-        transform: translate(-50%, -210%) scale(0.9) rotate(-10deg);
-      }
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5); }
+      60% { opacity: 1; transform: translate(-50%, -140%) scale(1.25) rotate(12deg); }
+      100% { opacity: 0; transform: translate(-50%, -210%) scale(0.9) rotate(-10deg); }
     }
 
-    /* AMBIENT AURORA ORBS */
     .aurora-blob {
       position: fixed;
       border-radius: 50%;
@@ -161,7 +139,6 @@
       gap: 14px;
     }
 
-    /* TOP PILL BAR */
     .top-pill-bar {
       display: flex;
       align-items: center;
@@ -226,7 +203,6 @@
       transform: scale(0.93);
     }
 
-    /* GLASS CARD WITH SHIMMER BORDER */
     .glass-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -285,7 +261,6 @@
       line-height: 1.58;
     }
 
-    /* FORM SETUP NAMA & TANGGAL */
     .field-group {
       margin-top: 13px;
     }
@@ -379,7 +354,6 @@
       transform: scale(0.96);
     }
 
-    /* STEP PROGRESS BAR ALA TIKTOK STORY */
     .story-bars {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -412,7 +386,6 @@
       width: 100%;
     }
 
-    /* MINI VIDEO/MUSIC VINYL PLAYER CARD */
     .music-deck {
       display: flex;
       align-items: center;
@@ -501,7 +474,6 @@
       margin-top: 1px;
     }
 
-    /* ANIMASI KATA-KATA PER STEP */
     .step-stage {
       min-height: 225px;
       display: flex;
@@ -511,14 +483,8 @@
     }
 
     @keyframes cardSlideIn {
-      0% {
-        opacity: 0;
-        transform: translateY(18px) scale(0.97);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      0% { opacity: 0; transform: translateY(18px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .step-chip {
@@ -568,7 +534,6 @@
       50%, 100% { opacity: 0; }
     }
 
-    /* DAYS COUNTER PILL */
     .days-banner {
       margin-top: 12px;
       padding: 11px 14px;
@@ -587,14 +552,12 @@
       color: var(--pink);
     }
 
-    /* STEP NAVIGATION BUTTONS */
     .step-nav-row {
       display: flex;
       gap: 8px;
       margin-top: 16px;
     }
 
-    /* INTERACTIVE MINI GAME DI STEP 3 */
     .playful-arena {
       margin-top: 14px;
       padding: 14px;
@@ -644,7 +607,6 @@
       transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    /* RANDOM ALASAN SAYANG CARD */
     .tap-card {
       margin-top: 12px;
       padding: 13px 14px;
@@ -663,7 +625,6 @@
       transform: scale(0.98);
     }
 
-    /* TOAST */
     .toast-pill {
       position: fixed;
       bottom: 20px;
@@ -701,7 +662,6 @@
   <div class="toast-pill" id="toastPill">Tersimpan!</div>
 
   <div class="app-wrap">
-    <!-- TOP BAR -->
     <div class="top-pill-bar">
       <div class="pov-badge">
         <span class="live-dot"></span>
@@ -714,9 +674,7 @@
       </div>
     </div>
 
-    <!-- =====================================================
-         HALAMAN 1: SETUP NAMA & TANGGAL MANUAL
-         ===================================================== -->
+    <!-- HALAMAN 1: SETUP NAMA & TANGGAL MANUAL -->
     <section class="glass-card" id="setupSection">
       <div class="card-glow-orb"></div>
       <div class="handwriting">haii, bentar dulu yaa...</div>
@@ -741,25 +699,20 @@
       </div>
 
       <button type="button" class="btn-gradient" id="startStoryBtn">
-        <span>Mulai Buka & Putar Lagu</span>
-        <span>→</span>
+        <span>lanjut</span>
       </button>
     </section>
 
-    <!-- =====================================================
-         HALAMAN 2: EXPERIENCE 3 STEP + AUTO GANTI LAGU
-         ===================================================== -->
+    <!-- HALAMAN 2: EXPERIENCE 3 STEP + AUTO GANTI LAGU -->
     <section class="glass-card hidden" id="experienceSection">
       <div class="card-glow-orb"></div>
 
-      <!-- 3 STEP INDICATOR BARS -->
       <div class="story-bars">
         <div class="story-bar-track active" data-jump-step="0"><div class="story-bar-fill"></div></div>
         <div class="story-bar-track" data-jump-step="1"><div class="story-bar-fill"></div></div>
         <div class="story-bar-track" data-jump-step="2"><div class="story-bar-fill"></div></div>
       </div>
 
-      <!-- AUTO MUSIC / VIDEO DECK -->
       <div class="music-deck">
         <div class="video-disc-wrap">
           <video id="stepMediaPlayer" playsinline loop preload="auto"></video>
@@ -775,7 +728,6 @@
         <button type="button" class="mini-pill-btn" id="playPauseBtn">Pause</button>
       </div>
 
-      <!-- STAGE KATA-KATA PER STEP -->
       <div id="stepStageContainer" class="step-stage">
         <div>
           <span class="step-chip" id="stepChipLabel">Part 1 dari 3 • Pembuka</span>
@@ -784,7 +736,6 @@
             <span id="typedMessageText"></span><span class="cursor-blink" id="typingCursor"></span>
           </div>
 
-          <!-- INFO TANGGAL MANUAL -->
           <div class="days-banner hidden" id="dateDisplayBanner">
             <div>
               <div style="font-size:0.7rem;color:var(--muted);font-weight:700;">Tanggal Spesial Kita</div>
@@ -793,7 +744,6 @@
             <div class="days-num" id="daysCountBadge">♡</div>
           </div>
 
-          <!-- KARTU KLIK ALASAN KECIL (MUNCUL DI STEP 2) -->
           <div class="tap-card hidden" id="randomReasonCard">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
               <span style="font-size:0.72rem;font-weight:800;color:var(--pink);">Tap buat baca alasan aku suka kamu</span>
@@ -804,7 +754,6 @@
             </div>
           </div>
 
-          <!-- INTERAKSI LUCU (MUNCUL DI STEP 3) -->
           <div class="playful-arena hidden" id="finalPlayfulArena">
             <div style="font-size:0.86rem;font-weight:800;" id="playfulQuestion">
               Jadi... hari ini senyum dulu dong buat aku, mau kan?
@@ -819,7 +768,6 @@
           </div>
         </div>
 
-        <!-- TOMBOL PINDAH STEP -->
         <div class="step-nav-row">
           <button type="button" class="btn-soft" id="prevStepBtn" style="flex:1;">← Balik</button>
           <button type="button" class="btn-gradient" id="nextStepBtn" style="flex:2;margin-top:0;">Lanjut Step 2 (Ganti Lagu) →</button>
@@ -830,9 +778,6 @@
 
   <script>
     (function () {
-      /* =====================================================
-         3 STEP TRACKS DARI CATBOX (OTOMATIS GANTI TIAP STEP)
-         ===================================================== */
       const STEP_PLAYLIST = [
         {
           url: "https://files.catbox.moe/2shx7o.mp4",
@@ -886,7 +831,6 @@
         window.__toastT = setTimeout(() => el.classList.remove("show"), 2200);
       }
 
-      /* EFEK PARTIKEL HATI & SPARKLE DARI AWAL SAMPAI AKHIR */
       function spawnFloatingHeart(burst) {
         const icons = ["♡", "♥", "✦", "❀", "✨"];
         const count = burst ? 16 : 1;
@@ -904,7 +848,6 @@
         }
       }
 
-      /* EFEK HATI KECIL TIAP LAYAR DI-TAP */
       document.addEventListener("pointerdown", (e) => {
         const spark = document.createElement("span");
         spark.className = "tap-spark";
@@ -916,13 +859,11 @@
         setTimeout(() => spark.remove(), 850);
       });
 
-      /* JALANKAN PARTIKEL MELAYANG SEJAK AWAL HALAMAN DIBUKA */
       spawnFloatingHeart(true);
       setInterval(() => {
         spawnFloatingHeart(false);
       }, 950);
 
-      /* THEME TOGGLE */
       document.getElementById("toggleThemeBtn").addEventListener("click", () => {
         const cur = document.documentElement.getAttribute("data-theme");
         const next = cur === "midnight" ? "blush" : "midnight";
@@ -931,7 +872,6 @@
         showToast(next === "blush" ? "Mode Soft Pink ♡" : "Mode Midnight Aesthetic ✨");
       });
 
-      /* HITUNG HARI OTOMATIS JIKA TANGGAL BISA DIPARSE, TETAP TAMPILKAN TEKS MANUAL */
       function formatDateInfo(rawDate) {
         const clean = (rawDate || "").trim();
         if (!clean) return null;
@@ -948,7 +888,6 @@
         return { label: clean, badge: "Kita ♡" };
       }
 
-      /* KATA-KATA NATURAL ("AKU - KAMU", GAK KAKU, BIKIN SENYUM) */
       function buildStepContent(stepIdx) {
         const kamu = state.partner || "kamu";
         const aku = state.sender || "aku";
@@ -958,12 +897,8 @@
             chip: "Step 1 dari 3 • Khusus Buat " + kamu,
             headline: "Hai " + kamu + ", baca ini pelan-pelan yaa...",
             text:
-              "Jujur ya, " + aku + " bikin ini cuma karena tiba-tiba kepikiran " + kamu + " aja.
-
-" +
-              "Nggak ada alasan yang ribet kok—cuma mau bilang makasih karena " + kamu + " udah hadir dan sering bikin hari-hari " + aku + " kerasa jauh lebih hangat.
-
-" +
+              "Jujur ya, " + aku + " bikin ini cuma karena tiba-tiba kepikiran " + kamu + " aja.\n\n" +
+              "Nggak ada alasan yang ribet kok—cuma mau bilang makasih karena " + kamu + " udah hadir dan sering bikin hari-hari " + aku + " kerasa jauh lebih hangat.\n\n" +
               "Kalau hari ini kamu lagi capek atau banyak pikiran, tarik napas bentar ya... ada " + aku + " di sini yang selalu dukung kamu."
           };
         }
@@ -973,12 +908,8 @@
             chip: "Step 2 dari 3 • Lagu Ganti Lagi Nih",
             headline: "Hal-hal kecil tentang " + kamu + " yang bikin " + aku + " betah",
             text:
-              "Kadang " + aku + " suka senyum-senyum sendiri tiap inget obrolan kita atau liat notif masuk dari " + kamu + ".
-
-" +
-              "Buat " + aku + ", " + kamu + " itu bukan cuma sekadar orang spesial—tapi tempat pulang paling nyaman tiap " + aku + " lagi butuh cerita.
-
-" +
+              "Kadang " + aku + " suka senyum-senyum sendiri tiap inget obrolan kita atau liat notif masuk dari " + kamu + ".\n\n" +
+              "Buat " + aku + ", " + kamu + " itu bukan cuma sekadar orang spesial—tapi tempat pulang paling nyaman tiap " + aku + " lagi butuh cerita.\n\n" +
               "Tolong jangan keseringan ngilang atau telat makan ya, " + aku + " beneran peduli sama kamu."
           };
         }
@@ -987,17 +918,12 @@
           chip: "Step 3 dari 3 • Terakhir Dari " + aku,
           headline: "Intinya... jangan kemana-mana ya, " + kamu,
           text:
-            "Mungkin " + aku + " nggak selalu jago ngerangkai kata-kata manis setiap hari, tapi perasaan " + aku + " ke " + kamu + " selalu serius.
-
-" +
-            "Semoga ke depannya makin banyak cerita seru yang bisa kita lewatin bareng-bareng, dari hal receh sampai mimpi-mimpi besar kamu.
-
-" +
+            "Mungkin " + aku + " nggak selalu jago ngerangkai kata-kata manis setiap hari, tapi perasaan " + aku + " ke " + kamu + " selalu serius.\n\n" +
+            "Semoga ke depannya makin banyak cerita seru yang bisa kita lewatin bareng-bareng, dari hal receh sampai mimpi-mimpi besar kamu.\n\n" +
             "Makasih udah mau baca sampai sini ya, " + kamu + " ♡"
         };
       }
 
-      /* TYPEWRITER ANIMATION */
       function runTypewriter(fullText) {
         clearInterval(typingTimer);
         const textEl = document.getElementById("typedMessageText");
@@ -1017,7 +943,6 @@
         }, 22);
       }
 
-      /* AUTO SWITCH & PLAY MUSIC PER STEP */
       function loadStepMusic(stepIdx) {
         const track = STEP_PLAYLIST[stepIdx] || STEP_PLAYLIST[0];
         document.getElementById("musicStepTag").textContent = track.tag;
@@ -1059,7 +984,6 @@
         }
       });
 
-      /* RENDER STEP UI */
       function renderStep(stepIdx) {
         state.step = Math.max(0, Math.min(2, stepIdx));
 
@@ -1133,7 +1057,6 @@
         });
       });
 
-      /* TAP REASON CARD (STEP 2) */
       document.getElementById("randomReasonCard").addEventListener("click", () => {
         state.reasonIdx = (state.reasonIdx + 1) % CUTE_REASONS.length;
         document.getElementById("reasonText").textContent = CUTE_REASONS[state.reasonIdx];
@@ -1142,7 +1065,6 @@
         spawnFloatingHeart(false);
       });
 
-      /* PLAYFUL DODGE BUTTON & YES BUTTON (STEP 3) */
       const dodgeNoBtn = document.getElementById("dodgeNoBtn");
       const dodgeTexts = [
         "Eits gak kena wkwk",
@@ -1178,7 +1100,6 @@
         showToast("Yeay! Senyum kamu manis banget ♡");
       });
 
-      /* START & PERSISTENCE + URL PARAM SHARE */
       function enterExperience() {
         document.getElementById("topPovLabel").textContent =
           "POV: " + (state.sender || "Aku") + " ♡ " + (state.partner || "Kamu");
@@ -1189,10 +1110,14 @@
         renderStep(0);
       }
 
-      document.getElementById("startStoryBtn").addEventListener("click", () => {
-        const s = document.getElementById("senderNameInput").value.trim();
-        const p = document.getElementById("partnerNameInput").value.trim();
-        const d = document.getElementById("specialDateInput").value.trim();
+      function handleStartClick() {
+        const sEl = document.getElementById("senderNameInput");
+        const pEl = document.getElementById("partnerNameInput");
+        const dEl = document.getElementById("specialDateInput");
+
+        const s = sEl ? sEl.value.trim() : "";
+        const p = pEl ? pEl.value.trim() : "";
+        const d = dEl ? dEl.value.trim() : "";
 
         if (!s || !p) {
           showToast("Isi nama kamu sama pasangan kamu dulu yaa!");
@@ -1209,8 +1134,11 @@
             JSON.stringify({ sender: s, partner: p, specialDate: d })
           );
         } catch (e) {}
+
         enterExperience();
-      });
+      }
+
+      document.getElementById("startStoryBtn").addEventListener("click", handleStartClick);
 
       document.getElementById("editSetupBtn").addEventListener("click", () => {
         mediaPlayer.pause();
@@ -1236,7 +1164,6 @@
         }
       });
 
-      /* AUTO-LOAD DARI LINK PARAMETER ATAU LOCALSTORAGE */
       (function init() {
         const params = new URLSearchParams(window.location.search);
         const qDari = params.get("dari");
