@@ -11,7 +11,7 @@
     :root {
       --bg-1: #090512;
       --bg-2: #190c2e;
-      --card: rgba(25, 14, 46, 0.78);
+      --card: rgba(25, 14, 46, 0.80);
       --card-solid: #190e2e;
       --soft: rgba(255, 255, 255, 0.08);
       --border: rgba(255, 168, 219, 0.25);
@@ -26,7 +26,7 @@
     [data-theme="blush"] {
       --bg-1: #fff0f6;
       --bg-2: #ffdce9;
-      --card: rgba(255, 255, 255, 0.88);
+      --card: rgba(255, 255, 255, 0.90);
       --card-solid: #ffffff;
       --soft: rgba(255, 92, 168, 0.09);
       --border: rgba(255, 92, 168, 0.28);
@@ -55,7 +55,7 @@
         linear-gradient(160deg, var(--bg-1), var(--bg-2));
       color: var(--text);
       overflow-x: hidden;
-      padding: 16px 14px 40px;
+      padding: 16px 14px 42px;
       transition: background 0.35s ease, color 0.35s ease;
     }
 
@@ -262,7 +262,7 @@
     }
 
     .field-group {
-      margin-top: 13px;
+      margin-top: 14px;
     }
 
     .field-label {
@@ -270,17 +270,17 @@
       font-size: 0.76rem;
       font-weight: 700;
       color: var(--muted);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
     .cute-input {
       width: 100%;
-      padding: 12px 14px;
+      padding: 13px 14px;
       border-radius: 15px;
       border: 1px solid var(--border);
       background: var(--soft);
       color: var(--text);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 600;
       outline: none;
       transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
@@ -354,10 +354,11 @@
       transform: scale(0.96);
     }
 
+    /* 5 STEP INDICATOR BARS */
     .story-bars {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
       margin-bottom: 14px;
     }
 
@@ -386,34 +387,47 @@
       width: 100%;
     }
 
+    /* AUDIO PLAYER DECK (ANTI-MACET / SMOOTH BUFFERING) */
     .music-deck {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 10px 12px;
+      padding: 11px 13px;
       border-radius: 18px;
       background: var(--soft);
       border: 1px solid var(--border);
       margin-bottom: 14px;
     }
 
-    .video-disc-wrap {
+    .vinyl-disc {
       position: relative;
-      width: 60px;
-      height: 60px;
-      min-width: 60px;
-      border-radius: 16px;
-      overflow: hidden;
+      width: 52px;
+      height: 52px;
+      min-width: 52px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 50%, var(--pink) 0 18%, #160c28 20% 42%, #2c184d 44% 68%, #160c28 70% 100%);
       border: 2px solid var(--pink);
       box-shadow: 0 6px 18px var(--glow);
-      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: spinVinyl 7s linear infinite;
     }
 
-    .video-disc-wrap video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    .vinyl-disc.paused {
+      animation-play-state: paused;
+    }
+
+    .vinyl-disc::after {
+      content: "♡";
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    @keyframes spinVinyl {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
     }
 
     .eq-bars {
@@ -475,7 +489,7 @@
     }
 
     .step-stage {
-      min-height: 225px;
+      min-height: 235px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -501,7 +515,7 @@
     }
 
     .step-headline {
-      font-size: 1.24rem;
+      font-size: 1.22rem;
       font-weight: 800;
       line-height: 1.35;
       margin-bottom: 10px;
@@ -516,7 +530,7 @@
       line-height: 1.68;
       color: var(--text);
       white-space: pre-line;
-      min-height: 122px;
+      min-height: 118px;
     }
 
     .cursor-blink {
@@ -534,6 +548,72 @@
       50%, 100% { opacity: 0; }
     }
 
+    /* TEBAK-TEBAKAN GOMBAL BOX */
+    .riddle-card {
+      margin-top: 13px;
+      padding: 15px 14px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(255, 92, 168, 0.14), rgba(157, 92, 255, 0.14));
+      border: 1px solid var(--border);
+    }
+
+    .riddle-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--pink);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 5px;
+    }
+
+    .riddle-question {
+      font-size: 0.94rem;
+      font-weight: 800;
+      line-height: 1.45;
+      margin-bottom: 11px;
+    }
+
+    .riddle-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .riddle-opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 13px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--card-solid);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .riddle-opt-btn:active {
+      transform: scale(0.98);
+    }
+
+    .riddle-opt-btn.picked {
+      border-color: var(--pink);
+      background: linear-gradient(135deg, rgba(255, 92, 168, 0.25), rgba(157, 92, 255, 0.25));
+    }
+
+    .riddle-punchline {
+      margin-top: 11px;
+      padding: 11px 12px;
+      border-radius: 13px;
+      background: rgba(255, 92, 168, 0.18);
+      border: 1px dashed var(--pink);
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1.5;
+      animation: cardSlideIn 0.35s ease;
+    }
+
     .days-banner {
       margin-top: 12px;
       padding: 11px 14px;
@@ -547,7 +627,7 @@
     }
 
     .days-num {
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       font-weight: 800;
       color: var(--pink);
     }
@@ -607,24 +687,6 @@
       transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .tap-card {
-      margin-top: 12px;
-      padding: 13px 14px;
-      border-radius: 16px;
-      background: var(--soft);
-      border: 1px solid var(--border);
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.2s ease;
-    }
-
-    .tap-card:hover {
-      border-color: var(--pink);
-    }
-
-    .tap-card:active {
-      transform: scale(0.98);
-    }
-
     .toast-pill {
       position: fixed;
       bottom: 20px;
@@ -665,37 +727,29 @@
     <div class="top-pill-bar">
       <div class="pov-badge">
         <span class="live-dot"></span>
-        <span id="topPovLabel">POV: Buat Kamu ♡</span>
+        <span id="topPovLabel">POV: Aku & Kamu ♡</span>
       </div>
       <div class="top-actions">
         <button type="button" class="mini-pill-btn" id="toggleThemeBtn">Tema</button>
-        <button type="button" class="mini-pill-btn hidden" id="editSetupBtn">Edit Nama</button>
+        <button type="button" class="mini-pill-btn hidden" id="editSetupBtn">Tanggal</button>
         <button type="button" class="mini-pill-btn hidden" id="shareLinkBtn">Salin Link</button>
       </div>
     </div>
 
-    <!-- HALAMAN 1: SETUP NAMA & TANGGAL MANUAL -->
+    <!-- =====================================================
+         HALAMAN 1: HANYA ISI TANGGAL JADIAN
+         ===================================================== -->
     <section class="glass-card" id="setupSection">
       <div class="card-glow-orb"></div>
-      <div class="handwriting">haii, bentar dulu yaa...</div>
-      <h1 class="hero-title">Isi dulu nama kamu sama pasangan kamu</h1>
+      <div class="handwriting">haii kamu, bentar dulu yaa...</div>
+      <h1 class="hero-title">Isi dulu tanggal jadian kita</h1>
       <p class="sub-caption">
-        Jangan buru-buru ditutup dulu ya, isi sebentar nama kalian di bawah ini—aku udah nyiapin sesuatu yang manis banget buat dibaca pelan-pelan ♡
+        Jangan buru-buru ditutup dulu ya, isi tanggal spesial kita di bawah ini—aku udah nyiapin sesuatu yang manis banget plus tebak-tebakan kecil buat kamu ♡
       </p>
 
       <div class="field-group">
-        <label class="field-label" for="senderNameInput">Nama panggilan kamu</label>
-        <input type="text" id="senderNameInput" class="cute-input" placeholder="Misal: Keii / Aku" maxlength="28" />
-      </div>
-
-      <div class="field-group">
-        <label class="field-label" for="partnerNameInput">Nama pasangan kamu</label>
-        <input type="text" id="partnerNameInput" class="cute-input" placeholder="Misal: Sayang / Cantik / namanya..." maxlength="28" />
-      </div>
-
-      <div class="field-group">
-        <label class="field-label" for="specialDateInput">Tanggal spesial kalian (isi manual, opsional)</label>
-        <input type="text" id="specialDateInput" class="cute-input" placeholder="Misal: 14 Februari 2026 atau 2026-02-14" maxlength="36" />
+        <label class="field-label" for="anniversaryInput">Tanggal jadian kita</label>
+        <input type="text" id="anniversaryInput" class="cute-input" placeholder="Misal: 14 Februari 2026 atau 2026-02-14" maxlength="38" />
       </div>
 
       <button type="button" class="btn-gradient" id="startStoryBtn">
@@ -703,57 +757,62 @@
       </button>
     </section>
 
-    <!-- HALAMAN 2: EXPERIENCE 3 STEP + AUTO GANTI LAGU -->
+    <!-- =====================================================
+         HALAMAN 2: 5 STEP ALUR PANJANG + TEBAK-TEBAKAN GOMBAL
+         ===================================================== -->
     <section class="glass-card hidden" id="experienceSection">
       <div class="card-glow-orb"></div>
 
+      <!-- 5 STEP PROGRESS BARS -->
       <div class="story-bars">
         <div class="story-bar-track active" data-jump-step="0"><div class="story-bar-fill"></div></div>
         <div class="story-bar-track" data-jump-step="1"><div class="story-bar-fill"></div></div>
         <div class="story-bar-track" data-jump-step="2"><div class="story-bar-fill"></div></div>
+        <div class="story-bar-track" data-jump-step="3"><div class="story-bar-fill"></div></div>
+        <div class="story-bar-track" data-jump-step="4"><div class="story-bar-fill"></div></div>
       </div>
 
+      <!-- SMOOTH AUDIO PLAYER DECK (ANTI-MACET) -->
       <div class="music-deck">
-        <div class="video-disc-wrap">
-          <video id="stepMediaPlayer" playsinline loop preload="auto"></video>
-        </div>
+        <div class="vinyl-disc" id="vinylDisc"></div>
         <div class="music-info">
           <div class="music-step-tag">
             <span class="eq-bars" id="eqBars"><span></span><span></span><span></span></span>
             <span id="musicStepTag">STEP 1 • SOUNDTRACK</span>
           </div>
           <div class="music-track-name" id="musicTrackTitle">Lagu Spesial Buat Kamu</div>
-          <div class="music-status-sub" id="musicStatusSub">Lagu otomatis ganti tiap pindah step</div>
+          <div class="music-status-sub" id="musicStatusSub">Lagu otomatis ganti & jalan mulus</div>
         </div>
         <button type="button" class="mini-pill-btn" id="playPauseBtn">Pause</button>
       </div>
 
+      <!-- STAGE KATA-KATA + TEBAK-TEBAKAN -->
       <div id="stepStageContainer" class="step-stage">
         <div>
-          <span class="step-chip" id="stepChipLabel">Part 1 dari 3 • Pembuka</span>
+          <span class="step-chip" id="stepChipLabel">Part 1 dari 5</span>
           <h2 class="step-headline" id="stepHeadline">Judul Step</h2>
           <div class="step-message-box">
             <span id="typedMessageText"></span><span class="cursor-blink" id="typingCursor"></span>
           </div>
 
+          <!-- INFO TANGGAL JADIAN -->
           <div class="days-banner hidden" id="dateDisplayBanner">
             <div>
-              <div style="font-size:0.7rem;color:var(--muted);font-weight:700;">Tanggal Spesial Kita</div>
+              <div style="font-size:0.7rem;color:var(--muted);font-weight:700;">Tanggal Jadian Kita</div>
               <div style="font-size:0.86rem;font-weight:800;" id="dateTextValue">-</div>
             </div>
-            <div class="days-num" id="daysCountBadge">♡</div>
+            <div class="days-num" id="daysCountBadge">Kita ♡</div>
           </div>
 
-          <div class="tap-card hidden" id="randomReasonCard">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-              <span style="font-size:0.72rem;font-weight:800;color:var(--pink);">Tap buat baca alasan aku suka kamu</span>
-              <span style="font-size:0.7rem;color:var(--muted);" id="reasonCounter">1/6</span>
-            </div>
-            <div style="font-size:0.85rem;font-weight:600;line-height:1.45;" id="reasonText">
-              Soalnya cuma chat dari kamu yang bisa bikin mood aku langsung naik lagi.
-            </div>
+          <!-- KOTAK TEBAK-TEBAKAN GOMBAL (MUNCUL DI STEP 2, 3, 4) -->
+          <div class="riddle-card hidden" id="riddleContainer">
+            <div class="riddle-badge" id="riddleBadge">Tebak-Tebakan #1</div>
+            <div class="riddle-question" id="riddleQuestion">Pertanyaan tebak-tebakan</div>
+            <div class="riddle-options" id="riddleOptions"></div>
+            <div class="riddle-punchline hidden" id="riddlePunchline"></div>
           </div>
 
+          <!-- INTERAKSI PENUTUP (MUNCUL DI STEP 5) -->
           <div class="playful-arena hidden" id="finalPlayfulArena">
             <div style="font-size:0.86rem;font-weight:800;" id="playfulQuestion">
               Jadi... hari ini senyum dulu dong buat aku, mau kan?
@@ -768,9 +827,10 @@
           </div>
         </div>
 
+        <!-- TOMBOL PINDAH STEP -->
         <div class="step-nav-row">
           <button type="button" class="btn-soft" id="prevStepBtn" style="flex:1;">← Balik</button>
-          <button type="button" class="btn-gradient" id="nextStepBtn" style="flex:2;margin-top:0;">Lanjut Step 2 (Ganti Lagu) →</button>
+          <button type="button" class="btn-gradient" id="nextStepBtn" style="flex:2;margin-top:0;">Lanjut →</button>
         </div>
       </div>
     </section>
@@ -778,49 +838,143 @@
 
   <script>
     (function () {
-      const STEP_PLAYLIST = [
+      /* =====================================================
+         3 TRACK AUDIO PRE-BUFFERED (ANTI-MACET DI HP)
+         ===================================================== */
+      const TRACKS = [
         {
           url: "https://files.catbox.moe/2shx7o.mp4",
-          tag: "STEP 1 • LAGU PEMBUKA",
+          tag: "LAGU 01 • PEMBUKA",
           title: "Track 01 • Buat Kamu Yang Lagi Buka Ini"
         },
         {
           url: "https://files.catbox.moe/5a3zvy.mp4",
-          tag: "STEP 2 • LAGU KEDUA",
+          tag: "LAGU 02 • TEBAK-TEBAKAN",
           title: "Track 02 • Tentang Kamu & Semua Hal Kecil"
         },
         {
           url: "https://files.catbox.moe/wiviea.mp4",
-          tag: "STEP 3 • LAGU PENUTUP",
+          tag: "LAGU 03 • PENUTUP",
           title: "Track 03 • Jangan Kemana-Mana Ya"
         }
       ];
 
-      const CUTE_REASONS = [
-        "Soalnya cuma chat dari kamu yang bisa bikin mood aku yang tadinya berantakan langsung naik lagi.",
-        "Kamu tuh punya cara sendiri bikin hal-hal biasa aja kerasa seru kalau dilakuin bareng kamu.",
-        "Aku suka banget tiap kamu cerita panjang lebar soal hari kamu, rasanya pengen aku dengerin terus.",
-        "Kalau lagi capek sama banyak hal, inget kamu aja udah cukup bikin aku tenang lagi.",
-        "Kamu nggak perlu jadi siapa-siapa buat bikin aku kagum, jadi diri kamu sendiri aja udah paling pas.",
-        "Intinya aku bersyukur banget bisa ketemu dan kenal kamu sejauh ini."
+      /* =====================================================
+         5 STEP ALUR PANJANG (AKU - KAMU + TEBAK-TEBAKAN GOMBAL)
+         ===================================================== */
+      const STEPS_DATA = [
+        {
+          trackIdx: 0,
+          chip: "Step 1 dari 5 • Pembuka Buat Kamu",
+          headline: "Hai kamu, baca ini pelan-pelan yaa...",
+          text:
+            "Jujur ya, aku bikin ini cuma karena tiba-tiba kepikiran kamu aja.
+
+" +
+            "Nggak ada alasan yang ribet kok—cuma mau bilang makasih karena kamu udah hadir dan sering bikin hari-hari aku kerasa jauh lebih hangat.
+
+" +
+            "Kalau hari ini kamu lagi capek atau banyak pikiran, tarik napas bentar ya... ada aku di sini yang selalu dukung kamu.",
+          riddle: null
+        },
+        {
+          trackIdx: 1,
+          chip: "Step 2 dari 5 • Tebak-Tebakan #1",
+          headline: "Sebelum lanjut, jawab dulu tebak-tebakan dari aku!",
+          text:
+            "Biar nggak tegang bacanya, aku punya satu pertanyaan gampang buat kamu. Coba pilih jawaban di bawah ya, jangan sampai salah wkwk:",
+          riddle: {
+            badge: "Tebak-Tebakan #1 • Pemanasan",
+            question: "Kopi apa yang paling pahit tapi tetep bikin aku ketagihan tiap hari?",
+            options: [
+              "A. Kopi hitam tanpa gula",
+              "B. Kopi-kiran kamu terus tiap malem",
+              "C. Kopi susu tetangga"
+            ],
+            punchline:
+              "Jawabannya B dong: Kopi-kiran kamu terus! Soalnya mau seberapa capek pun hari aku, ujung-ujungnya yang kepikiran tetep kamu ♡"
+          }
+        },
+        {
+          trackIdx: 1,
+          chip: "Step 3 dari 5 • Tebak-Tebakan #2",
+          headline: "Oke lanjut ronde kedua, ini lebih susah dikit!",
+          text:
+            "Katanya kamu pinter nebak isi hati aku, coba buktikan di pertanyaan kedua ini hehe:",
+          riddle: {
+            badge: "Tebak-Tebakan #2 • Coba Tebak",
+            question: "Apa bedanya kamu sama jam dinding di kamar aku?",
+            options: [
+              "A. Kalau jam muter terus, kalau kamu diem di hati aku",
+              "B. Kalau jam bunyinya tik-tok, kalau kamu bikin deg-degan",
+              "C. Sama-sama bikin aku lupa waktu kalau udah ngobrol"
+            ],
+            punchline:
+              "Sebenernya semua bener sih! Tapi paling pas yang A & C: kamu udah betah diem di hati aku, dan tiap chat sama kamu rasanya waktu cepet banget berlalu ♡"
+          }
+        },
+        {
+          trackIdx: 2,
+          chip: "Step 4 dari 5 • Tebak-Tebakan Terakhir",
+          headline: "Satu lagi nih sebelum masuk ke pesan terakhir...",
+          text:
+            "Serius dikit tapi masih ada recehnya, pilih yang paling jujur menurut kamu:",
+          riddle: {
+            badge: "Tebak-Tebakan #3 • Final Round",
+            question: "Kenapa pelangi warnanya cuma ada tujuh?",
+            options: [
+              "A. Karena dari sananya udah gitu",
+              "B. Karena warna kedelapannya lagi senyum baca tulisan ini",
+              "C. Karena cat-nya abis"
+            ],
+            punchline:
+              "Bener banget yang B! Warna kedelapannya ya kamu—yang selalu berhasil bikin hari-hari aku yang tadinya abu-abu jadi jauh lebih berwarna ✨"
+          }
+        },
+        {
+          trackIdx: 2,
+          chip: "Step 5 dari 5 • Pesan Terakhir Dari Aku",
+          headline: "Intinya... jangan kemana-mana ya, kamu",
+          text:
+            "Makasih udah mau main tebak-tebakan receh tadi sampai habis hehe.
+
+" +
+            "Mungkin aku nggak selalu jago ngerangkai kata-kata manis setiap hari, tapi perasaan aku ke kamu selalu serius. Semoga ke depannya makin banyak cerita seru yang bisa kita lewatin bareng-bareng.
+
+" +
+            "Jangan telat makan, jangan begadang terus, dan makasih udah jadi bagian paling favorit di hidup aku ♡",
+          riddle: null
+        }
       ];
 
       let state = {
-        sender: "",
-        partner: "",
-        specialDate: "",
+        anniversary: "",
         step: 0,
-        reasonIdx: 0,
-        dodgeCount: 0
+        riddleAnswered: {},
+        dodgeCount: 0,
+        activeTrackIdx: -1
       };
 
       const ambientLayer = document.getElementById("ambientLayer");
       const setupSection = document.getElementById("setupSection");
       const experienceSection = document.getElementById("experienceSection");
-      const mediaPlayer = document.getElementById("stepMediaPlayer");
       const eqBars = document.getElementById("eqBars");
+      const vinylDisc = document.getElementById("vinylDisc");
       const playPauseBtn = document.getElementById("playPauseBtn");
 
+      /* =====================================================
+         PRELOAD SEMUA 3 AUDIO SEKALIGUS BIAR TIDAK MACET / BUFFERING
+         ===================================================== */
+      const audioPool = TRACKS.map((t) => {
+        const a = new Audio();
+        a.src = t.url;
+        a.preload = "auto";
+        a.loop = true;
+        a.playsInline = true;
+        return a;
+      });
+
+      let currentAudio = null;
       let typingTimer = null;
 
       function showToast(msg) {
@@ -888,42 +1042,6 @@
         return { label: clean, badge: "Kita ♡" };
       }
 
-      function buildStepContent(stepIdx) {
-        const kamu = state.partner || "kamu";
-        const aku = state.sender || "aku";
-
-        if (stepIdx === 0) {
-          return {
-            chip: "Step 1 dari 3 • Khusus Buat " + kamu,
-            headline: "Hai " + kamu + ", baca ini pelan-pelan yaa...",
-            text:
-              "Jujur ya, " + aku + " bikin ini cuma karena tiba-tiba kepikiran " + kamu + " aja.\n\n" +
-              "Nggak ada alasan yang ribet kok—cuma mau bilang makasih karena " + kamu + " udah hadir dan sering bikin hari-hari " + aku + " kerasa jauh lebih hangat.\n\n" +
-              "Kalau hari ini kamu lagi capek atau banyak pikiran, tarik napas bentar ya... ada " + aku + " di sini yang selalu dukung kamu."
-          };
-        }
-
-        if (stepIdx === 1) {
-          return {
-            chip: "Step 2 dari 3 • Lagu Ganti Lagi Nih",
-            headline: "Hal-hal kecil tentang " + kamu + " yang bikin " + aku + " betah",
-            text:
-              "Kadang " + aku + " suka senyum-senyum sendiri tiap inget obrolan kita atau liat notif masuk dari " + kamu + ".\n\n" +
-              "Buat " + aku + ", " + kamu + " itu bukan cuma sekadar orang spesial—tapi tempat pulang paling nyaman tiap " + aku + " lagi butuh cerita.\n\n" +
-              "Tolong jangan keseringan ngilang atau telat makan ya, " + aku + " beneran peduli sama kamu."
-          };
-        }
-
-        return {
-          chip: "Step 3 dari 3 • Terakhir Dari " + aku,
-          headline: "Intinya... jangan kemana-mana ya, " + kamu,
-          text:
-            "Mungkin " + aku + " nggak selalu jago ngerangkai kata-kata manis setiap hari, tapi perasaan " + aku + " ke " + kamu + " selalu serius.\n\n" +
-            "Semoga ke depannya makin banyak cerita seru yang bisa kita lewatin bareng-bareng, dari hal receh sampai mimpi-mimpi besar kamu.\n\n" +
-            "Makasih udah mau baca sampai sini ya, " + kamu + " ♡"
-        };
-      }
-
       function runTypewriter(fullText) {
         clearInterval(typingTimer);
         const textEl = document.getElementById("typedMessageText");
@@ -940,29 +1058,42 @@
             clearInterval(typingTimer);
             cursorEl.style.display = "none";
           }
-        }, 22);
+        }, 20);
       }
 
-      function loadStepMusic(stepIdx) {
-        const track = STEP_PLAYLIST[stepIdx] || STEP_PLAYLIST[0];
+      /* SWITCH AUDIO HANYA JIKA TRACK BERBEDA (BIAR LAGU LANJUT MULUS TANPA RESTART/MACET) */
+      function switchMusicSmooth(trackIdx) {
+        const track = TRACKS[trackIdx] || TRACKS[0];
         document.getElementById("musicStepTag").textContent = track.tag;
         document.getElementById("musicTrackTitle").textContent = track.title;
-        document.getElementById("musicStatusSub").textContent = "Memutar lagu step " + (stepIdx + 1) + "...";
 
-        mediaPlayer.pause();
-        mediaPlayer.src = track.url;
-        mediaPlayer.load();
+        if (state.activeTrackIdx === trackIdx && currentAudio && !currentAudio.paused) {
+          document.getElementById("musicStatusSub").textContent = "Lagi diputar mulus ♪";
+          return;
+        }
 
-        const playPromise = mediaPlayer.play();
+        audioPool.forEach((aud, i) => {
+          if (i !== trackIdx) {
+            aud.pause();
+            aud.currentTime = 0;
+          }
+        });
+
+        state.activeTrackIdx = trackIdx;
+        currentAudio = audioPool[trackIdx];
+
+        const playPromise = currentAudio.play();
         if (playPromise !== undefined) {
           playPromise
             .then(() => {
               eqBars.classList.remove("paused");
+              vinylDisc.classList.remove("paused");
               playPauseBtn.textContent = "Pause";
               document.getElementById("musicStatusSub").textContent = "Lagi diputar otomatis ♪";
             })
             .catch(() => {
               eqBars.classList.add("paused");
+              vinylDisc.classList.add("paused");
               playPauseBtn.textContent = "Play";
               document.getElementById("musicStatusSub").textContent = "Tap tombol Play kalau audio belum bunyi";
             });
@@ -970,22 +1101,67 @@
       }
 
       playPauseBtn.addEventListener("click", () => {
-        if (mediaPlayer.paused) {
-          mediaPlayer.play().then(() => {
+        if (!currentAudio) return;
+        if (currentAudio.paused) {
+          currentAudio.play().then(() => {
             eqBars.classList.remove("paused");
+            vinylDisc.classList.remove("paused");
             playPauseBtn.textContent = "Pause";
             document.getElementById("musicStatusSub").textContent = "Lagi diputar ♪";
           }).catch(() => {});
         } else {
-          mediaPlayer.pause();
+          currentAudio.pause();
           eqBars.classList.add("paused");
+          vinylDisc.classList.add("paused");
           playPauseBtn.textContent = "Play";
           document.getElementById("musicStatusSub").textContent = "Dijeda";
         }
       });
 
+      function renderRiddle(stepIdx, riddleData) {
+        const container = document.getElementById("riddleContainer");
+        if (!riddleData) {
+          container.classList.add("hidden");
+          return;
+        }
+
+        container.classList.remove("hidden");
+        document.getElementById("riddleBadge").textContent = riddleData.badge;
+        document.getElementById("riddleQuestion").textContent = riddleData.question;
+
+        const optionsWrap = document.getElementById("riddleOptions");
+        const punchlineEl = document.getElementById("riddlePunchline");
+        optionsWrap.innerHTML = "";
+
+        const chosenIdx = state.riddleAnswered[stepIdx];
+        if (chosenIdx !== undefined) {
+          punchlineEl.textContent = riddleData.punchline;
+          punchlineEl.classList.remove("hidden");
+        } else {
+          punchlineEl.classList.add("hidden");
+        }
+
+        riddleData.options.forEach((optText, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "riddle-opt-btn" + (chosenIdx === idx ? " picked" : "");
+          btn.textContent = optText;
+          btn.addEventListener("click", () => {
+            state.riddleAnswered[stepIdx] = idx;
+            optionsWrap.querySelectorAll(".riddle-opt-btn").forEach((b, bIdx) => {
+              b.classList.toggle("picked", bIdx === idx);
+            });
+            punchlineEl.textContent = riddleData.punchline;
+            punchlineEl.classList.remove("hidden");
+            spawnFloatingHeart(true);
+          });
+          optionsWrap.appendChild(btn);
+        });
+      }
+
       function renderStep(stepIdx) {
-        state.step = Math.max(0, Math.min(2, stepIdx));
+        state.step = Math.max(0, Math.min(STEPS_DATA.length - 1, stepIdx));
+        const data = STEPS_DATA[state.step];
 
         document.querySelectorAll(".story-bar-track").forEach((bar, i) => {
           bar.classList.toggle("done", i < state.step);
@@ -997,13 +1173,12 @@
         stage.offsetHeight;
         stage.style.animation = "cardSlideIn 0.48s cubic-bezier(0.22, 1, 0.36, 1)";
 
-        const content = buildStepContent(state.step);
-        document.getElementById("stepChipLabel").textContent = content.chip;
-        document.getElementById("stepHeadline").textContent = content.headline;
-        runTypewriter(content.text);
+        document.getElementById("stepChipLabel").textContent = data.chip;
+        document.getElementById("stepHeadline").textContent = data.headline;
+        runTypewriter(data.text);
 
         const dateBanner = document.getElementById("dateDisplayBanner");
-        const dateInfo = formatDateInfo(state.specialDate);
+        const dateInfo = formatDateInfo(state.anniversary);
         if (dateInfo && state.step === 0) {
           dateBanner.classList.remove("hidden");
           document.getElementById("dateTextValue").textContent = dateInfo.label;
@@ -1012,29 +1187,23 @@
           dateBanner.classList.add("hidden");
         }
 
-        document.getElementById("randomReasonCard").classList.toggle("hidden", state.step !== 1);
+        renderRiddle(state.step, data.riddle);
 
         const arena = document.getElementById("finalPlayfulArena");
-        arena.classList.toggle("hidden", state.step !== 2);
-        if (state.step === 2) {
-          document.getElementById("playfulQuestion").textContent =
-            "Jadi... hari ini senyum dulu dong buat " + (state.sender || "aku") + ", mau kan?";
-        }
+        arena.classList.toggle("hidden", state.step !== STEPS_DATA.length - 1);
 
         const prevBtn = document.getElementById("prevStepBtn");
         const nextBtn = document.getElementById("nextStepBtn");
         prevBtn.disabled = state.step === 0;
         prevBtn.style.opacity = state.step === 0 ? "0.45" : "1";
 
-        if (state.step === 0) {
-          nextBtn.textContent = "Lanjut Step 2 (Ganti Lagu) →";
-        } else if (state.step === 1) {
-          nextBtn.textContent = "Lanjut Step 3 (Lagu Terakhir) →";
+        if (state.step < STEPS_DATA.length - 1) {
+          nextBtn.textContent = "Lanjut Step " + (state.step + 2) + " →";
         } else {
-          nextBtn.textContent = "Ulang Dari Step 1 ↺";
+          nextBtn.textContent = "Ulang Dari Awal ↺";
         }
 
-        loadStepMusic(state.step);
+        switchMusicSmooth(data.trackIdx);
         spawnFloatingHeart(true);
       }
 
@@ -1043,7 +1212,7 @@
       });
 
       document.getElementById("nextStepBtn").addEventListener("click", () => {
-        if (state.step < 2) {
+        if (state.step < STEPS_DATA.length - 1) {
           renderStep(state.step + 1);
         } else {
           renderStep(0);
@@ -1055,14 +1224,6 @@
           const idx = Number(bar.getAttribute("data-jump-step"));
           renderStep(idx);
         });
-      });
-
-      document.getElementById("randomReasonCard").addEventListener("click", () => {
-        state.reasonIdx = (state.reasonIdx + 1) % CUTE_REASONS.length;
-        document.getElementById("reasonText").textContent = CUTE_REASONS[state.reasonIdx];
-        document.getElementById("reasonCounter").textContent =
-          state.reasonIdx + 1 + "/" + CUTE_REASONS.length;
-        spawnFloatingHeart(false);
       });
 
       const dodgeNoBtn = document.getElementById("dodgeNoBtn");
@@ -1093,16 +1254,14 @@
         spawnFloatingHeart(true);
         setTimeout(() => spawnFloatingHeart(true), 350);
         document.getElementById("playfulQuestion").textContent =
-          "Nah gitu dong! Makasih udah senyum hari ini, " + (state.partner || "sayang") + " ♡";
+          "Nah gitu dong! Makasih udah senyum hari ini ya kamu ♡";
         document.getElementById("playfulSubNote").textContent =
-          "Jangan lupa kabarin " + (state.sender || "aku") + " ya kalau udah baca semua!";
+          "Jangan lupa kabarin aku ya kalau udah baca semua!";
         dodgeNoBtn.classList.add("hidden");
         showToast("Yeay! Senyum kamu manis banget ♡");
       });
 
       function enterExperience() {
-        document.getElementById("topPovLabel").textContent =
-          "POV: " + (state.sender || "Aku") + " ♡ " + (state.partner || "Kamu");
         setupSection.classList.add("hidden");
         experienceSection.classList.remove("hidden");
         document.getElementById("editSetupBtn").classList.remove("hidden");
@@ -1111,28 +1270,32 @@
       }
 
       function handleStartClick() {
-        const sEl = document.getElementById("senderNameInput");
-        const pEl = document.getElementById("partnerNameInput");
-        const dEl = document.getElementById("specialDateInput");
-
-        const s = sEl ? sEl.value.trim() : "";
-        const p = pEl ? pEl.value.trim() : "";
+        const dEl = document.getElementById("anniversaryInput");
         const d = dEl ? dEl.value.trim() : "";
 
-        if (!s || !p) {
-          showToast("Isi nama kamu sama pasangan kamu dulu yaa!");
+        if (!d) {
+          showToast("Isi dulu tanggal jadian kita yaa ♡");
           return;
         }
 
-        state.sender = s;
-        state.partner = p;
-        state.specialDate = d;
+        state.anniversary = d;
+
+        /* UNLOCK SEMUA AUDIO SAAT KLIK PERTAMA AGAR ANTI-MACET DI MOBILE */
+        audioPool.forEach((aud, i) => {
+          if (i !== 0) {
+            aud.muted = true;
+            aud.play().then(() => {
+              aud.pause();
+              aud.currentTime = 0;
+              aud.muted = false;
+            }).catch(() => {
+              aud.muted = false;
+            });
+          }
+        });
 
         try {
-          localStorage.setItem(
-            "keii_romantic_v1",
-            JSON.stringify({ sender: s, partner: p, specialDate: d })
-          );
+          localStorage.setItem("keii_anniv_v1", d);
         } catch (e) {}
 
         enterExperience();
@@ -1141,20 +1304,14 @@
       document.getElementById("startStoryBtn").addEventListener("click", handleStartClick);
 
       document.getElementById("editSetupBtn").addEventListener("click", () => {
-        mediaPlayer.pause();
+        if (currentAudio) currentAudio.pause();
         experienceSection.classList.add("hidden");
         setupSection.classList.remove("hidden");
       });
 
       document.getElementById("shareLinkBtn").addEventListener("click", async () => {
         const url = new URL(window.location.href);
-        url.searchParams.set("dari", state.sender);
-        url.searchParams.set("buat", state.partner);
-        if (state.specialDate) {
-          url.searchParams.set("tgl", state.specialDate);
-        } else {
-          url.searchParams.delete("tgl");
-        }
+        url.searchParams.set("tgl", state.anniversary);
         const finalUrl = url.toString();
         try {
           await navigator.clipboard.writeText(finalUrl);
@@ -1166,26 +1323,18 @@
 
       (function init() {
         const params = new URLSearchParams(window.location.search);
-        const qDari = params.get("dari");
-        const qBuat = params.get("buat");
         const qTgl = params.get("tgl") || "";
 
-        if (qDari && qBuat) {
-          state.sender = qDari;
-          state.partner = qBuat;
-          state.specialDate = qTgl;
-          document.getElementById("senderNameInput").value = qDari;
-          document.getElementById("partnerNameInput").value = qBuat;
-          document.getElementById("specialDateInput").value = qTgl;
+        if (qTgl) {
+          state.anniversary = qTgl;
+          document.getElementById("anniversaryInput").value = qTgl;
           return;
         }
 
         try {
-          const saved = JSON.parse(localStorage.getItem("keii_romantic_v1") || "null");
-          if (saved && saved.sender && saved.partner) {
-            document.getElementById("senderNameInput").value = saved.sender;
-            document.getElementById("partnerNameInput").value = saved.partner;
-            document.getElementById("specialDateInput").value = saved.specialDate || "";
+          const saved = localStorage.getItem("keii_anniv_v1");
+          if (saved) {
+            document.getElementById("anniversaryInput").value = saved;
           }
         } catch (e) {}
       })();
