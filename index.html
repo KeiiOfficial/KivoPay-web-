@@ -11,16 +11,16 @@
     :root {
       --bg-1: #090512;
       --bg-2: #190c2e;
-      --card: rgba(25, 14, 46, 0.82);
+      --card: rgba(25, 14, 46, 0.84);
       --card-solid: #190e2e;
       --soft: rgba(255, 255, 255, 0.08);
-      --border: rgba(255, 168, 219, 0.25);
+      --border: rgba(255, 168, 219, 0.28);
       --text: #fff5fb;
       --muted: #d2badf;
       --pink: #ff5ca8;
       --purple: #9d5cff;
       --peach: #ff9a76;
-      --glow: rgba(255, 92, 168, 0.38);
+      --glow: rgba(255, 92, 168, 0.42);
     }
 
     [data-theme="blush"] {
@@ -29,13 +29,13 @@
       --card: rgba(255, 255, 255, 0.92);
       --card-solid: #ffffff;
       --soft: rgba(255, 92, 168, 0.09);
-      --border: rgba(255, 92, 168, 0.28);
+      --border: rgba(255, 92, 168, 0.30);
       --text: #2a1224;
       --muted: #7a4c6b;
       --pink: #e83e8c;
       --purple: #8b46ff;
       --peach: #ff7b54;
-      --glow: rgba(232, 62, 140, 0.28);
+      --glow: rgba(232, 62, 140, 0.30);
     }
 
     * {
@@ -49,16 +49,19 @@
     body {
       min-height: 100vh;
       background:
-        radial-gradient(circle at 14% 10%, rgba(255, 92, 168, 0.28), transparent 44%),
-        radial-gradient(circle at 86% 20%, rgba(157, 92, 255, 0.26), transparent 46%),
-        radial-gradient(circle at 50% 92%, rgba(255, 154, 118, 0.2), transparent 48%),
+        radial-gradient(circle at 14% 10%, rgba(255, 92, 168, 0.30), transparent 44%),
+        radial-gradient(circle at 86% 20%, rgba(157, 92, 255, 0.28), transparent 46%),
+        radial-gradient(circle at 50% 92%, rgba(255, 154, 118, 0.22), transparent 48%),
         linear-gradient(160deg, var(--bg-1), var(--bg-2));
       color: var(--text);
       overflow-x: hidden;
-      padding: 16px 14px 42px;
+      padding: 16px 14px 44px;
       transition: background 0.35s ease, color 0.35s ease;
     }
 
+    /* =====================================================
+       AMBIENT FLOATING HEARTS & SHOOTING STARS
+       ===================================================== */
     .ambient-layer {
       position: fixed;
       inset: 0;
@@ -73,27 +76,44 @@
       opacity: 0;
       animation: floatUp linear forwards;
       user-select: none;
-      filter: drop-shadow(0 0 8px rgba(255, 92, 168, 0.45));
+      filter: drop-shadow(0 0 10px rgba(255, 92, 168, 0.55));
     }
 
     @keyframes floatUp {
-      0% { transform: translateY(0) scale(0.65) rotate(0deg); opacity: 0; }
-      15% { opacity: 0.9; }
-      85% { opacity: 0.75; }
-      100% { transform: translateY(-112vh) scale(1.3) rotate(26deg); opacity: 0; }
+      0% { transform: translateY(0) scale(0.6) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.95; }
+      85% { opacity: 0.8; }
+      100% { transform: translateY(-112vh) scale(1.35) rotate(28deg); opacity: 0; }
+    }
+
+    .shooting-star {
+      position: absolute;
+      width: 90px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.95), rgba(255,92,168,0.4), transparent);
+      border-radius: 999px;
+      opacity: 0;
+      transform: rotate(-28deg);
+      animation: shootAcross 1.3s ease-out forwards;
+    }
+
+    @keyframes shootAcross {
+      0% { opacity: 0; transform: translate(0, 0) rotate(-28deg) scaleX(0.4); }
+      20% { opacity: 1; }
+      100% { opacity: 0; transform: translate(-260px, 145px) rotate(-28deg) scaleX(1.1); }
     }
 
     .tap-spark {
       position: fixed;
       pointer-events: none;
       z-index: 999;
-      font-size: 18px;
+      font-size: 19px;
       animation: tapPop 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes tapPop {
       0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5); }
-      60% { opacity: 1; transform: translate(-50%, -140%) scale(1.25) rotate(12deg); }
+      60% { opacity: 1; transform: translate(-50%, -140%) scale(1.3) rotate(12deg); }
       100% { opacity: 0; transform: translate(-50%, -210%) scale(0.9) rotate(-10deg); }
     }
 
@@ -101,32 +121,32 @@
       position: fixed;
       border-radius: 50%;
       filter: blur(55px);
-      opacity: 0.36;
+      opacity: 0.38;
       pointer-events: none;
       z-index: 0;
-      animation: driftOrb 9s ease-in-out infinite alternate;
+      animation: driftOrb 8s ease-in-out infinite alternate;
     }
 
     .aurora-1 {
-      width: 220px;
-      height: 220px;
+      width: 230px;
+      height: 230px;
       background: var(--pink);
       top: -40px;
       left: -50px;
     }
 
     .aurora-2 {
-      width: 240px;
-      height: 240px;
+      width: 250px;
+      height: 250px;
       background: var(--purple);
       bottom: -60px;
       right: -50px;
-      animation-delay: 2.5s;
+      animation-delay: 2.2s;
     }
 
     @keyframes driftOrb {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(28px, 32px) scale(1.18); }
+      100% { transform: translate(30px, 34px) scale(1.22); }
     }
 
     .app-wrap {
@@ -149,7 +169,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       backdrop-filter: blur(18px);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
       animation: fadeSlideDown 0.55s ease;
     }
 
@@ -173,12 +193,12 @@
       border-radius: 50%;
       background: var(--pink);
       box-shadow: 0 0 10px var(--pink);
-      animation: pulseDot 1.4s infinite;
+      animation: pulseDot 1.3s infinite;
     }
 
     @keyframes pulseDot {
       0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.5); opacity: 0.55; }
+      50% { transform: scale(1.55); opacity: 0.55; }
     }
 
     .top-actions {
@@ -200,7 +220,7 @@
     }
 
     .mini-pill-btn:active {
-      transform: scale(0.93);
+      transform: scale(0.92);
     }
 
     .glass-card {
@@ -209,7 +229,7 @@
       border-radius: 26px;
       padding: 22px 18px;
       backdrop-filter: blur(20px);
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.30);
       position: relative;
       overflow: hidden;
       animation: cardPopIn 0.6s cubic-bezier(0.22, 1, 0.36, 1);
@@ -218,6 +238,18 @@
     @keyframes cardPopIn {
       0% { opacity: 0; transform: translateY(20px) scale(0.97); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .shake-anim {
+      animation: shakeError 0.42s ease;
     }
 
     .card-glow-orb {
@@ -231,13 +263,38 @@
       pointer-events: none;
     }
 
+    /* =====================================================
+       ANIMASI AMPLOP BERDETAK DI HALAMAN AWAL
+       ===================================================== */
+    .love-envelope-orb {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255, 92, 168, 0.25), rgba(157, 92, 255, 0.25));
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 10px;
+      box-shadow: 0 10px 25px var(--glow);
+      animation: heartBeatOrb 1.8s ease-in-out infinite;
+    }
+
+    @keyframes heartBeatOrb {
+      0%, 100% { transform: scale(1) rotate(-2deg); }
+      25% { transform: scale(1.12) rotate(3deg); }
+      50% { transform: scale(1.02) rotate(-1deg); }
+      75% { transform: scale(1.1) rotate(2deg); }
+    }
+
     .handwriting {
       font-family: "Caveat", cursive;
-      font-size: 1.54rem;
+      font-size: 1.56rem;
       color: var(--pink);
       line-height: 1.2;
       animation: gentleWave 2.8s ease-in-out infinite;
-      display: inline-block;
+      display: block;
     }
 
     @keyframes gentleWave {
@@ -300,7 +357,7 @@
       border: none;
       background: linear-gradient(135deg, var(--pink), var(--purple));
       color: #fff;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 10px 26px var(--glow);
@@ -311,6 +368,7 @@
       gap: 8px;
       position: relative;
       overflow: hidden;
+      touch-action: manipulation;
     }
 
     .btn-gradient::after {
@@ -320,19 +378,19 @@
       left: -75%;
       width: 50%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.30), transparent);
       transform: skewX(-22deg);
-      animation: btnShine 3.2s infinite;
+      animation: btnShine 3s infinite;
       pointer-events: none;
     }
 
     @keyframes btnShine {
-      0%, 65% { left: -75%; }
+      0%, 60% { left: -75%; }
       100% { left: 135%; }
     }
 
     .btn-gradient:active {
-      transform: scale(0.97);
+      transform: scale(0.96);
     }
 
     .btn-soft {
@@ -349,10 +407,46 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      touch-action: manipulation;
     }
 
     .btn-soft:active {
-      transform: scale(0.96);
+      transform: scale(0.95);
+    }
+
+    /* =====================================================
+       TRANSISI OVERLAY MEMBUKA KEJUTAN (ANIMASI HALUS)
+       ===================================================== */
+    .reveal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: radial-gradient(circle at center, rgba(35, 14, 62, 0.96), rgba(9, 5, 18, 0.98));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .reveal-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .reveal-heart-big {
+      font-size: 62px;
+      animation: pulseBigHeart 0.8s ease-in-out infinite alternate;
+      filter: drop-shadow(0 0 24px rgba(255, 92, 168, 0.8));
+    }
+
+    @keyframes pulseBigHeart {
+      0% { transform: scale(0.9); }
+      100% { transform: scale(1.18); }
     }
 
     .story-bars {
@@ -410,7 +504,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      animation: spinVinyl 7s linear infinite;
+      animation: spinVinyl 6s linear infinite;
     }
 
     .vinyl-disc.paused {
@@ -442,7 +536,7 @@
       height: 5px;
       border-radius: 2px;
       background: var(--pink);
-      animation: eqBounce 0.8s ease-in-out infinite;
+      animation: eqBounce 0.75s ease-in-out infinite;
     }
 
     .eq-bars span:nth-child(2) { animation-delay: 0.2s; }
@@ -492,11 +586,11 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      animation: cardSlideIn 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: cardSlideIn 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @keyframes cardSlideIn {
-      0% { opacity: 0; transform: translateY(18px) scale(0.97); }
+      0% { opacity: 0; transform: translateY(20px) scale(0.96); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
@@ -553,6 +647,7 @@
       border-radius: 18px;
       background: linear-gradient(145deg, rgba(255, 92, 168, 0.14), rgba(157, 92, 255, 0.14));
       border: 1px solid var(--border);
+      animation: cardSlideIn 0.45s ease;
     }
 
     .riddle-badge {
@@ -589,15 +684,17 @@
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+      touch-action: manipulation;
     }
 
     .riddle-opt-btn:active {
-      transform: scale(0.98);
+      transform: scale(0.97);
     }
 
     .riddle-opt-btn.picked {
       border-color: var(--pink);
-      background: linear-gradient(135deg, rgba(255, 92, 168, 0.25), rgba(157, 92, 255, 0.25));
+      background: linear-gradient(135deg, rgba(255, 92, 168, 0.28), rgba(157, 92, 255, 0.28));
+      box-shadow: 0 4px 14px var(--glow);
     }
 
     .riddle-punchline {
@@ -622,6 +719,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      animation: cardSlideIn 0.45s ease;
     }
 
     .days-num {
@@ -645,6 +743,7 @@
       text-align: center;
       position: relative;
       min-height: 122px;
+      animation: cardSlideIn 0.45s ease;
     }
 
     .playful-btn-row {
@@ -667,6 +766,7 @@
       cursor: pointer;
       box-shadow: 0 8px 20px rgba(255, 77, 148, 0.38);
       transition: transform 0.15s ease;
+      touch-action: manipulation;
     }
 
     .btn-yes-love:active {
@@ -683,6 +783,7 @@
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+      touch-action: manipulation;
     }
 
     .toast-pill {
@@ -721,6 +822,17 @@
   <div class="ambient-layer" id="ambientLayer"></div>
   <div class="toast-pill" id="toastPill">Tersimpan!</div>
 
+  <!-- ANIMASI OVERLAY SAAT TOMBOL LANJUT DIKLIK -->
+  <div class="reveal-overlay" id="revealOverlay">
+    <div class="reveal-heart-big">💌</div>
+    <div style="font-size:1.15rem;font-weight:800;margin-top:14px;color:#fff;">
+      Bentar ya sayang, lagi nyiapin kejutan buat kamu...
+    </div>
+    <div style="font-size:0.82rem;color:#d2badf;margin-top:5px;" id="revealDatePreview">
+      Spesial buat kita ♡
+    </div>
+  </div>
+
   <div class="app-wrap">
     <div class="top-pill-bar">
       <div class="pov-badge">
@@ -739,6 +851,7 @@
          ===================================================== -->
     <section class="glass-card" id="setupSection">
       <div class="card-glow-orb"></div>
+      <div class="love-envelope-orb">💌</div>
       <div class="handwriting">haii sayang, bentar dulu yaa...</div>
       <h1 class="hero-title">Isi dulu tanggal jadian kita</h1>
       <p class="sub-caption">
@@ -751,7 +864,7 @@
       </div>
 
       <button type="button" class="btn-gradient" id="startStoryBtn">
-        <span>lanjut</span>
+        <span>lanjut ♡</span>
       </button>
     </section>
 
@@ -971,8 +1084,8 @@
       }
 
       function spawnFloatingHeart(burst) {
-        var icons = ["♡", "♥", "✦", "❀", "✨"];
-        var count = burst ? 16 : 1;
+        var icons = ["♡", "♥", "✦", "❀", "✨", "💕"];
+        var count = burst ? 18 : 1;
         for (var i = 0; i < count; i++) {
           var span = document.createElement("span");
           span.className = "floating-item";
@@ -991,6 +1104,17 @@
         }
       }
 
+      function spawnShootingStar() {
+        var star = document.createElement("div");
+        star.className = "shooting-star";
+        star.style.top = Math.random() * 45 + 5 + "vh";
+        star.style.left = Math.random() * 55 + 40 + "vw";
+        ambientLayer.appendChild(star);
+        setTimeout(function () {
+          if (star && star.parentNode) star.parentNode.removeChild(star);
+        }, 1400);
+      }
+
       document.addEventListener("pointerdown", function (e) {
         var spark = document.createElement("span");
         spark.className = "tap-spark";
@@ -1007,7 +1131,10 @@
       spawnFloatingHeart(true);
       setInterval(function () {
         spawnFloatingHeart(false);
-      }, 950);
+      }, 900);
+      setInterval(function () {
+        spawnShootingStar();
+      }, 3600);
 
       document.getElementById("toggleThemeBtn").addEventListener("click", function () {
         var cur = document.documentElement.getAttribute("data-theme");
@@ -1146,6 +1273,7 @@
               punchlineEl.textContent = riddleData.punchline;
               punchlineEl.classList.remove("hidden");
               spawnFloatingHeart(true);
+              spawnShootingStar();
             });
             optionsWrap.appendChild(btn);
           })(idx, riddleData.options[idx]);
@@ -1165,7 +1293,7 @@
         var stage = document.getElementById("stepStageContainer");
         stage.style.animation = "none";
         stage.offsetHeight;
-        stage.style.animation = "cardSlideIn 0.48s cubic-bezier(0.22, 1, 0.36, 1)";
+        stage.style.animation = "cardSlideIn 0.5s cubic-bezier(0.22, 1, 0.36, 1)";
 
         document.getElementById("stepChipLabel").textContent = data.chip;
         document.getElementById("stepHeadline").textContent = data.headline;
@@ -1249,6 +1377,7 @@
 
       document.getElementById("yesSmileBtn").addEventListener("click", function () {
         spawnFloatingHeart(true);
+        spawnShootingStar();
         setTimeout(function () {
           spawnFloatingHeart(true);
         }, 350);
@@ -1273,7 +1402,11 @@
         var d = dEl ? dEl.value.trim() : "";
 
         if (!d) {
+          setupSection.classList.remove("shake-anim");
+          setupSection.offsetHeight;
+          setupSection.classList.add("shake-anim");
           showToast("Isi dulu tanggal jadian kita yaa sayang ♡");
+          if (dEl) dEl.focus();
           return;
         }
 
@@ -1296,13 +1429,29 @@
         }
 
         try {
-          localStorage.setItem("keii_anniv_v2", d);
+          localStorage.setItem("keii_anniv_v3", d);
         } catch (e) {}
 
-        enterExperience();
+        var overlay = document.getElementById("revealOverlay");
+        document.getElementById("revealDatePreview").textContent = "Tanggal spesial kita: " + d + " ♡";
+        overlay.classList.add("show");
+        spawnFloatingHeart(true);
+        spawnShootingStar();
+
+        setTimeout(function () {
+          overlay.classList.remove("show");
+          enterExperience();
+        }, 850);
       }
 
       document.getElementById("startStoryBtn").addEventListener("click", handleStartClick);
+
+      document.getElementById("anniversaryInput").addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          handleStartClick();
+        }
+      });
 
       document.getElementById("editSetupBtn").addEventListener("click", function () {
         if (currentAudio) currentAudio.pause();
@@ -1336,7 +1485,7 @@
         }
 
         try {
-          var saved = localStorage.getItem("keii_anniv_v2");
+          var saved = localStorage.getItem("keii_anniv_v3");
           if (saved) {
             document.getElementById("anniversaryInput").value = saved;
           }
