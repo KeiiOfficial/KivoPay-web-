@@ -1,1182 +1,592 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="dark">
+<html lang="id" data-theme="midnight">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Keii Novel Hub v8 • All-in-One BetaBotz Portal & Studio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>POV: Buat Kamu Yang Lagi Aku Kangenin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-main: #090712;
-      --bg-card: rgba(21, 17, 38, 0.94);
-      --bg-soft: rgba(255, 255, 255, 0.06);
-      --text-main: #f5f3ff;
-      --text-muted: #a69ec7;
-      --accent: #a855f7;
-      --accent-2: #ec4899;
-      --border: rgba(255, 255, 255, 0.12);
-      --reader-bg: rgba(14, 11, 26, 0.97);
-      --reader-text: #ede9fe;
-      --ok: #22c55e;
-      --warn: #f59e0b;
-      --glow: rgba(168, 85, 247, 0.28);
+      --bg-1: #0b0714;
+      --bg-2: #170d29;
+      --card: rgba(24, 15, 42, 0.78);
+      --card-solid: #180f2a;
+      --soft: rgba(255, 255, 255, 0.07);
+      --border: rgba(255, 182, 224, 0.22);
+      --text: #fff5fb;
+      --muted: #cbb6d9;
+      --pink: #ff5ca8;
+      --purple: #9d5cff;
+      --peach: #ff9a76;
+      --glow: rgba(255, 92, 168, 0.34);
     }
 
-    [data-theme="light"] {
-      --bg-main: #f3effb;
-      --bg-card: rgba(255, 255, 255, 0.96);
-      --bg-soft: rgba(18, 12, 38, 0.05);
-      --text-main: #18122b;
-      --text-muted: #5a5178;
-      --accent: #7e22ce;
-      --accent-2: #db2777;
-      --border: rgba(24, 18, 43, 0.12);
-      --reader-bg: #ffffff;
-      --reader-text: #1f1933;
-      --ok: #16a34a;
-      --warn: #d97706;
-      --glow: rgba(126, 34, 206, 0.16);
-    }
-
-    [data-theme="sepia"] {
-      --bg-main: #efe4d0;
-      --bg-card: rgba(248, 240, 224, 0.96);
-      --bg-soft: rgba(92, 68, 38, 0.08);
-      --text-main: #3b2b18;
-      --text-muted: #735a3c;
-      --accent: #b45309;
-      --accent-2: #c2410c;
-      --border: rgba(92, 68, 38, 0.18);
-      --reader-bg: #fbf5e8;
-      --reader-text: #2e2010;
-      --ok: #15803d;
-      --warn: #b45309;
-      --glow: rgba(180, 83, 9, 0.18);
+    [data-theme="blush"] {
+      --bg-1: #fff0f6;
+      --bg-2: #ffe3ef;
+      --card: rgba(255, 255, 255, 0.86);
+      --card-solid: #ffffff;
+      --soft: rgba(255, 92, 168, 0.08);
+      --border: rgba(255, 92, 168, 0.26);
+      --text: #2a1224;
+      --muted: #7a4c6b;
+      --pink: #e83e8c;
+      --purple: #8b46ff;
+      --peach: #ff7b54;
+      --glow: rgba(232, 62, 140, 0.24);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
       min-height: 100vh;
       background:
-        radial-gradient(circle at 12% 8%, rgba(168, 85, 247, 0.2), transparent 40%),
-        radial-gradient(circle at 88% 18%, rgba(236, 72, 153, 0.16), transparent 40%),
-        var(--bg-main);
-      color: var(--text-main);
-      padding: 14px 14px 28px;
-      transition: background 0.25s ease, color 0.25s ease;
+        radial-gradient(circle at 15% 12%, rgba(255, 92, 168, 0.24), transparent 42%),
+        radial-gradient(circle at 85% 22%, rgba(157, 92, 255, 0.24), transparent 44%),
+        radial-gradient(circle at 50% 90%, rgba(255, 154, 118, 0.16), transparent 46%),
+        linear-gradient(160deg, var(--bg-1), var(--bg-2));
+      color: var(--text);
+      overflow-x: hidden;
+      padding: 16px 14px 36px;
+      transition: background 0.35s ease, color 0.35s ease;
     }
 
-    .read-progress-track {
+    /* FLOATING HEARTS & SPARKLES BACKGROUND */
+    .ambient-layer {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 3px;
-      background: transparent;
-      z-index: 99;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
     }
 
-    .read-progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      transition: width 0.1s linear;
+    .floating-item {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0;
+      animation: floatUp linear forwards;
+      user-select: none;
     }
 
-    .container {
-      max-width: 650px;
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.7) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.85;
+      }
+      85% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(-112vh) scale(1.25) rotate(24deg);
+        opacity: 0;
+      }
+    }
+
+    .app-wrap {
+      position: relative;
+      z-index: 5;
+      max-width: 480px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
 
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 16px;
-      backdrop-filter: blur(16px);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
-    }
-
-    .topbar {
+    /* TOP PILL BAR */
+    .top-pill-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-
-    /* TOMBOL GARIS TIGA DI SEBELAH KIRI LOGO K */
-    .hamburger-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--card);
       border: 1px solid var(--border);
-      background: var(--bg-soft);
-      color: var(--text-main);
-      display: flex;
-      flex-direction: column;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+    }
+
+    .pov-badge {
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 4px;
-      cursor: pointer;
-      transition: border-color 0.2s ease, transform 0.12s ease;
-      flex-shrink: 0;
-    }
-
-    .hamburger-btn:hover {
-      border-color: var(--accent-2);
-    }
-
-    .hamburger-btn:active {
-      transform: scale(0.95);
-    }
-
-    .hamburger-btn span {
-      display: block;
-      width: 17px;
-      height: 2px;
-      border-radius: 2px;
-      background: var(--text-main);
-    }
-
-    .brand-logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      display: grid;
-      place-items: center;
-      color: #fff;
-      font-weight: 900;
-      font-size: 1rem;
-      box-shadow: 0 6px 16px var(--glow);
-      flex-shrink: 0;
-    }
-
-    .brand-title {
+      gap: 7px;
+      font-size: 0.75rem;
       font-weight: 800;
-      font-size: 1rem;
+      letter-spacing: 0.2px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--pink);
+      box-shadow: 0 0 10px var(--pink);
+      animation: pulseDot 1.4s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.55; }
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-pill-btn {
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.2s ease;
+    }
+
+    .mini-pill-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* GLASS CARD */
+    .glass-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 20px 18px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.26);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-glow-orb {
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--glow), transparent 70%);
+      pointer-events: none;
+    }
+
+    .handwriting {
+      font-family: "Caveat", cursive;
+      font-size: 1.48rem;
+      color: var(--pink);
       line-height: 1.2;
     }
 
-    .brand-title span {
-      color: var(--accent-2);
-    }
-
-    .brand-sub {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-    }
-
-    /* SIDEBAR DRAWER MENU GARIS TIGA */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 3, 12, 0.72);
-      backdrop-filter: blur(4px);
-      z-index: 140;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.22s ease;
-    }
-
-    .drawer-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .side-drawer {
-      position: fixed;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      width: 288px;
-      max-width: 84vw;
-      background: var(--bg-card);
-      border-right: 1px solid var(--border);
-      z-index: 150;
-      padding: 18px 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow-y: auto;
-      transform: translateX(-105%);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-      box-shadow: 16px 0 40px rgba(0, 0, 0, 0.45);
-    }
-
-    .side-drawer.open {
-      transform: translateX(0);
-    }
-
-    .drawer-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 10px;
-    }
-
-    .drawer-section-lbl {
-      font-size: 0.67rem;
+    .hero-title {
+      font-size: 1.42rem;
       font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--text-muted);
-      margin: 12px 6px 6px;
+      line-height: 1.28;
+      margin: 4px 0 8px;
+      background: linear-gradient(120deg, var(--text), var(--pink), var(--peach));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
-    .drawer-item {
+    .sub-caption {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* FORM SETUP NAMA & TANGGAL */
+    .field-group {
+      margin-top: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .cute-input {
       width: 100%;
-      display: flex;
+      padding: 12px 14px;
+      border-radius: 15px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cute-input:focus {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px var(--glow);
+    }
+
+    .btn-gradient {
+      width: 100%;
+      margin-top: 14px;
+      padding: 13px 18px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 24px var(--glow);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 13px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-main);
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-gradient:active {
+      transform: scale(0.97);
+    }
+
+    .btn-soft {
+      padding: 11px 15px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
       font-size: 0.83rem;
       font-weight: 700;
-      text-align: left;
       cursor: pointer;
-      margin-bottom: 4px;
-      transition: all 0.16s ease;
-    }
-
-    .drawer-item:hover {
-      background: var(--bg-soft);
-      border-color: var(--border);
-    }
-
-    .drawer-item.active {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
-      box-shadow: 0 6px 16px var(--glow);
-    }
-
-    .drawer-icon {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.12);
-      display: grid;
-      place-items: center;
-      font-size: 0.72rem;
-      font-weight: 900;
-      flex-shrink: 0;
-    }
-
-    .row-flex {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      color: var(--text-main);
-      padding: 8px 12px;
-      border-radius: 12px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease, border-color 0.15s ease;
-      text-decoration: none;
+      transition: transform 0.14s ease, border-color 0.2s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
     }
 
-    .btn:active {
-      transform: scale(0.97);
+    .btn-soft:active {
+      transform: scale(0.96);
     }
 
-    .btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
-      border: none;
-      box-shadow: 0 6px 16px var(--glow);
-    }
-
-    .btn-amber {
-      background: rgba(245, 158, 11, 0.16);
-      color: var(--warn);
-      border-color: rgba(245, 158, 11, 0.35);
-    }
-
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.16);
-      color: #f87171;
-      border-color: rgba(239, 68, 68, 0.35);
-    }
-
-    .btn-full {
-      width: 100%;
-    }
-
-    .input, .select, .textarea {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      color: var(--text-main);
-      font-size: 0.88rem;
-      margin-bottom: 10px;
-      outline: none;
-    }
-
-    .textarea {
-      min-height: 110px;
-      resize: vertical;
-      line-height: 1.6;
-    }
-
-    .main-nav {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .nav-pill {
-      padding: 11px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      font-weight: 800;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.2s ease;
-    }
-
-    .nav-pill.active {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
-      border-color: transparent;
-      box-shadow: 0 8px 20px var(--glow);
-    }
-
-    .stats-bar {
+    /* STEP PROGRESS BAR ALA TIKTOK STORY */
+    .story-bars {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .stat-box {
-      padding: 10px 8px;
-      border-radius: 14px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      text-align: center;
-    }
-
-    .stat-num {
-      font-size: 1.02rem;
-      font-weight: 900;
-      color: var(--accent-2);
-    }
-
-    .stat-lbl {
-      font-size: 0.69rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .filter-chips {
-      display: flex;
       gap: 6px;
-      overflow-x: auto;
-      margin-bottom: 12px;
-      scrollbar-width: none;
-      padding-bottom: 2px;
+      margin-bottom: 14px;
     }
 
-    .filter-chips::-webkit-scrollbar {
-      display: none;
-    }
-
-    .chip {
-      padding: 6px 12px;
+    .story-bar-track {
+      height: 4px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      color: var(--text-muted);
-      font-size: 0.74rem;
-      font-weight: 700;
-      white-space: nowrap;
+      background: rgba(255, 255, 255, 0.16);
+      overflow: hidden;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
-    .chip.active {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
-      border-color: transparent;
+    [data-theme="blush"] .story-bar-track {
+      background: rgba(232, 62, 140, 0.18);
     }
 
-    /* LOADING ANIMATION & OVERLAY UNTUK SETIAP REQUEST API */
-    @keyframes spinLoader {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-
-    @keyframes pulseBar {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(250%); }
-    }
-
-    .spinner-sm {
-      width: 15px;
-      height: 15px;
-      border: 2.5px solid rgba(255, 255, 255, 0.25);
-      border-top-color: #ffffff;
-      border-radius: 50%;
-      animation: spinLoader 0.75s linear infinite;
-      display: inline-block;
-      flex-shrink: 0;
-    }
-
-    .api-loading-card {
-      margin-top: 14px;
-      padding: 18px 14px;
-      border-radius: 16px;
-      background: var(--bg-soft);
-      border: 1px solid var(--accent);
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .api-loading-bar {
-      position: absolute;
-      top: 0;
-      left: 0;
-      height: 3px;
-      width: 40%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      animation: pulseBar 1.2s ease-in-out infinite;
-    }
-
-    .api-loading-ring {
-      width: 34px;
-      height: 34px;
-      margin: 0 auto 10px;
-      border: 3px solid rgba(168, 85, 247, 0.25);
-      border-top-color: var(--accent-2);
-      border-radius: 50%;
-      animation: spinLoader 0.8s linear infinite;
-    }
-
-    .api-loading-title {
-      font-size: 0.86rem;
-      font-weight: 800;
-      color: var(--text-main);
-      margin-bottom: 3px;
-    }
-
-    .api-loading-sub {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-    }
-
-    /* TOOLS RESULT & CHAT STYLING */
-    .tools-result-box {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 16px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-    }
-
-    .tools-media-preview {
-      width: 100%;
-      max-height: 340px;
-      border-radius: 12px;
-      background: #000;
-      margin-bottom: 10px;
-      object-fit: contain;
-      display: block;
-    }
-
-    .slide-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .slide-item {
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      padding: 6px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .slide-item img {
-      width: 100%;
-      height: 160px;
-      object-fit: cover;
-      border-radius: 8px;
-    }
-
-    .tools-dl-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    /* CHAT INTERFACE (C-AI, OPENAI, OPENAI CUSTOM) */
-    .chat-box-stream {
-      max-height: 340px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      padding: 12px;
-      border-radius: 16px;
-      background: var(--reader-bg);
-      border: 1px solid var(--border);
-      margin-bottom: 10px;
-    }
-
-    #mainToolGroupChips {
-      flex-wrap: wrap;
-      overflow-x: visible;
-    }
-
-    .chat-bubble {
-      max-width: 86%;
-      padding: 10px 13px;
-      border-radius: 15px;
-      font-size: 0.83rem;
-      line-height: 1.5;
-      white-space: normal;
-      word-break: break-word;
-    }
-
-    .chat-bubble-body {
-      white-space: pre-wrap;
-    }
-
-    .ai-input-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-      margin-top: 4px;
-    }
-
-    .ai-input-row .input {
-      flex: 1 1 180px;
-      margin-bottom: 0;
-    }
-
-    .chat-bubble.user {
-      align-self: flex-end;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
-      border-bottom-right-radius: 4px;
-    }
-
-    .chat-bubble.bot {
-      align-self: flex-start;
-      background: var(--bg-soft);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-bottom-left-radius: 4px;
-    }
-
-    .chat-meta {
-      font-size: 0.67rem;
-      font-weight: 800;
-      opacity: 0.78;
-      margin-bottom: 3px;
-    }
-
-    /* TEMP MAIL INBOX CARD */
-    .mail-msg-card {
-      padding: 11px;
-      border-radius: 12px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      margin-top: 8px;
-    }
-
-    /* NOVEL GRID & CARDS */
-    .cat-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .cat-card {
-      position: relative;
-      height: 162px;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      cursor: pointer;
-      background: #1b1533;
-      transition: transform 0.16s ease, border-color 0.2s ease;
-    }
-
-    .cat-card:hover {
-      border-color: var(--accent-2);
-      transform: translateY(-2px);
-    }
-
-    .cat-card.wide {
-      grid-column: span 2;
-      height: 138px;
-    }
-
-    .cat-bg-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
+    .story-bar-fill {
       height: 100%;
-      object-fit: cover;
-      transition: transform 0.35s ease;
-    }
-
-    .cat-card:hover .cat-bg-img {
-      transform: scale(1.06);
-    }
-
-    .cat-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(9, 7, 18, 0.92) 8%, rgba(9, 7, 18, 0.28) 58%, rgba(9, 7, 18, 0.14) 100%);
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .cat-badge-top {
-      align-self: flex-start;
-      font-size: 0.66rem;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      padding: 3px 8px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--pink), var(--peach));
       border-radius: 999px;
-      background: rgba(15, 11, 30, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #f5f3ff;
-      backdrop-filter: blur(6px);
+      transition: width 0.35s ease;
     }
 
-    .cat-name {
-      font-size: 0.98rem;
-      font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 2px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-    }
-
-    .cat-desc {
-      font-size: 0.72rem;
-      color: #e4def8;
-      line-height: 1.35;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .room-hero {
-      position: relative;
-      height: 145px;
-      border-radius: 16px;
-      overflow: hidden;
-      margin-bottom: 12px;
-      border: 1px solid var(--border);
-    }
-
-    .room-hero img {
+    .story-bar-track.done .story-bar-fill,
+    .story-bar-track.active .story-bar-fill {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
     }
 
-    .room-hero-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(9, 7, 18, 0.92) 10%, rgba(9, 7, 18, 0.25) 100%);
-      padding: 12px;
+    /* MINI VIDEO/MUSIC VINYL PLAYER CARD */
+    .music-deck {
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .room-hero-top {
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 6px;
-    }
-
-    .novel-list {
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-
-    .novel-card {
-      display: flex;
       gap: 12px;
-      padding: 12px;
-      border-radius: 16px;
+      padding: 10px 12px;
+      border-radius: 18px;
+      background: var(--soft);
       border: 1px solid var(--border);
-      background: var(--bg-soft);
-      cursor: pointer;
-      transition: border-color 0.2s ease;
+      margin-bottom: 14px;
     }
 
-    .novel-card:hover {
-      border-color: var(--accent);
-    }
-
-    .novel-cover-wrap {
+    .video-disc-wrap {
       position: relative;
-      width: 72px;
-      min-width: 72px;
-      height: 102px;
-      border-radius: 12px;
+      width: 60px;
+      height: 60px;
+      min-width: 60px;
+      border-radius: 16px;
       overflow: hidden;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+      border: 2px solid var(--pink);
+      box-shadow: 0 6px 18px var(--glow);
+      background: #000;
     }
 
-    .novel-cover-wrap img {
+    .video-disc-wrap video {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .novel-cover-tag {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(9, 7, 18, 0.84);
-      color: #fff;
-      font-size: 0.62rem;
-      font-weight: 800;
-      text-align: center;
-      padding: 3px 2px;
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 13px;
+      margin-right: 4px;
     }
 
-    .novel-info {
+    .eq-bars span {
+      width: 3px;
+      height: 5px;
+      border-radius: 2px;
+      background: var(--pink);
+      animation: eqBounce 0.8s ease-in-out infinite;
+    }
+
+    .eq-bars span:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bars span:nth-child(3) { animation-delay: 0.4s; }
+    .eq-bars.paused span {
+      animation-play-state: paused;
+      height: 4px;
+    }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 13px; }
+    }
+
+    .music-info {
       flex: 1;
       min-width: 0;
     }
 
-    .novel-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 5px;
-    }
-
-    .badge {
+    .music-step-tag {
       font-size: 0.68rem;
       font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      color: #fff;
-    }
-
-    .badge-tamat {
-      font-size: 0.66rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(34, 197, 94, 0.16);
-      color: var(--ok);
-      border: 1px solid rgba(34, 197, 94, 0.35);
-    }
-
-    .badge-ongoing {
-      font-size: 0.66rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(245, 158, 11, 0.16);
-      color: var(--warn);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-    }
-
-    .novel-title {
-      font-size: 0.98rem;
-      font-weight: 800;
-      margin-bottom: 4px;
-      line-height: 1.3;
-    }
-
-    .novel-synopsis {
-      font-size: 0.79rem;
-      color: var(--text-muted);
-      line-height: 1.45;
-      margin-bottom: 7px;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .mini-progress-wrap {
+      color: var(--pink);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
       display: flex;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 7px;
     }
 
-    .mini-progress-bar {
-      flex: 1;
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      overflow: hidden;
-    }
-
-    .mini-progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      border-radius: 999px;
-    }
-
-    .mini-progress-txt {
-      font-size: 0.67rem;
+    .music-track-name {
+      font-size: 0.85rem;
       font-weight: 800;
-      color: var(--text-muted);
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
     }
 
-    .novel-footer {
+    .music-status-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    /* ANIMASI KATA-KATA PER STEP */
+    .step-stage {
+      min-height: 225px;
       display: flex;
+      flex-direction: column;
       justify-content: space-between;
-      align-items: center;
-      font-size: 0.74rem;
-      color: var(--accent-2);
-      font-weight: 700;
+      animation: cardSlideIn 0.48s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .reader-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
+    @keyframes cardSlideIn {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
-    .chapter-tabs {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      margin-bottom: 12px;
-      padding-bottom: 4px;
-      scrollbar-width: none;
-    }
-
-    .chapter-tabs::-webkit-scrollbar {
-      display: none;
-    }
-
-    .chap-btn {
-      white-space: nowrap;
-      padding: 7px 11px;
-      border-radius: 10px;
+    .step-chip {
+      align-self: flex-start;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, rgba(255, 92, 168, 0.2), rgba(157, 92, 255, 0.2));
       border: 1px solid var(--border);
-      background: var(--bg-soft);
-      color: var(--text-muted);
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
+      color: var(--pink);
+      margin-bottom: 10px;
     }
 
-    .chap-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: transparent;
+    .step-headline {
+      font-size: 1.24rem;
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 10px;
     }
 
-    .reader-paper {
-      background: var(--reader-bg);
-      color: var(--reader-text);
+    .step-message-box {
+      padding: 15px 14px;
+      border-radius: 18px;
+      background: var(--soft);
       border: 1px solid var(--border);
+      font-size: 0.92rem;
+      line-height: 1.68;
+      color: var(--text);
+      white-space: pre-line;
+      min-height: 122px;
+    }
+
+    .cursor-blink {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: var(--pink);
+      margin-left: 2px;
+      vertical-align: middle;
+      animation: blinkCur 0.8s infinite;
+    }
+
+    @keyframes blinkCur {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    /* DAYS COUNTER PILL */
+    .days-banner {
+      margin-top: 12px;
+      padding: 11px 14px;
       border-radius: 16px;
-      padding: 20px 16px;
-      line-height: 1.88;
-      font-size: 16px;
-      font-family: Georgia, "Times New Roman", serif;
-      white-space: pre-wrap;
-    }
-
-    .chapter-heading {
-      font-family: "Inter", sans-serif;
-      font-size: 1.08rem;
-      font-weight: 800;
-      margin-bottom: 14px;
-      color: var(--accent-2);
-    }
-
-    .chapter-illust {
-      width: 100%;
-      max-height: 260px;
-      object-fit: cover;
-      border-radius: 14px;
-      margin-bottom: 14px;
+      background: linear-gradient(135deg, rgba(255, 92, 168, 0.14), rgba(157, 92, 255, 0.14));
       border: 1px solid var(--border);
-      display: block;
-    }
-
-    .tamat-banner {
-      margin-top: 18px;
-      padding: 12px;
-      border-radius: 12px;
-      text-align: center;
-      font-family: "Inter", sans-serif;
-      font-size: 0.84rem;
-      font-weight: 800;
-      background: rgba(34, 197, 94, 0.14);
-      color: var(--ok);
-      border: 1px solid rgba(34, 197, 94, 0.3);
-    }
-
-    .reader-nav {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .upload-box {
-      border: 1.5px dashed var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      background: var(--bg-soft);
-      margin-bottom: 10px;
-    }
-
-    .upload-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      display: block;
-      margin-bottom: 6px;
-    }
-
-    .preview-thumb {
-      width: 100%;
-      max-height: 150px;
-      object-fit: cover;
-      border-radius: 10px;
-      margin-top: 8px;
-      border: 1px solid var(--border);
-    }
-
-    .word-counter-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      margin-top: -6px;
-      margin-bottom: 10px;
-    }
-
-    .edit-box {
-      margin-top: 10px;
-      padding: 12px;
-      border-radius: 14px;
-      background: var(--bg-card);
-      border: 1px solid var(--accent);
-    }
-
-    .dev-credit-card {
-      position: relative;
-      overflow: hidden;
-      padding: 16px;
-      border-radius: 22px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
-    }
-
-    .dev-credit-glow {
-      position: absolute;
-      top: -40px;
-      right: -40px;
-      width: 140px;
-      height: 140px;
-      border-radius: 50%;
-      background: radial-gradient(circle, var(--glow), transparent 70%);
-      pointer-events: none;
-    }
-
-    .dev-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 10px;
     }
 
-    .dev-profile {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
-
-    .dev-avatar {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
-      font-weight: 900;
-      font-size: 1.05rem;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 6px 16px var(--glow);
-      flex-shrink: 0;
-    }
-
-    .dev-name-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .dev-name {
-      font-size: 0.98rem;
+    .days-num {
+      font-size: 1.15rem;
       font-weight: 800;
+      color: var(--pink);
     }
 
-    .dev-verified {
-      font-size: 0.65rem;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      color: #fff;
-      letter-spacing: 0.3px;
-    }
-
-    .dev-role {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .dev-version-pill {
-      font-size: 0.7rem;
-      font-weight: 800;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      color: var(--accent-2);
-    }
-
-    .dev-bio {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-      margin-bottom: 12px;
-    }
-
-    .dev-tags {
+    /* STEP NAVIGATION BUTTONS */
+    .step-nav-row {
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .dev-tag {
-      font-size: 0.69rem;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 9px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-    }
-
-    .dev-bottom {
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
-      font-size: 0.71rem;
-      color: var(--text-muted);
+      margin-top: 16px;
     }
 
-    .toast {
+    /* INTERACTIVE MINI GAME DI STEP 3 */
+    .playful-arena {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 18px;
+      background: var(--soft);
+      border: 1px dashed var(--border);
+      text-align: center;
+      position: relative;
+      min-height: 118px;
+    }
+
+    .playful-btn-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-yes-love {
+      padding: 11px 18px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #ff4d94, #ff8566);
+      color: #fff;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255, 77, 148, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-yes-love:active {
+      transform: scale(0.95);
+    }
+
+    .btn-dodge {
+      padding: 10px 15px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card-solid);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* RANDOM ALASAN SAYANG CARD */
+    .tap-card {
+      margin-top: 12px;
+      padding: 13px 14px;
+      border-radius: 16px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .tap-card:hover {
+      border-color: var(--pink);
+    }
+
+    .tap-card:active {
+      transform: scale(0.98);
+    }
+
+    /* TOAST */
+    .toast-pill {
       position: fixed;
       bottom: 18px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background: rgba(15, 11, 30, 0.95);
+      background: rgba(20, 12, 36, 0.94);
       color: #fff;
-      border: 1px solid var(--accent-2);
-      padding: 10px 16px;
+      border: 1px solid var(--pink);
+      padding: 9px 16px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 160;
+      transition: all 0.25s ease;
+      z-index: 99;
       white-space: nowrap;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
     }
 
-    .toast.show {
+    .toast-pill.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
@@ -1187,2522 +597,562 @@
   </style>
 </head>
 <body>
-  <div class="read-progress-track">
-    <div class="read-progress-fill" id="readProgressFill"></div>
-  </div>
+  <div class="ambient-layer" id="ambientLayer"></div>
+  <div class="toast-pill" id="toastPill">Tersimpan!</div>
 
-  <div class="toast" id="toastMsg">Tersimpan!</div>
-
-  <!-- SIDEBAR MENU GARIS TIGA -->
-  <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <aside class="side-drawer" id="sideDrawer">
-    <div>
-      <div class="drawer-header">
-        <div class="brand">
-          <div class="brand-logo" style="width:32px;height:32px;font-size:0.9rem;">K</div>
-          <div>
-            <div class="brand-title" style="font-size:0.92rem;">Keii <span>Portal</span></div>
-            <div class="brand-sub">BetaBotz VIP & Novel Hub</div>
-          </div>
-        </div>
-        <button type="button" class="btn" id="closeDrawerBtn" style="padding:6px 10px;">✕</button>
+  <div class="app-wrap">
+    <!-- TOP BAR -->
+    <div class="top-pill-bar">
+      <div class="pov-badge">
+        <span class="live-dot"></span>
+        <span id="topPovLabel">POV: Buat Kamu ♡</span>
       </div>
-
-      <div class="drawer-section-lbl">Halaman Utama Novel</div>
-      <button type="button" class="drawer-item active" data-drawer-page="novel-home">
-        <span class="drawer-icon">N</span>
-        <span>Beranda Kategori Novel</span>
-      </button>
-      <button type="button" class="drawer-item" data-drawer-page="novel-studio">
-        <span class="drawer-icon">+</span>
-        <span>Studio Tulis Novel</span>
-      </button>
-
-      <div class="drawer-section-lbl">Tools Terpisah (BetaBotz VIP)</div>
-      <button type="button" class="drawer-item" data-drawer-page="tools-downloader">
-        <span class="drawer-icon">DL</span>
-        <span>Tools Downloader (TT/YT/Spot/Douyin)</span>
-      </button>
-      <button type="button" class="drawer-item" data-drawer-page="tools-maker">
-        <span class="drawer-icon">MK</span>
-        <span>Tools Maker (IQC Chat iPhone)</span>
-      </button>
-      <button type="button" class="drawer-item" data-drawer-page="tools-ai">
-        <span class="drawer-icon">AI</span>
-        <span>Tools Search & AI (C-AI / OpenAI)</span>
-      </button>
-      <button type="button" class="drawer-item" data-drawer-page="tools-stalker">
-        <span class="drawer-icon">ST</span>
-        <span>Tools Stalker (IG / ML / Roblox / TT)</span>
-      </button>
-      <button type="button" class="drawer-item" data-drawer-page="tools-story">
-        <span class="drawer-icon">CR</span>
-        <span>Tools Story (Cerpen & Dongeng)</span>
-      </button>
-      <button type="button" class="drawer-item" data-drawer-page="tools-tempmail">
-        <span class="drawer-icon">EM</span>
-        <span>Tools Temp Mail & Cek Inbox</span>
-      </button>
-    </div>
-
-    <div style="padding-top:12px;margin-top:14px;border-top:1px solid var(--border);font-size:0.72rem;color:var(--text-muted);">
-      Powered by <strong>keii official</strong><br />
-      Engine: BetaBotz VIP API
-    </div>
-  </aside>
-
-  <div class="container">
-    <div class="card topbar">
-      <div class="brand">
-        <!-- GARIS TIGA DI BELAKANG / SEBELAH KIRI IKON K -->
-        <button type="button" class="hamburger-btn" id="openDrawerBtn" aria-label="Buka Menu">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-        <div class="brand-logo">K</div>
-        <div>
-          <div class="brand-title">Keii <span>Novel Hub</span></div>
-          <div class="brand-sub" id="topbarSubLabel">Visual Library & Studio Upload</div>
-        </div>
-      </div>
-      <div class="row-flex">
-        <button type="button" class="btn" data-set-theme="dark">Dark</button>
-        <button type="button" class="btn" data-set-theme="light">Light</button>
-        <button type="button" class="btn" data-set-theme="sepia">Sepia</button>
+      <div class="top-actions">
+        <button type="button" class="mini-pill-btn" id="toggleThemeBtn">Tema</button>
+        <button type="button" class="mini-pill-btn hidden" id="editSetupBtn">Edit Nama</button>
+        <button type="button" class="mini-pill-btn hidden" id="shareLinkBtn">Salin Link</button>
       </div>
     </div>
 
-    <!-- NAVIGASI NOVEL (HANYA TAMPIL SAAT DI HALAMAN NOVEL) -->
-    <div class="main-nav" id="novelMainNav">
-      <button type="button" class="nav-pill active" id="navHomeBtn">Beranda Kategori</button>
-      <button type="button" class="nav-pill" id="navStudioBtn">Tulis Novel Sendiri</button>
-    </div>
-
-    <!-- 1. BERANDA KATEGORI NOVEL -->
-    <div id="homeCategoriesView">
-      <div class="card">
-        <div class="stats-bar">
-          <div class="stat-box">
-            <div class="stat-num" id="statTotalNovels">12</div>
-            <div class="stat-lbl">Judul Novel</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num" id="statTotalChaps">147</div>
-            <div class="stat-lbl">Total Bab</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num" id="statReadPct">0%</div>
-            <div class="stat-lbl">Progres Baca</div>
-          </div>
-        </div>
-
-        <input type="text" id="globalSearchInput" class="input" placeholder="Cari judul, tokoh, atau sinopsis di semua kategori..." />
-
-        <div class="filter-chips" id="globalFilterChips">
-          <button type="button" class="chip active" data-gfilter="ALL">Semua Kategori</button>
-          <button type="button" class="chip" data-gfilter="TAMAT">Status: TAMAT</button>
-          <button type="button" class="chip" data-gfilter="ONGOING">Status: ONGOING</button>
-          <button type="button" class="chip" data-gfilter="CUSTOM">Karya Buatanmu</button>
-        </div>
-
-        <div id="globalSearchResultsBox" class="hidden" style="margin-bottom:14px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <span style="font-size:0.86rem;font-weight:800;color:var(--accent-2);" id="globalResultLabel">Hasil Pencarian</span>
-            <button type="button" class="btn" id="clearGlobalSearchBtn" style="padding:4px 9px;font-size:0.72rem;">Reset</button>
-          </div>
-          <div class="novel-list" id="globalNovelList"></div>
-        </div>
-
-        <div id="categorySectionWrap">
-          <div style="font-size:1.04rem;font-weight:800;margin-bottom:4px;">Pilih Kategori Novel</div>
-          <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:14px;">Setiap kategori dilengkapi sampul ilustrasi khusus dan ruang rak terpisah—pilih kategori untuk masuk.</div>
-          <div class="cat-grid" id="categoryGrid"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 2. RUANG RAK KATEGORI NOVEL -->
-    <div id="categoryRoomView" class="hidden">
-      <div class="card">
-        <div class="room-hero">
-          <img id="roomHeroImg" src="" alt="Cover Kategori" />
-          <div class="room-hero-overlay">
-            <div class="room-hero-top">
-              <button type="button" class="btn" style="background:rgba(15,11,30,0.78);color:#fff;" id="backToCategoriesBtn">← Semua Kategori</button>
-              <label class="btn" style="background:rgba(15,11,30,0.78);color:#fff;cursor:pointer;">
-                Ganti Foto Kategori
-                <input type="file" id="changeCatPhotoInput" accept="image/*" class="hidden" />
-              </label>
-            </div>
-            <div>
-              <div style="font-size:1.08rem;font-weight:800;color:#fff;" id="roomTitle">Kategori</div>
-              <div style="font-size:0.74rem;color:#e2dcf8;" id="roomSubtitle">Daftar novel</div>
-            </div>
-          </div>
-        </div>
-
-        <input type="text" id="roomSearchInput" class="input" placeholder="Cari judul atau tokoh di kategori ini..." />
-        <div class="novel-list" id="roomNovelList"></div>
-      </div>
-    </div>
-
-    <!-- 3. READER BACA NOVEL -->
-    <div id="readerView" class="hidden">
-      <div class="card">
-        <div class="reader-header">
-          <button type="button" class="btn" id="backFromReaderBtn">← Kembali</button>
-          <div class="row-flex">
-            <button type="button" class="btn" id="shareNovelBtn">Salin Info</button>
-            <button type="button" class="btn" id="fontMinusBtn">A-</button>
-            <button type="button" class="btn" id="fontPlusBtn">A+</button>
-          </div>
-        </div>
-
-        <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px;">
-          <img id="readerCoverThumb" src="" alt="Cover" style="width:62px;height:86px;object-fit:cover;border-radius:12px;border:1px solid var(--border);" />
-          <div style="flex:1;min-width:0;">
-            <div class="row-flex">
-              <span class="badge" id="readerGenreBadge">Genre</span>
-              <span class="badge-tamat" id="readerStatusBadge">TAMAT</span>
-            </div>
-            <h2 style="font-size:1.12rem;font-weight:800;margin-top:5px;" id="readerNovelTitle">Judul Novel</h2>
-            <div style="font-size:0.77rem;color:var(--text-muted);" id="readerNovelAuthor">Karya keii official</div>
-          </div>
-        </div>
-
-        <div class="chapter-tabs" id="chapterTabs"></div>
-
-        <div class="reader-paper">
-          <div class="chapter-heading" id="chapterTitle">Bab 1</div>
-          <img id="chapterIllustImg" class="chapter-illust hidden" src="" alt="Ilustrasi Bab" />
-          <div id="chapterBody"></div>
-          <div id="tamatEndBanner" class="tamat-banner hidden">TAMAT — Terima kasih sudah membaca sampai bab terakhir!</div>
-        </div>
-
-        <div class="reader-nav">
-          <button type="button" class="btn" id="prevChapBtn" style="flex:1;">← Bab Sebelumnya</button>
-          <button type="button" class="btn btn-primary" id="nextChapBtn" style="flex:1;">Bab Berikutnya →</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- 4. STUDIO TULIS NOVEL -->
-    <div id="studioView" class="hidden">
-      <div class="card" style="margin-bottom:12px;">
-        <div class="stats-bar" style="margin-bottom:12px;">
-          <div class="stat-box">
-            <div class="stat-num" id="studioStatNovels">0</div>
-            <div class="stat-lbl">Novel Buatanmu</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num" id="studioStatChaps">0</div>
-            <div class="stat-lbl">Bab Ditulis</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num" id="studioStatWords">0</div>
-            <div class="stat-lbl">Total Kata</div>
-          </div>
-        </div>
-
-        <div style="font-size:1.05rem;font-weight:800;margin-bottom:4px;">Studio Tulis Novel & Upload Foto</div>
-        <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:12px;">Upload foto sampul novel dari galeri HP dan tambahkan ilustrasi foto di setiap bab.</div>
-
-        <label class="upload-label">Mode Penulisan:</label>
-        <select id="studioTargetNovel" class="select">
-          <option value="__NEW__">+ Buat Judul Novel Baru</option>
-        </select>
-
-        <div id="newNovelFields">
-          <input type="text" id="studioTitle" class="input" placeholder="Judul novel buatanmu..." />
-          <div class="row-flex" style="margin-bottom:10px;">
-            <select id="studioGenre" class="select" style="margin-bottom:0;flex:1;">
-              <option value="Fantasi">Kategori: Fantasi & Guild</option>
-              <option value="Romantis">Kategori: Romantis</option>
-              <option value="Misteri">Kategori: Misteri</option>
-              <option value="Sci-Fi">Kategori: Sci-Fi</option>
-              <option value="Karya Sendiri">Kategori: Karya Sendiri</option>
-            </select>
-            <select id="studioStatus" class="select" style="margin-bottom:0;flex:1;">
-              <option value="Ongoing">Status: Masih Lanjut</option>
-              <option value="Tamat">Status: TAMAT</option>
-            </select>
-          </div>
-          <input type="text" id="studioAuthor" class="input" placeholder="Nama penulis (default: keii official)..." />
-          <input type="text" id="studioSynopsis" class="input" placeholder="Sinopsis singkat cerita..." />
-
-          <div class="upload-box">
-            <span class="upload-label">Upload Foto Sampul (Cover) Novel:</span>
-            <input type="file" id="coverFileInput" accept="image/*" class="input" style="margin-bottom:6px;padding:8px;" />
-            <input type="url" id="coverUrlInput" class="input" style="margin-bottom:0;" placeholder="Atau tempel link foto (https://files.catbox.moe/...)" />
-            <img id="coverPreviewImg" class="preview-thumb hidden" alt="Preview Cover" />
-          </div>
-        </div>
-
-        <input type="text" id="studioChapTitle" class="input" placeholder="Judul Bab (misal: Bab 1 • Awal Perjalanan)..." />
-
-        <div class="upload-box">
-          <span class="upload-label">Upload Foto Ilustrasi Bab (Opsional):</span>
-          <input type="file" id="chapFileInput" accept="image/*" class="input" style="margin-bottom:6px;padding:8px;" />
-          <input type="url" id="chapUrlInput" class="input" style="margin-bottom:0;" placeholder="Atau tempel link foto adegan bab..." />
-          <img id="chapPreviewImg" class="preview-thumb hidden" alt="Preview Ilustrasi Bab" />
-        </div>
-
-        <textarea id="studioChapContent" class="textarea" placeholder="Tulis isi cerita bab di sini..."></textarea>
-        <div class="word-counter-row">
-          <span id="liveWordCount">0 kata • 0 karakter</span>
-          <span>Auto-save ke penyimpanan HP</span>
-        </div>
-
-        <button type="button" class="btn btn-primary btn-full" id="publishChapBtn">Terbitkan ke Rak Kategori</button>
-      </div>
-
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:6px;">
-          <div style="font-size:0.98rem;font-weight:800;">Kelola Novel Buatanmu</div>
-          <div class="row-flex">
-            <button type="button" class="btn" id="exportCustomBtn" style="font-size:0.73rem;padding:6px 10px;">Backup JSON</button>
-            <label class="btn btn-amber" style="font-size:0.73rem;padding:6px 10px;cursor:pointer;">
-              Import JSON
-              <input type="file" id="importCustomInput" accept=".json,application/json" class="hidden" />
-            </label>
-          </div>
-        </div>
-        <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:10px;">Edit judul, sinopsis, atau isi tiap bab langsung tanpa perlu hapus-tulis ulang.</div>
-        <div id="customNovelsManageList"></div>
-      </div>
-    </div>
-
-    <!-- =========================================================
-         5. HALAMAN TERPISAH: SEMUA TOOLS BETABOTZ VIP
-         (TIDAK DITUMPUK DI BERANDA NOVEL)
-         ========================================================= -->
-    <div id="toolsHubView" class="hidden">
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
-          <button type="button" class="btn" id="backFromToolsToNovelBtn">← Kembali ke Novel</button>
-          <span class="badge">BetaBotz VIP</span>
-        </div>
-
-        <!-- NAVIGASI KATEGORI TOOLS UTAMA -->
-        <div class="filter-chips" id="mainToolGroupChips" style="margin-bottom:14px;">
-          <button type="button" class="chip active" data-tool-group="downloader">Downloader</button>
-          <button type="button" class="chip" data-tool-group="maker">Maker (IQC)</button>
-          <button type="button" class="chip" data-tool-group="ai">Search & AI</button>
-          <button type="button" class="chip" data-tool-group="stalker">Stalker</button>
-          <button type="button" class="chip" data-tool-group="story">Story</button>
-          <button type="button" class="chip" data-tool-group="tempmail">Temp Mail</button>
-        </div>
-
-        <!-- PANEL A: TOOLS DOWNLOADER -->
-        <div id="panelToolDownloader">
-          <div style="font-size:1.06rem;font-weight:800;margin-bottom:4px;">Tools Downloader All-in-One</div>
-          <div style="font-size:0.79rem;color:var(--text-muted);margin-bottom:12px;">Unduh media dari TikTok Video, TikTok Slide, Douyin Slide, YouTube (YT/MP3/MP4), dan Spotify Track.</div>
-
-          <label class="upload-label">Pilih Platform / Jenis Unduhan:</label>
-          <select id="dlPlatformSelect" class="select">
-            <option value="tiktok">TikTok Video (No Watermark)</option>
-            <option value="ttslide">TikTok Foto / Slide</option>
-            <option value="douyin-slide">Douyin Foto / Slide</option>
-            <option value="yt">YouTube Downloader (Auto)</option>
-            <option value="ytmp3">YouTube Audio (YTMP3)</option>
-            <option value="ytmp4">YouTube Video (YTMP4)</option>
-            <option value="spotify">Spotify Track Downloader</option>
-          </select>
-
-          <input type="url" id="dlUrlInput" class="input" placeholder="Tempel link video / lagu / slide di sini..." />
-          <div class="row-flex">
-            <button type="button" class="btn btn-primary" id="dlFetchBtn" style="flex:1;">Ambil & Proses Media</button>
-            <button type="button" class="btn" id="dlPasteBtn">Tempel Link</button>
-          </div>
-          <div id="dlResultArea"></div>
-        </div>
-
-        <!-- PANEL B: TOOLS MAKER (IQC) -->
-        <div id="panelToolMaker" class="hidden">
-          <div style="font-size:1.06rem;font-weight:800;margin-bottom:4px;">Tools Maker • iPhone Quoted Chat (IQC)</div>
-          <div style="font-size:0.79rem;color:var(--text-muted);margin-bottom:12px;">Buat gambar kutipan chat gaya layar kunci / bubble iPhone dari teks bebas.</div>
-
-          <textarea id="iqcTextInput" class="textarea" style="min-height:90px;" placeholder="Tulis kata-kata untuk gambar IQC (misal: BetaBotz dan keii official Menyala)..."></textarea>
-          <button type="button" class="btn btn-primary btn-full" id="iqcGenerateBtn">Buat Gambar IQC</button>
-          <div id="iqcResultArea"></div>
-        </div>
-
-        <!-- PANEL C: TOOLS SEARCH & AI (C-AI, OPENAI CHAT, OPENAI CUSTOM) -->
-        <div id="panelToolAi" class="hidden">
-          <div style="font-size:1.06rem;font-weight:800;margin-bottom:4px;">Tools Search & AI Chat</div>
-          <div style="font-size:0.79rem;color:var(--text-muted);margin-bottom:12px;">Ngobrol dengan Character AI (C-AI), OpenAI Chat, atau OpenAI Custom Prompt.</div>
-
-          <label class="upload-label">Pilih Mode AI:</label>
-          <select id="aiModeSelect" class="select">
-            <option value="c-ai">Character AI (C-AI • GET / POST)</option>
-            <option value="openai-chat">OpenAI Chat (GET / POST)</option>
-            <option value="openai-custom">OpenAI Custom Persona (POST)</option>
-          </select>
-
-          <div id="aiCharWrap">
-            <input type="text" id="aiCharInput" class="input" value="Kirito" placeholder="Nama karakter C-AI (misal: Kirito, Hu Tao, Gojo)..." />
-          </div>
-
-          <div id="aiCustomSystemWrap" class="hidden">
-            <input type="text" id="aiSystemInput" class="input" value="Kamu adalah asisten AI cerdas buatan keii official yang ramah dan asik." placeholder="Atur kepribadian / system prompt AI..." />
-          </div>
-
-          <div class="chat-box-stream" id="aiChatStream">
-            <div class="chat-bubble bot">
-              <div class="chat-meta">BetaBotz AI</div>
-              <div class="chat-bubble-body">Halo! Pilih mode AI di atas lalu kirim pertanyaan atau obrolanmu.</div>
-            </div>
-          </div>
-
-          <div class="ai-input-row">
-            <input type="text" id="aiPromptInput" class="input" placeholder="Tulis pesan untuk AI..." />
-            <button type="button" class="btn btn-primary" id="aiSendBtn">Kirim</button>
-            <button type="button" class="btn" id="aiClearBtn">Reset</button>
-          </div>
-          <div id="aiLoadingBanner"></div>
-        </div>
-
-        <!-- PANEL D: TOOLS STALKER (IG, ML, ROBLOX, TT) -->
-        <div id="panelToolStalker" class="hidden">
-          <div style="font-size:1.06rem;font-weight:800;margin-bottom:4px;">Tools Stalker Akun & Game</div>
-          <div style="font-size:0.79rem;color:var(--text-muted);margin-bottom:12px;">Cek detail profil Instagram, Mobile Legends (ID & Server), Roblox, dan TikTok.</div>
-
-          <label class="upload-label">Pilih Target Stalker:</label>
-          <select id="stalkPlatformSelect" class="select">
-            <option value="tt">TikTok Stalker (Username)</option>
-            <option value="ig">Instagram Stalker (Username)</option>
-            <option value="ml">Mobile Legends Stalker (ID & Server)</option>
-            <option value="roblox">Roblox Stalker (Username)</option>
-          </select>
-
-          <div id="stalkSingleUserWrap">
-            <input type="text" id="stalkUsernameInput" class="input" placeholder="Masukkan username (tanpa @)..." />
-          </div>
-
-          <div id="stalkMlWrap" class="hidden">
-            <div class="row-flex">
-              <input type="text" id="stalkMlIdInput" class="input" style="flex:1;" placeholder="User ID ML (contoh: 214885010)" />
-              <input type="text" id="stalkMlServerInput" class="input" style="flex:1;" placeholder="Server / Zone ID (contoh: 2253)" />
-            </div>
-          </div>
-
-          <button type="button" class="btn btn-primary btn-full" id="stalkExecBtn">Cek Data Profil</button>
-          <div id="stalkResultArea"></div>
-        </div>
-
-        <!-- PANEL E: TOOLS STORY (CERPEN & DONGENG) -->
-        <div id="panelToolStory" class="hidden">
-          <div style="font-size:1.06rem;font-weight:800;margin-bottom:4px;">Tools Story Generator (Cerpen & Dongeng)</div>
-          <div style="font-size:0.79rem;color:var(--text-muted);margin-bottom:12px;">Ambil cerita pendek acak berdasarkan tema atau dongeng nusantara/dunia secara instan.</div>
-
-          <label class="upload-label">Jenis Bacaan:</label>
-          <select id="storyKindSelect" class="select">
-            <option value="cerpen">Cerpen (Cerita Pendek)</option>
-            <option value="dongeng">Dongeng Acak</option>
-          </select>
-
-          <div id="cerpenTypeWrap">
-            <label class="upload-label">Kategori Cerpen:</label>
-            <select id="cerpenTypeSelect" class="select">
-              <option value="petualangan">Petualangan</option>
-              <option value="cinta">Cinta / Romantis</option>
-              <option value="misteri">Misteri</option>
-              <option value="fantasi">Fantasi</option>
-              <option value="persahabatan">Persahabatan</option>
-              <option value="inspiratif">Inspiratif</option>
-              <option value="lucu">Lucu / Komedi</option>
-            </select>
-          </div>
-
-          <button type="button" class="btn btn-primary btn-full" id="storyFetchBtn">Ambil Cerita Sekarang</button>
-          <div id="storyResultArea"></div>
-        </div>
-
-        <!-- PANEL F: TOOLS TEMP MAIL -->
-        <div id="panelToolTempmail" class="hidden">
-          <div style="font-size:1.06rem;font-weight:800;margin-bottom:4px;">Tools Temp Mail & Cek Inbox</div>
-          <div style="font-size:0.79rem;color:var(--text-muted);margin-bottom:12px;">Buat alamat email sementara instan untuk verifikasi dan cek pesan masuk langsung di sini.</div>
-
-          <button type="button" class="btn btn-primary btn-full" id="createMailBtn" style="margin-bottom:10px;">+ Buat Alamat Temp Mail Baru</button>
-
-          <label class="upload-label">Alamat Email Aktif:</label>
-          <div class="row-flex" style="margin-bottom:10px;">
-            <input type="text" id="tempMailAddressInput" class="input" style="margin-bottom:0;flex:1;" placeholder="Klik tombol buat di atas atau ketik email temp..." />
-            <button type="button" class="btn" id="copyMailBtn">Salin</button>
-          </div>
-
-          <button type="button" class="btn btn-amber btn-full" id="checkMailInboxBtn">Refresh & Cek Pesan Masuk</button>
-          <div id="tempMailResultArea"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- KREDIT & PROFIL PENGEMBANG -->
-    <footer class="dev-credit-card">
-      <div class="dev-credit-glow"></div>
-      <div class="dev-header">
-        <div class="dev-profile">
-          <div class="dev-avatar">KO</div>
-          <div>
-            <div class="dev-name-row">
-              <span class="dev-name">keii official</span>
-              <span class="dev-verified">CREATOR & DEV</span>
-            </div>
-            <div class="dev-role">Lead Developer • Keii Novel Hub & BetaBotz Tools</div>
-          </div>
-        </div>
-        <span class="dev-version-pill">v8.0 VIP Suite</span>
-      </div>
-
-      <p class="dev-bio">
-        Platform baca & studio menulis novel digital dengan menu garis tiga terintegrasi untuk Downloader, Maker IQC, C-AI/OpenAI, Stalker, Story, dan Temp Mail di halaman terpisah.
+    <!-- =====================================================
+         HALAMAN 1: SETUP NAMA & TANGGAL MANUAL
+         ===================================================== -->
+    <section class="glass-card" id="setupSection">
+      <div class="card-glow-orb"></div>
+      <div class="handwriting">haii, bentar dulu yaa...</div>
+      <h1 class="hero-title">Isi dulu nama kamu sama pasangan kamu</h1>
+      <p class="sub-caption">
+        Biar kata-kata sama lagunya pas banget buat dia. Nanti setiap ganti step, lagunya juga ikut ganti otomatis.
       </p>
 
-      <div class="dev-tags">
-        <span class="dev-tag">BetaBotz VIP</span>
-        <span class="dev-tag">Multi-Tools</span>
-        <span class="dev-tag">Visual Novel Studio</span>
+      <div class="field-group">
+        <label class="field-label" for="senderNameInput">Nama panggilan kamu</label>
+        <input type="text" id="senderNameInput" class="cute-input" placeholder="Misal: Keii / Aku" maxlength="28" />
       </div>
 
-      <div class="dev-bottom">
-        <span>© 2026 <strong>keii official</strong> • All Rights Reserved</span>
-        <span>Hosted on GitHub Pages</span>
+      <div class="field-group">
+        <label class="field-label" for="partnerNameInput">Nama pasangan kamu</label>
+        <input type="text" id="partnerNameInput" class="cute-input" placeholder="Misal: Sayang / Cantik / namanya..." maxlength="28" />
       </div>
-    </footer>
+
+      <div class="field-group">
+        <label class="field-label" for="specialDateInput">Tanggal spesial kalian (isi manual, opsional)</label>
+        <input type="text" id="specialDateInput" class="cute-input" placeholder="Misal: 14 Februari 2026 atau 2026-02-14" maxlength="36" />
+      </div>
+
+      <button type="button" class="btn-gradient" id="startStoryBtn">
+        <span>Mulai Buka & Putar Lagu</span>
+        <span>→</span>
+      </button>
+    </section>
+
+    <!-- =====================================================
+         HALAMAN 2: EXPERIENCE 3 STEP + AUTO GANTI LAGU
+         ===================================================== -->
+    <section class="glass-card hidden" id="experienceSection">
+      <div class="card-glow-orb"></div>
+
+      <!-- 3 STEP INDICATOR BARS -->
+      <div class="story-bars">
+        <div class="story-bar-track active" data-jump-step="0"><div class="story-bar-fill"></div></div>
+        <div class="story-bar-track" data-jump-step="1"><div class="story-bar-fill"></div></div>
+        <div class="story-bar-track" data-jump-step="2"><div class="story-bar-fill"></div></div>
+      </div>
+
+      <!-- AUTO MUSIC / VIDEO DECK -->
+      <div class="music-deck">
+        <div class="video-disc-wrap">
+          <video id="stepMediaPlayer" playsinline loop preload="auto"></video>
+        </div>
+        <div class="music-info">
+          <div class="music-step-tag">
+            <span class="eq-bars" id="eqBars"><span></span><span></span><span></span></span>
+            <span id="musicStepTag">STEP 1 • SOUNDTRACK</span>
+          </div>
+          <div class="music-track-name" id="musicTrackTitle">Lagu Spesial Buat Kamu</div>
+          <div class="music-status-sub" id="musicStatusSub">Lagu otomatis ganti tiap pindah step</div>
+        </div>
+        <button type="button" class="mini-pill-btn" id="playPauseBtn">Pause</button>
+      </div>
+
+      <!-- STAGE KATA-KATA PER STEP -->
+      <div id="stepStageContainer" class="step-stage">
+        <div>
+          <span class="step-chip" id="stepChipLabel">Part 1 dari 3 • Pembuka</span>
+          <h2 class="step-headline" id="stepHeadline">Judul Step</h2>
+          <div class="step-message-box">
+            <span id="typedMessageText"></span><span class="cursor-blink" id="typingCursor"></span>
+          </div>
+
+          <!-- INFO TANGGAL MANUAL -->
+          <div class="days-banner hidden" id="dateDisplayBanner">
+            <div>
+              <div style="font-size:0.7rem;color:var(--muted);font-weight:700;">Tanggal Spesial Kita</div>
+              <div style="font-size:0.86rem;font-weight:800;" id="dateTextValue">-</div>
+            </div>
+            <div class="days-num" id="daysCountBadge">♡</div>
+          </div>
+
+          <!-- KARTU KLIK ALASAN KECIL (MUNCUL DI STEP 2) -->
+          <div class="tap-card hidden" id="randomReasonCard">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+              <span style="font-size:0.72rem;font-weight:800;color:var(--pink);">Tap buat baca alasan aku suka kamu</span>
+              <span style="font-size:0.7rem;color:var(--muted);" id="reasonCounter">1/6</span>
+            </div>
+            <div style="font-size:0.85rem;font-weight:600;line-height:1.45;" id="reasonText">
+              Soalnya cuma chat dari kamu yang bisa bikin mood aku langsung naik lagi.
+            </div>
+          </div>
+
+          <!-- INTERAKSI LUCU (MUNCUL DI STEP 3) -->
+          <div class="playful-arena hidden" id="finalPlayfulArena">
+            <div style="font-size:0.86rem;font-weight:800;" id="playfulQuestion">
+              Jadi... hari ini senyum dulu dong buat aku, mau kan?
+            </div>
+            <div style="font-size:0.75rem;color:var(--muted);margin-top:3px;" id="playfulSubNote">
+              Coba aja pencet tombol sebelahnya kalau bisa wkwk
+            </div>
+            <div class="playful-btn-row">
+              <button type="button" class="btn-yes-love" id="yesSmileBtn">Iyaa, aku senyum kok ♡</button>
+              <button type="button" class="btn-dodge" id="dodgeNoBtn">Gak mau ah</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOMBOL PINDAH STEP -->
+        <div class="step-nav-row">
+          <button type="button" class="btn-soft" id="prevStepBtn" style="flex:1;">← Balik</button>
+          <button type="button" class="btn-gradient" id="nextStepBtn" style="flex:2;margin-top:0;">Lanjut Step 2 (Ganti Lagu) →</button>
+        </div>
+      </div>
+    </section>
   </div>
 
   <script>
     (function () {
-      /* =========================================================
-         KONFIGURASI API UTAMA (BETABOTZ VIP + FALLBACK)
-         ========================================================= */
-      const BTZ_CONFIG = {
-        baseUrl: "https://api.betabotz.eu.org",
-        apikey: "VIP-6b12aa4fad9ea08ca974"
+      /* =====================================================
+         3 STEP TRACKS DARI CATBOX (OTOMATIS GANTI TIAP STEP)
+         ===================================================== */
+      const STEP_PLAYLIST = [
+        {
+          url: "https://files.catbox.moe/2shx7o.mp4",
+          tag: "STEP 1 • LAGU PEMBUKA",
+          title: "Track 01 • Buat Kamu Yang Lagi Buka Ini"
+        },
+        {
+          url: "https://files.catbox.moe/5a3zvy.mp4",
+          tag: "STEP 2 • LAGU KEDUA",
+          title: "Track 02 • Tentang Kamu & Semua Hal Kecil"
+        },
+        {
+          url: "https://files.catbox.moe/wiviea.mp4",
+          tag: "STEP 3 • LAGU PENUTUP",
+          title: "Track 03 • Jangan Kemana-Mana Ya"
+        }
+      ];
+
+      const CUTE_REASONS = [
+        "Soalnya cuma chat dari kamu yang bisa bikin mood aku yang tadinya berantakan langsung naik lagi.",
+        "Kamu tuh punya cara sendiri bikin hal-hal biasa aja kerasa seru kalau dilakuin bareng kamu.",
+        "Aku suka banget tiap kamu cerita panjang lebar soal hari kamu, rasanya pengen aku dengerin terus.",
+        "Kalau lagi capek sama banyak hal, inget kamu aja udah cukup bikin aku tenang lagi.",
+        "Kamu nggak perlu jadi siapa-siapa buat bikin aku kagum, jadi diri kamu sendiri aja udah paling pas.",
+        "Intinya aku bersyukur banget bisa ketemu dan kenal kamu sejauh ini."
+      ];
+
+      let state = {
+        sender: "",
+        partner: "",
+        specialDate: "",
+        step: 0,
+        reasonIdx: 0,
+        dodgeCount: 0
       };
 
-      function showToast(text) {
-        const el = document.getElementById("toastMsg");
-        el.textContent = text;
+      const ambientLayer = document.getElementById("ambientLayer");
+      const setupSection = document.getElementById("setupSection");
+      const experienceSection = document.getElementById("experienceSection");
+      const mediaPlayer = document.getElementById("stepMediaPlayer");
+      const eqBars = document.getElementById("eqBars");
+      const playPauseBtn = document.getElementById("playPauseBtn");
+
+      let typingTimer = null;
+
+      function showToast(msg) {
+        const el = document.getElementById("toastPill");
+        el.textContent = msg;
         el.classList.add("show");
-        clearTimeout(window.__toastTimer);
-        window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2300);
+        clearTimeout(window.__toastT);
+        window.__toastT = setTimeout(() => el.classList.remove("show"), 2200);
       }
 
-      /* HELPER ANIMASI LOADING SAAT REQUEST API */
-      function renderLoadingHTML(title, subtitle) {
-        return (
-          '<div class="api-loading-card">' +
-            '<div class="api-loading-bar"></div>' +
-            '<div class="api-loading-ring"></div>' +
-            '<div class="api-loading-title">' + (title || "Sedang memproses permintaan...") + '</div>' +
-            '<div class="api-loading-sub">' + (subtitle || "Menghubungkan ke server BetaBotz VIP, mohon tunggu sebentar...") + '</div>' +
-          '</div>'
-        );
-      }
-
-      function setButtonLoading(btn, isLoading, loadingText, defaultText) {
-        if (!btn) return;
-        btn.disabled = isLoading;
-        if (isLoading) {
-          btn.innerHTML = '<span class="spinner-sm"></span><span>' + loadingText + '</span>';
-        } else {
-          btn.textContent = defaultText;
+      /* SPAWN FLOATING HEARTS / SPARKLES */
+      function spawnFloatingHeart(burst) {
+        const icons = ["♡", "♥", "✦", "❀", "✨"];
+        const count = burst ? 14 : 1;
+        for (let i = 0; i < count; i++) {
+          const span = document.createElement("span");
+          span.className = "floating-item";
+          span.textContent = icons[Math.floor(Math.random() * icons.length)];
+          span.style.left = Math.random() * 94 + 2 + "vw";
+          span.style.fontSize = (burst ? 16 + Math.random() * 14 : 12 + Math.random() * 10) + "px";
+          span.style.color = Math.random() > 0.45 ? "#ff5ca8" : "#ffb3d9";
+          const dur = burst ? 2.4 + Math.random() * 1.8 : 5.5 + Math.random() * 3.5;
+          span.style.animationDuration = dur + "s";
+          ambientLayer.appendChild(span);
+          setTimeout(() => span.remove(), dur * 1000);
         }
       }
 
-      /* =========================================================
-         NAVIGASI SIDEBAR GARIS TIGA & PEMISAH HALAMAN
-         ========================================================= */
-      const sideDrawer = document.getElementById("sideDrawer");
-      const drawerBackdrop = document.getElementById("drawerBackdrop");
-
-      function openDrawer() {
-        sideDrawer.classList.add("open");
-        drawerBackdrop.classList.add("open");
-      }
-
-      function closeDrawer() {
-        sideDrawer.classList.remove("open");
-        drawerBackdrop.classList.remove("open");
-      }
-
-      document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
-      document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
-      drawerBackdrop.addEventListener("click", closeDrawer);
-
-      const homeCategoriesView = document.getElementById("homeCategoriesView");
-      const categoryRoomView = document.getElementById("categoryRoomView");
-      const readerView = document.getElementById("readerView");
-      const studioView = document.getElementById("studioView");
-      const toolsHubView = document.getElementById("toolsHubView");
-      const novelMainNav = document.getElementById("novelMainNav");
-      const navHomeBtn = document.getElementById("navHomeBtn");
-      const navStudioBtn = document.getElementById("navStudioBtn");
-      const topbarSubLabel = document.getElementById("topbarSubLabel");
-
-      function setDrawerActive(pageKey) {
-        document.querySelectorAll("[data-drawer-page]").forEach((btn) => {
-          btn.classList.toggle("active", btn.getAttribute("data-drawer-page") === pageKey);
-        });
-      }
-
-      function showOnlyView(viewEl, isToolsPage) {
-        [homeCategoriesView, categoryRoomView, readerView, studioView, toolsHubView].forEach((v) =>
-          v.classList.add("hidden")
-        );
-        viewEl.classList.remove("hidden");
-        novelMainNav.classList.toggle("hidden", Boolean(isToolsPage));
-        topbarSubLabel.textContent = isToolsPage
-          ? "BetaBotz VIP Multi-Tools"
-          : "Visual Library & Studio Upload";
-      }
-
-      const TOOL_PANELS = {
-        downloader: document.getElementById("panelToolDownloader"),
-        maker: document.getElementById("panelToolMaker"),
-        ai: document.getElementById("panelToolAi"),
-        stalker: document.getElementById("panelToolStalker"),
-        story: document.getElementById("panelToolStory"),
-        tempmail: document.getElementById("panelToolTempmail")
-      };
-
-      function switchToolGroup(groupName) {
-        document.querySelectorAll("[data-tool-group]").forEach((chip) => {
-          chip.classList.toggle("active", chip.getAttribute("data-tool-group") === groupName);
-        });
-        Object.keys(TOOL_PANELS).forEach((k) => {
-          TOOL_PANELS[k].classList.toggle("hidden", k !== groupName);
-        });
-        setDrawerActive("tools-" + groupName);
-      }
-
-      document.querySelectorAll("[data-tool-group]").forEach((chip) => {
-        chip.addEventListener("click", () => {
-          switchToolGroup(chip.getAttribute("data-tool-group"));
-        });
-      });
-
-      document.querySelectorAll("[data-drawer-page]").forEach((item) => {
-        item.addEventListener("click", () => {
-          const page = item.getAttribute("data-drawer-page");
-          setDrawerActive(page);
-          closeDrawer();
-
-          if (page === "novel-home") {
-            navHomeBtn.classList.add("active");
-            navStudioBtn.classList.remove("active");
-            renderCategoryGrid();
-            updateGlobalSearchView();
-            showOnlyView(homeCategoriesView, false);
-          } else if (page === "novel-studio") {
-            navStudioBtn.classList.add("active");
-            navHomeBtn.classList.remove("active");
-            refreshStudioUI();
-            showOnlyView(studioView, false);
-          } else if (page.startsWith("tools-")) {
-            const grp = page.replace("tools-", "");
-            switchToolGroup(grp);
-            showOnlyView(toolsHubView, true);
-          }
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        });
-      });
-
-      document.getElementById("backFromToolsToNovelBtn").addEventListener("click", () => {
-        setDrawerActive("novel-home");
-        navHomeBtn.classList.add("active");
-        navStudioBtn.classList.remove("active");
-        renderCategoryGrid();
-        showOnlyView(homeCategoriesView, false);
-      });
-
-      /* =========================================================
-         A. TOOLS DOWNLOADER (SPOTIFY, TIKTOK, TTSLIDE, DOUYIN-SLIDE, YT, YTMP3, YTMP4)
-         ========================================================= */
-      const dlPlatformSelect = document.getElementById("dlPlatformSelect");
-      const dlUrlInput = document.getElementById("dlUrlInput");
-
-      const DL_PLACEHOLDERS = {
-        tiktok: "Tempel link video TikTok (https://vt.tiktok.com/...)",
-        ttslide: "Tempel link slide foto TikTok (https://vt.tiktok.com/...)",
-        "douyin-slide": "Tempel link slide Douyin (https://v.douyin.com/...)",
-        yt: "Tempel link YouTube (https://youtu.be/... atau youtube.com/watch?v=...)",
-        ytmp3: "Tempel link YouTube untuk audio MP3...",
-        ytmp4: "Tempel link YouTube untuk video MP4...",
-        spotify: "Tempel link lagu Spotify (https://open.spotify.com/track/...)"
-      };
-
-      dlPlatformSelect.addEventListener("change", () => {
-        dlUrlInput.placeholder = DL_PLACEHOLDERS[dlPlatformSelect.value] || "Tempel link media...";
-      });
-
-      document.getElementById("dlPasteBtn").addEventListener("click", async () => {
-        try {
-          const t = await navigator.clipboard.readText();
-          if (t) {
-            dlUrlInput.value = t.trim();
-            showToast("Link berhasil ditempel!");
-          }
-        } catch (e) {
-          showToast("Tempel manual pada kolom input.");
+      setInterval(() => {
+        if (!experienceSection.classList.contains("hidden")) {
+          spawnFloatingHeart(false);
         }
+      }, 1300);
+
+      /* THEME TOGGLE */
+      document.getElementById("toggleThemeBtn").addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme");
+        const next = cur === "midnight" ? "blush" : "midnight";
+        document.documentElement.setAttribute("data-theme", next);
+        showToast(next === "blush" ? "Mode Soft Pink" : "Mode Midnight Aesthetic");
       });
 
-      document.getElementById("dlFetchBtn").addEventListener("click", async () => {
-        const type = dlPlatformSelect.value;
-        const urlVal = dlUrlInput.value.trim();
-        const resultArea = document.getElementById("dlResultArea");
-        const btn = document.getElementById("dlFetchBtn");
-
-        if (!urlVal) {
-          alert("Masukkan link URL terlebih dahulu!");
-          return;
-        }
-
-        setButtonLoading(btn, true, "Sedang Mengambil...", "Ambil & Proses Media");
-        resultArea.innerHTML = renderLoadingHTML(
-          "Mengambil Media (" + type.toUpperCase() + ")",
-          "Sedang mengekstrak tautan unduhan dari server BetaBotz..."
-        );
-
-        try {
-          const endpoint =
-            BTZ_CONFIG.baseUrl +
-            "/api/download/" +
-            type +
-            "?apikey=" +
-            encodeURIComponent(BTZ_CONFIG.apikey) +
-            "&url=" +
-            encodeURIComponent(urlVal);
-
-          const res = await fetch(endpoint);
-          const json = await res.json();
-
-          if (!json || (!json.status && !json.result)) {
-            throw new Error(json?.message || "Respon server kosong.");
-          }
-
-          const r = json.result || json.data || json;
-          let html = '<div class="tools-result-box">';
-
-          // 1. Jika hasil berupa Slide Gambar (ttslide / douyin-slide)
-          const slideImages = Array.isArray(r.images)
-            ? r.images
-            : Array.isArray(r.image)
-            ? r.image
-            : Array.isArray(r.slides)
-            ? r.slides
-            : null;
-
-          if (slideImages && slideImages.length > 0) {
-            html +=
-              '<div style="font-size:0.9rem;font-weight:800;margin-bottom:4px;">' +
-              (r.title || "Slide Berhasil Diambil (" + slideImages.length + " Foto)") +
-              '</div><div class="slide-grid">';
-
-            slideImages.forEach((imgUrl, idx) => {
-              const cleanImg = typeof imgUrl === "string" ? imgUrl : imgUrl.url || "";
-              if (cleanImg) {
-                html +=
-                  '<div class="slide-item">' +
-                    '<img src="' + cleanImg + '" alt="Slide ' + (idx + 1) + '" />' +
-                    '<a href="' + cleanImg + '" target="_blank" rel="noopener" download class="btn btn-primary" style="padding:6px;font-size:0.72rem;">Unduh Foto ' + (idx + 1) + '</a>' +
-                  '</div>';
-              }
-            });
-            html += '</div>';
-
-            const slideAudio = Array.isArray(r.audio) ? r.audio[0] : r.audio || r.music || "";
-            if (slideAudio) {
-              html +=
-                '<div class="tools-dl-grid">' +
-                  '<audio controls src="' + slideAudio + '" style="width:100%;margin-top:4px;"></audio>' +
-                  '<a href="' + slideAudio + '" target="_blank" rel="noopener" download class="btn btn-amber">Download Audio Latar (MP3)</a>' +
-                '</div>';
-            }
+      /* HITUNG HARI OTOMATIS JIKA TANGGAL BISA DIPARSE, TETAP TAMPILKAN TEKS MANUAL */
+      function formatDateInfo(rawDate) {
+        const clean = (rawDate || "").trim();
+        if (!clean) return null;
+        const parsed = new Date(clean);
+        if (!isNaN(parsed.getTime())) {
+          const now = new Date();
+          const diffDays = Math.floor((now - parsed) / (1000 * 60 * 60 * 24));
+          if (diffDays >= 0) {
+            return { label: clean, badge: diffDays + " Hari" };
           } else {
-            // 2. Hasil Video / Audio Tunggal (TikTok, YT, YTMP3, YTMP4, Spotify)
-            const videoLink =
-              r.video ||
-              r.mp4 ||
-              r.play ||
-              r.nowm ||
-              (Array.isArray(r.video) ? r.video[0] : "") ||
-              (r.url && (type === "tiktok" || type === "ytmp4" || type === "yt") ? r.url : "");
-
-            const audioLink =
-              r.audio ||
-              r.mp3 ||
-              r.music ||
-              (Array.isArray(r.audio) ? r.audio[0] : "") ||
-              (r.url && (type === "spotify" || type === "ytmp3") ? r.url : "") ||
-              (typeof r.download === "string" ? r.download : "");
-
-            const thumb = r.thumbnail || r.thumb || r.cover || "";
-            const title = r.title || r.name || "Media Siap Diunduh";
-            const artist = r.artist || r.author || r.channel || "";
-
-            if (videoLink && type !== "spotify" && type !== "ytmp3") {
-              html += '<video class="tools-media-preview" controls playsinline poster="' + thumb + '" src="' + videoLink + '"></video>';
-            } else if (thumb) {
-              html += '<img src="' + thumb + '" alt="Thumbnail" style="width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-bottom:10px;" />';
-            }
-
-            html += '<div style="font-size:0.9rem;font-weight:800;margin-bottom:3px;">' + title + '</div>';
-            if (artist) {
-              html += '<div style="font-size:0.76rem;color:var(--accent-2);font-weight:700;margin-bottom:6px;">' + artist + '</div>';
-            }
-
-            if (audioLink) {
-              html += '<audio controls src="' + audioLink + '" style="width:100%;margin:8px 0;"></audio>';
-            }
-
-            html += '<div class="tools-dl-grid">';
-            if (videoLink && type !== "spotify" && type !== "ytmp3") {
-              html += '<a href="' + videoLink + '" target="_blank" rel="noopener" download class="btn btn-primary">Download Video (MP4 / No WM)</a>';
-            }
-            if (audioLink) {
-              html += '<a href="' + audioLink + '" target="_blank" rel="noopener" download class="btn btn-amber">Download Audio (MP3)</a>';
-            }
-            if (!videoLink && !audioLink && typeof r.url === "string") {
-              html += '<a href="' + r.url + '" target="_blank" rel="noopener" download class="btn btn-primary">Buka / Unduh File</a>';
-            }
-            html += '</div>';
+            return { label: clean, badge: "H-" + Math.abs(diffDays) };
           }
-
-          html += '</div>';
-          resultArea.innerHTML = html;
-          showToast("Berhasil mengambil media!");
-        } catch (err) {
-          resultArea.innerHTML =
-            '<div class="tools-result-box" style="color:#f87171;font-size:0.82rem;">Gagal mengambil media: ' +
-            (err.message || "Pastikan link publik valid dan coba lagi.") +
-            '</div>';
-        } finally {
-          setButtonLoading(btn, false, "", "Ambil & Proses Media");
         }
-      });
+        return { label: clean, badge: "Kita ♡" };
+      }
 
-      /* =========================================================
-         B. TOOLS MAKER (/api/maker/iqc)
-         ========================================================= */
-      document.getElementById("iqcGenerateBtn").addEventListener("click", async () => {
-        const txt = document.getElementById("iqcTextInput").value.trim();
-        const resultArea = document.getElementById("iqcResultArea");
-        const btn = document.getElementById("iqcGenerateBtn");
+      /* KATA-KATA NATURAL ("AKU - KAMU", GAK KAKU, BIKIN SENYUM) */
+      function buildStepContent(stepIdx) {
+        const kamu = state.partner || "kamu";
+        const aku = state.sender || "aku";
 
-        if (!txt) {
-          alert("Tulis teks untuk gambar IQC terlebih dahulu!");
-          return;
-        }
+        if (stepIdx === 0) {
+          return {
+            chip: "Step 1 dari 3 • Khusus Buat " + kamu,
+            headline: "Hai " + kamu + ", baca ini pelan-pelan yaa...",
+            text:
+              "Jujur ya, " + aku + " bikin ini cuma karena tiba-tiba kepikiran " + kamu + " aja.
 
-        setButtonLoading(btn, true, "Membuat Gambar...", "Buat Gambar IQC");
-        resultArea.innerHTML = renderLoadingHTML(
-          "Merender Gambar IQC",
-          "Sedang mencetak tampilan chat iPhone dengan teks kamu..."
-        );
+" +
+              "Nggak ada alasan yang ribet kok—cuma mau bilang makasih karena " + kamu + " udah hadir dan sering bikin hari-hari " + aku + " kerasa jauh lebih hangat.
 
-        const imgUrl =
-          BTZ_CONFIG.baseUrl +
-          "/api/maker/iqc?apikey=" +
-          encodeURIComponent(BTZ_CONFIG.apikey) +
-          "&text=" +
-          encodeURIComponent(txt);
-
-        try {
-          const probe = new Image();
-          probe.onload = function () {
-            resultArea.innerHTML =
-              '<div class="tools-result-box">' +
-                '<img src="' + imgUrl + '" alt="IQC Result" style="width:100%;border-radius:12px;margin-bottom:10px;border:1px solid var(--border);" />' +
-                '<a href="' + imgUrl + '" target="_blank" rel="noopener" download="iqc-keii.png" class="btn btn-primary btn-full">Download Gambar IQC</a>' +
-              '</div>';
-            setButtonLoading(btn, false, "", "Buat Gambar IQC");
-            showToast("Gambar IQC berhasil dibuat!");
+" +
+              "Kalau hari ini kamu lagi capek atau banyak pikiran, tarik napas bentar ya... ada " + aku + " di sini yang selalu dukung kamu."
           };
-          probe.onerror = function () {
-            resultArea.innerHTML =
-              '<div class="tools-result-box" style="color:#f87171;font-size:0.82rem;">Gagal memuat gambar IQC. Coba teks yang lebih singkat.</div>';
-            setButtonLoading(btn, false, "", "Buat Gambar IQC");
+        }
+
+        if (stepIdx === 1) {
+          return {
+            chip: "Step 2 dari 3 • Lagu Ganti Lagi Nih",
+            headline: "Hal-hal kecil tentang " + kamu + " yang bikin " + aku + " betah",
+            text:
+              "Kadang " + aku + " suka senyum-senyum sendiri tiap inget obrolan kita atau liat notif masuk dari " + kamu + ".
+
+" +
+              "Buat " + aku + ", " + kamu + " itu bukan cuma sekadar orang spesial—tapi tempat pulang paling nyaman tiap " + aku + " lagi butuh cerita.
+
+" +
+              "Tolong jangan keseringan ngilang atau telat makan ya, " + aku + " beneran peduli sama kamu."
           };
-          probe.src = imgUrl;
-        } catch (err) {
-          setButtonLoading(btn, false, "", "Buat Gambar IQC");
         }
-      });
 
-      /* =========================================================
-         C. TOOLS SEARCH & AI (C-AI, OPENAI-CHAT, OPENAI-CUSTOM)
-         ========================================================= */
-      const aiModeSelect = document.getElementById("aiModeSelect");
-      const aiCharWrap = document.getElementById("aiCharWrap");
-      const aiCustomSystemWrap = document.getElementById("aiCustomSystemWrap");
-      const aiChatStream = document.getElementById("aiChatStream");
+        return {
+          chip: "Step 3 dari 3 • Terakhir Dari " + aku,
+          headline: "Intinya... jangan kemana-mana ya, " + kamu,
+          text:
+            "Mungkin " + aku + " nggak selalu jago ngerangkai kata-kata manis setiap hari, tapi perasaan " + aku + " ke " + kamu + " selalu serius.
 
-      aiModeSelect.addEventListener("change", () => {
-        const mode = aiModeSelect.value;
-        aiCharWrap.classList.toggle("hidden", mode !== "c-ai");
-        aiCustomSystemWrap.classList.toggle("hidden", mode !== "openai-custom");
-      });
+" +
+            "Semoga ke depannya makin banyak cerita seru yang bisa kita lewatin bareng-bareng, dari hal receh sampai mimpi-mimpi besar kamu.
 
-      function appendChatBubble(senderLabel, text, isUser) {
-        const div = document.createElement("div");
-        div.className = "chat-bubble " + (isUser ? "user" : "bot");
-        div.innerHTML =
-          '<div class="chat-meta">' + senderLabel + '</div>' +
-          '<div class="chat-bubble-body"></div>';
-        div.querySelector(".chat-bubble-body").textContent = text;
-        aiChatStream.appendChild(div);
-        aiChatStream.scrollTop = aiChatStream.scrollHeight;
+" +
+            "Makasih udah mau baca sampai sini ya, " + kamu + " ♡"
+        };
       }
 
-      document.getElementById("aiClearBtn").addEventListener("click", () => {
-        aiChatStream.innerHTML =
-          '<div class="chat-bubble bot"><div class="chat-meta">BetaBotz AI</div><div class="chat-bubble-body">Riwayat chat dibersihkan. Silakan mulai obrolan baru!</div></div>';
-      });
+      /* TYPEWRITER ANIMATION */
+      function runTypewriter(fullText) {
+        clearInterval(typingTimer);
+        const textEl = document.getElementById("typedMessageText");
+        const cursorEl = document.getElementById("typingCursor");
+        textEl.textContent = "";
+        cursorEl.style.display = "inline-block";
 
-      async function requestWithPostFallbackGet(path, postBody, getParams) {
-        try {
-          const resPost = await fetch(BTZ_CONFIG.baseUrl + path, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(postBody)
-          });
-          if (resPost.ok) {
-            const dataPost = await resPost.json();
-            if (dataPost && (dataPost.status !== false || dataPost.result || dataPost.data)) {
-              return dataPost;
-            }
+        let idx = 0;
+        typingTimer = setInterval(() => {
+          if (idx < fullText.length) {
+            textEl.textContent += fullText.charAt(idx);
+            idx++;
+          } else {
+            clearInterval(typingTimer);
+            cursorEl.style.display = "none";
           }
-        } catch (e) {
-          // Lanjut fallback ke GET
-        }
-        const qs = new URLSearchParams(getParams).toString();
-        const resGet = await fetch(BTZ_CONFIG.baseUrl + path + "?" + qs);
-        const dataGet = await resGet.json();
-        if (!resGet.ok || dataGet?.status === false) {
-          throw new Error(dataGet?.message || "HTTP " + resGet.status);
-        }
-        return dataGet;
+        }, 22);
       }
 
-      async function sendAiMessage() {
-        const mode = aiModeSelect.value;
-        const promptInput = document.getElementById("aiPromptInput");
-        const prompt = promptInput.value.trim();
-        const sendBtn = document.getElementById("aiSendBtn");
-        const loadingBanner = document.getElementById("aiLoadingBanner");
+      /* AUTO SWITCH & PLAY MUSIC PER STEP */
+      function loadStepMusic(stepIdx) {
+        const track = STEP_PLAYLIST[stepIdx] || STEP_PLAYLIST[0];
+        document.getElementById("musicStepTag").textContent = track.tag;
+        document.getElementById("musicTrackTitle").textContent = track.title;
+        document.getElementById("musicStatusSub").textContent = "Memutar lagu step " + (stepIdx + 1) + "...";
 
-        if (!prompt) return;
+        mediaPlayer.pause();
+        mediaPlayer.src = track.url;
+        mediaPlayer.load();
 
-        appendChatBubble("Kamu", prompt, true);
-        promptInput.value = "";
-        setButtonLoading(sendBtn, true, "...", "Kirim");
-        loadingBanner.innerHTML = renderLoadingHTML(
-          "AI Sedang Mengetik Jawaban...",
-          "Menghubungi endpoint " + mode.toUpperCase() + "..."
-        );
-
-        try {
-          let json = null;
-
-          if (mode === "c-ai") {
-            const charName = document.getElementById("aiCharInput").value.trim() || "Kirito";
-            json = await requestWithPostFallbackGet(
-              "/api/search/c-ai",
-              { apikey: BTZ_CONFIG.apikey, char: charName, prompt: prompt },
-              { apikey: BTZ_CONFIG.apikey, char: charName, prompt: prompt }
-            );
-            const reply = json?.result || json?.message || json?.data || "Tidak ada balasan dari karakter.";
-            appendChatBubble("C-AI • " + charName, typeof reply === "string" ? reply : JSON.stringify(reply), false);
-          } else if (mode === "openai-chat") {
-            json = await requestWithPostFallbackGet(
-              "/api/search/openai-chat",
-              { apikey: BTZ_CONFIG.apikey, text: prompt },
-              { apikey: BTZ_CONFIG.apikey, text: prompt }
-            );
-            const reply = json?.result || json?.message || json?.data || "Tidak ada balasan.";
-            appendChatBubble("OpenAI Chat", typeof reply === "string" ? reply : JSON.stringify(reply), false);
-          } else if (mode === "openai-custom") {
-            const sysPrompt =
-              document.getElementById("aiSystemInput").value.trim() ||
-              "Kamu adalah asisten cerdas buatan keii official.";
-            json = await requestWithPostFallbackGet(
-              "/api/search/openai-custom",
-              { apikey: BTZ_CONFIG.apikey, text: prompt, prompt: sysPrompt },
-              { apikey: BTZ_CONFIG.apikey, text: prompt, prompt: sysPrompt }
-            );
-            const reply = json?.result || json?.message || json?.data || "Tidak ada balasan.";
-            appendChatBubble("OpenAI Custom", typeof reply === "string" ? reply : JSON.stringify(reply), false);
-          }
-        } catch (err) {
-          appendChatBubble(
-            "Sistem",
-            "Gagal terhubung ke server AI (" + (err?.message || "Network/CORS Error") + "). Coba kirim ulang.",
-            false
-          );
-        } finally {
-          loadingBanner.innerHTML = "";
-          setButtonLoading(sendBtn, false, "", "Kirim");
+        const playPromise = mediaPlayer.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => {
+              eqBars.classList.remove("paused");
+              playPauseBtn.textContent = "Pause";
+              document.getElementById("musicStatusSub").textContent = "Lagi diputar otomatis ♪";
+            })
+            .catch(() => {
+              eqBars.classList.add("paused");
+              playPauseBtn.textContent = "Play";
+              document.getElementById("musicStatusSub").textContent = "Tap tombol Play kalau audio belum bunyi";
+            });
         }
       }
 
-      document.getElementById("aiSendBtn").addEventListener("click", sendAiMessage);
-      document.getElementById("aiPromptInput").addEventListener("keydown", (e) => {
-        if (e.key === "Enter") sendAiMessage();
-      });
-
-      /* =========================================================
-         D. TOOLS STALKER (/api/stalk/ig, ml, roblox, tt)
-         ========================================================= */
-      const stalkPlatformSelect = document.getElementById("stalkPlatformSelect");
-      const stalkSingleUserWrap = document.getElementById("stalkSingleUserWrap");
-      const stalkMlWrap = document.getElementById("stalkMlWrap");
-
-      stalkPlatformSelect.addEventListener("change", () => {
-        const isMl = stalkPlatformSelect.value === "ml";
-        stalkSingleUserWrap.classList.toggle("hidden", isMl);
-        stalkMlWrap.classList.toggle("hidden", !isMl);
-      });
-
-      document.getElementById("stalkExecBtn").addEventListener("click", async () => {
-        const platform = stalkPlatformSelect.value;
-        const resultArea = document.getElementById("stalkResultArea");
-        const btn = document.getElementById("stalkExecBtn");
-        let url = "";
-
-        if (platform === "ml") {
-          const mlId = document.getElementById("stalkMlIdInput").value.trim();
-          const mlServer = document.getElementById("stalkMlServerInput").value.trim();
-          if (!mlId || !mlServer) {
-            alert("Masukkan User ID dan Server Mobile Legends!");
-            return;
-          }
-          url =
-            BTZ_CONFIG.baseUrl +
-            "/api/stalk/ml?apikey=" +
-            encodeURIComponent(BTZ_CONFIG.apikey) +
-            "&id=" +
-            encodeURIComponent(mlId) +
-            "&server=" +
-            encodeURIComponent(mlServer);
+      playPauseBtn.addEventListener("click", () => {
+        if (mediaPlayer.paused) {
+          mediaPlayer.play().then(() => {
+            eqBars.classList.remove("paused");
+            playPauseBtn.textContent = "Pause";
+            document.getElementById("musicStatusSub").textContent = "Lagi diputar ♪";
+          }).catch(() => {});
         } else {
-          const uname = document.getElementById("stalkUsernameInput").value.trim().replace(/^@+/, "");
-          if (!uname) {
-            alert("Masukkan username terlebih dahulu!");
-            return;
-          }
-          url =
-            BTZ_CONFIG.baseUrl +
-            "/api/stalk/" +
-            platform +
-            "?apikey=" +
-            encodeURIComponent(BTZ_CONFIG.apikey) +
-            "&username=" +
-            encodeURIComponent(uname);
-        }
-
-        setButtonLoading(btn, true, "Mencari Data...", "Cek Data Profil");
-        resultArea.innerHTML = renderLoadingHTML(
-          "Melacak Data Akun (" + platform.toUpperCase() + ")",
-          "Mengambil data via GET " + url.replace(BTZ_CONFIG.apikey, "VIP-***") + "..."
-        );
-
-        try {
-          const res = await fetch(url);
-          const json = await res.json();
-          let r = json?.result || json?.data || json;
-          if (r && typeof r === "object" && r.userInfo) {
-            r = {
-              ...(r.userInfo.user || {}),
-              ...(r.userInfo.stats || {})
-            };
-          }
-
-          if (!res.ok || !r || json?.status === false) {
-            throw new Error(json?.message || ("HTTP " + res.status));
-          }
-
-          const avatar =
-            r.avatar || r.avatarThumb || r.avatarMedium || r.avatarLarger ||
-            r.profilePic || r.photo || r.image || "";
-          const displayName =
-            r.nickname || r.nickName || r.fullName || r.name ||
-            r.username || r.userName || r.uniqueId || "Profil Ditemukan";
-          const handleRaw = r.username || r.userName || r.uniqueId || "";
-          const subHandle = handleRaw
-            ? "@" + String(handleRaw).replace(/^@+/, "")
-            : r.id ? "ID: " + r.id : "";
-
-          let rowsHtml = "";
-          Object.keys(r).forEach((key) => {
-            const val = r[key];
-            if (val !== null && val !== undefined && val !== "" && typeof val !== "object" && !String(val).startsWith("http")) {
-              rowsHtml +=
-                '<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--border);font-size:0.78rem;">' +
-                  '<span style="color:var(--text-muted);text-transform:capitalize;">' + key.replace(/([A-Z])/g, " $1").replace(/_/g, " ") + '</span>' +
-                  '<strong style="text-align:right;word-break:break-word;">' + String(val) + '</strong>' +
-                '</div>';
-            }
-          });
-
-          resultArea.innerHTML =
-            '<div class="tools-result-box">' +
-              '<div style="display:flex;gap:12px;align-items:center;margin-bottom:10px;">' +
-                (avatar ? '<img src="' + avatar + '" alt="Avatar" style="width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid var(--accent-2);" />' : '') +
-                '<div>' +
-                  '<div style="font-size:0.96rem;font-weight:800;">' + displayName + '</div>' +
-                  (subHandle ? '<div style="font-size:0.76rem;color:var(--accent-2);font-weight:700;">' + subHandle + '</div>' : '') +
-                '</div>' +
-              '</div>' +
-              rowsHtml +
-            '</div>';
-          showToast("Data profil ditemukan!");
-        } catch (err) {
-          resultArea.innerHTML =
-            '<div class="tools-result-box" style="color:#f87171;font-size:0.82rem;">Gagal melacak profil: ' +
-            (err.message || "Pastikan username / ID benar.") +
-            '</div>';
-        } finally {
-          setButtonLoading(btn, false, "", "Cek Data Profil");
+          mediaPlayer.pause();
+          eqBars.classList.add("paused");
+          playPauseBtn.textContent = "Play";
+          document.getElementById("musicStatusSub").textContent = "Dijeda";
         }
       });
 
-      /* =========================================================
-         E. TOOLS STORY (/api/story/cerpen & /api/story/dongeng)
-         ========================================================= */
-      const storyKindSelect = document.getElementById("storyKindSelect");
-      const cerpenTypeWrap = document.getElementById("cerpenTypeWrap");
+      /* RENDER STEP UI */
+      function renderStep(stepIdx) {
+        state.step = Math.max(0, Math.min(2, stepIdx));
 
-      storyKindSelect.addEventListener("change", () => {
-        cerpenTypeWrap.classList.toggle("hidden", storyKindSelect.value !== "cerpen");
-      });
+        // Update story progress bars
+        document.querySelectorAll(".story-bar-track").forEach((bar, i) => {
+          bar.classList.toggle("done", i < state.step);
+          bar.classList.toggle("active", i === state.step);
+        });
 
-      document.getElementById("storyFetchBtn").addEventListener("click", async () => {
-        const kind = storyKindSelect.value;
-        const cType = document.getElementById("cerpenTypeSelect").value;
-        const resultArea = document.getElementById("storyResultArea");
-        const btn = document.getElementById("storyFetchBtn");
+        // Trigger smooth re-entry animation
+        const stage = document.getElementById("stepStageContainer");
+        stage.style.animation = "none";
+        stage.offsetHeight;
+        stage.style.animation = "cardSlideIn 0.48s cubic-bezier(0.22, 1, 0.36, 1)";
 
-        setButtonLoading(btn, true, "Mengambil Cerita...", "Ambil Cerita Sekarang");
-        resultArea.innerHTML = renderLoadingHTML(
-          "Menyiapkan " + (kind === "cerpen" ? "Cerpen " + cType : "Dongeng"),
-          "Mengambil naskah cerita dari server BetaBotz..."
-        );
+        const content = buildStepContent(state.step);
+        document.getElementById("stepChipLabel").textContent = content.chip;
+        document.getElementById("stepHeadline").textContent = content.headline;
+        runTypewriter(content.text);
 
-        try {
-          const url =
-            kind === "cerpen"
-              ? BTZ_CONFIG.baseUrl +
-                "/api/story/cerpen?apikey=" +
-                encodeURIComponent(BTZ_CONFIG.apikey) +
-                "&type=" +
-                encodeURIComponent(cType)
-              : BTZ_CONFIG.baseUrl +
-                "/api/story/dongeng?apikey=" +
-                encodeURIComponent(BTZ_CONFIG.apikey);
-
-          const res = await fetch(url);
-          const json = await res.json();
-          const r = json?.result || json?.data || json;
-
-          const title = r?.title || r?.judul || (kind === "cerpen" ? "Cerpen Pilihan" : "Dongeng Pilihan");
-          const author = r?.author || r?.penulis || "Koleksi BetaBotz Story";
-          const storyBody = r?.cerita || r?.story || r?.content || r?.dongeng || (typeof r === "string" ? r : "");
-
-          if (!storyBody) {
-            throw new Error("Isi cerita tidak ditemukan.");
-          }
-
-          resultArea.innerHTML =
-            '<div class="reader-paper" style="margin-top:14px;">' +
-              '<div class="chapter-heading">' + title + '</div>' +
-              '<div style="font-family:Inter,sans-serif;font-size:0.75rem;color:var(--text-muted);margin-top:-10px;margin-bottom:12px;">Oleh: ' + author + '</div>' +
-              '<div id="fetchedStoryBody"></div>' +
-            '</div>';
-          document.getElementById("fetchedStoryBody").textContent = storyBody;
-          showToast("Cerita siap dibaca!");
-        } catch (err) {
-          resultArea.innerHTML =
-            '<div class="tools-result-box" style="color:#f87171;font-size:0.82rem;">Gagal mengambil cerita. Silakan coba klik lagi.</div>';
-        } finally {
-          setButtonLoading(btn, false, "", "Ambil Cerita Sekarang");
-        }
-      });
-
-      /* =========================================================
-         F. TOOLS TEMP MAIL (create-temp-mail & cek-msg-tmp-mail)
-         ========================================================= */
-      const tempMailAddressInput = document.getElementById("tempMailAddressInput");
-      const tempMailResultArea = document.getElementById("tempMailResultArea");
-
-      document.getElementById("copyMailBtn").addEventListener("click", async () => {
-        const val = tempMailAddressInput.value.trim();
-        if (!val) return;
-        try {
-          await navigator.clipboard.writeText(val);
-          showToast("Email disalin: " + val);
-        } catch (e) {
-          showToast("Salin manual dari kolom input.");
-        }
-      });
-
-      document.getElementById("createMailBtn").addEventListener("click", async () => {
-        const btn = document.getElementById("createMailBtn");
-        setButtonLoading(btn, true, "Membuat Email...", "+ Buat Alamat Temp Mail Baru");
-        tempMailResultArea.innerHTML = renderLoadingHTML(
-          "Membuat Alamat Temp Mail",
-          "Meminta alamat email baru dari server BetaBotz..."
-        );
-
-        try {
-          const url =
-            BTZ_CONFIG.baseUrl +
-            "/api/tools/create-temp-mail?apikey=" +
-            encodeURIComponent(BTZ_CONFIG.apikey);
-          const res = await fetch(url);
-          const json = await res.json();
-          const r = json?.result || json?.data || json;
-          const mailAddr = typeof r === "string" ? r : r?.email || r?.address || r?.mail || "";
-
-          if (!mailAddr) {
-            throw new Error("Alamat email gagal dibuat.");
-          }
-
-          tempMailAddressInput.value = mailAddr;
-          tempMailResultArea.innerHTML =
-            '<div class="tools-result-box" style="font-size:0.8rem;color:var(--ok);">Alamat email siap dipakai: <strong>' +
-            mailAddr +
-            '</strong><br/><span style="color:var(--text-muted);">Gunakan untuk daftar/verifikasi lalu klik "Refresh & Cek Pesan Masuk".</span></div>';
-          showToast("Temp Mail berhasil dibuat!");
-        } catch (err) {
-          tempMailResultArea.innerHTML =
-            '<div class="tools-result-box" style="color:#f87171;font-size:0.82rem;">Gagal membuat Temp Mail. Coba lagi sesaat lagi.</div>';
-        } finally {
-          setButtonLoading(btn, false, "", "+ Buat Alamat Temp Mail Baru");
-        }
-      });
-
-      document.getElementById("checkMailInboxBtn").addEventListener("click", async () => {
-        const emailVal = tempMailAddressInput.value.trim();
-        const btn = document.getElementById("checkMailInboxBtn");
-
-        if (!emailVal) {
-          alert("Buat atau masukkan alamat email terlebih dahulu!");
-          return;
+        // Date banner
+        const dateBanner = document.getElementById("dateDisplayBanner");
+        const dateInfo = formatDateInfo(state.specialDate);
+        if (dateInfo && state.step === 0) {
+          dateBanner.classList.remove("hidden");
+          document.getElementById("dateTextValue").textContent = dateInfo.label;
+          document.getElementById("daysCountBadge").textContent = dateInfo.badge;
+        } else {
+          dateBanner.classList.add("hidden");
         }
 
-        setButtonLoading(btn, true, "Mengecek Inbox...", "Refresh & Cek Pesan Masuk");
-        tempMailResultArea.innerHTML = renderLoadingHTML(
-          "Mengecek Kotak Masuk (" + emailVal + ")",
-          "Sedang memuat pesan masuk dari server..."
-        );
+        // Step 2 tap card
+        document.getElementById("randomReasonCard").classList.toggle("hidden", state.step !== 1);
 
-        try {
-          const url =
-            BTZ_CONFIG.baseUrl +
-            "/api/tools/cek-msg-tmp-mail?apikey=" +
-            encodeURIComponent(BTZ_CONFIG.apikey) +
-            "&email=" +
-            encodeURIComponent(emailVal);
-          const res = await fetch(url);
-          const json = await res.json();
-          const r = json?.result || json?.data || json;
-          const messages = Array.isArray(r) ? r : Array.isArray(r?.messages) ? r.messages : [];
-
-          if (!messages.length) {
-            tempMailResultArea.innerHTML =
-              '<div class="tools-result-box" style="text-align:center;font-size:0.82rem;color:var(--text-muted);">Belum ada pesan masuk untuk <strong>' +
-              emailVal +
-              '</strong>. Tunggu beberapa detik lalu klik Refresh lagi.</div>';
-            return;
-          }
-
-          let html = '<div class="tools-result-box"><div style="font-size:0.84rem;font-weight:800;margin-bottom:6px;">Ditemukan ' + messages.length + ' Pesan Masuk:</div>';
-          messages.forEach((m) => {
-            const from = m.from || m.sender || "Pengirim";
-            const subject = m.subject || "(Tanpa Subjek)";
-            const body = m.text || m.body || m.message || m.html || "";
-            html +=
-              '<div class="mail-msg-card">' +
-                '<div style="font-size:0.74rem;color:var(--accent-2);font-weight:800;">Dari: ' + from + '</div>' +
-                '<div style="font-size:0.84rem;font-weight:800;margin:2px 0 4px;">' + subject + '</div>' +
-                '<div style="font-size:0.78rem;color:var(--text-muted);white-space:pre-wrap;word-break:break-word;">' + String(body).replace(/<[^>]*>/g, "") + '</div>' +
-              '</div>';
-          });
-          html += '</div>';
-          tempMailResultArea.innerHTML = html;
-          showToast("Inbox diperbarui!");
-        } catch (err) {
-          tempMailResultArea.innerHTML =
-            '<div class="tools-result-box" style="color:#f87171;font-size:0.82rem;">Gagal mengecek inbox email.</div>';
-        } finally {
-          setButtonLoading(btn, false, "", "Refresh & Cek Pesan Masuk");
+        // Step 3 playful arena
+        const arena = document.getElementById("finalPlayfulArena");
+        arena.classList.toggle("hidden", state.step !== 2);
+        if (state.step === 2) {
+          document.getElementById("playfulQuestion").textContent =
+            "Jadi... hari ini senyum dulu dong buat " + (state.sender || "aku") + ", mau kan?";
         }
-      });
 
-      /* =========================================================
-         G. LOGIKA NOVEL HUB & STUDIO UPLOAD (LENGKAP)
-         ========================================================= */
-      function svgToDataUri(svgString) {
-        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svgString);
+        // Buttons label
+        const prevBtn = document.getElementById("prevStepBtn");
+        const nextBtn = document.getElementById("nextStepBtn");
+        prevBtn.disabled = state.step === 0;
+        prevBtn.style.opacity = state.step === 0 ? "0.45" : "1";
+
+        if (state.step === 0) {
+          nextBtn.textContent = "Lanjut Step 2 (Ganti Lagu) →";
+        } else if (state.step === 1) {
+          nextBtn.textContent = "Lanjut Step 3 (Lagu Terakhir) →";
+        } else {
+          nextBtn.textContent = "Ulang Dari Step 1 ↺";
+        }
+
+        loadStepMusic(state.step);
+        spawnFloatingHeart(true);
       }
 
-      const CATEGORY_ARTWORKS = {
-        "Fantasi": svgToDataUri(
-          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380">' +
-            '<defs><linearGradient id="skyF" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#170b3b"/><stop offset="50%" stop-color="#4c1d95"/><stop offset="100%" stop-color="#1e3a8a"/></linearGradient></defs>' +
-            '<rect width="640" height="380" fill="url(#skyF)"/>' +
-            '<circle cx="485" cy="105" r="42" fill="#fef9c3" opacity="0.9"/>' +
-            '<path d="M0 265 L120 175 L235 250 L360 155 L490 245 L640 165 L640 380 L0 380 Z" fill="#130a2e" opacity="0.7"/>' +
-            '<path d="M405 280 L405 140 L430 95 L455 140 L455 280 Z" fill="#090418"/>' +
-            '<path d="M0 300 Q180 255 360 305 T640 280 L640 380 L0 380 Z" fill="#070412"/>' +
-          '</svg>'
-        ),
-        "Romantis": svgToDataUri(
-          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380">' +
-            '<defs><linearGradient id="skyR" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3b0764"/><stop offset="48%" stop-color="#be185d"/><stop offset="100%" stop-color="#f97316"/></linearGradient></defs>' +
-            '<rect width="640" height="380" fill="url(#skyR)"/>' +
-            '<circle cx="335" cy="175" r="54" fill="#fef3c7" opacity="0.88"/>' +
-            '<path d="M0 285 Q220 240 440 285 T640 265 L640 380 L0 380 Z" fill="#1f0718"/>' +
-            '<circle cx="470" cy="160" r="46" fill="#f472b6" opacity="0.55"/>' +
-          '</svg>'
-        ),
-        "Misteri": svgToDataUri(
-          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380">' +
-            '<defs><linearGradient id="skyM" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#050816"/><stop offset="55%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs>' +
-            '<rect width="640" height="380" fill="url(#skyM)"/>' +
-            '<circle cx="320" cy="132" r="68" fill="none" stroke="#a5b4fc" stroke-width="2.5" opacity="0.65"/>' +
-            '<line x1="320" y1="132" x2="320" y2="86" stroke="#e0e7ff" stroke-width="3" stroke-linecap="round"/>' +
-            '<rect x="0" y="275" width="640" height="105" fill="#040610"/>' +
-          '</svg>'
-        ),
-        "Sci-Fi": svgToDataUri(
-          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380">' +
-            '<defs><linearGradient id="skyS" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#030712"/><stop offset="55%" stop-color="#0c4a6e"/><stop offset="100%" stop-color="#4c1d95"/></linearGradient></defs>' +
-            '<rect width="640" height="380" fill="url(#skyS)"/>' +
-            '<circle cx="475" cy="108" r="56" fill="#38bdf8" opacity="0.8"/>' +
-            '<rect x="105" y="135" width="58" height="205" fill="#0b1936"/>' +
-            '<rect x="235" y="110" width="64" height="230" fill="#0f2147"/>' +
-            '<rect x="0" y="305" width="640" height="75" fill="#040814"/>' +
-          '</svg>'
-        ),
-        "Karya Sendiri": svgToDataUri(
-          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380">' +
-            '<defs><linearGradient id="skyK" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2e1065"/><stop offset="50%" stop-color="#7e22ce"/><stop offset="100%" stop-color="#db2777"/></linearGradient></defs>' +
-            '<rect width="640" height="380" fill="url(#skyK)"/>' +
-            '<path d="M220 245 Q270 225 320 248 Q370 225 420 245 L420 165 Q370 145 320 168 Q270 145 220 165 Z" fill="#fdf4ff" opacity="0.92"/>' +
-          '</svg>'
-        )
-      };
+      document.getElementById("prevStepBtn").addEventListener("click", () => {
+        if (state.step > 0) renderStep(state.step - 1);
+      });
 
-      function makeArtCover(title, sub, c1, c2, c3) {
-        const svg =
-          '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">' +
-          '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + c1 + '"/><stop offset="55%" stop-color="' + c2 + '"/><stop offset="100%" stop-color="' + c3 + '"/></linearGradient></defs>' +
-          '<rect width="600" height="400" fill="url(#g)"/>' +
-          '<path d="M0 330 Q210 270 410 330 T600 305 L600 400 L0 400 Z" fill="rgba(9,7,18,0.72)"/>' +
-          '<text x="34" y="345" fill="rgba(255,255,255,0.9)" font-family="sans-serif" font-size="22" font-weight="800" letter-spacing="2">' + title.toUpperCase() + '</text>' +
-          '<text x="34" y="372" fill="rgba(255,255,255,0.7)" font-family="sans-serif" font-size="14" font-weight="600">' + sub + '</text>' +
-          '</svg>';
-        return svgToDataUri(svg);
-      }
-
-      function getSavedCatPhotos() {
-        try {
-          return JSON.parse(localStorage.getItem("keii_cat_photos_v4") || "{}");
-        } catch (e) {
-          return {};
+      document.getElementById("nextStepBtn").addEventListener("click", () => {
+        if (state.step < 2) {
+          renderStep(state.step + 1);
+        } else {
+          renderStep(0);
         }
-      }
+      });
 
-      function getCategoryPhoto(catId) {
-        const saved = getSavedCatPhotos();
-        return saved[catId] || CATEGORY_ARTWORKS[catId];
-      }
+      document.querySelectorAll("[data-jump-step]").forEach((bar) => {
+        bar.addEventListener("click", () => {
+          const idx = Number(bar.getAttribute("data-jump-step"));
+          renderStep(idx);
+        });
+      });
 
-      const CATEGORIES = [
-        { id: "Fantasi", label: "Fantasi & Guild", desc: "3 Novel Tamat (12–15 Bab): petualangan guild, pedang bulan sabit, & hutan roh." },
-        { id: "Romantis", label: "Romantis", desc: "3 Novel Tamat (12 Bab): kisah kereta malam, kafe hujan, & playlist dua hati." },
-        { id: "Misteri", label: "Misteri", desc: "3 Novel Tamat (12 Bab): sinyal menara bintang, kamar 404, & sandi lukisan." },
-        { id: "Sci-Fi", label: "Sci-Fi", desc: "3 Novel Tamat (12 Bab): kurir neon 2089, stasiun orbit, & android K-07." },
-        { id: "Karya Sendiri", label: "Karya Sendiri", desc: "Rak khusus novel & bab buatanmu sendiri lengkap dengan sampul foto.", wide: true }
+      /* TAP REASON CARD (STEP 2) */
+      document.getElementById("randomReasonCard").addEventListener("click", () => {
+        state.reasonIdx = (state.reasonIdx + 1) % CUTE_REASONS.length;
+        document.getElementById("reasonText").textContent = CUTE_REASONS[state.reasonIdx];
+        document.getElementById("reasonCounter").textContent =
+          state.reasonIdx + 1 + "/" + CUTE_REASONS.length;
+        spawnFloatingHeart(false);
+      });
+
+      /* PLAYFUL DODGE BUTTON & YES BUTTON (STEP 3) */
+      const dodgeNoBtn = document.getElementById("dodgeNoBtn");
+      const dodgeTexts = [
+        "Eits gak kena wkwk",
+        "Gabisa dipencet nih",
+        "Pencet yang pink ajaa",
+        "Ayolah senyum dikit ♡",
+        "Nyerah aja udah hehe"
       ];
 
-      const NOVEL_BLUEPRINTS = [
-        {
-          id: "guild-alex-rey",
-          title: "Sumpah di Aula Guild: Alex & Rey",
-          genre: "Fantasi",
-          status: "Tamat",
-          coverImg: makeArtCover("Alex & Rey", "Sumpah di Aula Guild", "#4c1d95", "#2563eb", "#0f172a"),
-          author: "keii official",
-          synopsis: "Kontrak sementara di aula Guild Valtor mempertemukan Alex, pemburu peringkat perak berbelati kembar, dengan Rey, penyihir pengembara pemegang Kompas Astral kuno hingga menembus Benua Utara.",
-          chapters: [
-            { title: "Bab 1 • Pertemuan di Dalam Guild", content: "Hujan deras mengguyur kota pelabuhan Valtor sejak senja, membuat papan kayu di depan Guild Petualang berderit pelan tertiup angin laut. Di dalam aula utama, aroma sup hangat dan kayu bakar bercampur dengan riuh tawa para pemburu yang baru pulang menuntaskan kontrak.\n\nAlex duduk sendirian di meja pojok dekat pilar batu, memeriksa bilah belati kembarnya dengan kain minyak. Sebagai petualang peringkat perak yang terbiasa bekerja solo, ia jarang melirik papan misi peringkat emas di tengah ruangan.\n\nNamun langkah seseorang berhenti tepat di depan mejanya. Seorang pemuda berjubah biru tua dengan lencana akademi sihir yang sudah pudar meletakkan sebuah gulungan perkamen bersegel perak.\n\n\"Kau Alex, kan?\" tanya pemuda itu sambil menarik kursi tanpa menunggu izin. \"Namaku Rey. Semua tim peringkat emas menolak kontrak ini karena takut kabut di Lembah Cermin. Aku butuh satu petarung jarak dekat yang tidak banyak tanya.\"\n\nAlex menatap segel di perkamen itu selama beberapa detik sebelum mengangkat wajahnya. \"Bayarannya dibagi dua rata, dan kalau kau memperlambat langkahku, aku tinggal.\"\n\nRey tersenyum tipis sambil mengulurkan tangan. \"Sepakat. Besok sebelum fajar, kita berangkat.\"" },
-            { title: "Bab 2 • Kabut di Lembah Cermin", content: "Kabut di Lembah Cermin bukan kabut biasa; setiap langkah di atas tanah berlumut memantulkan bayangan samar masa lalu orang yang melewatinya." },
-            { title: "Bab 3 • Ruang Rahasia & Kompas Astral", content: "Di balik gerbang batu yang runtuh, tersembunyi tangga melingkar menuju ruang bawah tanah yang dipenuhi ukiran rasi bintang." },
-            { title: "Bab 4 • Pengejaran Bayangan Perak", content: "Perjalanan kembali menuju gerbang kota Valtor ternyata tidak semulus keberangkatan mereka." },
-            { title: "Bab 5 • Tanda di Peta Benua Utara", content: "Malam itu, di ruang arsip lantai dua Guild Valtor, Rey membentangkan peta kulit tua di atas meja kayu." },
-            { title: "Bab 6 • Ujian Kenaikan Peringkat", content: "Untuk memperoleh izin lintas perbatasan utara, Kepala Guild Valtor menuntut Alex dan Rey menyelesaikan ujian arena." },
-            { title: "Bab 7 • Badai di Selat Kristal", content: "Kapal layar besi yang membawa mereka membelah ombak gelap Selat Kristal." },
-            { title: "Bab 8 • Pelabuhan Sunyi Frosthaven", content: "Frosthaven menyambut mereka dengan atap-atap rumah yang tertutup salju tebal." },
-            { title: "Bab 9 • Benteng di Kaki Gunung Kaca", content: "Jejak kaki di salju menuntun Alex dan Rey ke sebuah benteng batu yang separuh dindingnya membeku." },
-            { title: "Bab 10 • Penyergapan Sindikat Gagak Hitam", content: "Suara ledakan mengguncang gerbang depan saat Sindikat Gagak Hitam mengepung benteng." },
-            { title: "Bab 11 • Resonansi Kompas Astral", content: "Terdesak oleh jumlah lawan, Rey mengangkat Kompas Astral tinggi-tinggi." },
-            { title: "Bab 12 • Pendakian Menara Gletser", content: "Alex dan Rey mendaki jalur tangga es menuju puncak Menara Gletser di tengah badai salju." },
-            { title: "Bab 13 • Penjaga Gerbang Dimensi", content: "Dari balik retakan cahaya ungu muncul kesatria bayangan tanpa wajah." },
-            { title: "Bab 14 • Segel Cahaya Perak", content: "Keempat pilar menara memancarkan sinar perak yang mengikat kesatria bayangan itu." },
-            { title: "Bab 15 • Rekan Tetap Guild Valtor (Tamat)", content: "Nama Alex dan Rey kini terukir di papan peringkat emas Guild Petualang sebagai duo penakluk Menara Gletser." }
-          ]
-        },
-        {
-          id: "akademi-pedang-bulan",
-          title: "Pewaris Pedang Bulan Sabit",
-          genre: "Fantasi",
-          status: "Tamat",
-          coverImg: makeArtCover("Moon Blade", "Pewaris Pedang Bulan Sabit", "#3730a3", "#7c3aed", "#111827"),
-          author: "keii official",
-          synopsis: "Kaelen dianggap tidak memiliki bakat sihir di Akademi Kerajaan, hingga ia menemukan pedang tua berukir bulan sabit di gudang senjata terbengkalai.",
-          chapters: []
-        },
-        {
-          id: "penjaga-hutan-roh",
-          title: "Lentera Terakhir Hutan Roh",
-          genre: "Fantasi",
-          status: "Tamat",
-          coverImg: makeArtCover("Spirit Forest", "Lentera Terakhir Hutan Roh", "#0f766e", "#2563eb", "#090712"),
-          author: "keii official",
-          synopsis: "Sora harus menyalakan kembali tujuh lentera kuno di perbatasan Hutan Roh sebelum kabut abadi menelan desa kelahirannya.",
-          chapters: []
-        },
-        {
-          id: "kereta-terakhir",
-          title: "Kereta Terakhir Menuju Tengah Malam",
-          genre: "Romantis",
-          status: "Tamat",
-          coverImg: makeArtCover("23:40 Train", "Kereta Terakhir Tengah Malam", "#be185d", "#9333ea", "#1e1b4b"),
-          author: "keii official",
-          synopsis: "Dua orang asing yang selalu bertemu di gerbong kereta terakhir pukul 23.40 mulai berbagi cerita tentang mimpi, lelah, dan arah pulang yang sama.",
-          chapters: [
-            { title: "Bab 1 • Gerbong Nomor Empat", content: "Pukul 23.40 malam, stasiun kota selalu menyisakan keheningan yang menenangkan. Raka selalu memilih kursi sudut di gerbong nomor empat." },
-            { title: "Bab 2 • Sketsa di Balik Kaca Hujan", content: "Lira sering menunjukkan gambar pemandangan kota malam di buku sketsanya." }
-          ]
-        },
-        {
-          id: "kafe-sudut-hujan",
-          title: "Secangkir Cokelat di Sudut Hujan",
-          genre: "Romantis",
-          status: "Tamat",
-          coverImg: makeArtCover("Rainy Cafe", "Secangkir Cokelat Sudut Hujan", "#9f1239", "#d97706", "#271a12"),
-          author: "keii official",
-          synopsis: "Catatan kecil yang tertinggal di meja nomor tujuh sebuah kafe mungil menghubungkan Nando dan Nadya tanpa pernah saling tahu wajah satu sama lain.",
-          chapters: []
-        },
-        {
-          id: "playlist-dua-hati",
-          title: "Lagu yang Sama di Earphone Kiri",
-          genre: "Romantis",
-          status: "Tamat",
-          coverImg: makeArtCover("Shared Beat", "Lagu di Earphone Kiri", "#a21caf", "#ec4899", "#1e1b4b"),
-          author: "keii official",
-          synopsis: "Berawal dari salah tertukar tas ransel di perpustakaan kota, Ardi dan Maya menemukan daftar putar lagu yang menjadi jembatan perasaan mereka.",
-          chapters: []
-        },
-        {
-          id: "menara-bintang",
-          title: "Catatan Penjaga Menara Bintang",
-          genre: "Misteri",
-          status: "Tamat",
-          coverImg: makeArtCover("Star Tower", "Catatan Menara Bintang", "#0f172a", "#4338ca", "#1e1b4b"),
-          author: "keii official",
-          synopsis: "Sinyal sandi Morse pukul dua pagi menuntun Arga mengungkap rahasia lintasan waktu di menara observasi tua di puncak bukit pinus.",
-          chapters: [
-            { title: "Bab 1 • Frekuensi Pukul Dua Pagi", content: "Menara observasi di puncak bukit pinus sudah lama ditinggalkan lembaga penelitian kota, namun Arga tetap tinggal di sana sebagai penjaga malam." }
-          ]
-        },
-        {
-          id: "kunci-kamar-404",
-          title: "Misteri Kunci Kamar 404",
-          genre: "Misteri",
-          status: "Tamat",
-          coverImg: makeArtCover("Room 404", "Misteri Kunci Kamar 404", "#1e293b", "#334155", "#090712"),
-          author: "keii official",
-          synopsis: "Sebagai resepsionis shift malam di hotel tua pinggir kota, Dimas menemukan buku tamu tahun 1998 yang mencatat namanya sendiri.",
-          chapters: []
-        },
-        {
-          id: "kereta-kabut-utara",
-          title: "Sandi di Balik Lukisan Tua",
-          genre: "Misteri",
-          status: "Tamat",
-          coverImg: makeArtCover("Old Canvas", "Sandi di Balik Lukisan Tua", "#312e81", "#1e1b4b", "#090712"),
-          author: "keii official",
-          synopsis: "Restorator lukisan muda bernama Clara menemukan peta tersembunyi di balik kanvas abad ke-19 yang diwariskan kakeknya.",
-          chapters: []
-        },
-        {
-          id: "neon-courier",
-          title: "Kurir Paket di Kota Neon 2089",
-          genre: "Sci-Fi",
-          status: "Tamat",
-          coverImg: makeArtCover("Neon 2089", "Kurir Kota Neon 2089", "#0369a1", "#6d28d9", "#090712"),
-          author: "keii official",
-          synopsis: "Aksi Kael mengantar paket tanpa nama pengirim melintasi langit kota cyberpunk 2089 hingga membongkar arsip rahasia Sektor Atas.",
-          chapters: [
-            { title: "Bab 1 • Paket Tanpa Alamat Pengirim", content: "Lampu iklan hologram memantul di genangan air jalanan Sektor Bawah. Kael menyalakan mesin motor hover-nya." }
-          ]
-        },
-        {
-          id: "stasiun-orbit-zero",
-          title: "Sinyal Terakhir Stasiun Orbit Zero",
-          genre: "Sci-Fi",
-          status: "Tamat",
-          coverImg: makeArtCover("Orbit Zero", "Sinyal Stasiun Orbit Zero", "#075985", "#1d4ed8", "#090712"),
-          author: "keii official",
-          synopsis: "Teknisi luar angkasa Vano terbangun dari tidur kriogenik lebih cepat sepuluh tahun dan mendapati stasiun orbit dalam mode sunyi total.",
-          chapters: []
-        },
-        {
-          id: "memori-android-k7",
-          title: "Catatan Harian Android K-07",
-          genre: "Sci-Fi",
-          status: "Tamat",
-          coverImg: makeArtCover("Unit K-07", "Catatan Android K-07", "#1d4ed8", "#0d9488", "#090712"),
-          author: "keii official",
-          synopsis: "Sebuah unit android penjaga perpustakaan kota mulai menyimpan kenangan pengunjungnya setelah sistem penghapus memori otomatisnya rusak.",
-          chapters: []
-        }
-      ];
+      function moveDodgeButton() {
+        const rx = Math.round((Math.random() - 0.5) * 150);
+        const ry = Math.round((Math.random() - 0.5) * 70);
+        dodgeNoBtn.style.transform = "translate(" + rx + "px, " + ry + "px)";
+        dodgeNoBtn.textContent = dodgeTexts[state.dodgeCount % dodgeTexts.length];
+        state.dodgeCount++;
+      }
 
-      const EXTRA_ARCS = {
-        "akademi-pedang-bulan": [
-          ["Bab 1 • Gudang Senjata Terbengkalai", "Di Akademi Kerajaan Aethel, Kaelen menemukan sebilah pedang sarung perak berukir bulan sabit di gudang senjata lama."],
-          ["Bab 2 • Latihan Tengah Malam", "Setiap tengah malam Kaelen berlatih mengayunkan Pedang Bulan Sabit di lapangan belakang."],
-          ["Bab 3 • Duel di Lapangan Latihan", "Senior peringkat atas menantang Kaelen dalam duel terbuka, namun Kaelen menangkis pedang berat lawannya."],
-          ["Bab 4 • Peringatan Sang Kepala Pustakawan", "Kepala Pustakawan tua mengungkap bahwa Pedang Bulan Sabit adalah senjata milik pelindung kerajaan."],
-          ["Bab 5 • Retakan di Hutan Perbatasan", "Kabar munculnya monster bayangan di Hutan Perbatasan membuat akademi mengirim tim ekspedisi."],
-          ["Bab 6 • Serangan Mendadak di Lembah Kabut", "Kaelen menghunus Pedang Bulan Sabit yang langsung memancarkan cahaya perak terang."],
-          ["Bab 7 • Tebasan Bulan Purnama", "Dengan satu ayunan melingkar, gelombang cahaya bulan menyapu kabut gelap."],
-          ["Bab 8 • Jejak Pengkhianat di Akademi", "Kaelen menyadari serangan monster dipancing menggunakan batu pemanggil."],
-          ["Bab 9 • Malam Penyergapan di Menara Jam", "Kaelen menyusup ke Menara Jam akademi sebelum lonceng tengah malam berbunyi."],
-          ["Bab 10 • Pertarungan di Atas Roda Gigi", "Di antara roda-roda gigi raksasa Menara Jam, Kaelen bertarung sengit."],
-          ["Bab 11 • Cahaya Perak di Puncak Menara", "Menyatukan fokusnya di bawah sinar bulan purnama, Kaelen menghancurkan tongkat pemanggil kegelapan."],
-          ["Bab 12 • Ksatria Bulan Sabit (Tamat)", "Fajar menyingsing di atas Akademi Aethel dengan damai. Kaelen resmi dikukuhkan sebagai Pewaris Pedang Bulan Sabit."]
-        ],
-        "penjaga-hutan-roh": [
-          ["Bab 1 • Kabut di Batas Desa", "Enam dari tujuh lentera roh di perbatasan Desa Lembah Hijau padam bersamaan."],
-          ["Bab 2 • Lentera Terakhir di Tangan Sora", "Sora mengambil satu-satunya lentera yang masih menyala dan melangkah masuk ke Hutan Roh."],
-          ["Bab 3 • Rubah Ekor Putih", "Di dekat sungai berbatu lumut, Sora bertemu seekor rubah putih bermata emas."],
-          ["Bab 4 • Kuil Pertama di Pohon Beringin Tua", "Sora berhasil menyalakan kembali api biru lentera pertama."],
-          ["Bab 5 • Jembatan Kabut yang Hilang", "Sora melangkah di atas jembatan tak kasatmata."],
-          ["Bab 6 • Bisikan Penjaga Lama", "Roh penjaga lama menguji tekad Sora."],
-          ["Bab 7 • Hujan Daun Perak", "Hujan daun perak turun membasahi hutan dan membuka jalan rahasia."],
-          ["Bab 8 • Bayangan Pemakan Cahaya", "Rubah putih membantu membentuk lingkaran cahaya pelindung."],
-          ["Bab 9 • Nyala Api Keenam", "Lentera keenam akhirnya kembali menyala terang."],
-          ["Bab 10 • Kuil Utama di Puncak Kabut", "Inti kristal lentera utama ternyata retak oleh akar gelap."],
-          ["Bab 11 • Pemulihan Inti Hutan", "Sora menuangkan nyala api dari lenteranya ke dalam kristal utama."],
-          ["Bab 12 • Hutan yang Kembali Bernapas (Tamat)", "Ketujuh lentera roh kembali berpijar terang menyambut pagi hangat di Desa Lembah Hijau."]
-        ],
-        "kereta-terakhir": [
-          ["Bab 3 • Kursi Kosong di Stasiun Barat", "Kursi di seberang Raka tetap kosong hingga kereta meninggalkan Stasiun Barat."],
-          ["Bab 4 • Cokelat Hangat di Peron", "Raka turun lebih awal membawa payung dan dua gelas cokelat hangat untuk Lira."],
-          ["Bab 5 • Catatan di Halaman Belakang Sketsa", "Terselip gambar siluet Raka yang sedang tertidur sambil memakai earphone."],
-          ["Bab 6 • Akhir Pekan Tanpa Kereta Malam", "Mereka bertemu di siang hari di sebuah toko buku tua."],
-          ["Bab 7 • Hujan Deras di Bulan November", "Keduanya mendengarkan satu playlist lagu yang sama di ruang tunggu."],
-          ["Bab 8 • Tawaran Pindah Jadwal Kerja", "Pengajuan pindah shift kerja Lira ke jam reguler akhirnya disetujui."],
-          ["Bab 9 • Malam Terakhir Pukul 23.40", "Keduanya menuliskan harapan kecil di tiket kereta bekas."],
-          ["Bab 10 • Pameran Seni Sudut Kota", "Lira mengundang Raka ke pameran seni kecil tempat sketsa kereta malamnya dipajang."],
-          ["Bab 11 • Janji di Peron Nomor Dua", "Raka berjanji selalu meluangkan waktu pulang bersama di jam tujuh malam."],
-          ["Bab 12 • Arah Pulang yang Sama (Tamat)", "Di kursi yang berdampingan, Raka dan Lira akhirnya menemukan arah pulang yang sama."]
-        ],
-        "kafe-sudut-hujan": [
-          ["Bab 1 • Meja Nomor Tujuh", "Nando selalu duduk di meja nomor tujuh Kafe Sudut Hujan sambil menulis draf cerita."],
-          ["Bab 2 • Pesan di Balik Tisu Kafe", "Nando menemukan tulisan tangan rapi di balik tisu meja nomor tujuh."],
-          ["Bab 3 • Balasan di Hari Berikutnya", "Nando meninggalkan kartu pos kosong dengan balasan singkat."],
-          ["Bab 4 • Tebak-Tebakan Tanpa Nama", "Keduanya bertukar cerita lewat kartu pos tanpa menyebutkan nama."],
-          ["Bab 5 • Payung Transparan di Depan Pintu", "Nando berpapasan dengan gadis berpayung transparan tepat di pintu kafe."],
-          ["Bab 6 • Barista yang Menyimpan Rahasia", "Barista kafe hanya tersenyum tipis melihat keduanya."],
-          ["Bab 7 • Kartu Pos yang Tertinggal", "Kartu pos yang baru ditulis Nando terjatuh di dekat meja kasir."],
-          ["Bab 8 • Petunjuk dari Warna Tinta", "Nadya memungut kartu pos itu dan mengenali tinta biru tua Nando."],
-          ["Bab 9 • Sore yang Cerah Setelah Hujan", "Nadya memberanikan diri menyapa pemilik buku catatan biru."],
-          ["Bab 10 • Percakapan Pertama Tanpa Kertas", "Obrolan mengalir hangat secara langsung diiringi aroma cokelat panas."],
-          ["Bab 11 • Bab Baru di Buku Catatan", "Nando meminta Nadya menuliskan judul untuk cerita mereka berdua."],
-          ["Bab 12 • Secangkir Cokelat untuk Berdua (Tamat)", "Meja nomor tujuh kini tidak lagi terasa sepi."]
-        ],
-        "playlist-dua-hati": [
-          ["Bab 1 • Ransel Hitam di Perpustakaan", "Ransel hitam Ardi tertukar dengan milik mahasiswi desain bernama Maya."],
-          ["Bab 2 • Pemutar Musik di Saku Depan", "Ardi menemukan pemutar musik kecil berisi daftar putar lagu-lagu indie."],
-          ["Bab 3 • Janji Bertemu di Lobi Perpustakaan", "Keduanya janjian mengembalikan ransel keesokan paginya."],
-          ["Bab 4 • Rekomendasi Lagu Pertama", "Maya menyelipkan catatan kecil berisi tiga judul lagu baru."],
-          ["Bab 5 • Daftar Putar Bersama", "Keduanya mulai menyusun satu playlist kolaborasi."],
-          ["Bab 6 • Malam Lembur & Melodi Tenang", "Lagu baru di playlist menjadi penyemangat saat lembur malam."],
-          ["Bab 7 • Konser Akustik Akhir Pekan", "Ardi mengajak Maya menonton pertunjukan musik akustik kecil."],
-          ["Bab 8 • Hujan di Tengah Pertunjukan", "Keduanya berteduh di bawah kanopi sambil berbagi satu pasang earphone."],
-          ["Bab 9 • Lagu yang Belum Selesai", "Ardi merekam petikan gitar sederhana buatannya sendiri."],
-          ["Bab 10 • Kejutan di Pagi Ulang Tahun", "Maya mendengarkan rekaman gitar itu tepat di pagi hari ulang tahunnya."],
-          ["Bab 11 • Bangku Taman yang Sama", "Mereka merayakan hari spesial itu di bangku taman."],
-          ["Bab 12 • Harmoni Dua Hati (Tamat)", "Playlist itu menjadi catatan perjalanan kisah cinta Ardi dan Maya."]
-        ],
-        "menara-bintang": [
-          ["Bab 2 • Tamu dari Balik Kabut", "Arga bertemu gadis berjaket abu-abu yang memegang alat pemancar tua."],
-          ["Bab 3 • Pesan dari Tiga Tahun Mendatang", "Anomali magnetik menciptakan jembatan gelombang radio antarwaktu."],
-          ["Bab 4 • Arsip Penelitian yang Hilang", "Mereka memeriksa catatan proyek observatorium tahun 1995."],
-          ["Bab 5 • Sandi di Balik Peta Langit", "Mereka menemukan rumus kalibrasi lensa teleskop utama."],
-          ["Bab 6 • Gangguan Listrik di Tengah Malam", "Seluruh lampu menara padam mendadak."],
-          ["Bab 7 • Jejak Langkah di Tangga Besi", "Seseorang berjas hujan gelap menyelinap keluar melalui pintu darurat."],
-          ["Bab 8 • Perbaikan Pemancar Gelombang", "Arga dan Nadya menyolder ulang sirkuit pemancar."],
-          ["Bab 9 • Hitung Mundur Lintasan Komet", "Langit utara bersih tepat sepuluh menit sebelum komet melintas."],
-          ["Bab 10 • Cahaya Perak di Lensa Utama", "Teleskop tua memancarkan proyeksi koordinat cahaya."],
-          ["Bab 11 • Foto Polaroid Terakhir", "Saat Arga selesai mencatat data koordinat, kabut pagi naik."],
-          ["Bab 12 • Langit Malam yang Terjaga (Tamat)", "Observatorium Bukit Pinus kembali dibuka untuk penelitian resmi."]
-        ],
-        "kunci-kamar-404": [
-          ["Bab 1 • Buku Tamu Tahun 1998", "Dimas menemukan buku register lama tahun 1998 yang mencatat tanda tangannya."],
-          ["Bab 2 • Lorong Lantai Empat", "Ujung lorong lantai empat tertutup dinding bata polos."],
-          ["Bab 3 • Kunci Kuningan di Laci Rahasia", "Dimas menemukan anak kunci kuningan berukir angka 404."],
-          ["Bab 4 • Pintu yang Muncul Pukul Satu Pagi", "Dinding bata bergeser memperlihatkan pintu mahoni 404."],
-          ["Bab 5 • Ruangan yang Terhenti di Masa Lalu", "Kalender meja masih menunjukkan bulan Oktober 1998."],
-          ["Bab 6 • Pemilik Pertama Hotel Grandia", "Surat di mesin tik mengungkap rahasia arsitek hotel."],
-          ["Bab 7 • Tamu Misterius Berjas Hujan", "Seorang pria tua muncul di lobi menanyakan kunci kamar 404."],
-          ["Bab 8 • Teka-Teki Jam Dinding Lobi", "Pria tua itu memberi petunjuk menyetel jarum jam dinding lobi."],
-          ["Bab 9 • Membuka Brankas Perapian", "Dimas membuka kotak besi di balik perapian kamar 404."],
-          ["Bab 10 • Akta Asli & Wasiat Keluarga", "Di dalam kotak tersimpan akta kepemilikan sah hotel."],
-          ["Bab 11 • Menyerahkan Kebenaran", "Dimas menyerahkan dokumen tersebut kepada pengacara keluarga."],
-          ["Bab 12 • Lobi yang Kembali Tenang (Tamat)", "Dimas dipercaya menjadi manajer malam termuda."]
-        ],
-        "kereta-kabut-utara": [
-          ["Bab 1 • Kanvas Warisan Kakek", "Clara menerima lukisan pemandangan pelabuhan abad ke-19."],
-          ["Bab 2 • Goresan Sinar Ultraviolet", "Garis-garis peta pelayaran muncul di balik cat minyak."],
-          ["Bab 3 • Catatan Pinggir di Bingkai Kayu", "Terukir koordinat mercusuar tua di tanjung utara."],
-          ["Bab 4 • Perjalanan Menuju Tanjung Utara", "Clara menempuh perjalanan kereta menuju kota pesisir."],
-          ["Bab 5 • Mercusuar yang Terkunci", "Penjaga mercusuar mengizinkan mereka masuk."],
-          ["Bab 6 • Ruang Bawah Lensa Mercusuar", "Mereka menemukan peti logam bersegel."],
-          ["Bab 7 • Kolektor Gelap yang Mengintai", "Dua orang asing mencoba merebut peti logam."],
-          ["Bab 8 • Pelarian Lewat Jalur Tebing", "Clara dan Bima menyelamatkan diri melewati jalur tebing batu."],
-          ["Bab 9 • Isi Peti Logam Abad ke-19", "Peti terbuka dan memperlihatkan jurnal ekspedisi maritim."],
-          ["Bab 10 • Bukti Sejarah Maritim Kota", "Jurnal membuktikan kakek buyut Clara penemu jalur aman."],
-          ["Bab 11 • Pameran Museum Pesisir", "Clara menghibahkan jurnal ke Museum Maritim Nasional."],
-          ["Bab 12 • Warisan yang Terungkap (Tamat)", "Bengkel restorasi kakeknya dibuka kembali."]
-        ],
-        "neon-courier": [
-          ["Bab 2 • Pengejaran di Jalur Langit", "Tiga drone patroli korporasi mengejar Kael di jalur udara level tiga."],
-          ["Bab 3 • Persembunyian di Bengkel Bawah Tanah", "Kotak logam itu memiliki segel enkripsi militer."],
-          ["Bab 4 • Pesan Suara Terenkripsi", "Suara seorang ilmuwan meminta paket dibawa ke Menara Aether."],
-          ["Bab 5 • Blokade Jembatan Sektor Tengah", "Jalur penghubung menuju Sektor Atas sudah diblokade."],
-          ["Bab 6 • Jalur Terowongan Kereta Magnetik", "Kael memacu motor hover-nya masuk ke terowongan."],
-          ["Bab 7 • Pertarungan di Atas Gerbong", "Dua agen korporasi mencegatnya di atas gerbong kereta."],
-          ["Bab 8 • Keluar di Distrik Menara", "Kael melompat keluar tepat di distrik pusat menara."],
-          ["Bab 9 • Pendakian Vertikal Lantai 100", "Kael melesat naik menyusuri dinding kaca luar Menara Aether."],
-          ["Bab 10 • Pertemuan di Landasan Udara", "Sang peneliti muda sudah menunggu di dekat terminal energi."],
-          ["Bab 11 • Aktivasi Jaringan Energi Bersih", "Chip memori mengalirkan energi bersih gratis ke Sektor Bawah."],
-          ["Bab 12 • Langit Neon yang Baru (Tamat)", "Lampu-lampu Sektor Bawah menyala terang tanpa monopoli korporasi."]
-        ],
-        "stasiun-orbit-zero": [
-          ["Bab 1 • Bangun dari Tidur Kriogenik", "Alarm membangunkan Vano di Stasiun Orbit Zero pada tahun 2140."],
-          ["Bab 2 • Koridor Tanpa Gravitasi", "Seluruh kapsul awak lainnya kosong."],
-          ["Bab 3 • Kecerdasan Buatan AURA", "Stasiun mengalami pergeseran orbit akibat badai matahari."],
-          ["Bab 4 • Pesan Video Komandan", "Vano memutar rekaman terakhir komandan."],
-          ["Bab 5 • Kebocoran di Sektor Panel Surya", "Vano mengenakan pakaian luar angkasa."],
-          ["Bab 6 • Berjalan di Luar Angkasa", "Vano menyambungkan kembali kabel daya utama."],
-          ["Bab 7 • Sinyal Balasan dari Bumi", "Antena komunikasi menangkap panggilan dari pusat kendali Bumi."],
-          ["Bab 8 • Koreksi Lintasan Orbit", "Vano menyalakan pendorong cadangan untuk menstabilkan stasiun."],
-          ["Bab 9 • Kapsul Penyelamat Meluncur", "Pesawat ulang-alik penyelamat diluncurkan untuk menjemput Vano."],
-          ["Bab 10 • Detik-Detik Docking", "Vano memandu proses penyambungan kapsul secara manual."],
-          ["Bab 11 • Menembus Atmosfer Bumi", "Pesawat ulang-alik meluncur pulang menembus awan pagi."],
-          ["Bab 12 • Pulang ke Bumi Biru (Tamat)", "Pintu kapsul terbuka menyambut udara segar Bumi."]
-        ],
-        "memori-android-k7": [
-          ["Bab 1 • Perpustakaan Kota Tua", "Unit android K-07 merapikan ribuan buku di perpustakaan tua."],
-          ["Bab 2 • Kesalahan Sistem yang Indah", "Modul penghapus memori harian K-07 berhenti berfungsi."],
-          ["Bab 3 • Gadis Kecil dan Buku Dongeng", "Setiap sore, Hana datang membaca buku dongeng."],
-          ["Bab 4 • Mengenal Arti Tawa", "K-07 mulai memahami mengapa manusia menyukai kisah lama."],
-          ["Bab 5 • Rencana Pembongkaran Gedung", "Gedung perpustakaan tua akan dirubuhkan akhir bulan."],
-          ["Bab 6 • Arsip Sejarah di Ruang Bawah", "K-07 menemukan naskah asli pendiri kota."],
-          ["Bab 7 • Surat Keputusan Cagar Budaya", "Gedung perpustakaan dilindungi selamanya."],
-          ["Bab 8 • Teknisi Pemeriksa Sistem", "Hana membantu menyembunyikan catatan naskah itu."],
-          ["Bab 9 • Sidang Dewan Kota", "K-07 hadir di balai kota membawa salinan naskah."],
-          ["Bab 10 • Keputusan Pembatalan", "Dewan kota menetapkan perpustakaan sebagai museum literasi."],
-          ["Bab 11 • Pembukaan Kembali Perpustakaan", "Perpustakaan tua kembali ramai dikunjungi warga."],
-          ["Bab 12 • Penjaga Cerita Selamanya (Tamat)", "K-07 menyimpan setiap kenangan pengunjung di memorinya."]
-        ]
-      };
+      dodgeNoBtn.addEventListener("mouseenter", moveDodgeButton);
+      dodgeNoBtn.addEventListener("touchstart", (e) => {
+        e.preventDefault();
+        moveDodgeButton();
+      });
+      dodgeNoBtn.addEventListener("click", moveDodgeButton);
 
-      const BUILTIN_NOVELS = NOVEL_BLUEPRINTS.map((novel) => {
-        const extra = EXTRA_ARCS[novel.id] || [];
-        const existingTitles = new Set(novel.chapters.map((c) => c.title));
-        const mergedChapters = [...novel.chapters];
-        extra.forEach(([t, c]) => {
-          if (!existingTitles.has(t)) {
-            mergedChapters.push({ title: t, content: c });
-          }
-        });
-        return { ...novel, chapters: mergedChapters, isBuiltin: true };
+      document.getElementById("yesSmileBtn").addEventListener("click", () => {
+        spawnFloatingHeart(true);
+        setTimeout(() => spawnFloatingHeart(true), 350);
+        document.getElementById("playfulQuestion").textContent =
+          "Nah gitu dong! Makasih udah senyum hari ini, " + (state.partner || "sayang") + " ♡";
+        document.getElementById("playfulSubNote").textContent =
+          "Jangan lupa kabarin " + (state.sender || "aku") + " ya kalau udah baca semua!";
+        dodgeNoBtn.classList.add("hidden");
+        showToast("Yeay! Senyum kamu manis banget ♡");
       });
 
-      function getCustomNovels() {
-        try {
-          return JSON.parse(localStorage.getItem("keii_custom_novels_v4") || "[]");
-        } catch (e) {
-          return [];
-        }
+      /* START & PERSISTENCE + URL PARAM SHARE */
+      function enterExperience() {
+        document.getElementById("topPovLabel").textContent =
+          "POV: " + (state.sender || "Aku") + " ♡ " + (state.partner || "Kamu");
+        setupSection.classList.add("hidden");
+        experienceSection.classList.remove("hidden");
+        document.getElementById("editSetupBtn").classList.remove("hidden");
+        document.getElementById("shareLinkBtn").classList.remove("hidden");
+        renderStep(0);
       }
 
-      function saveCustomNovels(list) {
-        try {
-          localStorage.setItem("keii_custom_novels_v4", JSON.stringify(list));
-          return true;
-        } catch (e) {
-          alert("Memori penyimpanan penuh! Coba gunakan foto berukuran lebih kecil.");
-          return false;
-        }
-      }
+      document.getElementById("startStoryBtn").addEventListener("click", () => {
+        const s = document.getElementById("senderNameInput").value.trim();
+        const p = document.getElementById("partnerNameInput").value.trim();
+        const d = document.getElementById("specialDateInput").value.trim();
 
-      function getAllNovels() {
-        return [...getCustomNovels(), ...BUILTIN_NOVELS];
-      }
-
-      function countWords(text) {
-        const trimmed = (text || "").trim();
-        if (!trimmed) return 0;
-        return trimmed.split(/\s+/).length;
-      }
-
-      function compressImageFile(file, maxWidth, quality) {
-        return new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = (e) => {
-            const img = new Image();
-            img.onload = () => {
-              const scale = Math.min(1, maxWidth / img.width);
-              const w = Math.round(img.width * scale);
-              const h = Math.round(img.height * scale);
-              const canvas = document.createElement("canvas");
-              canvas.width = w;
-              canvas.height = h;
-              const ctx = canvas.getContext("2d");
-              ctx.drawImage(img, 0, 0, w, h);
-              resolve(canvas.toDataURL("image/jpeg", quality));
-            };
-            img.onerror = reject;
-            img.src = e.target.result;
-          };
-          reader.onerror = reject;
-          reader.readAsDataURL(file);
-        });
-      }
-
-      let activeCategory = null;
-      let currentNovel = null;
-      let currentChapIdx = 0;
-      let globalFilterMode = "ALL";
-      let lastOriginView = "HOME";
-
-      window.addEventListener("scroll", () => {
-        const doc = document.documentElement;
-        const scrollTop = doc.scrollTop || document.body.scrollTop;
-        const scrollHeight = doc.scrollHeight - doc.clientHeight;
-        const pct = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
-        document.getElementById("readProgressFill").style.width = Math.min(100, Math.max(0, pct)) + "%";
-      });
-
-      let fontSize = Number(localStorage.getItem("keii_reader_font")) || 16;
-      const readerPaper = document.querySelector(".reader-paper");
-      function applyFont() {
-        if (readerPaper) readerPaper.style.fontSize = fontSize + "px";
-        localStorage.setItem("keii_reader_font", String(fontSize));
-      }
-      applyFont();
-
-      document.querySelectorAll("[data-set-theme]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.documentElement.setAttribute("data-theme", btn.getAttribute("data-set-theme"));
-        });
-      });
-
-      document.getElementById("fontMinusBtn").addEventListener("click", () => {
-        fontSize = Math.max(13, fontSize - 1);
-        applyFont();
-      });
-
-      document.getElementById("fontPlusBtn").addEventListener("click", () => {
-        fontSize = Math.min(24, fontSize + 1);
-        applyFont();
-      });
-
-      function getBookmarks() {
-        try {
-          return JSON.parse(localStorage.getItem("keii_novel_bookmarks") || "{}");
-        } catch (e) {
-          return {};
-        }
-      }
-
-      function saveBookmark(novelId, chapIdx) {
-        const bm = getBookmarks();
-        bm[novelId] = Math.max(bm[novelId] || 0, chapIdx);
-        localStorage.setItem("keii_novel_bookmarks", JSON.stringify(bm));
-      }
-
-      function updateTopStats() {
-        const all = getAllNovels();
-        const bm = getBookmarks();
-        let totalChaps = 0;
-        let readChaps = 0;
-
-        all.forEach((n) => {
-          totalChaps += n.chapters.length;
-          if (typeof bm[n.id] === "number") {
-            readChaps += Math.min(n.chapters.length, bm[n.id] + 1);
-          }
-        });
-
-        const pct = totalChaps > 0 ? Math.round((readChaps / totalChaps) * 100) : 0;
-        document.getElementById("statTotalNovels").textContent = String(all.length);
-        document.getElementById("statTotalChaps").textContent = String(totalChaps);
-        document.getElementById("statReadPct").textContent = pct + "%";
-      }
-
-      function buildNovelCardElement(novel, bookmarks, origin) {
-        const savedChap = bookmarks[novel.id];
-        const totalChaps = novel.chapters.length;
-        const readCount = typeof savedChap === "number" ? Math.min(totalChaps, savedChap + 1) : 0;
-        const pct = totalChaps > 0 ? Math.round((readCount / totalChaps) * 100) : 0;
-        const isTamat = (novel.status || "Tamat").toLowerCase() === "tamat";
-
-        const card = document.createElement("div");
-        card.className = "novel-card";
-        const coverSrc = novel.coverImg || CATEGORY_ARTWORKS[novel.genre] || CATEGORY_ARTWORKS["Fantasi"];
-
-        card.innerHTML =
-          '<div class="novel-cover-wrap">' +
-            '<img src="' + coverSrc + '" alt="' + novel.title + '" />' +
-            '<div class="novel-cover-tag">' + totalChaps + ' BAB</div>' +
-          '</div>' +
-          '<div class="novel-info">' +
-            '<div class="novel-top">' +
-              '<span class="badge">' + novel.genre + '</span>' +
-              '<span class="' + (isTamat ? "badge-tamat" : "badge-ongoing") + '">' + (isTamat ? "TAMAT" : "ONGOING") + '</span>' +
-            '</div>' +
-            '<div class="novel-title">' + novel.title + '</div>' +
-            '<div class="novel-synopsis">' + novel.synopsis + '</div>' +
-            '<div class="mini-progress-wrap">' +
-              '<div class="mini-progress-bar"><div class="mini-progress-fill" style="width:' + pct + '%;"></div></div>' +
-              '<span class="mini-progress-txt">' + pct + '% dibaca</span>' +
-            '</div>' +
-            '<div class="novel-footer">' +
-              '<span>' + novel.author + '</span>' +
-              '<span>' + (typeof savedChap === "number" ? "Lanjut Bab " + (savedChap + 1) + " →" : "Baca Bab 1 →") + '</span>' +
-            '</div>' +
-          '</div>';
-
-        card.addEventListener("click", () => {
-          lastOriginView = origin;
-          openReader(novel, typeof savedChap === "number" ? savedChap : 0);
-        });
-        return card;
-      }
-
-      const globalSearchInput = document.getElementById("globalSearchInput");
-      const globalSearchResultsBox = document.getElementById("globalSearchResultsBox");
-      const globalNovelList = document.getElementById("globalNovelList");
-      const categorySectionWrap = document.getElementById("categorySectionWrap");
-
-      function updateGlobalSearchView() {
-        const q = globalSearchInput.value.toLowerCase().trim();
-        const isFiltering = q.length > 0 || globalFilterMode !== "ALL";
-
-        if (!isFiltering) {
-          globalSearchResultsBox.classList.add("hidden");
-          categorySectionWrap.classList.remove("hidden");
+        if (!s || !p) {
+          showToast("Isi nama kamu sama pasangan kamu dulu yaa!");
           return;
         }
 
-        categorySectionWrap.classList.add("hidden");
-        globalSearchResultsBox.classList.remove("hidden");
-        globalNovelList.innerHTML = "";
+        state.sender = s;
+        state.partner = p;
+        state.specialDate = d;
 
-        const bookmarks = getBookmarks();
-        const filtered = getAllNovels().filter((n) => {
-          const isTamat = (n.status || "Tamat").toLowerCase() === "tamat";
-          if (globalFilterMode === "TAMAT" && !isTamat) return false;
-          if (globalFilterMode === "ONGOING" && isTamat) return false;
-          if (globalFilterMode === "CUSTOM" && n.isBuiltin) return false;
-
-          if (!q) return true;
-          return (
-            n.title.toLowerCase().includes(q) ||
-            n.synopsis.toLowerCase().includes(q) ||
-            n.genre.toLowerCase().includes(q) ||
-            n.author.toLowerCase().includes(q)
-          );
-        });
-
-        document.getElementById("globalResultLabel").textContent =
-          "Ditemukan " + filtered.length + " Novel";
-
-        if (!filtered.length) {
-          globalNovelList.innerHTML =
-            '<div style="text-align:center;padding:18px;color:var(--text-muted);font-size:0.83rem;">Tidak ada novel yang cocok dengan pencarian atau filter tersebut.</div>';
-          return;
-        }
-
-        filtered.forEach((novel) => {
-          globalNovelList.appendChild(buildNovelCardElement(novel, bookmarks, "HOME"));
-        });
-      }
-
-      globalSearchInput.addEventListener("input", updateGlobalSearchView);
-
-      document.querySelectorAll("[data-gfilter]").forEach((chip) => {
-        chip.addEventListener("click", () => {
-          document.querySelectorAll("[data-gfilter]").forEach((c) => c.classList.remove("active"));
-          chip.classList.add("active");
-          globalFilterMode = chip.getAttribute("data-gfilter");
-          updateGlobalSearchView();
-        });
+        localStorage.setItem(
+          "keii_romantic_v1",
+          JSON.stringify({ sender: s, partner: p, specialDate: d })
+        );
+        enterExperience();
       });
 
-      document.getElementById("clearGlobalSearchBtn").addEventListener("click", () => {
-        globalSearchInput.value = "";
-        globalFilterMode = "ALL";
-        document.querySelectorAll("[data-gfilter]").forEach((c) => {
-          c.classList.toggle("active", c.getAttribute("data-gfilter") === "ALL");
-        });
-        updateGlobalSearchView();
+      document.getElementById("editSetupBtn").addEventListener("click", () => {
+        mediaPlayer.pause();
+        experienceSection.classList.add("hidden");
+        setupSection.classList.remove("hidden");
       });
 
-      function renderCategoryGrid() {
-        updateTopStats();
-        const grid = document.getElementById("categoryGrid");
-        grid.innerHTML = "";
-        const all = getAllNovels();
-
-        CATEGORIES.forEach((cat) => {
-          const novelsInCat = all.filter((n) => n.genre === cat.id);
-          const chapsInCat = novelsInCat.reduce((s, n) => s + n.chapters.length, 0);
-          const card = document.createElement("div");
-          card.className = "cat-card" + (cat.wide ? " wide" : "");
-
-          const img = document.createElement("img");
-          img.className = "cat-bg-img";
-          img.src = getCategoryPhoto(cat.id);
-          img.alt = cat.label;
-          img.onerror = function () {
-            this.onerror = null;
-            this.src = CATEGORY_ARTWORKS[cat.id];
-          };
-
-          const overlay = document.createElement("div");
-          overlay.className = "cat-overlay";
-          overlay.innerHTML =
-            '<span class="cat-badge-top">' + novelsInCat.length + ' Novel • ' + chapsInCat + ' Bab</span>' +
-            '<div>' +
-              '<div class="cat-name">' + cat.label + '</div>' +
-              '<div class="cat-desc">' + cat.desc + '</div>' +
-            '</div>';
-
-          card.appendChild(img);
-          card.appendChild(overlay);
-          card.addEventListener("click", () => openCategoryRoom(cat));
-          grid.appendChild(card);
-        });
-      }
-
-      function openCategoryRoom(catObj) {
-        activeCategory = catObj;
-        const heroImg = document.getElementById("roomHeroImg");
-        heroImg.src = getCategoryPhoto(catObj.id);
-        heroImg.onerror = function () {
-          this.onerror = null;
-          this.src = CATEGORY_ARTWORKS[catObj.id];
-        };
-        document.getElementById("roomTitle").textContent = "Kategori " + catObj.label;
-        document.getElementById("roomSubtitle").textContent = catObj.desc;
-        document.getElementById("roomSearchInput").value = "";
-        renderRoomNovels("");
-        showOnlyView(categoryRoomView, false);
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-
-      document.getElementById("changeCatPhotoInput").addEventListener("change", async (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file || !activeCategory) return;
-        try {
-          const dataUrl = await compressImageFile(file, 720, 0.78);
-          const saved = getSavedCatPhotos();
-          saved[activeCategory.id] = dataUrl;
-          localStorage.setItem("keii_cat_photos_v4", JSON.stringify(saved));
-          document.getElementById("roomHeroImg").src = dataUrl;
-          showToast("Foto kategori " + activeCategory.label + " diperbarui!");
-        } catch (err) {
-          alert("Gagal memproses foto.");
-        }
-      });
-
-      function renderRoomNovels(query) {
-        if (!activeCategory) return;
-        const listEl = document.getElementById("roomNovelList");
-        listEl.innerHTML = "";
-        const bookmarks = getBookmarks();
-        const q = query.toLowerCase().trim();
-
-        const novels = getAllNovels().filter((n) => {
-          const inCat = n.genre === activeCategory.id;
-          const matchQ = !q || n.title.toLowerCase().includes(q) || n.synopsis.toLowerCase().includes(q);
-          return inCat && matchQ;
-        });
-
-        if (!novels.length) {
-          listEl.innerHTML =
-            '<div style="text-align:center;padding:20px;color:var(--text-muted);font-size:0.84rem;">Belum ada novel di kategori ini. Yuk tulis cerita pertamamu di tab "Tulis Novel Sendiri"!</div>';
-          return;
-        }
-
-        novels.forEach((novel) => {
-          listEl.appendChild(buildNovelCardElement(novel, bookmarks, "ROOM"));
-        });
-      }
-
-      function openReader(novel, startChapIdx) {
-        currentNovel = novel;
-        currentChapIdx = Math.min(Math.max(0, startChapIdx), novel.chapters.length - 1);
-        saveBookmark(novel.id, currentChapIdx);
-        updateTopStats();
-        renderChapter();
-        showOnlyView(readerView, false);
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-
-      function renderChapter() {
-        if (!currentNovel) return;
-        const chap = currentNovel.chapters[currentChapIdx];
-        const isLastChap = currentChapIdx === currentNovel.chapters.length - 1;
-        const isTamat = (currentNovel.status || "Tamat").toLowerCase() === "tamat";
-
-        document.getElementById("readerCoverThumb").src =
-          currentNovel.coverImg || CATEGORY_ARTWORKS[currentNovel.genre] || CATEGORY_ARTWORKS["Fantasi"];
-        document.getElementById("readerGenreBadge").textContent = currentNovel.genre;
-        const statusBadge = document.getElementById("readerStatusBadge");
-        statusBadge.textContent = isTamat ? "TAMAT" : "ONGOING";
-        statusBadge.className = isTamat ? "badge-tamat" : "badge-ongoing";
-
-        document.getElementById("readerNovelTitle").textContent = currentNovel.title;
-        document.getElementById("readerNovelAuthor").textContent =
-          currentNovel.author + " • Bab " + (currentChapIdx + 1) + " dari " + currentNovel.chapters.length;
-        document.getElementById("chapterTitle").textContent = chap.title;
-
-        const illustEl = document.getElementById("chapterIllustImg");
-        if (chap.image) {
-          illustEl.src = chap.image;
-          illustEl.classList.remove("hidden");
+      document.getElementById("shareLinkBtn").addEventListener("click", async () => {
+        const url = new URL(window.location.href);
+        url.searchParams.set("dari", state.sender);
+        url.searchParams.set("buat", state.partner);
+        if (state.specialDate) {
+          url.searchParams.set("tgl", state.specialDate);
         } else {
-          illustEl.classList.add("hidden");
-          illustEl.src = "";
+          url.searchParams.delete("tgl");
         }
-
-        document.getElementById("chapterBody").textContent = chap.content;
-
-        const tamatBanner = document.getElementById("tamatEndBanner");
-        if (isLastChap && isTamat) {
-          tamatBanner.classList.remove("hidden");
-        } else {
-          tamatBanner.classList.add("hidden");
-        }
-
-        const tabsWrap = document.getElementById("chapterTabs");
-        tabsWrap.innerHTML = "";
-        currentNovel.chapters.forEach((c, idx) => {
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = "chap-btn" + (idx === currentChapIdx ? " active" : "");
-          b.textContent = "Bab " + (idx + 1);
-          b.addEventListener("click", () => {
-            currentChapIdx = idx;
-            saveBookmark(currentNovel.id, currentChapIdx);
-            updateTopStats();
-            renderChapter();
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          });
-          tabsWrap.appendChild(b);
-        });
-
-        const activeBtn = tabsWrap.querySelector(".chap-btn.active");
-        if (activeBtn) {
-          activeBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-        }
-
-        document.getElementById("prevChapBtn").disabled = currentChapIdx === 0;
-        document.getElementById("nextChapBtn").disabled = isLastChap;
-      }
-
-      document.getElementById("shareNovelBtn").addEventListener("click", async () => {
-        if (!currentNovel) return;
-        const shareText =
-          "Baca \"" +
-          currentNovel.title +
-          "\" (" +
-          currentNovel.genre +
-          " • " +
-          currentNovel.chapters.length +
-          " Bab) karya " +
-          currentNovel.author +
-          " di Keii Novel Hub!\n\nSinopsis: " +
-          currentNovel.synopsis;
+        const finalUrl = url.toString();
         try {
-          await navigator.clipboard.writeText(shareText);
-          showToast("Info & sinopsis novel berhasil disalin!");
+          await navigator.clipboard.writeText(finalUrl);
+          showToast("Link siap kirim ke dia udah disalin! ♡");
         } catch (e) {
-          alert(shareText);
+          prompt("Salin link ini buat dikirim ke dia:", finalUrl);
         }
       });
 
-      navHomeBtn.addEventListener("click", () => {
-        navHomeBtn.classList.add("active");
-        navStudioBtn.classList.remove("active");
-        setDrawerActive("novel-home");
-        renderCategoryGrid();
-        updateGlobalSearchView();
-        showOnlyView(homeCategoriesView, false);
-      });
+      /* AUTO-LOAD DARI LINK PARAMETER ATAU LOCALSTORAGE */
+      (function init() {
+        const params = new URLSearchParams(window.location.search);
+        const qDari = params.get("dari");
+        const qBuat = params.get("buat");
+        const qTgl = params.get("tgl") || "";
 
-      navStudioBtn.addEventListener("click", () => {
-        navStudioBtn.classList.add("active");
-        navHomeBtn.classList.remove("active");
-        setDrawerActive("novel-studio");
-        refreshStudioUI();
-        showOnlyView(studioView, false);
-      });
-
-      document.getElementById("backToCategoriesBtn").addEventListener("click", () => {
-        renderCategoryGrid();
-        showOnlyView(homeCategoriesView, false);
-      });
-
-      document.getElementById("roomSearchInput").addEventListener("input", (e) => {
-        renderRoomNovels(e.target.value);
-      });
-
-      document.getElementById("backFromReaderBtn").addEventListener("click", () => {
-        if (lastOriginView === "ROOM" && activeCategory) {
-          renderRoomNovels(document.getElementById("roomSearchInput").value);
-          showOnlyView(categoryRoomView, false);
-        } else {
-          renderCategoryGrid();
-          updateGlobalSearchView();
-          showOnlyView(homeCategoriesView, false);
-        }
-      });
-
-      document.getElementById("prevChapBtn").addEventListener("click", () => {
-        if (currentChapIdx > 0) {
-          currentChapIdx--;
-          saveBookmark(currentNovel.id, currentChapIdx);
-          updateTopStats();
-          renderChapter();
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-      });
-
-      document.getElementById("nextChapBtn").addEventListener("click", () => {
-        if (currentNovel && currentChapIdx < currentNovel.chapters.length - 1) {
-          currentChapIdx++;
-          saveBookmark(currentNovel.id, currentChapIdx);
-          updateTopStats();
-          renderChapter();
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-      });
-
-      /* STUDIO UPLOAD, WORD COUNT, INLINE EDIT & JSON RESTORE */
-      let uploadedCoverBase64 = "";
-      let uploadedChapBase64 = "";
-      let editingNovelId = null;
-
-      const coverFileInput = document.getElementById("coverFileInput");
-      const coverUrlInput = document.getElementById("coverUrlInput");
-      const coverPreviewImg = document.getElementById("coverPreviewImg");
-
-      coverFileInput.addEventListener("change", async (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        uploadedCoverBase64 = await compressImageFile(file, 480, 0.78);
-        coverPreviewImg.src = uploadedCoverBase64;
-        coverPreviewImg.classList.remove("hidden");
-      });
-
-      coverUrlInput.addEventListener("input", () => {
-        const url = coverUrlInput.value.trim();
-        if (url) {
-          uploadedCoverBase64 = "";
-          coverPreviewImg.src = url;
-          coverPreviewImg.classList.remove("hidden");
-        } else if (!uploadedCoverBase64) {
-          coverPreviewImg.classList.add("hidden");
-        }
-      });
-
-      const chapFileInput = document.getElementById("chapFileInput");
-      const chapUrlInput = document.getElementById("chapUrlInput");
-      const chapPreviewImg = document.getElementById("chapPreviewImg");
-
-      chapFileInput.addEventListener("change", async (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        uploadedChapBase64 = await compressImageFile(file, 640, 0.78);
-        chapPreviewImg.src = uploadedChapBase64;
-        chapPreviewImg.classList.remove("hidden");
-      });
-
-      chapUrlInput.addEventListener("input", () => {
-        const url = chapUrlInput.value.trim();
-        if (url) {
-          uploadedChapBase64 = "";
-          chapPreviewImg.src = url;
-          chapPreviewImg.classList.remove("hidden");
-        } else if (!uploadedChapBase64) {
-          chapPreviewImg.classList.add("hidden");
-        }
-      });
-
-      const studioChapContentEl = document.getElementById("studioChapContent");
-      const liveWordCountEl = document.getElementById("liveWordCount");
-      studioChapContentEl.addEventListener("input", () => {
-        const txt = studioChapContentEl.value;
-        liveWordCountEl.textContent = countWords(txt) + " kata • " + txt.length + " karakter";
-      });
-
-      const studioTargetSelect = document.getElementById("studioTargetNovel");
-      const newNovelFields = document.getElementById("newNovelFields");
-
-      studioTargetSelect.addEventListener("change", () => {
-        newNovelFields.classList.toggle("hidden", studioTargetSelect.value !== "__NEW__");
-      });
-
-      function updateStudioStats(customs) {
-        let chaps = 0;
-        let words = 0;
-        customs.forEach((n) => {
-          chaps += n.chapters.length;
-          n.chapters.forEach((c) => {
-            words += countWords(c.content);
-          });
-        });
-        document.getElementById("studioStatNovels").textContent = String(customs.length);
-        document.getElementById("studioStatChaps").textContent = String(chaps);
-        document.getElementById("studioStatWords").textContent = words.toLocaleString("id-ID");
-      }
-
-      function refreshStudioUI() {
-        const customs = getCustomNovels();
-        updateStudioStats(customs);
-
-        studioTargetSelect.innerHTML = '<option value="__NEW__">+ Buat Judul Novel Baru</option>';
-        customs.forEach((n) => {
-          const opt = document.createElement("option");
-          opt.value = n.id;
-          opt.textContent = "Tambah Bab ke: " + n.title + " (" + n.chapters.length + " Bab)";
-          studioTargetSelect.appendChild(opt);
-        });
-        newNovelFields.classList.remove("hidden");
-
-        const manageList = document.getElementById("customNovelsManageList");
-        manageList.innerHTML = "";
-        if (!customs.length) {
-          manageList.innerHTML =
-            '<div style="font-size:0.82rem;color:var(--text-muted);">Belum ada novel buatanmu. Tulis judul & upload foto sampul di atas, atau Import file JSON cadanganmu!</div>';
+        if (qDari && qBuat) {
+          state.sender = qDari;
+          state.partner = qBuat;
+          state.specialDate = qTgl;
+          document.getElementById("senderNameInput").value = qDari;
+          document.getElementById("partnerNameInput").value = qBuat;
+          document.getElementById("specialDateInput").value = qTgl;
           return;
         }
 
-        customs.forEach((novel) => {
-          const wrapper = document.createElement("div");
-          wrapper.style.marginBottom = "10px";
-
-          const row = document.createElement("div");
-          row.className = "novel-card";
-          row.style.cursor = "default";
-          const thumbSrc = novel.coverImg || CATEGORY_ARTWORKS[novel.genre] || CATEGORY_ARTWORKS["Karya Sendiri"];
-          const isTamat = (novel.status || "Ongoing").toLowerCase() === "tamat";
-
-          row.innerHTML =
-            '<div class="novel-cover-wrap">' +
-              '<img src="' + thumbSrc + '" alt="Cover" />' +
-              '<div class="novel-cover-tag">' + novel.chapters.length + ' BAB</div>' +
-            '</div>' +
-            '<div class="novel-info">' +
-              '<div class="novel-top">' +
-                '<span class="badge">' + novel.genre + '</span>' +
-                '<span class="' + (isTamat ? "badge-tamat" : "badge-ongoing") + '">' + (isTamat ? "TAMAT" : "ONGOING") + '</span>' +
-              '</div>' +
-              '<div class="novel-title">' + novel.title + '</div>' +
-              '<div class="row-flex" style="margin-top:8px;">' +
-                '<button type="button" class="btn btn-primary read-custom-btn">Baca</button>' +
-                '<button type="button" class="btn btn-amber edit-custom-btn">' + (editingNovelId === novel.id ? "Tutup Edit" : "Edit Bab") + '</button>' +
-                '<button type="button" class="btn toggle-tamat-btn">' + (isTamat ? "Set Ongoing" : "Set Tamat") + '</button>' +
-                '<button type="button" class="btn btn-danger del-custom-btn">Hapus</button>' +
-              '</div>' +
-            '</div>';
-
-          row.querySelector(".read-custom-btn").addEventListener("click", () => {
-            lastOriginView = "HOME";
-            openReader(novel, 0);
-          });
-
-          row.querySelector(".edit-custom-btn").addEventListener("click", () => {
-            editingNovelId = editingNovelId === novel.id ? null : novel.id;
-            refreshStudioUI();
-          });
-
-          row.querySelector(".toggle-tamat-btn").addEventListener("click", () => {
-            const list = getCustomNovels();
-            const target = list.find((x) => x.id === novel.id);
-            if (target) {
-              target.status = target.status === "Tamat" ? "Ongoing" : "Tamat";
-              saveCustomNovels(list);
-              refreshStudioUI();
-              showToast("Status diubah menjadi " + target.status.toUpperCase());
-            }
-          });
-
-          row.querySelector(".del-custom-btn").addEventListener("click", () => {
-            if (!confirm("Hapus novel \"" + novel.title + "\"?")) return;
-            const filtered = getCustomNovels().filter((x) => x.id !== novel.id);
-            if (editingNovelId === novel.id) editingNovelId = null;
-            saveCustomNovels(filtered);
-            refreshStudioUI();
-            showToast("Novel dihapus.");
-          });
-
-          wrapper.appendChild(row);
-
-          if (editingNovelId === novel.id) {
-            const editBox = document.createElement("div");
-            editBox.className = "edit-box";
-
-            let chapOptionsHtml = "";
-            novel.chapters.forEach((c, i) => {
-              chapOptionsHtml += '<option value="' + i + '">Bab ' + (i + 1) + ': ' + c.title + '</option>';
-            });
-
-            editBox.innerHTML =
-              '<div style="font-size:0.86rem;font-weight:800;color:var(--accent-2);margin-bottom:8px;">Editor Novel & Bab</div>' +
-              '<label class="upload-label">Judul Novel:</label>' +
-              '<input type="text" class="input edit-novel-title" value="' + novel.title.replace(/"/g, "&quot;") + '" />' +
-              '<label class="upload-label">Sinopsis Novel:</label>' +
-              '<input type="text" class="input edit-novel-synopsis" value="' + novel.synopsis.replace(/"/g, "&quot;") + '" />' +
-              '<label class="upload-label">Pilih Bab yang Ingin Diedit:</label>' +
-              '<select class="select edit-chap-select">' + chapOptionsHtml + '</select>' +
-              '<label class="upload-label">Judul Bab:</label>' +
-              '<input type="text" class="input edit-chap-title" />' +
-              '<label class="upload-label">Isi Cerita Bab:</label>' +
-              '<textarea class="textarea edit-chap-content"></textarea>' +
-              '<div class="row-flex">' +
-                '<button type="button" class="btn btn-primary save-edit-btn" style="flex:1;">Simpan Perubahan</button>' +
-                '<button type="button" class="btn btn-danger del-chap-btn">Hapus Bab Ini</button>' +
-              '</div>';
-
-            const chapSelect = editBox.querySelector(".edit-chap-select");
-            const chapTitleInput = editBox.querySelector(".edit-chap-title");
-            const chapContentInput = editBox.querySelector(".edit-chap-content");
-
-            function loadSelectedChapIntoEditor() {
-              const idx = Number(chapSelect.value) || 0;
-              const ch = novel.chapters[idx];
-              if (ch) {
-                chapTitleInput.value = ch.title;
-                chapContentInput.value = ch.content;
-              }
-            }
-            loadSelectedChapIntoEditor();
-
-            chapSelect.addEventListener("change", loadSelectedChapIntoEditor);
-
-            editBox.querySelector(".save-edit-btn").addEventListener("click", () => {
-              const list = getCustomNovels();
-              const target = list.find((x) => x.id === novel.id);
-              if (!target) return;
-
-              const newNovelTitle = editBox.querySelector(".edit-novel-title").value.trim();
-              const newNovelSyn = editBox.querySelector(".edit-novel-synopsis").value.trim();
-              const idx = Number(chapSelect.value) || 0;
-              const newChapTitle = chapTitleInput.value.trim();
-              const newChapContent = chapContentInput.value.trim();
-
-              if (!newNovelTitle || !newChapContent) {
-                alert("Judul novel dan isi bab tidak boleh kosong!");
-                return;
-              }
-
-              target.title = newNovelTitle;
-              target.synopsis = newNovelSyn || target.synopsis;
-              if (target.chapters[idx]) {
-                target.chapters[idx].title = newChapTitle || "Bab " + (idx + 1);
-                target.chapters[idx].content = newChapContent;
-              }
-
-              if (saveCustomNovels(list)) {
-                refreshStudioUI();
-                showToast("Perubahan bab & novel berhasil disimpan!");
-              }
-            });
-
-            editBox.querySelector(".del-chap-btn").addEventListener("click", () => {
-              if (novel.chapters.length <= 1) {
-                alert("Novel minimal harus memiliki 1 bab.");
-                return;
-              }
-              const idx = Number(chapSelect.value) || 0;
-              if (!confirm("Hapus \"" + novel.chapters[idx].title + "\"?")) return;
-              const list = getCustomNovels();
-              const target = list.find((x) => x.id === novel.id);
-              if (target) {
-                target.chapters.splice(idx, 1);
-                saveCustomNovels(list);
-                refreshStudioUI();
-                showToast("Bab berhasil dihapus.");
-              }
-            });
-
-            wrapper.appendChild(editBox);
+        try {
+          const saved = JSON.parse(localStorage.getItem("keii_romantic_v1") || "null");
+          if (saved && saved.sender && saved.partner) {
+            document.getElementById("senderNameInput").value = saved.sender;
+            document.getElementById("partnerNameInput").value = saved.partner;
+            document.getElementById("specialDateInput").value = saved.specialDate || "";
           }
-
-          manageList.appendChild(wrapper);
-        });
-      }
-
-      document.getElementById("publishChapBtn").addEventListener("click", () => {
-        const targetId = studioTargetSelect.value;
-        const chapTitle = document.getElementById("studioChapTitle").value.trim();
-        const chapContent = studioChapContentEl.value.trim();
-        const finalChapImg = uploadedChapBase64 || chapUrlInput.value.trim() || "";
-
-        if (!chapContent) {
-          alert("Isi cerita bab tidak boleh kosong!");
-          return;
-        }
-
-        const customs = getCustomNovels();
-
-        if (targetId === "__NEW__") {
-          const title = document.getElementById("studioTitle").value.trim();
-          if (!title) {
-            alert("Masukkan judul novel terlebih dahulu!");
-            return;
-          }
-          const genre = document.getElementById("studioGenre").value;
-          const status = document.getElementById("studioStatus").value;
-          const author = document.getElementById("studioAuthor").value.trim() || "keii official";
-          const synopsis = document.getElementById("studioSynopsis").value.trim() || "Novel original karya " + author + ".";
-          const finalCover = uploadedCoverBase64 || coverUrlInput.value.trim() || CATEGORY_ARTWORKS[genre];
-
-          customs.unshift({
-            id: "custom-" + Date.now(),
-            title: title,
-            genre: genre,
-            status: status,
-            coverImg: finalCover,
-            author: author,
-            synopsis: synopsis,
-            chapters: [
-              {
-                title: chapTitle || "Bab 1",
-                image: finalChapImg,
-                content: chapContent
-              }
-            ]
-          });
-          if (!saveCustomNovels(customs)) return;
-          document.getElementById("studioTitle").value = "";
-          document.getElementById("studioSynopsis").value = "";
-          coverFileInput.value = "";
-          coverUrlInput.value = "";
-          uploadedCoverBase64 = "";
-          coverPreviewImg.classList.add("hidden");
-        } else {
-          const existing = customs.find((n) => n.id === targetId);
-          if (!existing) return;
-          const nextNum = existing.chapters.length + 1;
-          existing.chapters.push({
-            title: chapTitle || "Bab " + nextNum,
-            image: finalChapImg,
-            content: chapContent
-          });
-          if (!saveCustomNovels(customs)) return;
-        }
-
-        document.getElementById("studioChapTitle").value = "";
-        studioChapContentEl.value = "";
-        liveWordCountEl.textContent = "0 kata • 0 karakter";
-        chapFileInput.value = "";
-        chapUrlInput.value = "";
-        uploadedChapBase64 = "";
-        chapPreviewImg.classList.add("hidden");
-        refreshStudioUI();
-        showToast("Berhasil diterbitkan ke rak kategori!");
-      });
-
-      document.getElementById("exportCustomBtn").addEventListener("click", () => {
-        const customs = getCustomNovels();
-        if (!customs.length) {
-          alert("Belum ada novel buatanmu untuk di-backup.");
-          return;
-        }
-        const blob = new Blob([JSON.stringify(customs, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "keii-novel-backup-v8.json";
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast("File backup JSON diunduh!");
-      });
-
-      document.getElementById("importCustomInput").addEventListener("change", (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          try {
-            const parsed = JSON.parse(ev.target.result);
-            if (!Array.isArray(parsed)) {
-              alert("Format file JSON tidak valid.");
-              return;
-            }
-            const validItems = parsed.filter(
-              (item) => item && typeof item.title === "string" && Array.isArray(item.chapters) && item.chapters.length > 0
-            );
-            if (!validItems.length) {
-              alert("Tidak ditemukan data novel yang valid.");
-              return;
-            }
-
-            const existing = getCustomNovels();
-            const existingIds = new Set(existing.map((n) => n.id));
-            let addedCount = 0;
-
-            validItems.forEach((item) => {
-              if (existingIds.has(item.id)) {
-                item.id = "custom-restored-" + Date.now() + "-" + Math.floor(Math.random() * 1000);
-              }
-              existing.unshift(item);
-              addedCount++;
-            });
-
-            if (saveCustomNovels(existing)) {
-              refreshStudioUI();
-              showToast("Berhasil memulihkan " + addedCount + " novel!");
-            }
-          } catch (err) {
-            alert("Gagal membaca file JSON.");
-          }
-          e.target.value = "";
-        };
-        reader.readAsText(file);
-      });
-
-      renderCategoryGrid();
+        } catch (e) {}
+      })();
     })();
   </script>
 </body>
