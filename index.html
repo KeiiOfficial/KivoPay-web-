@@ -688,16 +688,50 @@
       box-shadow: 0 4px 14px var(--glow);
     }
 
+    /* =====================================================
+       GOMBALAN MELAYANG (FLOATING ROMANTIC LINES)
+       ===================================================== */
     .riddle-punchline {
-      margin-top: 11px;
-      padding: 11px 12px;
-      border-radius: 13px;
-      background: rgba(255, 92, 168, 0.18);
+      margin-top: 12px;
+      padding: 13px 14px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, rgba(255, 92, 168, 0.20), rgba(157, 92, 255, 0.22));
       border: 1px dashed var(--pink);
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 700;
-      line-height: 1.5;
-      animation: cardSlideIn 0.35s ease;
+      line-height: 1.56;
+      box-shadow: 0 10px 24px var(--glow);
+      animation: floatGombal 3.2s ease-in-out infinite;
+    }
+
+    @keyframes floatGombal {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .floating-gombal-chip {
+      position: fixed;
+      z-index: 40;
+      pointer-events: none;
+      max-width: 250px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: rgba(25, 14, 46, 0.90);
+      border: 1px solid var(--pink);
+      color: #fff5fb;
+      font-size: 0.75rem;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(255, 92, 168, 0.35);
+      backdrop-filter: blur(10px);
+      animation: driftGombalChip 5.5s ease-in-out forwards;
+    }
+
+    @keyframes driftGombalChip {
+      0% { opacity: 0; transform: translateY(14px) scale(0.9); }
+      15% { opacity: 0.96; transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-16px) scale(1.02); }
+      85% { opacity: 0.9; transform: translateY(-30px) scale(0.99); }
+      100% { opacity: 0; transform: translateY(-44px) scale(0.94); }
     }
 
     .days-banner {
@@ -844,7 +878,7 @@
       <div class="handwriting">haii sayang, bentar dulu yaa...</div>
       <h1 class="hero-title">Isi dulu tanggal jadian kita</h1>
       <p class="sub-caption">
-        Jangan buru-buru ditutup dulu ya sayang, isi tanggal spesial kita di bawah ini—aku udah nyiapin sesuatu yang manis banget plus tebak-tebakan kecil buat kamu ♡
+        Jangan buru-buru ditutup dulu ya sayang, isi tanggal spesial kita di bawah ini—aku udah nyiapin kata-kata manis, gombalan melayang, plus tebak-tebakan kecil buat kamu ♡
       </p>
 
       <div class="field-group">
@@ -947,15 +981,27 @@
         }
       ];
 
+      var FLOATING_GOMBAL_LINES = [
+        "Sayang, kenapa sih tiap kali kamu senyum rasanya gravitasi ikut hilang? ♡",
+        "Nggak perlu bintang jatuh, cukup lihat notif dari sayang aja udah bikin aku melayang ✨",
+        "Kalau rindu itu punya sayap, punya aku udah terbang ke tempat sayang dari tadi ♡",
+        "Kamu tuh kayak lagu favorit—diulang berkali-kali pun nggak pernah bikin bosen sayang ♪",
+        "Aneh ya, di tengah ramainya dunia, cuma suara sayang yang paling bikin aku tenang ♡"
+      ];
+
       var STEPS_DATA = [
         {
           trackIdx: 0,
           chip: "Step 1 dari 5 • Pembuka Buat Sayang",
           headline: "Hai sayang, baca ini pelan-pelan yaa...",
           text:
-            "Jujur ya sayang, aku bikin ini cuma karena tiba-tiba kangen banget sama kamu.\n\n" +
-            "Nggak ada alasan yang ribet kok—cuma mau bilang makasih karena kamu udah hadir dan selalu bikin hari-hari aku kerasa jauh lebih hangat.\n\n" +
-            "Kalau hari ini sayang lagi capek atau banyak pikiran, tarik napas bentar ya... ada aku di sini yang selalu dukung kamu.",
+            "Jujur ya sayang, aku bikin ini cuma karena tiba-tiba kangen banget sama kamu.
+
+" +
+            "Nggak ada alasan yang ribet kok—cuma mau bilang makasih karena kamu udah hadir, sabar ngadepin aku, dan selalu bikin hari-hari aku kerasa jauh lebih hangat daripada sebelumnya.
+
+" +
+            "Kalau hari ini sayang lagi capek, banyak pikiran, atau ngerasa berat sendiri, tarik napas bentar ya... ada aku di sini yang selalu sayang dan dukung kamu kapan aja ♡",
           riddle: null
         },
         {
@@ -963,35 +1009,35 @@
           chip: "Step 2 dari 5 • Tebak-Tebakan #1",
           headline: "Sebelum lanjut, jawab dulu tebak-tebakan dari aku sayang!",
           text:
-            "Biar nggak tegang bacanya, aku punya satu pertanyaan gampang buat sayang. Coba pilih jawaban di bawah ya, jangan sampai salah wkwk:",
+            "Biar nggak tegang bacanya, aku punya satu pertanyaan gampang buat sayang. Coba pilih jawaban di bawah ya sayang, jangan sampai salah wkwk:",
           riddle: {
             badge: "Tebak-Tebakan #1 • Pemanasan",
-            question: "Kopi apa yang paling pahit tapi tetep bikin aku ketagihan tiap hari?",
+            question: "Kopi apa yang paling bikin aku ketagihan tiap hari tanpa pernah bikin jantung berdebar nggak karuan?",
             options: [
-              "A. Kopi hitam tanpa gula",
-              "B. Kopi-kiran kamu terus tiap malem, sayang",
-              "C. Kopi susu tetangga"
+              "A. Kopi hitam pahit tanpa gula",
+              "B. Kopi-kiran kamu terus tiap hari, sayang",
+              "C. Kopi dingin yang kelupaan diminum"
             ],
             punchline:
-              "Jawabannya B dong: Kopi-kiran kamu terus! Soalnya mau seberapa capek pun hari aku, ujung-ujungnya yang kepikiran tetep kamu sayang ♡"
+              "Jawabannya B dong sayang: Kopi-kiran kamu terus! Soalnya mau sepagi apa aku bangun atau semalam apa aku rebahan, yang melayang di kepala aku tetep wajah kamu, senyum kamu, dan semua hal tentang sayang ♡"
           }
         },
         {
           trackIdx: 1,
           chip: "Step 3 dari 5 • Tebak-Tebakan #2",
-          headline: "Oke lanjut ronde kedua sayang, ini lebih susah dikit!",
+          headline: "Oke lanjut ronde kedua sayang, ini lebih manis dikit!",
           text:
-            "Katanya sayang pinter nebak isi hati aku, coba buktikan di pertanyaan kedua ini hehe:",
+            "Katanya sayang pinter nebak isi hati aku, coba buktikan di pertanyaan kedua ini hehe. Baca pelan-pelan ya sayang:",
           riddle: {
             badge: "Tebak-Tebakan #2 • Coba Tebak",
             question: "Apa bedanya sayang sama jam dinding di kamar aku?",
             options: [
-              "A. Kalau jam muter terus, kalau sayang diem di hati aku",
-              "B. Kalau jam bunyinya tik-tok, kalau sayang bikin deg-degan",
-              "C. Sama-sama bikin aku lupa waktu kalau udah ngobrol"
+              "A. Kalau jam muter terus, kalau sayang diem manis di hati aku",
+              "B. Kalau jam bunyinya tik-tok, kalau sayang bikin aku melayang",
+              "C. Sama-sama bikin aku lupa waktu kalau udah asik ngobrol"
             ],
             punchline:
-              "Sebenernya semua bener sih! Tapi paling pas yang A & C: kamu udah betah diem di hati aku, dan tiap chat sama sayang rasanya waktu cepet banget berlalu ♡"
+              "Sebenernya semua bener sih sayang! Tapi paling pas yang A & C: kamu udah betah diem manis di hati aku, dan tiap kali ngobrol sama sayang rasanya waktu jalan cepet banget sampai nggak kerasa ♡"
           }
         },
         {
@@ -999,17 +1045,17 @@
           chip: "Step 4 dari 5 • Tebak-Tebakan Terakhir",
           headline: "Satu lagi nih sayang sebelum masuk ke pesan terakhir...",
           text:
-            "Serius dikit tapi masih ada recehnya, pilih yang paling jujur menurut sayang:",
+            "Serius dikit tapi masih ada manis-manisnya, pilih yang paling bikin sayang senyum:",
           riddle: {
             badge: "Tebak-Tebakan #3 • Final Round",
             question: "Kenapa pelangi warnanya cuma ada tujuh?",
             options: [
               "A. Karena dari sananya udah gitu",
               "B. Karena warna kedelapannya lagi senyum baca tulisan ini",
-              "C. Karena cat-nya abis"
+              "C. Karena warnanya udah kepakai semua buat bikin kamu cantik"
             ],
             punchline:
-              "Bener banget yang B! Warna kedelapannya ya kamu sayang—yang selalu berhasil bikin hari-hari aku yang tadinya abu-abu jadi jauh lebih berwarna ✨"
+              "Jawabannya jelas B & C sayang! Warna kedelapannya ya kamu—yang bikin hari-hari aku yang tadinya biasa aja jadi ikut melayang dan penuh warna indah cuma gara-gara satu senyum sayang ✨♡"
           }
         },
         {
@@ -1017,9 +1063,13 @@
           chip: "Step 5 dari 5 • Pesan Terakhir Dari Aku",
           headline: "Intinya... jangan kemana-mana ya, sayang",
           text:
-            "Makasih udah mau main tebak-tebakan receh tadi sampai habis hehe.\n\n" +
-            "Mungkin aku nggak selalu jago ngerangkai kata-kata manis setiap hari, tapi perasaan aku ke kamu selalu serius sayang. Semoga ke depannya makin banyak cerita seru yang bisa kita lewatin bareng-bareng.\n\n" +
-            "Jangan telat makan, jangan begadang terus, dan makasih udah jadi bagian paling favorit di hidup aku sayang ♡",
+            "Makasih udah mau main tebak-tebakan receh tadi sampai habis hehe sayang.
+
+" +
+            "Mungkin aku nggak selalu jago ngerangkai kata-kata puitis tiap jam, tapi perasaan aku ke kamu selalu tulus dan serius. Tiap kali sayang dekat atau sekadar ngirim kabar, rasanya hati aku tuh kayak melayang enteng banget.
+
+" +
+            "Jangan telat makan, jangan begadang terus ya sayang, jaga diri baik-baik, dan makasih udah jadi rumah paling nyaman buat aku ♡",
           riddle: null
         }
       ];
@@ -1083,6 +1133,18 @@
         }
       }
 
+      function spawnFloatingGombalChip(customText) {
+        var chip = document.createElement("div");
+        chip.className = "floating-gombal-chip";
+        chip.textContent = customText || FLOATING_GOMBAL_LINES[Math.floor(Math.random() * FLOATING_GOMBAL_LINES.length)];
+        chip.style.left = Math.max(14, Math.min(window.innerWidth - 265, Math.random() * (window.innerWidth - 270))) + "px";
+        chip.style.top = Math.max(110, Math.min(window.innerHeight - 190, 140 + Math.random() * (window.innerHeight - 320))) + "px";
+        document.body.appendChild(chip);
+        setTimeout(function () {
+          if (chip && chip.parentNode) chip.parentNode.removeChild(chip);
+        }, 5500);
+      }
+
       function spawnShootingStar() {
         var star = document.createElement("div");
         star.className = "shooting-star";
@@ -1114,6 +1176,11 @@
       setInterval(function () {
         spawnShootingStar();
       }, 3600);
+      setInterval(function () {
+        if (!experienceSection.classList.contains("hidden")) {
+          spawnFloatingGombalChip();
+        }
+      }, 6200);
 
       document.getElementById("toggleThemeBtn").addEventListener("click", function () {
         var cur = document.documentElement.getAttribute("data-theme");
@@ -1253,6 +1320,7 @@
               punchlineEl.classList.remove("hidden");
               spawnFloatingHeart(true);
               spawnShootingStar();
+              spawnFloatingGombalChip();
             });
             optionsWrap.appendChild(btn);
           })(idx, riddleData.options[idx]);
@@ -1306,6 +1374,7 @@
 
         switchMusicSmooth(data.trackIdx);
         spawnFloatingHeart(true);
+        spawnFloatingGombalChip();
       }
 
       document.getElementById("prevStepBtn").addEventListener("click", function () {
@@ -1357,6 +1426,7 @@
       document.getElementById("yesSmileBtn").addEventListener("click", function () {
         spawnFloatingHeart(true);
         spawnShootingStar();
+        spawnFloatingGombalChip("Senyum sayang bikin dunia ikut melayang ♡");
         setTimeout(function () {
           spawnFloatingHeart(true);
         }, 350);
@@ -1408,7 +1478,7 @@
         }
 
         try {
-          localStorage.setItem("keii_anniv_v4", d);
+          localStorage.setItem("keii_anniv_v5", d);
         } catch (e) {}
 
         var overlay = document.getElementById("revealOverlay");
@@ -1464,7 +1534,7 @@
         }
 
         try {
-          var saved = localStorage.getItem("keii_anniv_v4");
+          var saved = localStorage.getItem("keii_anniv_v5");
           if (saved) {
             document.getElementById("anniversaryInput").value = saved;
           }
