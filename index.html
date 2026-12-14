@@ -689,46 +689,15 @@
     }
 
     .riddle-punchline {
-      margin-top: 12px;
-      padding: 13px 14px;
-      border-radius: 15px;
-      background: linear-gradient(135deg, rgba(255, 92, 168, 0.20), rgba(157, 92, 255, 0.22));
+      margin-top: 11px;
+      padding: 11px 12px;
+      border-radius: 13px;
+      background: rgba(255, 92, 168, 0.18);
       border: 1px dashed var(--pink);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
-      line-height: 1.56;
-      box-shadow: 0 10px 24px var(--glow);
-      animation: floatGombal 3.2s ease-in-out infinite;
-    }
-
-    @keyframes floatGombal {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
-    }
-
-    .floating-gombal-chip {
-      position: fixed;
-      z-index: 40;
-      pointer-events: none;
-      max-width: 250px;
-      padding: 8px 13px;
-      border-radius: 999px;
-      background: rgba(25, 14, 46, 0.90);
-      border: 1px solid var(--pink);
-      color: #fff5fb;
-      font-size: 0.75rem;
-      font-weight: 700;
-      box-shadow: 0 10px 24px rgba(255, 92, 168, 0.35);
-      backdrop-filter: blur(10px);
-      animation: driftGombalChip 5.5s ease-in-out forwards;
-    }
-
-    @keyframes driftGombalChip {
-      0% { opacity: 0; transform: translateY(14px) scale(0.9); }
-      15% { opacity: 0.96; transform: translateY(0px) scale(1); }
-      50% { transform: translateY(-16px) scale(1.02); }
-      85% { opacity: 0.9; transform: translateY(-30px) scale(0.99); }
-      100% { opacity: 0; transform: translateY(-44px) scale(0.94); }
+      line-height: 1.5;
+      animation: cardSlideIn 0.35s ease;
     }
 
     .days-banner {
@@ -781,4 +750,727 @@
       padding: 11px 18px;
       border-radius: 14px;
       border: none;
-      background: linear-gradient(135deg, #ff4d94, #ff8
+      background: linear-gradient(135deg, #ff4d94, #ff8566);
+      color: #fff;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255, 77, 148, 0.38);
+      transition: transform 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    .btn-yes-love:active {
+      transform: scale(0.95);
+    }
+
+    .btn-dodge {
+      padding: 10px 15px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card-solid);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+      touch-action: manipulation;
+    }
+
+    .toast-pill {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(20, 12, 36, 0.95);
+      color: #fff;
+      border: 1px solid var(--pink);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 99;
+      white-space: nowrap;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+    }
+
+    .toast-pill.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora-blob aurora-1"></div>
+  <div class="aurora-blob aurora-2"></div>
+  <div class="ambient-layer" id="ambientLayer"></div>
+  <div class="toast-pill" id="toastPill">Tersimpan!</div>
+
+  <!-- ANIMASI OVERLAY SAAT TOMBOL LANJUT DIKLIK -->
+  <div class="reveal-overlay" id="revealOverlay">
+    <div class="reveal-heart-big">💌</div>
+    <div style="font-size:1.15rem;font-weight:800;margin-top:14px;color:#fff;">
+      Bentar ya sayang, lagi nyiapin kejutan buat kamu...
+    </div>
+    <div style="font-size:0.82rem;color:#d2badf;margin-top:5px;" id="revealDatePreview">
+      Spesial buat kita ♡
+    </div>
+  </div>
+
+  <div class="app-wrap">
+    <div class="top-pill-bar">
+      <div class="pov-badge">
+        <span class="live-dot"></span>
+        <span id="topPovLabel">POV: Buat Sayang ♡</span>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="mini-pill-btn" id="toggleThemeBtn">Tema</button>
+        <button type="button" class="mini-pill-btn hidden" id="editSetupBtn">Tanggal</button>
+        <button type="button" class="mini-pill-btn hidden" id="shareLinkBtn">Salin Link</button>
+      </div>
+    </div>
+
+    <!-- HALAMAN 1: HANYA ISI TANGGAL JADIAN -->
+    <section class="glass-card" id="setupSection">
+      <div class="card-glow-orb"></div>
+      <div class="love-envelope-orb">💌</div>
+      <div class="handwriting">haii sayang, bentar dulu yaa...</div>
+      <h1 class="hero-title">Isi dulu tanggal jadian kita</h1>
+      <p class="sub-caption">
+        Jangan buru-buru ditutup dulu ya sayang, isi tanggal spesial kita di bawah ini—aku udah nyiapin sesuatu yang manis banget plus tebak-tebakan kecil buat kamu ♡
+      </p>
+
+      <div class="field-group">
+        <label class="field-label" for="anniversaryInput">Tanggal jadian kita</label>
+        <input type="text" id="anniversaryInput" class="cute-input" placeholder="Misal: 14 Februari 2026 atau 2026-02-14" maxlength="38" />
+      </div>
+
+      <button type="button" class="btn-gradient" id="startStoryBtn">
+        <span>lanjut ♡</span>
+      </button>
+    </section>
+
+    <!-- HALAMAN 2: 5 STEP ALUR PANJANG + TEBAK-TEBAKAN GOMBAL -->
+    <section class="glass-card hidden" id="experienceSection">
+      <div class="card-glow-orb"></div>
+
+      <div class="story-bars">
+        <div class="story-bar-track active" data-jump-step="0"><div class="story-bar-fill"></div></div>
+        <div class="story-bar-track" data-jump-step="1"><div class="story-bar-fill"></div></div>
+        <div class="story-bar-track" data-jump-step="2"><div class="story-bar-fill"></div></div>
+        <div class="story-bar-track" data-jump-step="3"><div class="story-bar-fill"></div></div>
+        <div class="story-bar-track" data-jump-step="4"><div class="story-bar-fill"></div></div>
+      </div>
+
+      <div class="music-deck">
+        <div class="vinyl-disc" id="vinylDisc"></div>
+        <div class="music-info">
+          <div class="music-step-tag">
+            <span class="eq-bars" id="eqBars"><span></span><span></span><span></span></span>
+            <span id="musicStepTag">STEP 1 • SOUNDTRACK</span>
+          </div>
+          <div class="music-track-name" id="musicTrackTitle">Lagu Spesial Buat Sayang</div>
+          <div class="music-status-sub" id="musicStatusSub">Lagu otomatis jalan mulus</div>
+        </div>
+        <button type="button" class="mini-pill-btn" id="playPauseBtn">Pause</button>
+      </div>
+
+      <div id="stepStageContainer" class="step-stage">
+        <div>
+          <span class="step-chip" id="stepChipLabel">Step 1 dari 5</span>
+          <h2 class="step-headline" id="stepHeadline">Judul Step</h2>
+          <div class="step-message-box">
+            <span id="typedMessageText"></span><span class="cursor-blink" id="typingCursor"></span>
+          </div>
+
+          <div class="days-banner hidden" id="dateDisplayBanner">
+            <div>
+              <div style="font-size:0.7rem;color:var(--muted);font-weight:700;">Tanggal Jadian Kita</div>
+              <div style="font-size:0.86rem;font-weight:800;" id="dateTextValue">-</div>
+            </div>
+            <div class="days-num" id="daysCountBadge">Kita ♡</div>
+          </div>
+
+          <div class="riddle-card hidden" id="riddleContainer">
+            <div class="riddle-badge" id="riddleBadge">Tebak-Tebakan #1</div>
+            <div class="riddle-question" id="riddleQuestion">Pertanyaan tebak-tebakan</div>
+            <div class="riddle-options" id="riddleOptions"></div>
+            <div class="riddle-punchline hidden" id="riddlePunchline"></div>
+          </div>
+
+          <div class="playful-arena hidden" id="finalPlayfulArena">
+            <div style="font-size:0.86rem;font-weight:800;" id="playfulQuestion">
+              Jadi... hari ini senyum dulu dong buat aku ya sayang, mau kan?
+            </div>
+            <div style="font-size:0.75rem;color:var(--muted);margin-top:3px;" id="playfulSubNote">
+              Coba aja pencet tombol sebelahnya kalau bisa wkwk
+            </div>
+            <div class="playful-btn-row">
+              <button type="button" class="btn-yes-love" id="yesSmileBtn">Iyaa sayang, aku senyum kok ♡</button>
+              <button type="button" class="btn-dodge" id="dodgeNoBtn">Gak mau ah</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-nav-row">
+          <button type="button" class="btn-soft" id="prevStepBtn" style="flex:1;">← Balik</button>
+          <button type="button" class="btn-gradient" id="nextStepBtn" style="flex:2;margin-top:0;">Lanjut →</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      var TRACKS = [
+        {
+          url: "https://files.catbox.moe/2shx7o.mp4",
+          tag: "LAGU 01 • PEMBUKA",
+          title: "Track 01 • Buat Sayang Yang Lagi Buka Ini"
+        },
+        {
+          url: "https://files.catbox.moe/5a3zvy.mp4",
+          tag: "LAGU 02 • TEBAK-TEBAKAN",
+          title: "Track 02 • Tentang Sayang & Semua Hal Kecil"
+        },
+        {
+          url: "https://files.catbox.moe/wiviea.mp4",
+          tag: "LAGU 03 • PENUTUP",
+          title: "Track 03 • Jangan Kemana-Mana Ya Sayang"
+        }
+      ];
+
+      var STEPS_DATA = [
+        {
+          trackIdx: 0,
+          chip: "Step 1 dari 5 • Pembuka Buat Sayang",
+          headline: "Hai sayang, baca ini pelan-pelan yaa...",
+          text:
+            "Jujur ya sayang, aku bikin ini cuma karena tiba-tiba kangen banget sama kamu.\n\n" +
+            "Nggak ada alasan yang ribet kok—cuma mau bilang makasih karena kamu udah hadir dan selalu bikin hari-hari aku kerasa jauh lebih hangat.\n\n" +
+            "Kalau hari ini sayang lagi capek atau banyak pikiran, tarik napas bentar ya... ada aku di sini yang selalu dukung kamu.",
+          riddle: null
+        },
+        {
+          trackIdx: 1,
+          chip: "Step 2 dari 5 • Tebak-Tebakan #1",
+          headline: "Sebelum lanjut, jawab dulu tebak-tebakan dari aku sayang!",
+          text:
+            "Biar nggak tegang bacanya, aku punya satu pertanyaan gampang buat sayang. Coba pilih jawaban di bawah ya, jangan sampai salah wkwk:",
+          riddle: {
+            badge: "Tebak-Tebakan #1 • Pemanasan",
+            question: "Kopi apa yang paling pahit tapi tetep bikin aku ketagihan tiap hari?",
+            options: [
+              "A. Kopi hitam tanpa gula",
+              "B. Kopi-kiran kamu terus tiap malem, sayang",
+              "C. Kopi susu tetangga"
+            ],
+            punchline:
+              "Jawabannya B dong: Kopi-kiran kamu terus! Soalnya mau seberapa capek pun hari aku, ujung-ujungnya yang kepikiran tetep kamu sayang ♡"
+          }
+        },
+        {
+          trackIdx: 1,
+          chip: "Step 3 dari 5 • Tebak-Tebakan #2",
+          headline: "Oke lanjut ronde kedua sayang, ini lebih susah dikit!",
+          text:
+            "Katanya sayang pinter nebak isi hati aku, coba buktikan di pertanyaan kedua ini hehe:",
+          riddle: {
+            badge: "Tebak-Tebakan #2 • Coba Tebak",
+            question: "Apa bedanya sayang sama jam dinding di kamar aku?",
+            options: [
+              "A. Kalau jam muter terus, kalau sayang diem di hati aku",
+              "B. Kalau jam bunyinya tik-tok, kalau sayang bikin deg-degan",
+              "C. Sama-sama bikin aku lupa waktu kalau udah ngobrol"
+            ],
+            punchline:
+              "Sebenernya semua bener sih! Tapi paling pas yang A & C: kamu udah betah diem di hati aku, dan tiap chat sama sayang rasanya waktu cepet banget berlalu ♡"
+          }
+        },
+        {
+          trackIdx: 2,
+          chip: "Step 4 dari 5 • Tebak-Tebakan Terakhir",
+          headline: "Satu lagi nih sayang sebelum masuk ke pesan terakhir...",
+          text:
+            "Serius dikit tapi masih ada recehnya, pilih yang paling jujur menurut sayang:",
+          riddle: {
+            badge: "Tebak-Tebakan #3 • Final Round",
+            question: "Kenapa pelangi warnanya cuma ada tujuh?",
+            options: [
+              "A. Karena dari sananya udah gitu",
+              "B. Karena warna kedelapannya lagi senyum baca tulisan ini",
+              "C. Karena cat-nya abis"
+            ],
+            punchline:
+              "Bener banget yang B! Warna kedelapannya ya kamu sayang—yang selalu berhasil bikin hari-hari aku yang tadinya abu-abu jadi jauh lebih berwarna ✨"
+          }
+        },
+        {
+          trackIdx: 2,
+          chip: "Step 5 dari 5 • Pesan Terakhir Dari Aku",
+          headline: "Intinya... jangan kemana-mana ya, sayang",
+          text:
+            "Makasih udah mau main tebak-tebakan receh tadi sampai habis hehe.\n\n" +
+            "Mungkin aku nggak selalu jago ngerangkai kata-kata manis setiap hari, tapi perasaan aku ke kamu selalu serius sayang. Semoga ke depannya makin banyak cerita seru yang bisa kita lewatin bareng-bareng.\n\n" +
+            "Jangan telat makan, jangan begadang terus, dan makasih udah jadi bagian paling favorit di hidup aku sayang ♡",
+          riddle: null
+        }
+      ];
+
+      var state = {
+        anniversary: "",
+        step: 0,
+        riddleAnswered: {},
+        dodgeCount: 0,
+        activeTrackIdx: -1
+      };
+
+      var ambientLayer = document.getElementById("ambientLayer");
+      var setupSection = document.getElementById("setupSection");
+      var experienceSection = document.getElementById("experienceSection");
+      var eqBars = document.getElementById("eqBars");
+      var vinylDisc = document.getElementById("vinylDisc");
+      var playPauseBtn = document.getElementById("playPauseBtn");
+
+      var audioPool = [];
+      for (var tIdx = 0; tIdx < TRACKS.length; tIdx++) {
+        var aud = new Audio();
+        aud.src = TRACKS[tIdx].url;
+        aud.preload = "auto";
+        aud.loop = true;
+        aud.playsInline = true;
+        audioPool.push(aud);
+      }
+
+      var currentAudio = null;
+      var typingTimer = null;
+
+      function showToast(msg) {
+        var el = document.getElementById("toastPill");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(window.__toastT);
+        window.__toastT = setTimeout(function () {
+          el.classList.remove("show");
+        }, 2200);
+      }
+
+      function spawnFloatingHeart(burst) {
+        var icons = ["♡", "♥", "✦", "❀", "✨", "💕"];
+        var count = burst ? 18 : 1;
+        for (var i = 0; i < count; i++) {
+          var span = document.createElement("span");
+          span.className = "floating-item";
+          span.textContent = icons[Math.floor(Math.random() * icons.length)];
+          span.style.left = Math.random() * 94 + 2 + "vw";
+          span.style.fontSize = (burst ? 16 + Math.random() * 14 : 12 + Math.random() * 11) + "px";
+          span.style.color = Math.random() > 0.45 ? "#ff5ca8" : "#ffb3d9";
+          var dur = burst ? 2.5 + Math.random() * 1.8 : 5.2 + Math.random() * 3.5;
+          span.style.animationDuration = dur + "s";
+          ambientLayer.appendChild(span);
+          (function (node, delayMs) {
+            setTimeout(function () {
+              if (node && node.parentNode) node.parentNode.removeChild(node);
+            }, delayMs);
+          })(span, dur * 1000);
+        }
+      }
+
+      function spawnShootingStar() {
+        var star = document.createElement("div");
+        star.className = "shooting-star";
+        star.style.top = Math.random() * 45 + 5 + "vh";
+        star.style.left = Math.random() * 55 + 40 + "vw";
+        ambientLayer.appendChild(star);
+        setTimeout(function () {
+          if (star && star.parentNode) star.parentNode.removeChild(star);
+        }, 1400);
+      }
+
+      document.addEventListener("pointerdown", function (e) {
+        var spark = document.createElement("span");
+        spark.className = "tap-spark";
+        spark.textContent = Math.random() > 0.5 ? "♡" : "✨";
+        spark.style.left = e.clientX + "px";
+        spark.style.top = e.clientY + "px";
+        spark.style.color = "#ff5ca8";
+        document.body.appendChild(spark);
+        setTimeout(function () {
+          if (spark && spark.parentNode) spark.parentNode.removeChild(spark);
+        }, 850);
+      });
+
+      spawnFloatingHeart(true);
+      setInterval(function () {
+        spawnFloatingHeart(false);
+      }, 900);
+      setInterval(function () {
+        spawnShootingStar();
+      }, 3600);
+
+      document.getElementById("toggleThemeBtn").addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme");
+        var next = cur === "midnight" ? "blush" : "midnight";
+        document.documentElement.setAttribute("data-theme", next);
+        spawnFloatingHeart(true);
+        showToast(next === "blush" ? "Mode Soft Pink ♡" : "Mode Midnight Aesthetic ✨");
+      });
+
+      function formatDateInfo(rawDate) {
+        var clean = (rawDate || "").trim();
+        if (!clean) return null;
+        var parsed = new Date(clean);
+        if (!isNaN(parsed.getTime())) {
+          var now = new Date();
+          var diffDays = Math.floor((now - parsed) / (1000 * 60 * 60 * 24));
+          if (diffDays >= 0) {
+            return { label: clean, badge: diffDays + " Hari" };
+          } else {
+            return { label: clean, badge: "H-" + Math.abs(diffDays) };
+          }
+        }
+        return { label: clean, badge: "Kita ♡" };
+      }
+
+      function runTypewriter(fullText) {
+        clearInterval(typingTimer);
+        var textEl = document.getElementById("typedMessageText");
+        var cursorEl = document.getElementById("typingCursor");
+        textEl.textContent = "";
+        cursorEl.style.display = "inline-block";
+
+        var idx = 0;
+        typingTimer = setInterval(function () {
+          if (idx < fullText.length) {
+            textEl.textContent += fullText.charAt(idx);
+            idx++;
+          } else {
+            clearInterval(typingTimer);
+            cursorEl.style.display = "none";
+          }
+        }, 20);
+      }
+
+      function switchMusicSmooth(trackIdx) {
+        var track = TRACKS[trackIdx] || TRACKS[0];
+        document.getElementById("musicStepTag").textContent = track.tag;
+        document.getElementById("musicTrackTitle").textContent = track.title;
+
+        if (state.activeTrackIdx === trackIdx && currentAudio && !currentAudio.paused) {
+          document.getElementById("musicStatusSub").textContent = "Lagi diputar mulus ♪";
+          return;
+        }
+
+        for (var i = 0; i < audioPool.length; i++) {
+          if (i !== trackIdx) {
+            audioPool[i].pause();
+            audioPool[i].currentTime = 0;
+          }
+        }
+
+        state.activeTrackIdx = trackIdx;
+        currentAudio = audioPool[trackIdx];
+
+        var playPromise = currentAudio.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(function () {
+              eqBars.classList.remove("paused");
+              vinylDisc.classList.remove("paused");
+              playPauseBtn.textContent = "Pause";
+              document.getElementById("musicStatusSub").textContent = "Lagi diputar otomatis ♪";
+            })
+            .catch(function () {
+              eqBars.classList.add("paused");
+              vinylDisc.classList.add("paused");
+              playPauseBtn.textContent = "Play";
+              document.getElementById("musicStatusSub").textContent = "Tap tombol Play kalau audio belum bunyi";
+            });
+        }
+      }
+
+      playPauseBtn.addEventListener("click", function () {
+        if (!currentAudio) return;
+        if (currentAudio.paused) {
+          currentAudio.play().then(function () {
+            eqBars.classList.remove("paused");
+            vinylDisc.classList.remove("paused");
+            playPauseBtn.textContent = "Pause";
+            document.getElementById("musicStatusSub").textContent = "Lagi diputar ♪";
+          }).catch(function () {});
+        } else {
+          currentAudio.pause();
+          eqBars.classList.add("paused");
+          vinylDisc.classList.add("paused");
+          playPauseBtn.textContent = "Play";
+          document.getElementById("musicStatusSub").textContent = "Dijeda";
+        }
+      });
+
+      function renderRiddle(stepIdx, riddleData) {
+        var container = document.getElementById("riddleContainer");
+        if (!riddleData) {
+          container.classList.add("hidden");
+          return;
+        }
+
+        container.classList.remove("hidden");
+        document.getElementById("riddleBadge").textContent = riddleData.badge;
+        document.getElementById("riddleQuestion").textContent = riddleData.question;
+
+        var optionsWrap = document.getElementById("riddleOptions");
+        var punchlineEl = document.getElementById("riddlePunchline");
+        optionsWrap.innerHTML = "";
+
+        var chosenIdx = state.riddleAnswered[stepIdx];
+        if (chosenIdx !== undefined) {
+          punchlineEl.textContent = riddleData.punchline;
+          punchlineEl.classList.remove("hidden");
+        } else {
+          punchlineEl.classList.add("hidden");
+        }
+
+        for (var idx = 0; idx < riddleData.options.length; idx++) {
+          (function (optIndex, optText) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "riddle-opt-btn" + (chosenIdx === optIndex ? " picked" : "");
+            btn.textContent = optText;
+            btn.addEventListener("click", function () {
+              state.riddleAnswered[stepIdx] = optIndex;
+              var allBtns = optionsWrap.querySelectorAll(".riddle-opt-btn");
+              for (var b = 0; b < allBtns.length; b++) {
+                allBtns[b].classList.toggle("picked", b === optIndex);
+              }
+              punchlineEl.textContent = riddleData.punchline;
+              punchlineEl.classList.remove("hidden");
+              spawnFloatingHeart(true);
+              spawnShootingStar();
+            });
+            optionsWrap.appendChild(btn);
+          })(idx, riddleData.options[idx]);
+        }
+      }
+
+      function renderStep(stepIdx) {
+        state.step = Math.max(0, Math.min(STEPS_DATA.length - 1, stepIdx));
+        var data = STEPS_DATA[state.step];
+
+        var bars = document.querySelectorAll(".story-bar-track");
+        for (var i = 0; i < bars.length; i++) {
+          bars[i].classList.toggle("done", i < state.step);
+          bars[i].classList.toggle("active", i === state.step);
+        }
+
+        var stage = document.getElementById("stepStageContainer");
+        stage.style.animation = "none";
+        stage.offsetHeight;
+        stage.style.animation = "cardSlideIn 0.5s cubic-bezier(0.22, 1, 0.36, 1)";
+
+        document.getElementById("stepChipLabel").textContent = data.chip;
+        document.getElementById("stepHeadline").textContent = data.headline;
+        runTypewriter(data.text);
+
+        var dateBanner = document.getElementById("dateDisplayBanner");
+        var dateInfo = formatDateInfo(state.anniversary);
+        if (dateInfo && state.step === 0) {
+          dateBanner.classList.remove("hidden");
+          document.getElementById("dateTextValue").textContent = dateInfo.label;
+          document.getElementById("daysCountBadge").textContent = dateInfo.badge;
+        } else {
+          dateBanner.classList.add("hidden");
+        }
+
+        renderRiddle(state.step, data.riddle);
+
+        var arena = document.getElementById("finalPlayfulArena");
+        arena.classList.toggle("hidden", state.step !== STEPS_DATA.length - 1);
+
+        var prevBtn = document.getElementById("prevStepBtn");
+        var nextBtn = document.getElementById("nextStepBtn");
+        prevBtn.disabled = state.step === 0;
+        prevBtn.style.opacity = state.step === 0 ? "0.45" : "1";
+
+        if (state.step < STEPS_DATA.length - 1) {
+          nextBtn.textContent = "Lanjut Step " + (state.step + 2) + " →";
+        } else {
+          nextBtn.textContent = "Ulang Dari Awal ↺";
+        }
+
+        switchMusicSmooth(data.trackIdx);
+        spawnFloatingHeart(true);
+      }
+
+      document.getElementById("prevStepBtn").addEventListener("click", function () {
+        if (state.step > 0) renderStep(state.step - 1);
+      });
+
+      document.getElementById("nextStepBtn").addEventListener("click", function () {
+        if (state.step < STEPS_DATA.length - 1) {
+          renderStep(state.step + 1);
+        } else {
+          renderStep(0);
+        }
+      });
+
+      var jumpBars = document.querySelectorAll("[data-jump-step]");
+      for (var jb = 0; jb < jumpBars.length; jb++) {
+        (function (bar) {
+          bar.addEventListener("click", function () {
+            var idx = Number(bar.getAttribute("data-jump-step"));
+            renderStep(idx);
+          });
+        })(jumpBars[jb]);
+      }
+
+      var dodgeNoBtn = document.getElementById("dodgeNoBtn");
+      var dodgeTexts = [
+        "Eits gak kena wkwk",
+        "Gabisa dipencet nih",
+        "Pencet yang pink ajaa",
+        "Ayolah senyum dikit sayang ♡",
+        "Nyerah aja udah hehe"
+      ];
+
+      function moveDodgeButton() {
+        var rx = Math.round((Math.random() - 0.5) * 150);
+        var ry = Math.round((Math.random() - 0.5) * 70);
+        dodgeNoBtn.style.transform = "translate(" + rx + "px, " + ry + "px)";
+        dodgeNoBtn.textContent = dodgeTexts[state.dodgeCount % dodgeTexts.length];
+        state.dodgeCount++;
+      }
+
+      dodgeNoBtn.addEventListener("mouseenter", moveDodgeButton);
+      dodgeNoBtn.addEventListener("touchstart", function (e) {
+        e.preventDefault();
+        moveDodgeButton();
+      });
+      dodgeNoBtn.addEventListener("click", moveDodgeButton);
+
+      document.getElementById("yesSmileBtn").addEventListener("click", function () {
+        spawnFloatingHeart(true);
+        spawnShootingStar();
+        setTimeout(function () {
+          spawnFloatingHeart(true);
+        }, 350);
+        document.getElementById("playfulQuestion").textContent =
+          "Nah gitu dong! Makasih udah senyum hari ini ya sayang ♡";
+        document.getElementById("playfulSubNote").textContent =
+          "Jangan lupa kabarin aku ya sayang kalau udah baca semua!";
+        dodgeNoBtn.classList.add("hidden");
+        showToast("Yeay! Senyum sayang manis banget ♡");
+      });
+
+      function enterExperience() {
+        setupSection.classList.add("hidden");
+        experienceSection.classList.remove("hidden");
+        document.getElementById("editSetupBtn").classList.remove("hidden");
+        document.getElementById("shareLinkBtn").classList.remove("hidden");
+        renderStep(0);
+      }
+
+      function handleStartClick() {
+        var dEl = document.getElementById("anniversaryInput");
+        var d = dEl ? dEl.value.trim() : "";
+
+        if (!d) {
+          setupSection.classList.remove("shake-anim");
+          setupSection.offsetHeight;
+          setupSection.classList.add("shake-anim");
+          showToast("Isi dulu tanggal jadian kita yaa sayang ♡");
+          if (dEl) dEl.focus();
+          return;
+        }
+
+        state.anniversary = d;
+
+        for (var i = 1; i < audioPool.length; i++) {
+          (function (aud) {
+            aud.muted = true;
+            var p = aud.play();
+            if (p && p.then) {
+              p.then(function () {
+                aud.pause();
+                aud.currentTime = 0;
+                aud.muted = false;
+              }).catch(function () {
+                aud.muted = false;
+              });
+            }
+          })(audioPool[i]);
+        }
+
+        try {
+          localStorage.setItem("keii_anniv_v4", d);
+        } catch (e) {}
+
+        var overlay = document.getElementById("revealOverlay");
+        document.getElementById("revealDatePreview").textContent = "Tanggal spesial kita: " + d + " ♡";
+        overlay.classList.add("show");
+        spawnFloatingHeart(true);
+        spawnShootingStar();
+
+        setTimeout(function () {
+          overlay.classList.remove("show");
+          enterExperience();
+        }, 850);
+      }
+
+      document.getElementById("startStoryBtn").addEventListener("click", handleStartClick);
+
+      document.getElementById("anniversaryInput").addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          handleStartClick();
+        }
+      });
+
+      document.getElementById("editSetupBtn").addEventListener("click", function () {
+        if (currentAudio) currentAudio.pause();
+        experienceSection.classList.add("hidden");
+        setupSection.classList.remove("hidden");
+      });
+
+      document.getElementById("shareLinkBtn").addEventListener("click", function () {
+        var url = new URL(window.location.href);
+        url.searchParams.set("tgl", state.anniversary);
+        var finalUrl = url.toString();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(finalUrl).then(function () {
+            showToast("Link siap kirim ke sayang udah disalin! ♡");
+          }).catch(function () {
+            prompt("Salin link ini buat dikirim ke sayang:", finalUrl);
+          });
+        } else {
+          prompt("Salin link ini buat dikirim ke sayang:", finalUrl);
+        }
+      });
+
+      (function init() {
+        var params = new URLSearchParams(window.location.search);
+        var qTgl = params.get("tgl") || "";
+
+        if (qTgl) {
+          state.anniversary = qTgl;
+          document.getElementById("anniversaryInput").value = qTgl;
+          return;
+        }
+
+        try {
+          var saved = localStorage.getItem("keii_anniv_v4");
+          if (saved) {
+            document.getElementById("anniversaryInput").value = saved;
+          }
+        } catch (e) {}
+      })();
+    })();
+  </script>
+</body>
+</html>
