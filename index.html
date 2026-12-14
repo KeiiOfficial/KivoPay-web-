@@ -59,9 +59,6 @@
       transition: background 0.35s ease, color 0.35s ease;
     }
 
-    /* =====================================================
-       AMBIENT FLOATING HEARTS & SHOOTING STARS
-       ===================================================== */
     .ambient-layer {
       position: fixed;
       inset: 0;
@@ -263,9 +260,6 @@
       pointer-events: none;
     }
 
-    /* =====================================================
-       ANIMASI AMPLOP BERDETAK DI HALAMAN AWAL
-       ===================================================== */
     .love-envelope-orb {
       width: 56px;
       height: 56px;
@@ -414,9 +408,6 @@
       transform: scale(0.95);
     }
 
-    /* =====================================================
-       TRANSISI OVERLAY MEMBUKA KEJUTAN (ANIMASI HALUS)
-       ===================================================== */
     .reveal-overlay {
       position: fixed;
       inset: 0;
@@ -846,9 +837,7 @@
       </div>
     </div>
 
-    <!-- =====================================================
-         HALAMAN 1: HANYA ISI TANGGAL JADIAN
-         ===================================================== -->
+    <!-- HALAMAN 1: HANYA ISI TANGGAL JADIAN -->
     <section class="glass-card" id="setupSection">
       <div class="card-glow-orb"></div>
       <div class="love-envelope-orb">💌</div>
@@ -868,9 +857,7 @@
       </button>
     </section>
 
-    <!-- =====================================================
-         HALAMAN 2: 5 STEP ALUR PANJANG + TEBAK-TEBAKAN GOMBAL
-         ===================================================== -->
+    <!-- HALAMAN 2: 5 STEP ALUR PANJANG + TEBAK-TEBAKAN GOMBAL -->
     <section class="glass-card hidden" id="experienceSection">
       <div class="card-glow-orb"></div>
 
@@ -966,12 +953,8 @@
           chip: "Step 1 dari 5 • Pembuka Buat Sayang",
           headline: "Hai sayang, baca ini pelan-pelan yaa...",
           text:
-            "Jujur ya sayang, aku bikin ini cuma karena tiba-tiba kangen banget sama kamu.
-
-" +
-            "Nggak ada alasan yang ribet kok—cuma mau bilang makasih karena kamu udah hadir dan selalu bikin hari-hari aku kerasa jauh lebih hangat.
-
-" +
+            "Jujur ya sayang, aku bikin ini cuma karena tiba-tiba kangen banget sama kamu.\n\n" +
+            "Nggak ada alasan yang ribet kok—cuma mau bilang makasih karena kamu udah hadir dan selalu bikin hari-hari aku kerasa jauh lebih hangat.\n\n" +
             "Kalau hari ini sayang lagi capek atau banyak pikiran, tarik napas bentar ya... ada aku di sini yang selalu dukung kamu.",
           riddle: null
         },
@@ -1034,12 +1017,8 @@
           chip: "Step 5 dari 5 • Pesan Terakhir Dari Aku",
           headline: "Intinya... jangan kemana-mana ya, sayang",
           text:
-            "Makasih udah mau main tebak-tebakan receh tadi sampai habis hehe.
-
-" +
-            "Mungkin aku nggak selalu jago ngerangkai kata-kata manis setiap hari, tapi perasaan aku ke kamu selalu serius sayang. Semoga ke depannya makin banyak cerita seru yang bisa kita lewatin bareng-bareng.
-
-" +
+            "Makasih udah mau main tebak-tebakan receh tadi sampai habis hehe.\n\n" +
+            "Mungkin aku nggak selalu jago ngerangkai kata-kata manis setiap hari, tapi perasaan aku ke kamu selalu serius sayang. Semoga ke depannya makin banyak cerita seru yang bisa kita lewatin bareng-bareng.\n\n" +
             "Jangan telat makan, jangan begadang terus, dan makasih udah jadi bagian paling favorit di hidup aku sayang ♡",
           riddle: null
         }
@@ -1429,7 +1408,7 @@
         }
 
         try {
-          localStorage.setItem("keii_anniv_v3", d);
+          localStorage.setItem("keii_anniv_v4", d);
         } catch (e) {}
 
         var overlay = document.getElementById("revealOverlay");
@@ -1485,7 +1464,7 @@
         }
 
         try {
-          var saved = localStorage.getItem("keii_anniv_v3");
+          var saved = localStorage.getItem("keii_anniv_v4");
           if (saved) {
             document.getElementById("anniversaryInput").value = saved;
           }
