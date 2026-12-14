@@ -844,6 +844,7 @@
   <div class="ambient-layer" id="ambientLayer"></div>
   <div class="toast-pill" id="toastPill">Tersimpan!</div>
 
+  <!-- ANIMASI OVERLAY SAAT TOMBOL LANJUT DIKLIK -->
   <div class="reveal-overlay" id="revealOverlay">
     <div class="reveal-heart-big">💌</div>
     <div style="font-size:1.15rem;font-weight:800;margin-top:14px;color:#fff;">
@@ -867,6 +868,7 @@
       </div>
     </div>
 
+    <!-- HALAMAN 1: HANYA ISI TANGGAL JADIAN -->
     <section class="glass-card" id="setupSection">
       <div class="card-glow-orb"></div>
       <div class="love-envelope-orb">💌</div>
@@ -886,6 +888,7 @@
       </button>
     </section>
 
+    <!-- HALAMAN 2: 5 STEP ALUR PANJANG + TEBAK-TEBAKAN GOMBAL -->
     <section class="glass-card hidden" id="experienceSection">
       <div class="card-glow-orb"></div>
 
@@ -1472,7 +1475,7 @@
         }
 
         try {
-          localStorage.setItem("keii_anniv_v6", d);
+          localStorage.setItem("keii_anniv_v11", d);
         } catch (e) {}
 
         var overlay = document.getElementById("revealOverlay");
@@ -1528,7 +1531,7 @@
         }
 
         try {
-          var saved = localStorage.getItem("keii_anniv_v6");
+          var saved = localStorage.getItem("keii_anniv_v11");
           if (saved) {
             document.getElementById("anniversaryInput").value = saved;
           }
