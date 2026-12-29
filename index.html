@@ -2,105 +2,278 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#f8fafc" />
-  <title>Nova AI</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova Ai</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --user-bg: #eff6ff;
+      --bot-bg: #f1f5f9;
+      --error-bg: #fef2f2;
+      --error-text: #b91c1c;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+
+    .new-chat-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .new-chat-btn:hover {
+      background: var(--bot-bg);
+    }
+
+    main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .empty-state {
+      margin: auto;
+      text-align: center;
+      max-width: 420px;
+      color: var(--muted);
+    }
+
+    .empty-state h1 {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+      color: var(--text);
+    }
+
+    .msg {
+      max-width: 82%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 0.96rem;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: var(--user-bg);
+      border: 1px solid #bfdbfe;
+    }
+
+    .msg.assistant {
+      align-self: flex-start;
+      background: var(--bot-bg);
+      border: 1px solid var(--border);
+    }
+
+    .msg.error {
+      align-self: center;
+      background: var(--error-bg);
+      color: var(--error-text);
+      border: 1px solid #fecaca;
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    form {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    textarea {
+      flex: 1;
+      resize: none;
+      min-height: 46px;
+      max-height: 160px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.96rem;
+      color: var(--text);
+      background: var(--surface);
+      outline: none;
+    }
+
+    textarea:focus {
+      border-color: var(--primary);
+    }
+
+    button[type="submit"] {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 0 18px;
+      height: 46px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button[type="submit"]:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  </style>
 </head>
 <body>
-  <div class="app-shell">
-    <aside id="sidebar" class="sidebar" aria-label="Riwayat obrolan">
-      <div class="sidebar-top">
-        <div class="sidebar-brand">
-          <span class="mini-logo">✦</span>
-          <strong>Nova AI</strong>
-        </div>
-        <button id="btnCloseSidebar" class="icon-btn" type="button" aria-label="Tutup menu">&times;</button>
-      </div>
+  <header>
+    <div class="brand">Nova Ai</div>
+    <button type="button" class="new-chat-btn" id="newChatBtn">Chat Baru</button>
+  </header>
 
-      <button id="btnSidebarNewChat" class="new-chat-pill" type="button">
-        <span>✎</span>
-        <span>Percakapan baru</span>
-      </button>
-
-      <div class="sidebar-section-label">Riwayat</div>
-      <div id="threadList" class="thread-list"></div>
-    </aside>
-
-    <div id="sidebarBackdrop" class="backdrop hidden"></div>
-
-    <div class="main-column">
-      <header class="topbar">
-        <div class="topbar-left">
-          <button id="btnMenu" class="icon-btn" type="button" aria-label="Buka riwayat">☰</button>
-          <div class="brand">
-            <div class="brand-badge">✦</div>
-            <div>
-              <h1>Nova AI</h1>
-              <p id="statusText" class="status-text">BetaBotz • Online</p>
-            </div>
-          </div>
-        </div>
-
-        <button id="btnTopNewChat" class="icon-btn" type="button" title="Percakapan baru" aria-label="Percakapan baru">✎</button>
-      </header>
-
-      <main id="chatStream" class="chat-stream">
-        <section id="heroSection" class="hero">
-          <div class="hero-chip">✨ Asisten AI • Siap Pakai</div>
-          <h2>Halo! Ada yang bisa dibantu?</h2>
-          <p>Tanya ide, rangkum materi, tulis pesan, atau mulai percakapan baru kapan saja.</p>
-
-          <div class="prompt-grid">
-            <button class="prompt-card" type="button" data-prompt="Buatkan 5 ide konten Reels/TikTok yang lagi relevan dan hook-nya kuat.">
-              <span class="prompt-tag">KREATIF</span>
-              <strong>Ide Konten</strong>
-              <small>Hook singkat &amp; menarik</small>
-            </button>
-            <button class="prompt-card" type="button" data-prompt="Bantu rapikan kalimat ini agar lebih jelas dan sopan: ">
-              <span class="prompt-tag">MENULIS</span>
-              <strong>Rapikan Teks</strong>
-              <small>Lebih enak dibaca</small>
-            </button>
-            <button class="prompt-card" type="button" data-prompt="Buatkan rencana belajar 7 hari untuk pemula.">
-              <span class="prompt-tag">BELAJAR</span>
-              <strong>Rencana 7 Hari</strong>
-              <small>Bertahap &amp; terarah</small>
-            </button>
-            <button class="prompt-card" type="button" data-prompt="Jelaskan perbedaan frontend, backend, dan API secara singkat.">
-              <span class="prompt-tag">TEKNIS</span>
-              <strong>Penjelasan Singkat</strong>
-              <small>Bahasa sehari-hari</small>
-            </button>
-          </div>
-        </section>
-      </main>
-
-      <footer class="composer-wrap">
-        <form id="composerForm" class="composer">
-          <textarea
-            id="promptInput"
-            rows="1"
-            placeholder="Ketik pesan..."
-            autocomplete="off"
-          ></textarea>
-          <button id="btnSend" type="submit" class="send-btn" aria-label="Kirim pesan">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 2L11 13"></path>
-              <path d="M22 2L15 22L11 13L2 9L22 2Z"></path>
-            </svg>
-          </button>
-        </form>
-      </footer>
+  <main id="chatContainer">
+    <div class="empty-state" id="emptyState">
+      <h1>Nova Ai</h1>
+      <p>Mulai obrolan baru. Ketik pertanyaanmu di bawah.</p>
     </div>
-  </div>
+  </main>
 
-  <div id="toast" class="toast hidden"></div>
+  <footer>
+    <form id="chatForm">
+      <textarea
+        id="promptInput"
+        placeholder="Tanya sesuatu ke Nova Ai..."
+        rows="1"
+        required
+      ></textarea>
+      <button type="submit" id="sendBtn">Kirim</button>
+    </form>
+  </footer>
 
-  <script src="config.js"></script>
-  <script src="app.js"></script>
+  <script>
+    const chatContainer = document.getElementById('chatContainer');
+    const emptyState = document.getElementById('emptyState');
+    const chatForm = document.getElementById('chatForm');
+    const promptInput = document.getElementById('promptInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const newChatBtn = document.getElementById('newChatBtn');
+
+    let history = [];
+
+    function autoResize() {
+      promptInput.style.height = 'auto';
+      promptInput.style.height = Math.min(promptInput.scrollHeight, 160) + 'px';
+    }
+
+    function appendMessage(role, text) {
+      if (emptyState) emptyState.style.display = 'none';
+      const el = document.createElement('div');
+      el.className = `msg ${role}`;
+      el.textContent = text;
+      chatContainer.appendChild(el);
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+      return el;
+    }
+
+    function resetChat() {
+      history = [];
+      chatContainer.innerHTML = '';
+      chatContainer.appendChild(emptyState);
+      emptyState.style.display = 'block';
+      promptInput.value = '';
+      autoResize();
+      promptInput.focus();
+    }
+
+    newChatBtn.addEventListener('click', resetChat);
+    promptInput.addEventListener('input', autoResize);
+
+    promptInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        chatForm.requestSubmit();
+      }
+    });
+
+    chatForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const message = promptInput.value.trim();
+      if (!message) return;
+
+      appendMessage('user', message);
+      promptInput.value = '';
+      autoResize();
+
+      sendBtn.disabled = true;
+      const loadingEl = appendMessage('assistant', 'Sedang berpikir...');
+
+      try {
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message, history }),
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error || 'Terjadi kesalahan.');
+        }
+
+        loadingEl.textContent = data.reply;
+        history.push({ role: 'user', content: message });
+        history.push({ role: 'assistant', content: data.reply });
+      } catch (err) {
+        loadingEl.remove();
+        appendMessage('error', 'Error: ' + err.message);
+      } finally {
+        sendBtn.disabled = false;
+        promptInput.focus();
+      }
+    });
+  </script>
 </body>
 </html>
