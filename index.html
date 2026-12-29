@@ -8,13 +8,16 @@
     :root {
       --bg: #f8fafc;
       --surface: #ffffff;
+      --sidebar: #f1f5f9;
       --border: #e2e8f0;
       --text: #0f172a;
       --muted: #64748b;
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
       --user-bg: #eff6ff;
-      --bot-bg: #f1f5f9;
+      --bot-bg: #f8fafc;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
       --error-bg: #fef2f2;
       --error-text: #b91c1c;
     }
@@ -28,38 +31,119 @@
       color: var(--text);
       height: 100dvh;
       display: flex;
+      overflow: hidden;
+    }
+
+    .sidebar {
+      width: 268px;
+      background: var(--sidebar);
+      border-right: 1px solid var(--border);
+      display: flex;
       flex-direction: column;
+      padding: 12px;
+      gap: 10px;
+      transition: transform 0.2s ease;
+      z-index: 30;
+    }
+
+    .sidebar-top {
+      display: flex;
+      gap: 8px;
+    }
+
+    .new-chat-btn {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .history-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      color: var(--text);
+      background: transparent;
+      border: 1px solid transparent;
+    }
+
+    .history-item.active {
+      background: var(--surface);
+      border-color: var(--border);
+      font-weight: 600;
+    }
+
+    .history-title {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .del-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.85rem;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .del-btn:hover { color: var(--error-text); background: var(--error-bg); }
+
+    .backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.25);
+      z-index: 20;
+    }
+
+    .workspace {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
     }
 
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 14px 18px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .brand {
-      font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: -0.01em;
-    }
-
-    .new-chat-btn {
+    .menu-btn {
       background: var(--surface);
       border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 12px;
       border-radius: 10px;
-      font-size: 0.9rem;
+      padding: 8px 10px;
+      font-size: 1rem;
       cursor: pointer;
+      color: var(--text);
     }
 
-    .new-chat-btn:hover {
-      background: var(--bot-bg);
-    }
+    .brand { font-weight: 700; font-size: 1.05rem; }
 
     main {
       flex: 1;
@@ -67,8 +151,8 @@
       padding: 20px 16px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      max-width: 820px;
+      gap: 14px;
+      max-width: 840px;
       width: 100%;
       margin: 0 auto;
     }
@@ -76,35 +160,51 @@
     .empty-state {
       margin: auto;
       text-align: center;
-      max-width: 420px;
+      max-width: 480px;
       color: var(--muted);
     }
 
-    .empty-state h1 {
-      margin: 0 0 6px;
-      font-size: 1.5rem;
-      color: var(--text);
+    .empty-state h1 { margin: 0 0 6px; font-size: 1.55rem; color: var(--text); }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
     }
 
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
+
     .msg {
-      max-width: 82%;
+      max-width: 86%;
       padding: 12px 14px;
       border-radius: 14px;
-      line-height: 1.5;
-      white-space: pre-wrap;
-      word-break: break-word;
-      font-size: 0.96rem;
+      line-height: 1.58;
+      font-size: 0.95rem;
+      position: relative;
     }
 
     .msg.user {
       align-self: flex-end;
       background: var(--user-bg);
       border: 1px solid #bfdbfe;
+      white-space: pre-wrap;
     }
 
     .msg.assistant {
       align-self: flex-start;
-      background: var(--bot-bg);
+      background: var(--surface);
       border: 1px solid var(--border);
     }
 
@@ -115,6 +215,45 @@
       border: 1px solid #fecaca;
     }
 
+    .msg pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 12px;
+      border-radius: 10px;
+      overflow-x: auto;
+      margin: 10px 0 4px;
+      font-size: 0.86rem;
+    }
+
+    .msg code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+    }
+
+    .msg :not(pre) > code {
+      background: var(--sidebar);
+      padding: 1px 5px;
+      border-radius: 6px;
+    }
+
+    .msg-actions {
+      margin-top: 8px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .copy-btn {
+      background: var(--sidebar);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.78rem;
+      padding: 4px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover { color: var(--text); }
+
     footer {
       background: var(--surface);
       border-top: 1px solid var(--border);
@@ -122,7 +261,7 @@
     }
 
     form {
-      max-width: 820px;
+      max-width: 840px;
       margin: 0 auto;
       display: flex;
       gap: 10px;
@@ -138,15 +277,13 @@
       border-radius: 12px;
       border: 1px solid var(--border);
       font-family: inherit;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       color: var(--text);
       background: var(--surface);
       outline: none;
     }
 
-    textarea:focus {
-      border-color: var(--primary);
-    }
+    textarea:focus { border-color: var(--primary); }
 
     button[type="submit"] {
       background: var(--primary);
@@ -159,121 +296,317 @@
       cursor: pointer;
     }
 
-    button[type="submit"]:hover:not(:disabled) {
-      background: var(--primary-hover);
-    }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    button:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
+    @media (max-width: 768px) {
+      .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        transform: translateX(-100%);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .backdrop.show { display: block; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">Nova Ai</div>
-    <button type="button" class="new-chat-btn" id="newChatBtn">Chat Baru</button>
-  </header>
+  <div class="backdrop" id="backdrop"></div>
 
-  <main id="chatContainer">
-    <div class="empty-state" id="emptyState">
-      <h1>Nova Ai</h1>
-      <p>Mulai obrolan baru. Ketik pertanyaanmu di bawah.</p>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <button type="button" class="new-chat-btn" id="newChatBtn">+ Chat Baru</button>
     </div>
-  </main>
+    <div class="history-list" id="historyList"></div>
+  </aside>
 
-  <footer>
-    <form id="chatForm">
-      <textarea
-        id="promptInput"
-        placeholder="Tanya sesuatu ke Nova Ai..."
-        rows="1"
-        required
-      ></textarea>
-      <button type="submit" id="sendBtn">Kirim</button>
-    </form>
-  </footer>
+  <div class="workspace">
+    <header>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+      <div class="brand">Nova Ai</div>
+    </header>
+
+    <main id="chatContainer"></main>
+
+    <footer>
+      <form id="chatForm">
+        <textarea id="promptInput" placeholder="Tanya sesuatu ke Nova Ai..." rows="1" required></textarea>
+        <button type="submit" id="sendBtn">Kirim</button>
+      </form>
+    </footer>
+  </div>
 
   <script>
+    const STORAGE_KEY = 'nova_ai_threads_v1';
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('backdrop');
+    const menuBtn = document.getElementById('menuBtn');
+    const newChatBtn = document.getElementById('newChatBtn');
+    const historyList = document.getElementById('historyList');
     const chatContainer = document.getElementById('chatContainer');
-    const emptyState = document.getElementById('emptyState');
     const chatForm = document.getElementById('chatForm');
     const promptInput = document.getElementById('promptInput');
     const sendBtn = document.getElementById('sendBtn');
-    const newChatBtn = document.getElementById('newChatBtn');
 
-    let history = [];
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (raw && Array.isArray(raw.threads) && raw.threads.length) return raw;
+      } catch {}
+      const id = 't_' + Date.now();
+      return { activeId: id, threads: [{ id, title: 'Obrolan baru', messages: [] }] };
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function getActiveThread() {
+      return state.threads.find((t) => t.id === state.activeId) || state.threads[0];
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function renderMarkdown(text) {
+      const blocks = [];
+      let safe = text.replace(/```([\w-]*)\n?([\s\S]*?)```/g, (_, lang, code) => {
+        const idx = blocks.length;
+        blocks.push(`<pre><code>${escapeHtml(code.trim())}</code></pre>`);
+        return `@@CODE_${idx}@@`;
+      });
+
+      safe = escapeHtml(safe)
+        .replace(/`([^`\n]+)`/g, '<code>$1</code>')
+        .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*([^*\n]+)\*/g, '<em>$1</em>')
+        .replace(/\n/g, '<br>');
+
+      return safe.replace(/@@CODE_(\d+)@@/g, (_, i) => blocks[Number(i)] || '');
+    }
+
+    function toggleSidebar(force) {
+      const open = typeof force === 'boolean' ? force : !sidebar.classList.contains('open');
+      sidebar.classList.toggle('open', open);
+      backdrop.classList.toggle('show', open);
+    }
+
+    function renderSidebar() {
+      historyList.innerHTML = '';
+      for (const thread of state.threads) {
+        const item = document.createElement('div');
+        item.className = 'history-item' + (thread.id === state.activeId ? ' active' : '');
+
+        const title = document.createElement('span');
+        title.className = 'history-title';
+        title.textContent = thread.title;
+        title.onclick = () => {
+          state.activeId = thread.id;
+          saveState();
+          renderSidebar();
+          renderChat();
+          toggleSidebar(false);
+        };
+
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'del-btn';
+        del.textContent = '×';
+        del.title = 'Hapus';
+        del.onclick = (e) => {
+          e.stopPropagation();
+          state.threads = state.threads.filter((t) => t.id !== thread.id);
+          if (!state.threads.length) {
+            const id = 't_' + Date.now();
+            state.threads = [{ id, title: 'Obrolan baru', messages: [] }];
+          }
+          if (state.activeId === thread.id) state.activeId = state.threads[0].id;
+          saveState();
+          renderSidebar();
+          renderChat();
+        };
+
+        item.append(title, del);
+        historyList.appendChild(item);
+      }
+    }
+
+    function renderChat() {
+      const thread = getActiveThread();
+      chatContainer.innerHTML = '';
+
+      if (!thread.messages.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.innerHTML = `
+          <h1>Nova Ai</h1>
+          <p>Mulai obrolan baru dengan gaya yang lebih rapi.</p>
+          <div class="chips">
+            <button type="button" class="chip" data-prompt="Buatkan ide fitur kecil untuk web AI">Ide fitur</button>
+            <button type="button" class="chip" data-prompt="Jelaskan perbedaan HTML, CSS, dan JS secara singkat">Belajar coding</button>
+            <button type="button" class="chip" data-prompt="Buatkan checklist rilis web sebelum dibagikan">Checklist rilis</button>
+          </div>
+        `;
+        empty.querySelectorAll('.chip').forEach((chip) => {
+          chip.onclick = () => {
+            promptInput.value = chip.dataset.prompt;
+            autoResize();
+            chatForm.requestSubmit();
+          };
+        });
+        chatContainer.appendChild(empty);
+        return;
+      }
+
+      for (const m of thread.messages) {
+        const el = document.createElement('div');
+        el.className = `msg ${m.role}`;
+        if (m.role === 'assistant') {
+          el.innerHTML = renderMarkdown(m.content);
+          const actions = document.createElement('div');
+          actions.className = 'msg-actions';
+          const copy = document.createElement('button');
+          copy.type = 'button';
+          copy.className = 'copy-btn';
+          copy.textContent = 'Salin';
+          copy.onclick = async () => {
+            await navigator.clipboard.writeText(m.content);
+            copy.textContent = 'Tersalin';
+            setTimeout(() => (copy.textContent = 'Salin'), 1400);
+          };
+          actions.appendChild(copy);
+          el.appendChild(actions);
+        } else {
+          el.textContent = m.content;
+        }
+        chatContainer.appendChild(el);
+      }
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
 
     function autoResize() {
       promptInput.style.height = 'auto';
       promptInput.style.height = Math.min(promptInput.scrollHeight, 160) + 'px';
     }
 
-    function appendMessage(role, text) {
-      if (emptyState) emptyState.style.display = 'none';
-      const el = document.createElement('div');
-      el.className = `msg ${role}`;
-      el.textContent = text;
-      chatContainer.appendChild(el);
-      chatContainer.scrollTop = chatContainer.scrollHeight;
-      return el;
-    }
+    menuBtn.onclick = () => toggleSidebar();
+    backdrop.onclick = () => toggleSidebar(false);
 
-    function resetChat() {
-      history = [];
-      chatContainer.innerHTML = '';
-      chatContainer.appendChild(emptyState);
-      emptyState.style.display = 'block';
-      promptInput.value = '';
-      autoResize();
-      promptInput.focus();
-    }
+    newChatBtn.onclick = () => {
+      const id = 't_' + Date.now();
+      state.threads.unshift({ id, title: 'Obrolan baru', messages: [] });
+      state.activeId = id;
+      saveState();
+      renderSidebar();
+      renderChat();
+      toggleSidebar(false);
+    };
 
-    newChatBtn.addEventListener('click', resetChat);
-    promptInput.addEventListener('input', autoResize);
-
-    promptInput.addEventListener('keydown', (e) => {
+    promptInput.oninput = autoResize;
+    promptInput.onkeydown = (e) => {
       if (e.key === 'Enter' && !e.shiftKey) {
         e.preventDefault();
         chatForm.requestSubmit();
       }
-    });
+    };
 
-    chatForm.addEventListener('submit', async (e) => {
+    chatForm.onsubmit = async (e) => {
       e.preventDefault();
       const message = promptInput.value.trim();
       if (!message) return;
 
-      appendMessage('user', message);
+      const thread = getActiveThread();
+      if (thread.title === 'Obrolan baru') {
+        thread.title = message.slice(0, 32);
+      }
+
+      const history = thread.messages.slice(-12);
+      thread.messages.push({ role: 'user', content: message });
+      saveState();
+      renderSidebar();
+      renderChat();
+
       promptInput.value = '';
       autoResize();
-
       sendBtn.disabled = true;
-      const loadingEl = appendMessage('assistant', 'Sedang berpikir...');
 
+      const botEl = document.createElement('div');
+      botEl.className = 'msg assistant';
+      botEl.textContent = 'Sedang berpikir...';
+      chatContainer.appendChild(botEl);
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+
+      let reply = '';
       try {
         const res = await fetch('/api/chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message, history }),
+          body: JSON.stringify({ message, history, stream: true }),
         });
 
-        const data = await res.json();
+        const contentType = res.headers.get('content-type') || '';
         if (!res.ok) {
-          throw new Error(data.error || 'Terjadi kesalahan.');
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.error || 'Gagal memuat balasan.');
         }
 
-        loadingEl.textContent = data.reply;
-        history.push({ role: 'user', content: message });
-        history.push({ role: 'assistant', content: data.reply });
+        if (contentType.includes('text/event-stream') && res.body) {
+          const reader = res.body.getReader();
+          const decoder = new TextDecoder();
+          let buffer = '';
+
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split('\n');
+            buffer = lines.pop() || '';
+
+            for (const line of lines) {
+              const trimmed = line.trim();
+              if (!trimmed.startsWith('data:')) continue;
+              const payload = trimmed.slice(5).trim();
+              if (payload === '[DONE]') continue;
+              try {
+                const json = JSON.parse(payload);
+                const delta = json?.choices?.[0]?.delta?.content || '';
+                if (delta) {
+                  reply += delta;
+                  botEl.innerHTML = renderMarkdown(reply);
+                  chatContainer.scrollTop = chatContainer.scrollHeight;
+                }
+              } catch {}
+            }
+          }
+        } else {
+          const data = await res.json();
+          reply = data.reply || '';
+        }
+
+        thread.messages.push({ role: 'assistant', content: reply || 'Tidak ada balasan.' });
+        saveState();
+        renderChat();
       } catch (err) {
-        loadingEl.remove();
-        appendMessage('error', 'Error: ' + err.message);
+        botEl.remove();
+        const errEl = document.createElement('div');
+        errEl.className = 'msg error';
+        errEl.textContent = 'Error: ' + err.message;
+        chatContainer.appendChild(errEl);
       } finally {
         sendBtn.disabled = false;
         promptInput.focus();
       }
-    });
+    };
+
+    renderSidebar();
+    renderChat();
   </script>
 </body>
 </html>
