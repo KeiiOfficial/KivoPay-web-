@@ -4,7 +4,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { message, history = [] } = req.body || {};
+    const { message, history = [], stream = false } = req.body || {};
 
     if (!message || typeof message !== 'string') {
       return res.status(400).json({ error: 'Pesan tidak boleh kosong.' });
@@ -25,57 +25,55 @@ export default async function handler(req, res) {
           .slice(-12)
       : [];
 
-    const headers = {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
-    };
+    const model = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
 
-    const messages = [
-      {
-        role: 'system',
-        content:
-          'Kamu adalah Nova Ai, asisten AI yang jelas, ramah, dan membantu. Jawab dalam bahasa yang sama dengan pengguna.',
-      },
-      ...safeHistory,
-      { role: 'user', content: message.trim() },
-    ];
-
-    let modelToUse = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
-
-    let response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+    const upstream = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
-      headers,
-      body: JSON.stringify({ model: modelToUse, messages }),
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
+      },
+      body: JSON.stringify({
+        model,
+        stream: Boolean(stream),
+        messages: [
+          {
+            role: 'system',
+            content:
+              'Kamu adalah Nova Ai, asisten AI yang jelas, ramah, dan membantu. Jawab dalam bahasa yang sama dengan pengguna.',
+          },
+          ...safeHistory,
+          { role: 'user', content: message.trim() },
+        ],
+      }),
     });
 
-    let data = await response.json();
-
-    // Jika model tidak ada / tidak punya akses, ambil model aktif pertama dari Groq
-    if (!response.ok && response.status === 400 && /model/i.test(data?.error?.message || '')) {
-      const modelsRes = await fetch('https://api.groq.com/openai/v1/models', { headers });
-      const modelsData = await modelsRes.json();
-      const fallbackModel = (modelsData?.data || [])
-        .map((m) => m.id)
-        .find((id) => id && !/whisper|guard|prompt-guard|tts|embed/i.test(id));
-
-      if (fallbackModel) {
-        response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-          method: 'POST',
-          headers,
-          body: JSON.stringify({ model: fallbackModel, messages }),
-        });
-        data = await response.json();
-      }
-    }
-
-    if (!response.ok) {
-      return res.status(response.status).json({
-        error: data?.error?.message || 'Gagal menghubungi Groq API.',
+    if (!upstream.ok) {
+      const errData = await upstream.json().catch(() => ({}));
+      return res.status(upstream.status).json({
+        error: errData?.error?.message || 'Gagal menghubungi Groq API.',
       });
     }
 
-    const reply = data?.choices?.[0]?.message?.content?.trim() || 'Tidak ada balasan.';
-    return res.status(200).json({ reply });
+    if (!stream) {
+      const data = await upstream.json();
+      const reply = data?.choices?.[0]?.message?.content?.trim() || 'Tidak ada balasan.';
+      return res.status(200).json({ reply });
+    }
+
+    res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-cache, no-transform');
+    res.setHeader('Connection', 'keep-alive');
+
+    const reader = upstream.body.getReader();
+    const decoder = new TextDecoder();
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      res.write(decoder.decode(value, { stream: true }));
+    }
+    res.end();
   } catch (err) {
     return res.status(500).json({ error: err?.message || 'Terjadi kesalahan server.' });
   }
