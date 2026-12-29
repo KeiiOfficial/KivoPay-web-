@@ -25,27 +25,48 @@ export default async function handler(req, res) {
           .slice(-12)
       : [];
 
-    const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
+    const headers = {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
+    };
+
+    const messages = [
+      {
+        role: 'system',
+        content:
+          'Kamu adalah Nova Ai, asisten AI yang jelas, ramah, dan membantu. Jawab dalam bahasa yang sama dengan pengguna.',
       },
-      body: JSON.stringify({
-        model: 'llama-3.3-70b-versatile',
-        messages: [
-          {
-            role: 'system',
-            content:
-              'Kamu adalah Nova Ai, asisten AI yang jelas, ramah, dan membantu. Jawab dalam bahasa yang sama dengan pengguna.',
-          },
-          ...safeHistory,
-          { role: 'user', content: message.trim() },
-        ],
-      }),
+      ...safeHistory,
+      { role: 'user', content: message.trim() },
+    ];
+
+    let modelToUse = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
+
+    let response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ model: modelToUse, messages }),
     });
 
-    const data = await response.json();
+    let data = await response.json();
+
+    // Jika model tidak ada / tidak punya akses, ambil model aktif pertama dari Groq
+    if (!response.ok && response.status === 400 && /model/i.test(data?.error?.message || '')) {
+      const modelsRes = await fetch('https://api.groq.com/openai/v1/models', { headers });
+      const modelsData = await modelsRes.json();
+      const fallbackModel = (modelsData?.data || [])
+        .map((m) => m.id)
+        .find((id) => id && !/whisper|guard|prompt-guard|tts|embed/i.test(id));
+
+      if (fallbackModel) {
+        response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({ model: fallbackModel, messages }),
+        });
+        data = await response.json();
+      }
+    }
 
     if (!response.ok) {
       return res.status(response.status).json({
