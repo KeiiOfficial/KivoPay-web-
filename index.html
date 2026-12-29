@@ -380,6 +380,27 @@
     const promptInput = document.getElementById('promptInput');
     const sendBtn = document.getElementById('sendBtn');
 
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function showFatalError(msg) {
+      if (!chatContainer) return;
+      chatContainer.innerHTML = `<div class="msg error">JS Error: ${escapeHtml(msg || 'Gagal memuat UI')}</div>`;
+    }
+
+    window.addEventListener('error', (e) => {
+      showFatalError(e && e.message ? e.message : 'Terjadi error pada skrip');
+    });
+
+    window.addEventListener('unhandledrejection', (e) => {
+      const reason = e && e.reason ? (e.reason.message || String(e.reason)) : 'Promise gagal';
+      showFatalError(reason);
+    });
+
     let state = loadState();
     let isGenerating = false;
 
@@ -393,28 +414,50 @@
       { label: 'Tentang Pembuat', prompt: 'Siapa yang membuat kamu?' }
     ];
 
-    function loadState() {
-      try {
-        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        if (raw && Array.isArray(raw.threads) && raw.threads.length) return raw;
-      } catch {}
+    function createDefaultState() {
       const id = 't_' + Date.now();
       return { activeId: id, threads: [{ id, title: 'Obrolan baru', messages: [] }] };
     }
 
+    function sanitizeState(raw) {
+      if (!raw || !Array.isArray(raw.threads) || !raw.threads.length) {
+        return createDefaultState();
+      }
+      const threads = raw.threads
+        .filter((t) => t && typeof t === 'object')
+        .map((t, idx) => ({
+          id: typeof t.id === 'string' && t.id ? t.id : `t_${Date.now()}_${idx}`,
+          title: typeof t.title === 'string' && t.title.trim() ? t.title.trim() : 'Obrolan baru',
+          messages: Array.isArray(t.messages)
+            ? t.messages
+                .filter((m) => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string')
+                .map((m) => ({ role: m.role, content: m.content }))
+            : []
+        }));
+
+      if (!threads.length) return createDefaultState();
+      const activeId = threads.some((t) => t.id === raw.activeId) ? raw.activeId : threads[0].id;
+      return { activeId, threads };
+    }
+
+    function loadState() {
+      try {
+        const rawText = localStorage.getItem(STORAGE_KEY);
+        if (!rawText) return createDefaultState();
+        return sanitizeState(JSON.parse(rawText));
+      } catch {
+        return createDefaultState();
+      }
+    }
+
     function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {}
     }
 
     function getActiveThread() {
       return state.threads.find((t) => t.id === state.activeId) || state.threads[0];
-    }
-
-    function escapeHtml(str) {
-      return str
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
     }
 
     function extractSvgBlocks(text) {
@@ -424,7 +467,6 @@
       while ((match = regex.exec(text)) !== null) {
         const raw = match[1].trim();
         if (raw.startsWith('<svg') && raw.includes('</svg>')) {
-          // Bersihkan tag script/event handler sederhana demi keamanan
           const clean = raw
             .replace(/<script[\s\S]*?<\/script>/gi, '')
             .replace(/\son\w+="[^"]*"/gi, '')
@@ -437,7 +479,7 @@
 
     function renderMarkdown(text) {
       const blocks = [];
-      let safe = text.replace(/```([\w-]*)\n?([\s\S]*?)```/g, (_, lang, code) => {
+      let safe = String(text || '').replace(/```([\w-]*)\n?([\s\S]*?)```/g, (_, lang, code) => {
         const idx = blocks.length;
         blocks.push(`<pre><code>${escapeHtml(code.trim())}</code></pre>`);
         return `@@CODE_${idx}@@`;
@@ -453,15 +495,17 @@
     }
 
     function downloadFile(filename, content, type) {
-      const blob = new Blob([content], { type });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
+      try {
+        const blob = new Blob([content], { type });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      } catch {}
     }
 
     function toggleSidebar(force) {
@@ -496,10 +540,11 @@
           e.stopPropagation();
           state.threads = state.threads.filter((t) => t.id !== thread.id);
           if (!state.threads.length) {
-            const id = 't_' + Date.now();
-            state.threads = [{ id, title: 'Obrolan baru', messages: [] }];
+            const fresh = createDefaultState();
+            state = fresh;
+          } else if (state.activeId === thread.id) {
+            state.activeId = state.threads[0].id;
           }
-          if (state.activeId === thread.id) state.activeId = state.threads[0].id;
           saveState();
           renderSidebar();
           renderChat();
@@ -576,13 +621,23 @@
           copy.className = 'action-btn';
           copy.textContent = 'Salin';
           copy.onclick = async () => {
-            await navigator.clipboard.writeText(m.content);
-            copy.textContent = 'Tersalin';
-            setTimeout(() => (copy.textContent = 'Salin'), 1400);
+            try {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(m.content);
+              } else {
+                const ta = document.createElement('textarea');
+                ta.value = m.content;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                ta.remove();
+              }
+              copy.textContent = 'Tersalin';
+              setTimeout(() => (copy.textContent = 'Salin'), 1400);
+            } catch {}
           };
           actions.appendChild(copy);
 
-          // Tombol Regenerate hanya pada balasan asisten terakhir
           if (index === thread.messages.length - 1 && !isGenerating) {
             const regen = document.createElement('button');
             regen.type = 'button';
@@ -631,61 +686,6 @@
           throw new Error(errData.error || `Gagal memuat balasan (HTTP ${res.status}).`);
         }
 
-        if (contentType.includes('text/event-stream') && res.body) {
+        if (contentType.includes('text/event-stream') && res.body && res.body.getReader) {
           const reader = res.body.getReader();
-          const decoder = new TextDecoder();
-          let buffer = '';
-
-          while (true) {
-            const { done, value } = await reader.read();
-            if (done) break;
-            buffer += decoder.decode(value, { stream: true });
-            const lines = buffer.split('\n');
-            buffer = lines.pop() || '';
-
-            for (const line of lines) {
-              const trimmed = line.trim();
-              if (!trimmed.startsWith('data:')) continue;
-              const payload = trimmed.slice(5).trim();
-              if (payload === '[DONE]') continue;
-              try {
-                const json = JSON.parse(payload);
-                const delta = json?.choices?.[0]?.delta?.content || '';
-                if (delta) {
-                  reply += delta;
-                  botEl.innerHTML = renderMarkdown(reply);
-                  chatContainer.scrollTop = chatContainer.scrollHeight;
-                }
-              } catch {}
-            }
-          }
-        } else {
-          const data = await res.json();
-          reply = data.reply || '';
-        }
-
-        thread.messages.push({ role: 'assistant', content: reply || 'Tidak ada balasan.' });
-        saveState();
-      } catch (err) {
-        botEl.remove();
-        const errEl = document.createElement('div');
-        errEl.className = 'msg error';
-        errEl.textContent = 'Error: ' + err.message;
-        chatContainer.appendChild(errEl);
-      } finally {
-        isGenerating = false;
-        sendBtn.disabled = false;
-        renderChat();
-        promptInput.focus();
-      }
-    }
-
-    function regenerateLast() {
-      if (isGenerating) return;
-      const thread = getActiveThread();
-      if (thread.messages.length < 2) return;
-      if (thread.messages[thread.messages.length - 1].role === 'assistant') {
-        thread.messages.pop();
-      }
-      const lastUser = thread.messages[thread.messages.length - 1];
-      if (!lastUser || lastUser.ro
+    
