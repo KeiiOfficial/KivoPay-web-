@@ -1,60 +1,96 @@
-const STORAGE_KEYS = {
-  apiKey: "nova_api_key",
-  model: "nova_model",
-  systemPrompt: "nova_system_prompt",
-  history: "nova_history_v1"
-};
+const STORAGE_KEY = "nova_btz_threads_v1";
 
 const el = {
+  sidebar: document.getElementById("sidebar"),
+  backdrop: document.getElementById("sidebarBackdrop"),
+  btnMenu: document.getElementById("btnMenu"),
+  btnCloseSidebar: document.getElementById("btnCloseSidebar"),
+  btnSidebarNewChat: document.getElementById("btnSidebarNewChat"),
+  btnTopNewChat: document.getElementById("btnTopNewChat"),
+  threadList: document.getElementById("threadList"),
   chatStream: document.getElementById("chatStream"),
   heroSection: document.getElementById("heroSection"),
   composerForm: document.getElementById("composerForm"),
   promptInput: document.getElementById("promptInput"),
   btnSend: document.getElementById("btnSend"),
-  btnNewChat: document.getElementById("btnNewChat"),
-  btnSettings: document.getElementById("btnSettings"),
-  settingsModal: document.getElementById("settingsModal"),
-  btnCloseModal: document.getElementById("btnCloseModal"),
-  btnSaveSettings: document.getElementById("btnSaveSettings"),
-  btnResetDefaults: document.getElementById("btnResetDefaults"),
-  btnToggleKey: document.getElementById("btnToggleKey"),
-  apiKeyInput: document.getElementById("apiKeyInput"),
-  modelSelect: document.getElementById("modelSelect"),
-  systemInput: document.getElementById("systemInput"),
-  modelBadge: document.getElementById("modelBadge"),
   statusText: document.getElementById("statusText"),
   toast: document.getElementById("toast")
 };
 
-let history = [];
+let state = loadState();
 let isBusy = false;
 
 function showToast(msg) {
   el.toast.textContent = msg;
   el.toast.classList.remove("hidden");
   clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => el.toast.classList.add("hidden"), 2200);
+  showToast._t = setTimeout(() => el.toast.classList.add("hidden"), 1800);
 }
 
-function getConfig() {
-  const def = window.NOVA_CONFIG || {};
+function createThread() {
   return {
-    apiKey: (localStorage.getItem(STORAGE_KEYS.apiKey) ?? def.apiKey ?? "").trim(),
-    model: localStorage.getItem(STORAGE_KEYS.model) || def.model || "gemini-2.5-flash",
-    systemPrompt:
-      localStorage.getItem(STORAGE_KEYS.systemPrompt) ||
-      def.systemPrompt ||
-      "Kamu adalah asisten AI yang membantu."
+    id: "t_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6),
+    title: "Percakapan baru",
+    messages: []
   };
 }
 
-function saveHistory() {
+function loadState() {
   try {
-    localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(history.slice(-24)));
+    const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (parsed && Array.isArray(parsed.threads) && parsed.threads.length > 0) {
+      const activeId = parsed.activeId || parsed.threads[0].id;
+      return { threads: parsed.threads, activeId };
+    }
+  } catch (_) {}
+  const initial = createThread();
+  return { threads: [initial], activeId: initial.id };
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch (_) {}
 }
 
-function renderMessage(role, text, withCopy = true) {
+function getActiveThread() {
+  let thread = state.threads.find((t) => t.id === state.activeId);
+  if (!thread) {
+    thread = state.threads[0] || createThread();
+    state.activeId = thread.id;
+  }
+  return thread;
+}
+
+function openSidebar() {
+  el.sidebar.classList.add("open");
+  el.backdrop.classList.remove("hidden");
+}
+
+function closeSidebar() {
+  el.sidebar.classList.remove("open");
+  el.backdrop.classList.add("hidden");
+}
+
+function renderThreads() {
+  el.threadList.innerHTML = "";
+  for (const t of state.threads) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "thread-item" + (t.id === state.activeId ? " active" : "");
+    btn.textContent = t.title || "Percakapan baru";
+    btn.addEventListener("click", () => {
+      state.activeId = t.id;
+      saveState();
+      renderThreads();
+      renderMessages();
+      closeSidebar();
+    });
+    el.threadList.appendChild(btn);
+  }
+}
+
+function appendMessageElement(role, text, withCopy = true) {
   if (el.heroSection) el.heroSection.style.display = "none";
 
   const row = document.createElement("div");
@@ -89,7 +125,25 @@ function renderMessage(role, text, withCopy = true) {
   return row;
 }
 
-function addTypingIndicator() {
+function renderMessages() {
+  const thread = getActiveThread();
+  el.chatStream.innerHTML = "";
+
+  if (!thread.messages || thread.messages.length === 0) {
+    if (el.heroSection) {
+      el.heroSection.style.display = "block";
+      el.chatStream.appendChild(el.heroSection);
+    }
+    return;
+  }
+
+  if (el.heroSection) el.heroSection.style.display = "none";
+  for (const m of thread.messages) {
+    appendMessageElement(m.role, m.text, m.role !== "error");
+  }
+}
+
+function addTypingRow() {
   if (el.heroSection) el.heroSection.style.display = "none";
   const row = document.createElement("div");
   row.className = "msg-row assistant";
@@ -99,113 +153,113 @@ function addTypingIndicator() {
   return row;
 }
 
-function syncUI() {
-  const cfg = getConfig();
-  el.modelBadge.textContent = cfg.model;
-  if (!cfg.apiKey) {
-    el.statusText.textContent = "API Key belum diisi";
-    el.statusText.style.color = "#fbbf24";
-  } else if (cfg.apiKey.startsWith("AQ.")) {
-    el.statusText.textContent = "Format key AQ.* (perlu cek endpoint)";
-    el.statusText.style.color = "#fbbf24";
-  } else {
-    el.statusText.textContent = "Siap digunakan";
-    el.statusText.style.color = "#34d399";
+function startNewChat() {
+  const active = getActiveThread();
+  // Kalau percakapan aktif masih kosong, cukup fokuskan input saja
+  if (active.messages.length === 0) {
+    renderMessages();
+    closeSidebar();
+    el.promptInput.focus();
+    return;
   }
+  const next = createThread();
+  state.threads.unshift(next);
+  state.activeId = next.id;
+  saveState();
+  renderThreads();
+  renderMessages();
+  closeSidebar();
+  el.promptInput.focus();
+}
+
+async function callBetaBotz(text) {
+  const cfg = window.BTZ_CONFIG || {};
+  const endpoint = cfg.endpoint || "https://api.betabotz.eu.org/api/search/openai-chat";
+  const apikey = cfg.apikey || "";
+
+  // Coba POST JSON dulu, lalu fallback query/POST form jika server mensyaratkan parameter query
+  const postRes = await fetch(endpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ apikey, text })
+  });
+
+  if (postRes.ok) {
+    const data = await postRes.json().catch(() => ({}));
+    return extractReply(data);
+  }
+
+  const url = `${endpoint}?apikey=${encodeURIComponent(apikey)}&text=${encodeURIComponent(text)}`;
+  const getRes = await fetch(url);
+  const getData = await getRes.json().catch(() => ({}));
+  if (!getRes.ok) {
+    const msg = getData?.message || getData?.error || `HTTP ${getRes.status}`;
+    throw new Error(msg);
+  }
+  return extractReply(getData);
+}
+
+function extractReply(data) {
+  if (typeof data === "string") return data;
+  return (
+    data?.message ||
+    data?.result ||
+    data?.data?.message ||
+    data?.response ||
+    "Tidak ada balasan dari server."
+  );
 }
 
 async function sendPrompt(rawText) {
   const text = (rawText || "").trim();
   if (!text || isBusy) return;
 
-  const cfg = getConfig();
-  if (!cfg.apiKey) {
-    openSettings();
-    showToast("Isi API Key terlebih dahulu");
-    return;
+  const thread = getActiveThread();
+  if (thread.messages.length === 0) {
+    thread.title = text.slice(0, 38) + (text.length > 38 ? "..." : "");
   }
 
-  isBusy = true;
-  el.btnSend.disabled = true;
+  thread.messages.push({ role: "user", text });
+  if (thread.title === "Percakapan baru") {
+    thread.title = text.slice(0, 38);
+  }
+  saveState();
+  renderThreads();
+  appendMessageElement("user", text, true);
+
   el.promptInput.value = "";
   el.promptInput.style.height = "auto";
+  isBusy = true;
+  el.btnSend.disabled = true;
+  el.statusText.textContent = "Mengetik...";
 
-  renderMessage("user", text);
-  history.push({ role: "user", parts: [{ text }] });
-  saveHistory();
-
-  const typingRow = addTypingIndicator();
+  const typingRow = addTypingRow();
 
   try {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg.model)}:generateContent?key=${encodeURIComponent(cfg.apiKey)}`;
-    const res = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        system_instruction: { parts: [{ text: cfg.systemPrompt }] },
-        contents: history
-      })
-    });
-
-    const data = await res.json().catch(() => ({}));
+    const reply = await callBetaBotz(text);
     typingRow.remove();
-
-    if (!res.ok) {
-      const apiMsg = data?.error?.message || `HTTP ${res.status}`;
-      const extra = cfg.apiKey.startsWith("AQ.")
-        ? " (Key berformat AQ.* biasanya bukan AI Studio API key AIza... — cek di Pengaturan)."
-        : "";
-      renderMessage("error", `Error Gemini: ${apiMsg}${extra}`, false);
-      history.pop();
-      saveHistory();
-      return;
-    }
-
-    const reply =
-      data?.candidates?.[0]?.content?.parts
-        ?.map((p) => p.text || "")
-        .join("")
-        .trim() || "Tidak ada respons teks.";
-
-    renderMessage("assistant", reply);
-    history.push({ role: "model", parts: [{ text: reply }] });
-    saveHistory();
+    thread.messages.push({ role: "assistant", text: String(reply) });
+    saveState();
+    appendMessageElement("assistant", String(reply), true);
   } catch (err) {
     typingRow.remove();
-    renderMessage("error", "Koneksi gagal. Periksa jaringan internet atau CORS.", false);
-    history.pop();
-    saveHistory();
+    const msg = `Gagal memproses pesan: ${err?.message || "Cek koneksi / API."}`;
+    appendMessageElement("error", msg, false);
   } finally {
     isBusy = false;
     el.btnSend.disabled = false;
+    el.statusText.textContent = "BetaBotz • Online";
     el.promptInput.focus();
   }
 }
 
-function openSettings() {
-  const cfg = getConfig();
-  el.apiKeyInput.value = cfg.apiKey;
-  el.modelSelect.value = cfg.model;
-  el.systemInput.value = cfg.systemPrompt;
-  el.settingsModal.classList.remove("hidden");
-}
+// Event listeners
+el.btnMenu.addEventListener("click", openSidebar);
+el.btnCloseSidebar.addEventListener("click", closeSidebar);
+el.backdrop.addEventListener("click", closeSidebar);
+el.btnSidebarNewChat.addEventListener("click", startNewChat);
+el.btnTopNewChat.addEventListener("click", startNewChat);
 
-function closeSettings() {
-  el.settingsModal.classList.add("hidden");
-}
-
-function newChat() {
-  history = [];
-  saveHistory();
-  el.chatStream.innerHTML = "";
-  if (el.heroSection) {
-    el.heroSection.style.display = "block";
-    el.chatStream.appendChild(el.heroSection);
-  }
-  showToast("Obrolan baru dimulai");
-}
-
-// Events
 el.composerForm.addEventListener("submit", (e) => {
   e.preventDefault();
   sendPrompt(el.promptInput.value);
@@ -220,7 +274,7 @@ el.promptInput.addEventListener("keydown", (e) => {
 
 el.promptInput.addEventListener("input", () => {
   el.promptInput.style.height = "auto";
-  el.promptInput.style.height = Math.min(el.promptInput.scrollHeight, 160) + "px";
+  el.promptInput.style.height = Math.min(el.promptInput.scrollHeight, 150) + "px";
 });
 
 document.querySelectorAll(".prompt-card").forEach((card) => {
@@ -236,47 +290,5 @@ document.querySelectorAll(".prompt-card").forEach((card) => {
   });
 });
 
-el.btnNewChat.addEventListener("click", newChat);
-el.btnSettings.addEventListener("click", openSettings);
-el.btnCloseModal.addEventListener("click", closeSettings);
-
-el.settingsModal.addEventListener("click", (e) => {
-  if (e.target === el.settingsModal) closeSettings();
-});
-
-el.btnToggleKey.addEventListener("click", () => {
-  const isPass = el.apiKeyInput.type === "password";
-  el.apiKeyInput.type = isPass ? "text" : "password";
-  el.btnToggleKey.textContent = isPass ? "Sembunyi" : "Lihat";
-});
-
-el.btnSaveSettings.addEventListener("click", () => {
-  localStorage.setItem(STORAGE_KEYS.apiKey, el.apiKeyInput.value.trim());
-  localStorage.setItem(STORAGE_KEYS.model, el.modelSelect.value);
-  localStorage.setItem(STORAGE_KEYS.systemPrompt, el.systemInput.value.trim());
-  syncUI();
-  closeSettings();
-  showToast("Pengaturan disimpan");
-});
-
-el.btnResetDefaults.addEventListener("click", () => {
-  Object.values(STORAGE_KEYS).forEach((k) => localStorage.removeItem(k));
-  history = [];
-  syncUI();
-  openSettings();
-  showToast("Pengaturan direset");
-});
-
-// Restore previous chat
-try {
-  const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || "[]");
-  if (Array.isArray(saved) && saved.length > 0) {
-    history = saved;
-    for (const item of history) {
-      const text = item?.parts?.map((p) => p.text || "").join("") || "";
-      if (text) renderMessage(item.role === "user" ? "user" : "assistant", text);
-    }
-  }
-} catch (_) {}
-
-syncUI();
+renderThreads();
+renderMessages();

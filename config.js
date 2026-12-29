@@ -1,6 +1,4 @@
-window.NOVA_CONFIG = {
-  apiKey: "AQ.Ab8RN6IQ-_VDJNCrBN_1MveQv385HjAaYaagfNcIMCSoBOl8gQ",
-  model: "gemini-2.5-flash",
-  systemPrompt: "Kamu adalah Nova AI, asisten cerdas, ringkas, dan ramah. Jawab dalam Bahasa Indonesia yang jelas dan enak dibaca."
+window.BTZ_CONFIG = {
+  endpoint: "https://api.betabotz.eu.org/api/search/openai-chat",
+  apikey: "C1-6b2dee9089684a68a0b8"
 };
-
