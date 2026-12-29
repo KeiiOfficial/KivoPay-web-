@@ -155,7 +155,6 @@ function addTypingRow() {
 
 function startNewChat() {
   const active = getActiveThread();
-  // Kalau percakapan aktif masih kosong, cukup fokuskan input saja
   if (active.messages.length === 0) {
     renderMessages();
     closeSidebar();
@@ -172,33 +171,6 @@ function startNewChat() {
   el.promptInput.focus();
 }
 
-async function callBetaBotz(text) {
-  const cfg = window.BTZ_CONFIG || {};
-  const endpoint = cfg.endpoint || "https://api.betabotz.eu.org/api/search/openai-chat";
-  const apikey = cfg.apikey || "";
-
-  // Coba POST JSON dulu, lalu fallback query/POST form jika server mensyaratkan parameter query
-  const postRes = await fetch(endpoint, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ apikey, text })
-  });
-
-  if (postRes.ok) {
-    const data = await postRes.json().catch(() => ({}));
-    return extractReply(data);
-  }
-
-  const url = `${endpoint}?apikey=${encodeURIComponent(apikey)}&text=${encodeURIComponent(text)}`;
-  const getRes = await fetch(url);
-  const getData = await getRes.json().catch(() => ({}));
-  if (!getRes.ok) {
-    const msg = getData?.message || getData?.error || `HTTP ${getRes.status}`;
-    throw new Error(msg);
-  }
-  return extractReply(getData);
-}
-
 function extractReply(data) {
   if (typeof data === "string") return data;
   return (
@@ -208,6 +180,44 @@ function extractReply(data) {
     data?.response ||
     "Tidak ada balasan dari server."
   );
+}
+
+async function parseResponseBody(res) {
+  const raw = await res.text();
+  try {
+    return JSON.parse(raw);
+  } catch (_) {
+    return { message: raw };
+  }
+}
+
+async function callBetaBotz(text) {
+  const cfg = window.BTZ_CONFIG || {};
+  const endpoint = cfg.proxyUrl || cfg.endpoint || "https://api.betabotz.eu.org/api/search/openai-chat";
+  const apikey = cfg.apikey || "";
+
+  // 1. POST JSON (sesuai cURL dokumentasi BetaBotz)
+  const postRes = await fetch(endpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ apikey, text })
+  });
+
+  const postData = await parseResponseBody(postRes);
+  if (postRes.ok) {
+    return extractReply(postData);
+  }
+
+  // 2. Fallback GET query bila server menolak POST
+  const sep = endpoint.includes("?") ? "&" : "?";
+  const getUrl = `${endpoint}${sep}apikey=${encodeURIComponent(apikey)}&text=${encodeURIComponent(text)}`;
+  const getRes = await fetch(getUrl);
+  const getData = await parseResponseBody(getRes);
+  if (!getRes.ok) {
+    const msg = getData?.message || getData?.error || `HTTP ${getRes.status}`;
+    throw new Error(msg);
+  }
+  return extractReply(getData);
 }
 
 async function sendPrompt(rawText) {
@@ -243,17 +253,19 @@ async function sendPrompt(rawText) {
     appendMessageElement("assistant", String(reply), true);
   } catch (err) {
     typingRow.remove();
-    const msg = `Gagal memproses pesan: ${err?.message || "Cek koneksi / API."}`;
+    const isNetworkOrCors = err instanceof TypeError || /fetch/i.test(err?.message || "");
+    const msg = isNetworkOrCors
+      ? "Gagal memproses pesan: Failed to fetch (kemungkinan diblokir CORS oleh server API saat diakses langsung dari GitHub Pages)."
+      : `Gagal memproses pesan: ${err?.message || "Cek koneksi / API."}`;
     appendMessageElement("error", msg, false);
   } finally {
     isBusy = false;
     el.btnSend.disabled = false;
-    el.statusText.textContent = "BetaBotz • Online";
+    el.statusText.textContent = "Nova AI • Online";
     el.promptInput.focus();
   }
 }
 
-// Event listeners
 el.btnMenu.addEventListener("click", openSidebar);
 el.btnCloseSidebar.addEventListener("click", closeSidebar);
 el.backdrop.addEventListener("click", closeSidebar);
