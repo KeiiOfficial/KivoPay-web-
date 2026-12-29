@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070b14" />
+  <title>Nova AI Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">✦</div>
+        <div>
+          <div class="brand-row">
+            <h1>Nova AI</h1>
+            <span class="pill">Gemini</span>
+          </div>
+          <p id="statusText" class="status-text">Siap digunakan</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btnNewChat" class="icon-btn" title="Obrolan Baru" aria-label="Obrolan Baru">
+          <span>＋</span>
+        </button>
+        <button id="btnSettings" class="icon-btn" title="Pengaturan" aria-label="Pengaturan">
+          <span>⚙</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="chatStream" class="chat-stream">
+      <section id="heroSection" class="hero">
+        <div class="hero-chip">✨ Studio Chat AI • GitHub Pages Ready</div>
+        <h2>Ngobrol, bikin ide, &amp; bereskan tugas lebih cepat.</h2>
+        <p>Tampilan modern dengan riwayat otomatis, salin jawaban, dan pengaturan model yang fleksibel.</p>
+
+        <div class="prompt-grid">
+          <button class="prompt-card" data-prompt="Buatkan 5 ide konten Reels/TikTok yang lagi relevan dan hook-nya kuat.">
+            <span class="prompt-tag">KREATIF</span>
+            <strong>Ide Konten Viral</strong>
+            <small>Hook kuat + konsep singkat</small>
+          </button>
+          <button class="prompt-card" data-prompt="Bantu rapikan teks ini agar terdengar profesional tapi tetap ramah: ">
+            <span class="prompt-tag">MENULIS</span>
+            <strong>Polish Kalimat</strong>
+            <small>Lebih rapi &amp; enak dibaca</small>
+          </button>
+          <button class="prompt-card" data-prompt="Buatkan rencana belajar 7 hari untuk menguasai dasar Python dari nol.">
+            <span class="prompt-tag">BELAJAR</span>
+            <strong>Roadmap 7 Hari</strong>
+            <small>Terstruktur &amp; realistis</small>
+          </button>
+          <button class="prompt-card" data-prompt="Bandingkan kelebihan dan kekurangan hosting gratis GitHub Pages vs Vercel untuk web AI.">
+            <span class="prompt-tag">TEKNIS</span>
+            <strong>Perbandingan Cepat</strong>
+            <small>Ringkas &amp; jelas</small>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="composer-wrap">
+      <form id="composerForm" class="composer">
+        <textarea
+          id="promptInput"
+          rows="1"
+          placeholder="Tanya apa saja ke Nova AI..."
+          autocomplete="off"
+        ></textarea>
+        <button id="btnSend" type="submit" class="send-btn" aria-label="Kirim pesan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 2L11 13"></path>
+            <path d="M22 2L15 22L11 13L2 9L22 2Z"></path>
+          </svg>
+        </button>
+      </form>
+      <div class="composer-meta">
+        <span id="modelBadge">gemini-2.5-flash</span>
+        <span>Enter untuk kirim • Shift+Enter baris baru</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal Pengaturan -->
+  <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">Pengaturan AI</h3>
+        <button id="btnCloseModal" class="close-btn" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body">
+        <label for="apiKeyInput">API Key</label>
+        <div class="key-row">
+          <input id="apiKeyInput" type="password" placeholder="Masukkan API Key..." />
+          <button id="btnToggleKey" type="button" class="ghost-btn">Lihat</button>
+        </div>
+        <small class="hint">
+          Catatan: key berformat <code>AQ....</code> sering kali ditolak endpoint <code>generativelanguage.googleapis.com</code> (umumnya API key Google AI Studio berawalan <code>AIza...</code>).
+        </small>
+
+        <label for="modelSelect">Model</label>
+        <select id="modelSelect">
+          <option value="gemini-2.5-flash">gemini-2.5-flash (Cepat &amp; Seimbang)</option>
+          <option value="gemini-2.5-pro">gemini-2.5-pro (Penalaran Lebih Dalam)</option>
+          <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+        </select>
+
+        <label for="systemInput">System Prompt / Gaya Bahasa</label>
+        <textarea id="systemInput" rows="3" placeholder="Contoh: Jawab ringkas, cerdas, dan gunakan Bahasa Indonesia santai."></textarea>
+      </div>
+      <div class="modal-foot">
+        <button id="btnResetDefaults" type="button" class="ghost-btn">Reset Default</button>
+        <button id="btnSaveSettings" type="button" class="primary-btn">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
