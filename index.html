@@ -15,7 +15,6 @@
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
       --user-bg: #eff6ff;
-      --bot-bg: #f8fafc;
       --code-bg: #0f172a;
       --code-text: #e2e8f0;
       --error-bg: #fef2f2;
@@ -46,10 +45,7 @@
       z-index: 30;
     }
 
-    .sidebar-top {
-      display: flex;
-      gap: 8px;
-    }
+    .sidebar-top { display: flex; gap: 8px; }
 
     .new-chat-btn {
       flex: 1;
@@ -130,18 +126,30 @@
       padding: 12px 16px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
     }
 
-    .menu-btn {
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-btn, .export-btn {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 1rem;
+      padding: 7px 11px;
+      font-size: 0.88rem;
       cursor: pointer;
       color: var(--text);
+      font-weight: 500;
     }
+
+    .menu-btn { font-size: 1rem; padding: 7px 10px; }
+
+    .export-btn:hover { border-color: var(--primary); color: var(--primary); }
 
     .brand { font-weight: 700; font-size: 1.05rem; }
 
@@ -160,7 +168,7 @@
     .empty-state {
       margin: auto;
       text-align: center;
-      max-width: 480px;
+      max-width: 560px;
       color: var(--muted);
     }
 
@@ -171,14 +179,14 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 8px;
-      margin-top: 14px;
+      margin-top: 16px;
     }
 
     .chip {
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 8px 12px;
+      padding: 8px 13px;
       border-radius: 999px;
       font-size: 0.86rem;
       cursor: pointer;
@@ -187,12 +195,13 @@
     .chip:hover { border-color: var(--primary); color: var(--primary); }
 
     .msg {
-      max-width: 86%;
+      max-width: 88%;
       padding: 12px 14px;
       border-radius: 14px;
       line-height: 1.58;
       font-size: 0.95rem;
       position: relative;
+      word-wrap: break-word;
     }
 
     .msg.user {
@@ -221,8 +230,8 @@
       padding: 12px;
       border-radius: 10px;
       overflow-x: auto;
-      margin: 10px 0 4px;
-      font-size: 0.86rem;
+      margin: 10px 0 6px;
+      font-size: 0.85rem;
     }
 
     .msg code {
@@ -236,13 +245,30 @@
       border-radius: 6px;
     }
 
+    .svg-preview {
+      margin: 10px 0 4px;
+      padding: 12px;
+      background: #f8fafc;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .svg-preview svg {
+      max-width: 100%;
+      height: auto;
+    }
+
     .msg-actions {
       margin-top: 8px;
       display: flex;
       justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
-    .copy-btn {
+    .action-btn {
       background: var(--sidebar);
       border: 1px solid var(--border);
       color: var(--muted);
@@ -252,7 +278,7 @@
       cursor: pointer;
     }
 
-    .copy-btn:hover { color: var(--text); }
+    .action-btn:hover { color: var(--text); border-color: #cbd5e1; }
 
     footer {
       background: var(--surface);
@@ -296,6 +322,7 @@
       cursor: pointer;
     }
 
+    button[type="submit"]:hover { background: var(--primary-hover); }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
 
     @media (max-width: 768px) {
@@ -323,8 +350,11 @@
 
   <div class="workspace">
     <header>
-      <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
-      <div class="brand">Nova Ai</div>
+      <div class="header-left">
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+        <div class="brand">Nova Ai</div>
+      </div>
+      <button type="button" class="export-btn" id="exportBtn" title="Unduh riwayat chat">Export</button>
     </header>
 
     <main id="chatContainer"></main>
@@ -342,6 +372,7 @@
     const sidebar = document.getElementById('sidebar');
     const backdrop = document.getElementById('backdrop');
     const menuBtn = document.getElementById('menuBtn');
+    const exportBtn = document.getElementById('exportBtn');
     const newChatBtn = document.getElementById('newChatBtn');
     const historyList = document.getElementById('historyList');
     const chatContainer = document.getElementById('chatContainer');
@@ -350,6 +381,17 @@
     const sendBtn = document.getElementById('sendBtn');
 
     let state = loadState();
+    let isGenerating = false;
+
+    const QUICK_MODES = [
+      { label: 'Review Kode', prompt: 'Tolong review kode ini dan sebutkan bug atau cara merapikannya:\n\n' },
+      { label: 'Soal Kuliah', prompt: 'Buatkan 5 soal level kuliah tentang struktur data & basis data lengkap dengan jawaban singkat.' },
+      { label: 'Rangkum Teks', prompt: 'Rangkum teks berikut dalam 3 poin singkat yang mudah dipahami:\n\n' },
+      { label: 'Caption / Email', prompt: 'Buatkan 3 pilihan caption singkat yang rapi dan profesional untuk mempromosikan aplikasi Nova Ai.' },
+      { label: 'Translate ID → EN', prompt: 'Terjemahkan teks berikut ke bahasa Inggris yang natural:\n\n' },
+      { label: 'Buat SVG Ikon', prompt: 'Buatkan 1 ikon SVG minimalis ukuran 120x120 bertema bintang/AI warna biru-ungu dalam blok ```svg.' },
+      { label: 'Tentang Pembuat', prompt: 'Siapa yang membuat kamu?' }
+    ];
 
     function loadState() {
       try {
@@ -375,6 +417,24 @@
         .replace(/>/g, '&gt;');
     }
 
+    function extractSvgBlocks(text) {
+      const svgs = [];
+      const regex = /```svg\s*([\s\S]*?)```/gi;
+      let match;
+      while ((match = regex.exec(text)) !== null) {
+        const raw = match[1].trim();
+        if (raw.startsWith('<svg') && raw.includes('</svg>')) {
+          // Bersihkan tag script/event handler sederhana demi keamanan
+          const clean = raw
+            .replace(/<script[\s\S]*?<\/script>/gi, '')
+            .replace(/\son\w+="[^"]*"/gi, '')
+            .replace(/\son\w+='[^']*'/gi, '');
+          svgs.push(clean);
+        }
+      }
+      return svgs;
+    }
+
     function renderMarkdown(text) {
       const blocks = [];
       let safe = text.replace(/```([\w-]*)\n?([\s\S]*?)```/g, (_, lang, code) => {
@@ -390,6 +450,18 @@
         .replace(/\n/g, '<br>');
 
       return safe.replace(/@@CODE_(\d+)@@/g, (_, i) => blocks[Number(i)] || '');
+    }
+
+    function downloadFile(filename, content, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
     }
 
     function toggleSidebar(force) {
@@ -447,34 +519,61 @@
         empty.className = 'empty-state';
         empty.innerHTML = `
           <h1>Nova Ai</h1>
-          <p>Mulai obrolan baru dengan gaya yang lebih rapi.</p>
-          <div class="chips">
-            <button type="button" class="chip" data-prompt="Buatkan ide fitur kecil untuk web AI">Ide fitur</button>
-            <button type="button" class="chip" data-prompt="Jelaskan perbedaan HTML, CSS, dan JS secara singkat">Belajar coding</button>
-            <button type="button" class="chip" data-prompt="Buatkan checklist rilis web sebelum dibagikan">Checklist rilis</button>
-          </div>
+          <p>Pilih mode cepat di bawah atau langsung ketik pertanyaanmu.</p>
+          <div class="chips" id="quickChips"></div>
         `;
-        empty.querySelectorAll('.chip').forEach((chip) => {
-          chip.onclick = () => {
-            promptInput.value = chip.dataset.prompt;
+        const chipsWrap = empty.querySelector('#quickChips');
+        QUICK_MODES.forEach((mode) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'chip';
+          btn.textContent = mode.label;
+          btn.onclick = () => {
+            promptInput.value = mode.prompt;
             autoResize();
-            chatForm.requestSubmit();
+            if (!mode.prompt.endsWith('\n\n')) {
+              chatForm.requestSubmit();
+            } else {
+              promptInput.focus();
+            }
           };
+          chipsWrap.appendChild(btn);
         });
         chatContainer.appendChild(empty);
         return;
       }
 
-      for (const m of thread.messages) {
+      thread.messages.forEach((m, index) => {
         const el = document.createElement('div');
         el.className = `msg ${m.role}`;
         if (m.role === 'assistant') {
           el.innerHTML = renderMarkdown(m.content);
+
+          const svgs = extractSvgBlocks(m.content);
+          svgs.forEach((svgCode, sIdx) => {
+            const preview = document.createElement('div');
+            preview.className = 'svg-preview';
+            preview.innerHTML = svgCode;
+            el.appendChild(preview);
+
+            const dlSvg = document.createElement('button');
+            dlSvg.type = 'button';
+            dlSvg.className = 'action-btn';
+            dlSvg.textContent = 'Simpan SVG';
+            dlSvg.onclick = () => downloadFile(`nova-ai-svg-${sIdx + 1}.svg`, svgCode, 'image/svg+xml');
+
+            const svgActions = document.createElement('div');
+            svgActions.className = 'msg-actions';
+            svgActions.appendChild(dlSvg);
+            el.appendChild(svgActions);
+          });
+
           const actions = document.createElement('div');
           actions.className = 'msg-actions';
+
           const copy = document.createElement('button');
           copy.type = 'button';
-          copy.className = 'copy-btn';
+          copy.className = 'action-btn';
           copy.textContent = 'Salin';
           copy.onclick = async () => {
             await navigator.clipboard.writeText(m.content);
@@ -482,12 +581,23 @@
             setTimeout(() => (copy.textContent = 'Salin'), 1400);
           };
           actions.appendChild(copy);
+
+          // Tombol Regenerate hanya pada balasan asisten terakhir
+          if (index === thread.messages.length - 1 && !isGenerating) {
+            const regen = document.createElement('button');
+            regen.type = 'button';
+            regen.className = 'action-btn';
+            regen.textContent = 'Ulangi';
+            regen.onclick = () => regenerateLast();
+            actions.appendChild(regen);
+          }
+
           el.appendChild(actions);
         } else {
           el.textContent = m.content;
         }
         chatContainer.appendChild(el);
-      }
+      });
       chatContainer.scrollTop = chatContainer.scrollHeight;
     }
 
@@ -496,47 +606,11 @@
       promptInput.style.height = Math.min(promptInput.scrollHeight, 160) + 'px';
     }
 
-    menuBtn.onclick = () => toggleSidebar();
-    backdrop.onclick = () => toggleSidebar(false);
-
-    newChatBtn.onclick = () => {
-      const id = 't_' + Date.now();
-      state.threads.unshift({ id, title: 'Obrolan baru', messages: [] });
-      state.activeId = id;
-      saveState();
-      renderSidebar();
-      renderChat();
-      toggleSidebar(false);
-    };
-
-    promptInput.oninput = autoResize;
-    promptInput.onkeydown = (e) => {
-      if (e.key === 'Enter' && !e.shiftKey) {
-        e.preventDefault();
-        chatForm.requestSubmit();
-      }
-    };
-
-    chatForm.onsubmit = async (e) => {
-      e.preventDefault();
-      const message = promptInput.value.trim();
-      if (!message) return;
-
-      const thread = getActiveThread();
-      if (thread.title === 'Obrolan baru') {
-        thread.title = message.slice(0, 32);
-      }
-
-      const history = thread.messages.slice(-12);
-      thread.messages.push({ role: 'user', content: message });
-      saveState();
-      renderSidebar();
-      renderChat();
-
-      promptInput.value = '';
-      autoResize();
+    async function requestReply(message, history) {
+      isGenerating = true;
       sendBtn.disabled = true;
 
+      const thread = getActiveThread();
       const botEl = document.createElement('div');
       botEl.className = 'msg assistant';
       botEl.textContent = 'Sedang berpikir...';
@@ -554,7 +628,7 @@
         const contentType = res.headers.get('content-type') || '';
         if (!res.ok) {
           const errData = await res.json().catch(() => ({}));
-          throw new Error(errData.error || 'Gagal memuat balasan.');
+          throw new Error(errData.error || `Gagal memuat balasan (HTTP ${res.status}).`);
         }
 
         if (contentType.includes('text/event-stream') && res.body) {
@@ -592,7 +666,6 @@
 
         thread.messages.push({ role: 'assistant', content: reply || 'Tidak ada balasan.' });
         saveState();
-        renderChat();
       } catch (err) {
         botEl.remove();
         const errEl = document.createElement('div');
@@ -600,13 +673,19 @@
         errEl.textContent = 'Error: ' + err.message;
         chatContainer.appendChild(errEl);
       } finally {
+        isGenerating = false;
         sendBtn.disabled = false;
+        renderChat();
         promptInput.focus();
       }
-    };
+    }
 
-    renderSidebar();
-    renderChat();
-  </script>
-</body>
-</html>
+    function regenerateLast() {
+      if (isGenerating) return;
+      const thread = getActiveThread();
+      if (thread.messages.length < 2) return;
+      if (thread.messages[thread.messages.length - 1].role === 'assistant') {
+        thread.messages.pop();
+      }
+      const lastUser = thread.messages[thread.messages.length - 1];
+      if (!lastUser || lastUser.ro
